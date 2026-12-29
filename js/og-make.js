@@ -310,6 +310,7 @@
     var total = rows.reduce(function (a, r) { return a + r.h; }, 0), room = H - 120, k = Math.min(1, room / total), y = (H - 14 - total * k) / 2 + A.y;
     x.save(); x.translate(cx, 0); x.scale(k, 1); x.scale(1, k); x.translate(-cx, 0); y /= k; rows.forEach(function (r) { r.f(y + r.h / 2); y += r.h; }); x.restore();
     if (d.headline) { glint(x, cx + maxW * .4, H * .13, 24); glint(x, cx - maxW * .42, H * .3, 16); }
+    if (w.plain) return; // a letter paid for without our name
     x.font = "500 18px " + fam(d.fonts.body, "sans-serif"); x.fillStyle = P.ink; x.globalAlpha = .9; x.textAlign = "center"; x.fillText("k-invitation.com", cx + (art.logo ? 13 : 0), H - 48); if (art.logo) x.drawImage(art.logo, cx - 89, H - 60, 23, 23); x.globalAlpha = 1;
   }
 
