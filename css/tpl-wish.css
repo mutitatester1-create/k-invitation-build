@@ -49,7 +49,6 @@ p,h1,h2{margin:0;font-weight:400}.en{display:block;font-family:var(--fl);font-si
 .wl-glow{background:radial-gradient(circle,rgba(255,236,170,.6),rgba(255,220,130,.18) 45%,transparent 68%);animation:wlPulse 4s ease-in-out infinite alternate}
 .wl-rays{inset:-60%;background:repeating-conic-gradient(rgba(255,235,170,.2) 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 62%);mask:radial-gradient(circle,#000 18%,transparent 62%);animation:wlSpin 60s linear infinite}
 @keyframes wlPulse{from{opacity:.55}to{opacity:1}}@keyframes wlSpin{to{transform:rotate(360deg)}}
-
 /* ---- entrance: the decorations, the frame, then line after line ---- */
 .wl-hd>*,.wl-hl>*,.wl-tx,.wl-from>*,.wl-div{animation:wlUp .9s cubic-bezier(.2,.7,.2,1) both}
 .wl-top{animation-delay:.7s!important}.wl-pos{animation-delay:1.5s!important}.wl-sub{animation-delay:3s!important}.wl-tx{animation-delay:3.4s}.wl-div{animation-delay:4.1s}.wl-from small{animation-delay:4.4s}.wl-from b{animation-delay:4.7s}.wl-from .wl-fp{animation-delay:5s}
@@ -58,7 +57,6 @@ p,h1,h2{margin:0;font-weight:400}.en{display:block;font-family:var(--fl);font-si
 .wl-fr{animation:wlZoom 1.4s 1.5s cubic-bezier(.2,.9,.25,1.15) both}
 .wl-bg{animation:wlBg 9s ease-out both}
 @keyframes wlUp{from{opacity:0;transform:translateY(calc(var(--u)*5))}}@keyframes wlZoom{from{opacity:0;transform:scale(.55)}}@keyframes wlBg{from{transform:scale(1.14)}}
-
 /* ---- things falling or rising: petals, coins of light, sparks ---- */
 .wl-fall i{position:absolute;top:-8%;left:calc(var(--x)*1%);width:calc(var(--u)*var(--s));height:calc(var(--u)*var(--s));background:var(--fall) center/contain no-repeat;animation:wlFall var(--t) var(--dl) linear infinite;opacity:.9}
 @keyframes wlFall{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(calc(var(--u)*7),28cqh) rotate(110deg)}50%{transform:translate(0,57cqh) rotate(200deg)}75%{transform:translate(calc(var(--u)*-6),86cqh) rotate(290deg)}100%{transform:translate(calc(var(--u)*3),116cqh) rotate(390deg)}}
@@ -66,7 +64,6 @@ p,h1,h2{margin:0;font-weight:400}.en{display:block;font-family:var(--fl);font-si
 .wl-royal,.wl-lotus{--fall:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-12@aca55ca03314387eec0eda2df47a4c4cc12c3461/img/anim/lotus/petal.webp)}.wl-fortune{--fall:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-11@49cd75f86a3412e98295113eb970d4c14c8dbae9/img/anim/navy/petal.webp)}
 :is(.wl-temple,.wl-gala) .wl-fall i{top:auto;bottom:-4%;width:calc(var(--u)*var(--s)*.42);height:calc(var(--u)*var(--s)*.42);border-radius:50%;background:radial-gradient(circle,#fffbe0 0 18%,#ffd76a 40%,transparent 72%);animation-name:wlRise}
 @keyframes wlRise{0%{transform:translate(0,0);opacity:0}12%{opacity:1}50%{transform:translate(calc(var(--u)*4),-55cqh)}85%{opacity:.8}100%{transform:translate(calc(var(--u)*-3),-105cqh);opacity:0}}
-
 /* ---- ROYAL: gold corners and side lines ---- */
 .wl-royal .wl-c{width:calc(var(--u)*23);height:calc(var(--u)*23);--f:scale(1);animation:wlCorner 1.1s .1s cubic-bezier(.2,.8,.2,1) both}
 .wl-c.tl{left:calc(var(--u)*1.5);top:calc(var(--u)*1.5)}.wl-c.tr{right:calc(var(--u)*1.5);top:calc(var(--u)*1.5)}
@@ -74,14 +71,12 @@ p,h1,h2{margin:0;font-weight:400}.en{display:block;font-family:var(--fl);font-si
 .wl-c{transform:var(--f)}@keyframes wlCorner{from{opacity:0;transform:var(--f) scale(.3)}to{transform:var(--f)}}
 .wl-lines{inset:calc(var(--u)*3);border:calc(var(--u)*.32) solid #d9a441;border-radius:calc(var(--u)*2);animation:wlFade 1.2s .6s both}@keyframes wlFade{from{opacity:0}}
 .wl-royal .wl-lines{-webkit-mask:linear-gradient(#000 0 0) bottom/100% calc(100% - var(--u)*20) no-repeat,linear-gradient(#000 0 0) top/calc(100% - var(--u)*40) 50% no-repeat;mask:linear-gradient(#000 0 0) bottom/100% calc(100% - var(--u)*20) no-repeat,linear-gradient(#000 0 0) top/calc(100% - var(--u)*40) 50% no-repeat}
-
 /* ---- TEMPLE: gold curtains open on the hall; the name on top of the temple door ---- */
 .wl-cur{top:0;width:24%;height:62%;object-fit:fill;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}.wl-cur.l{left:-5%;transform-origin:0 0;animation:wlCurL 2s .2s cubic-bezier(.5,0,.15,1) both}.wl-cur.r{right:-5%;transform-origin:100% 0;animation:wlCurL 2s .2s cubic-bezier(.5,0,.15,1) both}
 @keyframes wlCurL{from{transform:scaleX(2.35)}}
 .wl-gar{display:none}
 .wl-temple .wl-body{inset:calc(var(--u)*7) calc(var(--u)*10) max(calc(var(--u)*var(--pb,5)),env(safe-area-inset-bottom))}.wl-temple .wl-hd{padding:0 calc(var(--u)*4)}
 .wl-temple .wl-ph{order:-1;max-height:calc(var(--u)*74*var(--fg))}
-
 /* ---- LOTUS: bright paper, oval portrait, brown and rose ink ---- */
 .wl-lotus .wl-lines{border:calc(var(--u)*.25) solid #c99a4e;outline:calc(var(--u)*.12) solid #c99a4e;outline-offset:calc(var(--u)*-1.3);border-radius:calc(var(--u)*6)}
 .wl-lotus .wl-body{inset:calc(var(--u)*9) calc(var(--u)*9) max(calc(var(--u)*var(--pb,5)),env(safe-area-inset-bottom))}
@@ -89,14 +84,12 @@ p,h1,h2{margin:0;font-weight:400}.en{display:block;font-family:var(--fl);font-si
 .wl-lotus .wl-rays{background:repeating-conic-gradient(rgba(226,170,80,.2) 0 5deg,transparent 5deg 15deg)}.wl-lotus .wl-frimg{filter:drop-shadow(0 3px 6px rgba(120,80,30,.3))}
 .wl-fly{width:calc(var(--u)*9);animation:wlFly 7s ease-in-out infinite alternate}.wl-fly.a{left:12%;top:20%}.wl-fly.b{right:11%;top:9%;width:calc(var(--u)*6.5);animation-duration:9s;animation-delay:-4s}
 @keyframes wlFly{0%{transform:translate(0,0) rotate(-18deg) scaleX(1)}20%{transform:translate(calc(var(--u)*3),calc(var(--u)*-4)) rotate(4deg) scaleX(.6)}40%{transform:translate(calc(var(--u)*6),calc(var(--u)*2)) rotate(14deg) scaleX(1)}60%{transform:translate(calc(var(--u)*2),calc(var(--u)*6)) rotate(-6deg) scaleX(.55)}80%{transform:translate(calc(var(--u)*-2),calc(var(--u)*3)) rotate(-16deg) scaleX(1)}100%{transform:translate(calc(var(--u)*1),calc(var(--u)*-2)) rotate(6deg) scaleX(.7)}}
-
 /* ---- FORTUNE: swinging lanterns, dragon ring, gold ingots ---- */
 .wl-fortune .wl-lines{border-color:#e6b24a;border-radius:calc(var(--u)*5);outline:calc(var(--u)*.14) solid #e6b24a;outline-offset:calc(var(--u)*-1.5)}
 .wl-lan{top:-1%;width:calc(var(--u)*19);transform-origin:50% 0;animation:wlSwing 3.4s ease-in-out infinite alternate}.wl-lan.l{left:2%}.wl-lan.r{right:2%;animation-delay:-1.7s}
 @keyframes wlSwing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 .wl-fortune .wl-hl{order:-2;padding:calc(var(--u)*3) calc(var(--u)*15) 0}.wl-fortune .wl-ph{order:-1}.wl-fortune .wl-hl h2{font-size:calc(var(--u)*5.6*var(--n,1))}
 .wl-fortune .wl-body{inset:calc(var(--u)*7) calc(var(--u)*9) max(calc(var(--u)*var(--pb,5)),env(safe-area-inset-bottom))}
-
 /* ---- GALA: fireworks over Angkor; the portrait beside the name ---- */
 .wl-fw{width:calc(var(--u)*40);mix-blend-mode:screen;animation:wlBurst 4s ease-out infinite both}.wl-fw.a{left:-6%;top:-3%}.wl-fw.b{right:-8%;top:3%;animation-delay:1.3s}.wl-fw.c{left:34%;top:-7%;width:calc(var(--u)*28);animation-delay:2.5s}
 @keyframes wlBurst{0%{transform:scale(.05);opacity:0}12%{opacity:1}55%{transform:scale(1);opacity:.95}100%{transform:scale(1.12) translateY(calc(var(--u)*3));opacity:0}}
@@ -104,11 +97,9 @@ p,h1,h2{margin:0;font-weight:400}.en{display:block;font-family:var(--fl);font-si
 .wl-gala .wl-hl{grid-area:1/1/2/3}.wl-gala .wl-ph{grid-area:2/1/3/2;height:100%;max-height:calc(var(--u)*62*var(--fg))}.wl-gala .wl-hd{grid-area:2/2/3/3;text-align:left}.wl-gala .wl-tx{grid-area:3/1/4/3}.wl-gala .wl-div{grid-area:4/1/5/3}.wl-gala .wl-from{grid-area:5/1/6/3}
 .wl-gala .wl-top{font-size:calc(var(--u)*3.2)}.wl-gala .wl-hl h2{font-size:calc(var(--u)*8*var(--n,1))}.wl-gala .wl-sub{font-size:calc(var(--u)*4.4)}
 .wl-gala .wl-tx{background:rgba(2,30,34,.5);border:calc(var(--u)*.2) solid rgba(246,212,136,.55);border-radius:calc(var(--u)*3);padding:calc(var(--u)*3) calc(var(--u)*4)}
-
 /* a very long wish: less scenery, smaller names */
 .tight .wl-body{gap:calc(var(--u)*1)}.tight .wl-top{font-size:calc(var(--u)*2.9)!important;line-height:1.5}.tight :is(.wl-pos,.wl-sub,.wl-fp){font-size:calc(var(--u)*3.1)!important;line-height:1.45}.tight :is(.wl-name,.wl-hl h2,.wl-from b){line-height:1.45;font-size:calc(var(--u)*4.6*var(--n,1))!important}
 .wl-gala .tight .wl-body{row-gap:calc(var(--u)*1)}
-
 /* watermark (free plan), music and the owner's edit buttons */
 /* k-invitation.com under the sender's name, on every letter, picture and video */
 .wl-by{display:block;line-height:1;padding-top:calc(var(--u)*2)}.wl-by a{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.5);color:inherit;text-decoration:none}.wl-by a::after{content:"";position:absolute;inset:-12px -8px}
@@ -138,7 +129,6 @@ p,h1,h2{margin:0;font-weight:400}.en{display:block;font-family:var(--fl);font-si
 @keyframes wlMake{0%,100%{scale:1;box-shadow:0 6px 18px rgba(0,0,0,.4),0 0 0 0 rgba(255,214,102,.75)}50%{scale:1.05;box-shadow:0 8px 22px rgba(0,0,0,.4),0 0 0 13px rgba(255,214,102,0)}}
 .has-make .wl-by{visibility:hidden;min-height:50px}@media(max-height:480px){.has-make .wl-by{min-height:52px}}.has-make.has-doc .wl-by{visibility:visible;min-height:0}.wl.has-make .wl-doc{bottom:max(calc(.565cqh*8),calc(76px + env(safe-area-inset-bottom)))}
 @media(prefers-reduced-motion:reduce){.wl *{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important}.wl-fall{display:none}}
-
 /* ================= KHMER NEW YEAR letters (set kny, src/wishletters.js) ================= */
 .wl-kny .wl-bg{background:var(--wl-bg)}.wl-kny .wl-back{background:var(--wl-bg)}
 .wl-kny .wl-body{inset:calc(max(1cqw,.565cqh)*var(--pt)) calc(1cqw*var(--ps)) max(calc(1cqw*var(--pb)),env(safe-area-inset-bottom));gap:calc(var(--u)*1.6)}
@@ -242,7 +232,6 @@ p,h1,h2{margin:0;font-weight:400}.en{display:block;font-family:var(--fl);font-si
 /* a short heading (សួស្តីឆ្នាំថ្មី) is written bigger */
 .wl-kny .wl-hl h2.sh{font-size:calc(var(--u)*7.4*var(--n,1));line-height:1.6}.wl-kny .wl-hl h2.sh+.wl-sub{font-size:calc(var(--u)*4.4)}.wl-royal .wl-hl h2.sh{font-size:calc(var(--u)*7*var(--n,1));line-height:1.6}
 .k-jasmine .wl-top{width:calc(var(--u)*56);margin:0 auto}.k-jasmine .tight .wl-top{width:calc(var(--u)*62)}
-
 .wl .wl-from b{font-size:calc(max(var(--fs,0px),var(--u)*2.6)*var(--n,1))!important}
 .wl [hidden]{display:none!important}
 /* the owner's pencils on each text and the sheet that edits them (public/js/wish-edit.js) */
@@ -266,7 +255,6 @@ p,h1,h2{margin:0;font-weight:400}.en{display:block;font-family:var(--fl);font-si
 .wl-add-b{position:fixed;left:50%;translate:-50% 0;bottom:calc(19px + env(safe-area-inset-bottom));z-index:7;height:34px;padding:0 14px;border:0;border-radius:17px;background:#fff;color:#8a5a14;font:600 14px 'Kantumruy Pro','Battambang',sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.4);cursor:pointer}
 .wl-edt{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}.wl-edt h3{margin-bottom:4px;font-size:16px}.wl-edt label{margin-top:6px;font-size:13px}.wl-edt textarea{padding:8px 10px}.wl-fts button{min-height:40px;font-size:17px;padding:2px 12px}.wl-prt button{min-height:34px}
 .wl-prt{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px}.wl-prt button{flex:none;min-height:40px;padding:0 12px;border:0;border-radius:20px;background:#f3ece8;color:#4b3f3a;font:500 14px 'Kantumruy Pro','Battambang',sans-serif;cursor:pointer}.wl-prt button.on{background:#8a5a14;color:#fff}
-
 /* ================= short letters with a gold border (src/wish-more.js) ================= */
 /* the border: one picture cut into corners and sides, so it fits a phone, a 2:3 picture and a wide one */
 /* the border colour is never quite see-through: Safari leaves the whole border picture out then */
@@ -304,7 +292,6 @@ p,h1,h2{margin:0;font-weight:400}.en{display:block;font-family:var(--fl);font-si
 .wl-elist :is(.wl-fts,.wl-pre,.wl-col,.wl-shw,.wl-prt){position:relative}.wl-elist .wl-fts,.wl-elist .wl-pre,.wl-elist .wl-col,.wl-elist .wl-shw,.wl-elist .wl-prt{scrollbar-width:none;margin-inline:-14px;padding-inline:14px}.wl-elist :is(.wl-fts,.wl-pre,.wl-col,.wl-shw,.wl-prt)::-webkit-scrollbar{display:none}
 .wl-elist .wl-fts{padding-block:3px}.wl-elist .wl-fts button{min-height:36px;font-size:16px}.wl-elist .wl-pre button{height:38px;min-width:56px}.wl-elist label{margin-top:5px!important;font-size:12.5px}.wl-elist textarea{padding:6px 10px;line-height:1.7}.wl-elist .wl-go{min-height:44px;font-size:16px}.wl-elist .wl-lay{margin-top:10px}
 @media(max-width:350px){.wl-ehead{gap:4px;padding-left:10px}.wl-ehead .wl-tg button{min-width:31px}.wl-ehead .wl-pct{min-width:32px}.wl-ehead .wl-x{width:32px}}
-
 /* a letter made without an account (/wish): its one button, between the music button and the edge */
 .wl-qk{left:14px;right:70px;bottom:calc(12px + env(safe-area-inset-bottom));flex-direction:column;align-items:center;pointer-events:none}.wl-qk>*{pointer-events:auto}
 .wl-qk button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border:1px solid rgba(255,255,255,.5);border-radius:25px;background:#1f7a3d;color:#fff;font:600 17px/1.4 'Kantumruy Pro','Battambang',sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer}.wl-qk button:disabled{opacity:.6}.wl-qk svg{width:19px;height:19px}
@@ -315,7 +302,6 @@ body:has(.wl-qk) .wl-add-b{left:12px!important;right:auto!important;translate:no
 body:has(.wl-ed) .wl-by{visibility:hidden;min-height:72px}
 /* the holly in the bottom corners leaves room for the site's name only */
 .k-m-xmas-ivory .wl-bt{display:none}
-
 /* the heading written as text (other occasions): thick 3D gold with a rim of light and a glow, the light keeps passing over it */
 .wl:not(.wl-lotus,.light) .wl-hl h2{background-image:linear-gradient(100deg,#c98a24 0%,#ffe9ad 14%,#eab445 28%,#d1932a 38%,#fffbe8 50%,#e2a535 60%,#ffe59b 76%,#c98a24 100%)!important;filter:drop-shadow(0 -.6px 0 #fff3c4) drop-shadow(0 calc(var(--u)*.16) 0 #a86a14) drop-shadow(0 calc(var(--u)*.2) 0 #6d3d08) drop-shadow(0 calc(var(--u)*.5) calc(var(--u)*.5) rgba(0,0,0,.5)) drop-shadow(0 0 calc(var(--u)*2.2) rgba(255,206,100,.45))}
 .wl:is(.wl-lotus,.wl-kny.light) .wl-hl h2{background:linear-gradient(100deg,#7a4708 0%,#d39a35 16%,#9a5f10 30%,#7a4708 40%,#f0c565 50%,#8a540c 60%,#c48a2a 78%,#7a4708 100%) 0 0/250% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 -.6px 0 #ffedb8) drop-shadow(0 calc(var(--u)*.14) 0 #5a3306) drop-shadow(0 calc(var(--u)*.16) 0 #3f2303) drop-shadow(0 calc(var(--u)*.5) calc(var(--u)*.5) rgba(90,50,0,.3))!important}
@@ -324,11 +310,17 @@ body:has(.wl-ed) .wl-by{visibility:hidden;min-height:72px}
 .wl-ttl{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:max-content;gap:7px;overflow-x:auto;padding:3px 14px 6px;margin-inline:-14px;scrollbar-width:none}.wl-ttl::-webkit-scrollbar{display:none}.wl-ttl button{flex:none;width:112px;height:58px;padding:5px 8px;border:2px solid transparent;border-radius:10px;background:linear-gradient(135deg,#1f5d57,#0c3431);color:#fff3d6;font:500 13px/1.3 'Kantumruy Pro','Battambang',sans-serif;cursor:pointer}.wl-ttl button[data-t=jade],.wl-ttl button[data-t=sapphire]{background:linear-gradient(135deg,#fbf1dc,#e8cf9c)}.wl-ttl img{display:block;width:100%;height:100%;object-fit:contain}.wl-ttl button.on{border-color:#fff;box-shadow:0 0 0 2px #8a5a14}.wl-ttl[hidden]{display:none}
 .wl-pict :is(.wl-sty,.wl-fts,.wl-fl,.wl-lay>.wl-tg:nth-child(1),.wl-lay>.wl-tg:nth-child(4)){display:none!important}
 .wl .wl-num:not(.hny,[hidden])~.wl-num.hny,.wl.l-e .wl-num.hny{width:calc(var(--u)*58)!important;margin:calc(var(--u)*.5) auto calc(var(--u)*1)!important}.wl .tight .wl-num:not(.hny,[hidden])~.wl-num.hny,.wl.l-e .tight .wl-num.hny{width:calc(var(--u)*46)!important}.wl .wl-num:not(.hny):has(~.wl-num.hny:not([hidden])){width:calc(var(--u)*38)!important}
-/* the two blue leader letters (2026-12-29): the name stands in a carved plaque; stage curtains that follow the height of the page */
-.k-m-royal-plaque .wl-hd{position:relative;isolation:isolate;box-sizing:border-box;width:calc(100% + var(--u)*2);padding:calc(var(--u)*1.6) calc(var(--u)*14.5) calc(var(--u)*2);margin:calc(var(--u)*7) calc(var(--u)*-1) calc(var(--u)*10);border:0 solid transparent}
-.k-m-royal-plaque .wl-hd::before{content:"";position:absolute;inset:calc(var(--u)*-3) 0;z-index:-1;border-style:solid;border-width:calc(var(--u)*8) calc(var(--u)*21);border-image:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-10@ed920f8fd6b5982a1b9ab73313c4c0dd44114534/img/wish/blue/plaque.webp) 85 225 fill/calc(var(--u)*8) calc(var(--u)*21) stretch}
-.k-m-royal-plaque .wl-hd::after{content:"";position:absolute;z-index:-1;inset:calc(var(--u)*-11.65) 0;background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-14@a3d4d8e62e49aa1595ae3f1230ba97ba66932f12/img/wish/blue/plaque-top.webp) top center/calc(var(--u)*45.3) auto no-repeat,url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-8@add55e6e713b5752757b57321970388eb67cf530/img/wish/blue/plaque-end.webp) bottom center/calc(var(--u)*45.3) auto no-repeat;pointer-events:none}
+/* the two blue leader letters (2026-12-29): the name stands in a slim carved plate, the rest above and under it; stage curtains that follow the height of the page */
 .d-curtain{inset:0;box-sizing:border-box;border:solid #0b348f;border-width:calc(var(--u)*24) calc(var(--u)*17) calc(var(--u)*30);border-image:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-10@ed920f8fd6b5982a1b9ab73313c4c0dd44114534/img/wish/blue/curtain.webp) 240 200 300 fill/calc(var(--u)*24) calc(var(--u)*17) calc(var(--u)*30) stretch}
-.k-m-royal-plaque .wl-name{font-size:calc(var(--u)*5.7*var(--n,1))}.k-m-royal-plaque .wl-pos{font-size:calc(var(--u)*3.6)}.k-m-royal-plaque .tight .wl-hd{padding-top:calc(var(--u)*2.8);padding-bottom:calc(var(--u)*3.4);margin-top:calc(var(--u)*6);margin-bottom:calc(var(--u)*9)}
-.k-m-royal-plaque .wl-num.hny{width:calc(var(--u)*70)!important}.k-m-royal-plaque .tight .wl-num.hny{width:calc(var(--u)*52)!important}
-.k-m-royal-curtain .wl-num.hny{width:calc(var(--u)*62)!important}.k-m-royal-curtain .tight .wl-num.hny{width:calc(var(--u)*50)!important}.wl-kny.k-m-royal-curtain .tight{--ps:13!important}.k-m-royal-plaque .wl-side{left:calc(var(--u)*-2.5);bottom:calc(var(--u)*8);width:calc(var(--u)*24)}.k-m-royal-plaque .wl-side.r{left:auto;right:calc(var(--u)*-2.5)}.k-m-royal-curtain .wl-side{left:calc(var(--u)*1.5);bottom:calc(var(--u)*3.8);width:calc(var(--u)*21.5)}.k-m-royal-curtain .wl-side.r{left:auto;right:calc(var(--u)*1.5)}
+.k-m-royal-curtain .wl-num.hny{width:calc(var(--u)*62)!important}.k-m-royal-curtain .tight .wl-num.hny{width:calc(var(--u)*50)!important}.wl-kny.k-m-royal-curtain .tight{--ps:13!important}
+/*sent: from here on also put into letters already sent (src/wishletters.js patchHny), so each rule stands on its own there too*/
+.k-m-royal-plaque .wl-hd{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;position:relative;isolation:isolate;box-sizing:border-box;width:calc(var(--u)*84);max-width:100%;padding:0 calc(var(--u)*12);margin:0 0 calc(var(--u)*1);border:0}
+.k-m-royal-plaque .wl-hd::before{content:"";position:static;inset:auto;grid-area:2/1;justify-self:stretch;align-self:stretch;z-index:-1;margin:calc(var(--u)*-3) calc(var(--u)*-12);border:solid #00000003;border-width:calc(var(--u)*5) calc(var(--u)*15.3);border-image:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-5@0f114d33111916c6c3a82828e82c91d7b6d01519/img/wish/blue/nameplate.webp) 84 257 fill/calc(var(--u)*5) calc(var(--u)*15.3) stretch}.k-m-royal-plaque .wl-hd::after{content:none}
+.k-m-royal-plaque .wl-ph{min-height:calc(var(--u)*min(var(--pm,50),44)*var(--fg));max-height:calc(var(--u)*47*var(--fg))}
+.k-m-royal-plaque .wl-top{grid-area:1/1;margin:0 calc(var(--u)*-12) calc(var(--u)*4)!important}.k-m-royal-plaque .wl-name{grid-area:2/1;align-self:center;font-size:calc(var(--u)*5.4*var(--n,1))}.k-m-royal-plaque .wl-pos{grid-area:3/1;margin:calc(var(--u)*3.8) calc(var(--u)*-12) 0!important;font-size:calc(var(--u)*3.6)}
+.k-m-royal-plaque .tight .wl-hd{padding:0 calc(var(--u)*12);margin:0 0 calc(var(--u)*0.6)}.k-m-royal-plaque .tight .wl-top{margin-bottom:calc(var(--u)*3.4)!important}.k-m-royal-plaque .tight .wl-pos{margin-top:calc(var(--u)*3.2)!important}.k-m-royal-plaque .tight .wl-hd::before{margin-block:calc(var(--u)*-2.6)}
+.k-m-royal-plaque .wl-side{left:calc(var(--u)*-2);top:calc(var(--u)*-15);bottom:auto;width:calc(var(--u)*22)}.k-m-royal-plaque .wl-side.r{left:auto;right:calc(var(--u)*-2)}.k-m-royal-curtain .wl-side{left:calc(var(--u)*1.5);bottom:calc(var(--u)*3.8);width:calc(var(--u)*21.5)}.k-m-royal-curtain .wl-side.r{left:auto;right:calc(var(--u)*1.5)}.k-m-royal-plaque .tight .wl-side{top:calc(var(--u)*-12);bottom:auto;width:calc(var(--u)*20)}
+.wl.k-m-royal-plaque .wl-num.hny{width:calc(var(--u)*52)!important}.wl.k-m-royal-plaque .tight .wl-num.hny{width:calc(var(--u)*43)!important}
+/* Royal Sapphire: 2027 and the title higher and a little smaller (owner 2026-12-29) */
+.k-sapphire .wl-stage{--pt:5!important}.wl.k-sapphire .wl-num:not(.hny):has(~.wl-num.hny:not([hidden])){width:calc(var(--u)*32)!important}.wl.k-sapphire .wl-num:not(.hny,[hidden])~.wl-num.hny{width:calc(var(--u)*50)!important}.wl.k-sapphire .tight .wl-num:not(.hny,[hidden])~.wl-num.hny{width:calc(var(--u)*41)!important}
+/*sent end*/
