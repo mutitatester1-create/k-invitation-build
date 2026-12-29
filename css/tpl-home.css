@@ -1,0 +1,122 @@
+/* HOME (layout "home"; src/homes.js, views/invite/home.ejs; owner 2026-12-29): house-warming letters. Loaded after tpl-notice.css and
+   tpl-notice-hd.css, whose plate, drawn open button, titles and lists it uses; here only what is its own: no frame round the page, the house, the flowers. */
+.layout-home{--gt:linear-gradient(176deg,#a8741a 8%,#d9a93f 34%,#8a5a0c 58%,#c8952c 82%,#8a5a0c)}
+.layout-home main.inv-card{padding:calc(var(--W)*.05) calc(var(--W)*.065) calc(var(--W)*.36)}
+.layout-home main.inv-card::before,.layout-home .nt-card::before{display:none}
+.layout-home main.inv-card::after{content:"";position:absolute;inset:auto 0 0;height:auto;width:100%;aspect-ratio:1344/640;background:var(--hm-bed) 50% calc(100% + var(--W)*.03)/100% auto no-repeat;border:0;opacity:1;pointer-events:none;z-index:0}
+.layout-home .hero{position:relative;padding-top:calc(var(--W)*.2)!important}
+
+.layout-home.has-nav main.inv-card{margin-bottom:0;padding-bottom:calc(var(--W)*.42)}
+
+/* the leaves in the top corners */
+.hm-c{position:absolute;z-index:1;top:0;left:0;margin:calc(var(--W)*-.008);width:calc(var(--W)*.42);aspect-ratio:760/800;background:var(--hm-corner) 0 0/contain no-repeat;pointer-events:none;transform-origin:0 0;filter:drop-shadow(0 3px 4px rgba(20,30,10,.16))}
+.hm-c.r{left:auto;right:0;transform:translateX(-100%) scaleX(-1);transform-origin:100% 0}
+.hk-melt .hd-gold .hm-c{width:calc(var(--W)*.35)}
+.layout-home .hero>.hm-c{top:calc(var(--W)*-.05 - 9px*var(--k));left:calc(var(--W)*-.065)}.layout-home .hero>.hm-c.r{left:auto;right:calc(var(--W)*-.065)}
+
+/* the title in gold, the English line, the kbach scroll */
+.layout-home :is(.headline,.c-headline){position:relative;z-index:2;font-size:calc(var(--W)*.066);line-height:1.8;color:#8a5a0c;background:var(--gt);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none!important;filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
+.layout-home.tpl-dark :is(.headline,.c-headline){color:#f3d489;background-image:linear-gradient(176deg,#fff2c4 10%,#e3b655 45%,#fbe7a8 70%,#cf9c3a);filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.hm-en{position:relative;z-index:2;margin:0;font:italic 600 calc(var(--W)*.052)/1.2 var(--fl);letter-spacing:.02em;color:var(--primary)}
+.hm-scroll{position:relative;z-index:2;display:block;width:calc(var(--W)*.4);height:auto;margin:calc(var(--W)*.022) auto calc(var(--W)*.026);border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 1px 1px rgba(60,40,0,.3))}
+.layout-home .hero .names{font-size:calc(var(--W)*.056)}
+
+body.layout-home .cover .c-headline.gd-arc{background:var(--gt)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))!important}
+body.layout-home.tpl-dark .cover .c-headline.gd-arc{background-image:linear-gradient(176deg,#fff2c4 10%,#e3b655 45%,#fbe7a8 70%,#cf9c3a)!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))!important}
+
+/* the first screen */
+.layout-home .cover-home{justify-content:center;background:var(--paper)!important}
+.layout-home .hm-card{position:relative;width:100%;margin:0 auto!important;padding:0!important;overflow:hidden;background:var(--paper)!important}
+.hm-wide{display:none}
+@supports (width:1cqw){.layout-home .cover .hm-card{--W:min(100cqw,49cqh);--u:calc(var(--W)*.042)}}
+.hm-card .cover-inner{position:relative;width:100%;align-items:center;padding:calc(var(--W)*.2) 0 calc(var(--W)*.05 + env(safe-area-inset-bottom))}
+.hm-words{position:relative;z-index:3;width:86%;text-align:center}
+.hm-words .c-names{font-size:calc(var(--W)*.056);line-height:1.75}.hm-words .c-names.h-l{font-size:calc(var(--W)*.047)}.hm-words .c-names.h-xl{font-size:calc(var(--W)*.038)}
+.hm-words .c-date{font-size:calc(var(--W)*.041);line-height:1.6;color:var(--ink)}
+.hm-view{position:relative;flex:1 1 0;min-height:calc(var(--W)*.5);width:100%;z-index:1}
+.hm-ph{position:absolute;inset:calc(var(--W)*-.05) 0 calc(var(--W)*.05);-webkit-mask:linear-gradient(transparent,rgba(0,0,0,.55) 13%,#000 27%);mask:linear-gradient(transparent,rgba(0,0,0,.55) 13%,#000 27%);overflow:hidden}
+.hm-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 70%;border:0;border-radius:0;margin:0;max-width:none;box-shadow:none}
+.hm-bed{position:absolute;left:0;right:0;bottom:calc(var(--W)*-.07);aspect-ratio:1344/640;background:var(--hm-bed) 50% 100%/100% auto no-repeat;-webkit-mask:linear-gradient(#000 80%,transparent 97%);mask:linear-gradient(#000 80%,transparent 97%)}
+.layout-home .hm-card :is(.c-guest,.btn-open){position:relative;z-index:3;margin:0 auto!important;flex:none}
+.layout-home .hm-card .c-guest{padding-top:calc(var(--W)*.095);width:88%}
+.layout-home .hm-card .c-guest small{font-size:calc(var(--W)*.04)}
+.layout-home .hm-card .btn-open{margin-top:calc(var(--W)*.03)!important}
+
+/* the owner's own photo: whole and clear in the gold frame, the flowers in front of its foot */
+.hm-mine .hm-ph{inset:calc(var(--W)*.03) calc(50% - var(--W)*.43) calc(var(--W)*.02);padding:calc(var(--W)*var(--pfp)*.53);-webkit-mask:none;mask:none;overflow:visible}
+.hm-mine .hm-ph::after{content:"";position:absolute;inset:0;border:calc(var(--W)*var(--pfw)*.5625) solid transparent;border-image:var(--pf) var(--pfs) round;filter:drop-shadow(0 3px 5px rgba(50,30,0,.35))}
+.hm-mine .hm-bed{aspect-ratio:auto;height:calc(var(--W)*.25);background-position:50% 0;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
+
+/* the house in its gold kbach frame */
+.layout-home .hm-own{position:relative;width:100%;margin:calc(var(--W)*.03) auto calc(var(--W)*.02);padding:calc(var(--W)*var(--pfp)*.62)}
+.layout-home .hm-own::before{content:"";position:absolute;inset:0;z-index:2;border:calc(var(--W)*var(--pfw)*.656) solid transparent;border-image:var(--pf) var(--pfs) round;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(50,30,0,.35))}
+.layout-home .hm-in{position:relative;aspect-ratio:4/5;overflow:hidden}
+.layout-home .hm-in .hero-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 70%;margin:0;border:0;border-radius:0;box-shadow:none;max-width:none}
+
+.layout-home main .sec-title::after{height:calc(var(--W)*.034);width:calc(var(--W)*.3);margin-top:calc(var(--W)*.006);background-image:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-14@3b3243e3069dce314c584afd5d43d0e73a2939ac/img/home/scroll.webp?v=1)}
+.layout-home main.inv-card>section{padding:calc(var(--W)*.03) 0}
+.layout-home .message p{text-align:center;text-indent:0;text-wrap:pretty}
+
+/* silver lines and titles; two more button colours */
+.layout-home.nm-silver{--gt:linear-gradient(176deg,#59636e 8%,#98a4b0 34%,#48525d 58%,#8894a0 82%,#48525d)}
+body.layout-home.nm-silver.tpl-dark :is(.headline,.c-headline,.cover .c-headline.gd-arc){background-image:linear-gradient(176deg,#fff 10%,#b9c5d1 45%,#fff 70%,#a3b0bd)!important}
+.nm-silver :is(.hm-scroll,main .sec-title::after){filter:grayscale(1) brightness(1.12)}
+.layout-home .nb-teak{--b1:#7a4a22;--b2:#3b200c}.layout-home .nb-black{--b1:#34373d;--b2:#0b0c0e}.layout-home .nb-slate{--b1:#4b5b70;--b2:#1f2937}.layout-home .nb-teal{--b1:#17706f;--b2:#07363a}.layout-home .nb-violet{--b1:#69429a;--b2:#32175a}
+
+/* look "top": the house on top, its foot in the flowers, the words below */
+.hk-top .hm-view,.hk-card .hm-view{order:-1}
+.hk-top .hm-card .cover-inner,.hk-card .hm-card .cover-inner{padding-top:0}
+.hk-top :not(.hm-mine)>.hm-card .hm-ph{inset:0 0 calc(var(--W)*.03);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.hk-top .hm-words{margin-top:calc(var(--W)*.078)}.hk-top .hm-card .hm-c{width:calc(var(--W)*.36)}
+.hk-top .hm-mine .hm-ph,.hk-card .hm-mine .hm-ph{inset:calc(var(--W)*.05) calc(50% - var(--W)*.45) calc(var(--W)*.02)}
+.hk-top .hm-mine .hm-c{width:calc(var(--W)*.27)}
+
+/* look "card": the words on a paper card with a double line, over the foot of the house */
+.hk-card .hm-ph{inset:0;-webkit-mask:none;mask:none}.hk-card .hm-bed{display:none}
+.hk-card .hm-words{margin-top:calc(var(--W)*-.17);width:calc(var(--W)*.86);max-width:94%;padding:calc(var(--W)*.05) calc(var(--W)*.04) calc(var(--W)*.04);box-sizing:border-box;background:var(--tex) 0 0/200px,var(--paper);background-blend-mode:soft-light;box-shadow:0 calc(var(--W)*.015) calc(var(--W)*.06) rgba(0,0,0,.28)}
+.hk-card .hm-words::before{content:"";position:absolute;inset:calc(var(--W)*.016);border:calc(var(--W)*.009) double var(--accent);pointer-events:none}
+.hk-card .hm-mine .hm-words{margin-top:calc(var(--W)*-.08)}.hk-card .hm-mine .hm-ph{bottom:calc(var(--W)*-.02)}
+.hk-card .hm-card .hm-c{width:calc(var(--W)*.4);z-index:2}.hk-card .hm-card .hm-c.r{top:auto;bottom:0;transform:rotate(180deg);transform-origin:50% 50%;animation:none!important;width:calc(var(--W)*.34)}
+.hk-card .hm-card .hm-c.l{z-index:5}.hk-card .hm-mine .hm-c.l{width:calc(var(--W)*.27)}
+.hk-card .hm-card .c-guest{padding-top:calc(var(--W)*.045)}
+
+/* look "page": a frame round the whole page, the house in its own frame */
+.hk-page main.inv-card::before,.hk-page .nt-card::before{display:block}
+.hk-page .hm-c{display:none}.hk-page .hm-card .cover-inner{padding:calc(var(--W)*(var(--fp) + .055)) calc(var(--W)*(var(--fp) + .03)) calc(var(--W)*(var(--fp) + .045) + env(safe-area-inset-bottom));box-sizing:border-box}
+.hk-page .hm-words{width:100%}.hk-page .hm-mine .hm-ph{inset:calc(var(--W)*.03) calc(50% - var(--W)*.385) calc(var(--W)*.02)}
+.hk-page .hm-card .c-guest{padding-top:calc(var(--W)*.075);width:100%}.hk-page .hm-card .btn-open{width:min(100%,calc(var(--W)*.66))}.hk-page .cover .c-headline{font-size:calc(var(--W)*.06)}
+.hk-page main.inv-card{padding:calc(var(--W)*(var(--fp) + .06)) calc(var(--W)*(var(--fp) + .055)) calc(var(--W)*(var(--fp) + .33))}.hk-page.has-nav main.inv-card{padding-bottom:calc(var(--W)*(var(--fp) + .38))}
+.hk-page main.inv-card::after{inset:auto calc(var(--W)*(var(--fp) + .012)) calc(var(--W)*(var(--fp) + .01));width:auto}
+.hk-page .hero{padding-top:0!important}
+
+.hk-page .nt-date .nt-t{display:block}.hk-page .nt-date .nt-t::before{display:none}
+
+/* look "night": the evening house fills the screen, the words in its sky */
+.hm-bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;object-fit:cover;object-position:50% 60%}
+.hk-night .hm-card::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.18) 34%,transparent 46%,transparent 60%,rgba(0,0,0,.62) 84%,rgba(0,0,0,.8));pointer-events:none}
+.hk-night .hm-card .hm-c,.hk-night .cover-home:not(.hm-mine) .hm-view>*{display:none}.hk-night .hm-card .cover-inner{z-index:2;padding-top:calc(var(--W)*.13)}
+.hk-night .hm-card :is(.c-names,.c-date,.hm-en,.c-guest small){color:#fff6df!important;text-shadow:0 1px 5px rgba(0,0,0,.75)}
+.hk-night .hm-mine .hm-bg{filter:blur(14px) brightness(.55);scale:1.1}.hk-night .hm-mine .hm-bed{display:none}.hk-night .hm-mine .c-guest{padding-top:calc(var(--W)*.04)}
+
+/* look "sign": the key, the silver bowl or the lanterns above the title */
+.hm-sign{position:relative;z-index:2;display:block;flex:none;width:auto;height:calc(var(--W)*.36);max-width:none;margin:calc(var(--W)*.02) auto calc(var(--W)*.012);border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 4px 5px rgba(30,20,0,.3))}
+.hm-key{height:calc(var(--W)*.4)}.hm-bowl{height:calc(var(--W)*.31)}
+.hk-sign .hm-card .cover-inner{padding-top:calc(var(--W)*.02)}.hk-sign .hm-card .hm-words{margin-top:0}.hk-sign .hm-c{width:calc(var(--W)*.36)}
+.hs-lantern .hm-c{display:none}.hs-lantern .hm-words .c-names{max-width:calc(var(--W)*.64);margin-inline:auto;text-wrap:balance}.hk-sign .hm-view{min-height:calc(var(--W)*.4)}.hk-sign .hm-card.hs-lantern .cover-inner{padding-top:calc(var(--W)*.09)}.hs-lantern .c-headline{font-size:calc(var(--W)*.06)!important}
+.hk-sign .hero{padding-top:0!important}
+.hl-lantern .hero{padding-top:calc(var(--W)*.2)!important}
+.hm-lamp{position:absolute;z-index:4;top:0;left:3%;width:calc(var(--W)*.125);aspect-ratio:300/1220;background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-3@9b3a7b67f2bd25b6d5bedfe6ca8d72f54a78b342/img/home/sym-lantern.webp?v=1) 50% 100%/100% auto no-repeat;transform-origin:50% 0;pointer-events:none;filter:drop-shadow(0 0 14px rgba(255,190,80,.55))}.hm-lamp.r{left:auto;right:3%}
+
+/* the first screen comes together, then the house comes nearer as the letter opens */
+@keyframes hmSway{0%,100%{rotate:0deg}50%{rotate:.8deg}}@keyframes hmNear{from{scale:1.09;opacity:0}}@keyframes hmRise{from{opacity:0;translate:0 22%}}
+@media (prefers-reduced-motion:no-preference){
+  .layout-home:not(.embed) .hm-ph img{animation:hmNear 2.6s cubic-bezier(.2,.7,.2,1) backwards;transition:scale 1.6s ease-in}
+  .layout-home:not(.embed) .hm-bed{animation:hmRise 1.5s cubic-bezier(.2,.8,.3,1) .5s backwards}
+  .layout-home:not(.embed) .hm-c{animation:hmSway 7s ease-in-out infinite}
+  .layout-home:not(.embed) .cover .hm-scroll{animation:ntOpen 1.1s ease-in-out .95s backwards}.layout-home:not(.embed) .cover .hm-en{animation:ntUp .8s ease-out .8s backwards}
+  .layout-home:not(.embed) .hm-sign{animation:ntDown 1.1s cubic-bezier(.2,.8,.3,1) .1s backwards}.layout-home:not(.embed) .hm-lamp{animation:hmSway 5s ease-in-out infinite}.layout-home:not(.embed) .hm-lamp.r{animation-delay:-2s}
+  .hk-night:not(.embed) .hm-bg{animation:hmNear 2.6s cubic-bezier(.2,.7,.2,1) backwards;transition:scale 1.6s ease-in}
+  .layout-home .cover.opening :is(.hm-ph img,.hm-bg){scale:1.22}
+}
+/* a computer or a tablet on its side: the card in the middle, the house soft behind it */
+@container (min-aspect-ratio:62/100){.layout-home .cover-home .hm-wide{display:block;position:absolute;inset:-4%;width:108%;height:108%;max-width:none;object-fit:cover;filter:blur(22px) brightness(.92) saturate(.9)}.layout-home .cover .hm-card{width:54cqh;box-shadow:0 0 50px rgba(0,0,0,.35)}}
