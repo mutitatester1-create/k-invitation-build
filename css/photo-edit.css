@@ -1,0 +1,19 @@
+/* photo editor dialog (public/js/photo-edit.js) and the small pencil on a picture that opens it */
+.pe{width:min(760px,96vw);height:min(820px,94dvh);max-width:none;max-height:none;padding:0;border:0;border-radius:14px;background:#fff;color:var(--ink);overflow:hidden}
+.pe[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto}.pe:focus{outline:0}.pe::backdrop{background:rgba(20,12,16,.72)}
+.pe [hidden]{display:none!important}
+.pe header,.pe footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}.pe footer .btn{flex:1}
+.pe header .btn,.pe-opt .btn{display:inline-flex;align-items:center;gap:6px}
+.pe-stage{background:#26262a;display:grid;place-items:center;min-width:0;overflow:hidden}
+.pe-fit{position:relative;touch-action:none;user-select:none;-webkit-user-select:none}.pe-fit>canvas:first-child{width:100%;height:100%;display:block}
+.pe-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.pe-line .sh{fill:rgba(0,0,0,.5);fill-rule:evenodd}.pe-line .ln{fill:none;stroke:#fff;stroke-width:2}
+.pe-fit i{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;cursor:grab;touch-action:none}.pe-fit i::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--brand);border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+.pe-zoom{position:absolute;left:8px;top:8px;width:110px;height:110px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.5);pointer-events:none}.pe-zoom.r{left:auto;right:8px}
+.pe-tools{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.pe-tools button{display:grid;justify-items:center;gap:3px;padding:9px 4px;min-height:56px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font:inherit;font-size:.82rem;cursor:pointer}.pe-tools button[aria-selected=true]{color:var(--brand);border-color:var(--brand);font-weight:700}
+.pe-opt{min-height:112px;padding:10px 14px;display:grid;align-content:center}.pe-opt>div{display:flex;flex-direction:column;align-items:center;gap:8px}.pe-opt p{margin:0;font-size:.85rem;color:var(--muted);text-align:center}
+.pe-two{display:flex;gap:10px}.pe-r{display:grid;grid-template-columns:82px 1fr 40px;gap:10px;align-items:center;width:100%;max-width:460px;font-size:.85rem;min-height:32px}.pe-r input{width:100%;min-width:0;accent-color:var(--brand)}.pe-r output{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}.pe-k{display:flex;align-items:center;gap:8px;min-height:36px;font-size:.88rem}.pe-k input{accent-color:var(--brand);width:18px;height:18px}
+@media(max-width:640px){.pe{width:100vw;height:100dvh;border-radius:0;margin:0}.pe footer{padding-bottom:max(10px,env(safe-area-inset-bottom))}}
+@media(max-height:480px){.pe-opt{min-height:0;padding:6px 14px}.pe-tools button{min-height:44px;padding:4px}}
+.pe-on{position:relative;display:block}.pe-pen{position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer}.pe-pen svg{width:20px;height:20px}
+.pe.alpha .pe-fit>canvas:first-child{background:repeating-conic-gradient(#d5d5d8 0 25%,#fff 0 50%) 0 0/18px 18px}

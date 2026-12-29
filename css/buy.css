@@ -1,0 +1,82 @@
+/* Sale link pages (/buy/<token>, views/buy/) and Admin > Sale links */
+.area-buy .top-actions .btn,.area-buy .top-actions .link-btn{display:none}
+.buy{padding-bottom:28px}
+.buy .ic{flex:none}
+.buy-h{font-size:1.35rem;margin:6px 0 12px}
+.buy-steps{list-style:none;display:flex;margin:14px 0 16px;padding:0}
+.buy-steps li{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.78rem;color:var(--muted);position:relative}
+.buy-steps li+li::before{content:"";position:absolute;top:14px;right:calc(50% + 18px);left:calc(-50% + 18px);height:2px;background:var(--line)}
+.buy-steps i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:var(--soft);color:var(--muted)}
+.buy-steps .on{color:var(--brand);font-weight:700}.buy-steps .on i{background:var(--brand);color:#fff}
+.buy-steps .done i{background:#e3f4ea;color:#1b6b43}.buy-steps .done+li::before{background:#1b6b43}
+.buy .tpl-need{color:#b3261e;font-weight:600;margin:0 0 8px}
+.buy .tcard[hidden]{display:none}
+.buy-more{margin-top:12px}.buy-more .ic{transform:rotate(90deg)}
+.buy-plan{margin-top:16px}
+.buy-plan ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.buy-plan li{padding-left:28px;position:relative}
+.buy-plan li::before{content:"✓";position:absolute;left:4px;color:#1b6b43;font-weight:800}
+.buy-plan li.no{display:none}
+.buy-price{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.buy-price h2{margin:0;font-size:1.3rem}.buy-price small{display:block;color:var(--muted)}
+.buy-on{display:flex;align-items:center;gap:6px;color:#1b6b43;background:#e3f4ea;border-radius:999px;padding:6px 14px;font-weight:700}.buy-price .amt{text-align:right}.buy-price .amt b{font-size:1.7rem;color:var(--brand)}.buy-price s{color:var(--muted)}
+.buy-bar{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:20;margin-top:16px;padding:10px;border-radius:8px;background:rgba(250,246,244,.92);backdrop-filter:blur(8px)}
+.buy-pay{text-align:center}.buy-pay .khqr-big.off{opacity:.3}
+.buy .buy-ok{display:flex;border-color:#c5e6d3;gap:8px;align-items:center;background:#e3f4ea;color:#1b6b43;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-weight:600}
+.buy .error-box{margin-bottom:14px}
+.buy-errbtn{display:flex;width:fit-content;margin-top:10px}
+.buy-done .paid-anim{color:#1b6b43}
+.buy-inv{display:flex;gap:14px;align-items:center}.buy-inv .tbox{width:96px;flex:none;aspect-ratio:3/4;overflow:hidden;border-radius:6px}
+.buy-inv>div:last-child{min-width:0}.buy-inv h2{margin:0 0 4px}.buy-inv p{margin:0 0 4px}
+.buy-val{font-weight:700;overflow-wrap:anywhere}.buy-val.pw{font-family:ui-monospace,Menlo,monospace;font-size:1.25rem;letter-spacing:.06em}
+.buy-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.buy-login{margin:0}.buy-login>div{padding:10px 0;border-bottom:1px solid var(--line)}
+.buy-login dt{font-size:.82rem;color:var(--muted)}.buy-login dd{margin:2px 0 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.buy .notice.warn{display:flex;gap:8px;align-items:flex-start;margin:12px 0}
+.buy-video video{width:100%;max-width:320px;display:block;margin:0 auto;border-radius:8px}.buy-video figure{margin:0 auto;max-width:420px;text-align:center}.buy-video small{display:block}
+/* admin */
+.sl-fresh{border:2px solid var(--brand)}
+.sl-row{display:grid;gap:8px}.sl-row .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.sl-row .top>div{min-width:0}
+.sl-acts{display:flex;flex-wrap:wrap;gap:8px}.sl-acts form{margin:0}
+.sl-find{display:flex;align-items:center;gap:10px;margin:8px 0}.sl-find .input{flex:1;min-width:0}.sl-find small{flex:none}
+.sl-picked{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.sl-picked[hidden],.sl-tpls [hidden]{display:none}.sl-none{grid-column:1/-1;text-align:center;padding:24px 0}
+.sl-only{display:flex;gap:10px;align-items:flex-start;margin:14px 0 6px}.sl-only input{flex:none;width:22px;height:22px;margin-top:2px}
+.buy-tpls.one{grid-template-columns:minmax(0,300px);justify-content:center}
+.sl-tpls{max-height:72vh;overflow:auto;padding:4px;border:1px solid var(--line);border-radius:8px}
+.sl-types{display:flex;flex-wrap:wrap;gap:8px}
+@media (min-width:768px){
+  .wrap.buy{max-width:860px}
+  .buy{font-size:1.12rem}
+  .buy-h{font-size:1.75rem}.buy-steps li{font-size:1rem}.buy-steps i{width:38px;height:38px}.buy-steps li+li::before{top:18px;right:calc(50% + 24px);left:calc(-50% + 24px)}
+  .buy .card{padding:28px}.buy .card h2{font-size:1.4rem}.buy label.f>span,.buy .seg span,.buy p,.buy a,.buy .notice{font-size:1.12rem}.buy small,.buy .small,.buy-login dt{font-size:1rem}
+  .buy .btn{min-height:54px;font-size:1.1rem;padding-inline:22px}.buy-val{font-size:1.2rem}.buy-val.pw{font-size:1.6rem}.buy-price h2{font-size:1.6rem}.buy-price .amt b{font-size:2.2rem}
+  .buy .btn.big{min-height:60px;font-size:1.15rem}
+  .buy .input{min-height:56px;font-size:1.08rem}
+  .buy-tpls{grid-template-columns:repeat(2,1fr);gap:20px}.buy-tpls.one{grid-template-columns:minmax(0,420px)}
+  .buy-plan ul{grid-template-columns:1fr 1fr;gap:12px 20px}
+  .buy-pay .khqr-big{width:400px}.buy-pay .card{max-width:640px;margin-left:auto;margin-right:auto}.buy-pay form{max-width:640px;margin-left:auto;margin-right:auto}
+  .buy-inv .tbox{width:150px}.buy-video video{max-width:420px}
+}
+/* the printed letter, and waiting for the AI */
+.buy .mb{margin-bottom:16px}.buy-let{background:var(--soft);display:grid;place-items:center}
+.buy-wait{padding:40px 20px}.buy-spin{width:54px;height:54px;margin:0 auto 18px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--brand);animation:buyspin 1s linear infinite}
+@keyframes buyspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.buy-spin{animation-duration:4s}}
+.buy-save{max-width:440px;width:calc(100% - 24px)}.buy-save .notice{display:flex;gap:8px;margin:0 16px 12px}.buy-save .buy-2{padding:0 16px 16px}
+.buy-save .notice[hidden],.buy-save [hidden]{display:none}
+.buy-save img{display:block;width:calc(100% - 32px);margin:0 auto;max-height:56vh;object-fit:contain;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;pointer-events:auto}
+@media (min-width:768px){.buy-save{max-width:600px}}
+.buy-save .proc-head{padding:14px 16px}.buy-save #saveAgain[hidden]+.btn{grid-column:1/-1}
+.buy .ph-actions button{color:var(--ink)}
+.buy-save{-webkit-user-select:none;user-select:none}.buy-save h2:focus{outline:none}
+/* which pages of the printed letter to photograph */
+.buy-shots{margin:10px 0 14px;padding:12px 14px;border-radius:8px;background:#fff8e6;border:1px solid #f0d58c;line-height:1.7}
+.buy-shots ul{list-style:none;margin:4px 0 0;padding:0}.buy-shots li{display:flex;align-items:center;gap:8px;padding:3px 0}.buy-shots .ic,.buy-shots svg{flex:none;width:18px;height:18px;color:#1c8a4e}
+.buy-price .amt .buy-off{color:#1b6b43;font-weight:700}
+/* Admin > Sale links: the discount */
+#slOff [hidden],#slOff[hidden]{display:none}.sl-off{margin-top:10px;max-width:360px}.sl-pay{margin:10px 0 0;font-size:1.05rem}.sl-pay b{font-size:1.3rem;color:var(--brand)}.sl-pay s{color:var(--muted)}.sl-pay.bad{color:var(--err)}
+.sl-tpls label.tcard input:checked~.tmeta b,.buy-tpls label.tcard input:checked~.tmeta b{color:#fff}
+/* the details a customer types, and the same text in Admin > Sale links */
+.buy textarea.buy-details{min-height:15em;font-size:16px;line-height:1.8;field-sizing:content;max-height:70vh}.buy textarea.buy-details::placeholder{color:#8d8781;opacity:1}
+.buy-saved{min-height:1.4em;margin:6px 0 0}.sl-det{margin-top:6px;font-size:.9rem}.sl-det summary{cursor:pointer;color:var(--muted)}.sl-det p{white-space:pre-line;overflow-wrap:anywhere;margin:6px 0 0;padding:10px 12px;background:var(--soft);border-radius:6px}
+@media (min-width:768px){.buy textarea.buy-details{font-size:19px}}

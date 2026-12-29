@@ -1,0 +1,230 @@
+/* ANIM layout only (loaded by page.ejs when tpl.layout === 'anim'; every rule starts with .layout-anim or .an-).
+   A painted palace arch stays behind the whole letter, its vines sway and its roses breathe, gold butterflies fly
+   across the screen (anim.js), and after "Open" sheer curtains in the arch part and the first card comes out of a mist. */
+
+/* ---- the painted stage behind everything ---- */
+.layout-anim{background:var(--bg)}
+.an-stage{position:fixed;top:0;bottom:0;left:50%;width:min(100vw,74vh);transform:translateX(-50%);z-index:0;overflow:hidden;pointer-events:none;contain:strict}
+.an-stage>i{position:absolute;display:block;background-repeat:no-repeat}
+.an-scene{inset:-2%;background:var(--an-scene) center/cover;animation:anDrift 26s ease-in-out infinite alternate}
+.an-vines{left:-3%;right:-3%;top:-1%;height:38%;background:var(--an-vines) center top/100% auto;transform-origin:50% 0;animation:anSway 7s ease-in-out infinite alternate;opacity:.95}
+.an-rose{bottom:-2%;width:58%;aspect-ratio:1;background:var(--an-roses) left bottom/contain;transform-origin:0 100%;animation:anBreathe 8s ease-in-out infinite alternate}
+.an-rose.l{left:-6%}
+.an-rose.r{right:-6%;transform:scaleX(-1);transform-origin:50% 100%;animation-name:anBreatheR;animation-delay:-4s}
+.an-dust{inset:0;background:
+  radial-gradient(circle,rgba(255,236,170,.95) 0 1.2px,transparent 2px) 0 0/97px 131px,
+  radial-gradient(circle,rgba(255,226,150,.8) 0 1px,transparent 1.8px) 40px 60px/151px 173px,
+  radial-gradient(circle,rgba(255,246,210,.9) 0 1.4px,transparent 2.2px) 80px 20px/211px 197px;
+  animation:anDust 30s linear infinite,anTwinkle 3.2s ease-in-out infinite alternate;opacity:.8}
+@keyframes anDrift{to{transform:scale(1.045) translateY(-.6%)}}
+@keyframes anSway{0%{transform:skewX(-1.6deg) scaleY(1)}100%{transform:skewX(1.6deg) scaleY(1.02)}}
+@keyframes anBreathe{to{transform:scale(1.04) rotate(-.6deg)}}
+@keyframes anBreatheR{from{transform:scaleX(-1)}to{transform:scaleX(-1) scale(1.04) rotate(-.6deg)}}
+@keyframes anDust{to{background-position:0 -131px,40px -113px,80px -177px}}
+@keyframes anTwinkle{from{opacity:.35}to{opacity:.85}}
+
+/* ---- the letter and the cover sit on the stage (no paper card of their own) ---- */
+.layout-anim .inv-card{z-index:1;background:transparent;box-shadow:none;width:min(100vw,74vh);max-width:none;box-sizing:border-box;padding-left:max(26px,calc(min(100vw,74vh) * .13));padding-right:max(26px,calc(min(100vw,74vh) * .13));padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.layout-anim .inv-card>.paper-tex,.layout-anim .cover .paper-tex{display:none}
+.layout-anim .cover{background:transparent}
+.layout-anim .cover-card{background:transparent;border:0;box-shadow:none;padding:24px clamp(14px,5vw,30px) 20px;width:min(420px,100%,58vh)}
+.layout-anim.has-cover .an-stage{z-index:0}
+
+/* type: brown names with a white edge and a soft shadow (raised, like the painted reference), olive-brown title */
+.layout-anim .c-headline,.layout-anim .hero .headline{color:color-mix(in srgb,var(--primary) 82%,#6a6a2a);letter-spacing:.01em}
+.layout-anim .c-script,.layout-anim .script-sub{color:color-mix(in srgb,var(--accent) 70%,#5b4030);font-size:1.7rem;margin-top:-6px}
+.layout-anim .c-names,.layout-anim .hero .names{line-height:1.2;margin-bottom:10px}
+/* the couple's names in polished gold: a light sweeps slowly across the letters, which float a little */
+.layout-anim .c-names>span,.layout-anim .hero .names .n{display:block;width:fit-content;max-width:100%;margin:-.28em auto;padding:.36em .2em .32em;line-height:1.5;
+  background:linear-gradient(105deg,#6e400f 0%,#a8741f 16%,#d9ad4e 30%,#f6dc8e 38%,#c08a32 46%,#8a5716 58%,#b5812c 72%,#e2bd62 84%,#8f5c18 100%);
+  background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 2px 2px rgba(90,52,14,.45));animation:anGold 4.5s ease-in-out infinite,anFloat 5s ease-in-out infinite}
+.layout-anim .c-names>span *,.layout-anim .hero .names .n *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
+.layout-anim .c-names>span+.amp+span,.layout-anim .hero .names .n+.amp+.n{animation-delay:-2.2s,-2.5s}
+.layout-anim .c-names .amp,.layout-anim .hero .names .amp{display:block;position:relative;z-index:2;color:var(--accent);text-shadow:none;margin:0;padding:0;line-height:1;font-size:.7em}
+.layout-anim .names .amp+.n,.layout-anim .c-names .amp+span{padding-top:.04em}
+@keyframes anGold{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes anFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.layout-anim .c-date{color:var(--ink);font-weight:700}
+.layout-anim .sec-title{color:var(--primary);text-shadow:0 1px 0 #fff}
+
+/* gold pill button that glows */
+.layout-anim .btn-open{background:linear-gradient(180deg,#f6dc8c,#dcae48 52%,#bf8d2f);color:#4a3218;border:1px solid #f8e3a4;border-radius:999px;box-shadow:0 8px 20px rgba(150,105,30,.35),inset 0 1px 0 rgba(255,255,255,.7);font-weight:700;animation:anGlow 2.4s ease-in-out infinite}
+.layout-anim .btn-open .seal{display:none}
+/* no seal here, so even padding keeps the text in the middle; a slow breathing scale on top of the glow */
+.layout-anim .btn-open{padding:11px 34px;animation:anGlow 2.4s ease-in-out infinite,anBreath 3.2s ease-in-out infinite}
+@keyframes anBreath{50%{transform:scale(1.035)}}
+@keyframes anGlow{50%{box-shadow:0 8px 26px rgba(214,168,72,.65),0 0 0 6px rgba(246,220,140,.25),inset 0 1px 0 rgba(255,255,255,.7)}}
+
+/* the cover's lines come in one after another */
+.layout-anim .cover-inner>*{animation:anRise 1.2s cubic-bezier(.22,1,.36,1) both}
+.layout-anim .cover-inner>:nth-child(2){animation-delay:.15s}.layout-anim .cover-inner>:nth-child(3){animation-delay:.3s}
+.layout-anim .cover-inner>:nth-child(4){animation-delay:.45s}.layout-anim .cover-inner>:nth-child(5){animation-delay:.6s}
+.layout-anim .cover-inner>:nth-child(n+6){animation-delay:.75s}
+@keyframes anRise{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+/* sections rise out of a light blur as they scroll in */
+.layout-anim .reveal>*{filter:blur(6px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1),filter 1s ease}
+.layout-anim .reveal.in>*{filter:none}
+
+/* ---- butterflies (anim.js places and steers them; the two wing halves flap) ---- */
+.an-flies{position:fixed;inset:0;z-index:86;pointer-events:none;overflow:hidden}
+.an-fly{position:absolute;left:0;top:0;width:var(--s,34px);height:var(--s,34px);perspective:220px;will-change:transform;filter:drop-shadow(0 4px 4px rgba(120,80,20,.25))}
+.an-fly b{position:absolute;top:0;width:50%;height:100%;background:var(--fly) no-repeat;background-size:200% 100%;animation:anFlapL var(--f,.28s) ease-in-out infinite alternate}
+.an-fly b.l{left:0;background-position:0 0;transform-origin:100% 50%}
+.an-fly b.r{right:0;background-position:100% 0;transform-origin:0 50%;animation-name:anFlapR}
+.an-fly.rest b{animation-duration:1.6s}
+@keyframes anFlapL{from{transform:rotateY(8deg)}to{transform:rotateY(72deg)}}
+@keyframes anFlapR{from{transform:rotateY(-8deg)}to{transform:rotateY(-72deg)}}
+
+/* ---- the curtains: sheer ivory voile hangs closed in the arch behind the cover's text, then parts to the sides on a
+   warm light after "Open" and melts into the painted tied-back curtains. Drawn with gradients (folds, a light watercolour
+   wash, a gold hem) so it matches the painting; it lives in .an-stage, so on wide screens it stays inside the column. */
+.an-stage>.an-curtains{position:absolute;left:0;right:0;top:0;bottom:0;display:block;
+  -webkit-mask:linear-gradient(180deg,transparent 0,#000 13%,#000 84%,transparent 99%);mask:linear-gradient(180deg,transparent 0,#000 13%,#000 84%,transparent 99%)}
+.an-cur{position:absolute;top:0;bottom:0;width:50.4%;display:block;will-change:transform,clip-path,opacity;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 30%,rgba(214,190,150,.10) 75%,rgba(255,255,255,.2)),
+    repeating-linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(228,210,180,.14) 29px,rgba(255,255,255,0) 53px),
+    repeating-linear-gradient(90deg,rgba(255,252,245,.74) 0,rgba(248,240,225,.68) 12px,rgba(232,216,190,.58) 21px,rgba(246,237,220,.66) 29px,rgba(255,253,248,.76) 41px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .05' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .78 0 0 0 0 .68 0 0 0 0 .52 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  filter:drop-shadow(0 0 1px rgba(190,160,110,.25))}
+/* the gold hem down the middle edge and a soft shadow where the two meet */
+.an-cur::after{content:"";position:absolute;top:0;bottom:0;width:7px;background:linear-gradient(90deg,rgba(214,176,98,0),rgba(214,176,98,.55),rgba(240,214,150,.7),rgba(214,176,98,0))}
+.an-cur.l{left:0;transform-origin:0 50%;box-shadow:inset -10px 0 18px -10px rgba(150,120,80,.28)}.an-cur.l::after{right:2px}
+.an-cur.r{right:0;transform-origin:100% 50%;box-shadow:inset 10px 0 18px -10px rgba(150,120,80,.28);background-position:0 0,23px 0,17px 0,120px 0}.an-cur.r::after{left:2px}
+/* still breathing a little while they hang closed */
+.an-cur.l{animation:anVoileL 6s ease-in-out infinite alternate}.an-cur.r{animation:anVoileR 6.6s ease-in-out infinite alternate}
+@keyframes anVoileL{to{transform:skewX(.6deg) scaleX(.995)}}
+@keyframes anVoileR{to{transform:skewX(-.6deg) scaleX(.995)}}
+.an-curtains .an-light{position:absolute;inset:0;background:radial-gradient(ellipse 34% 46% at 50% 46%,rgba(255,250,236,.95),rgba(255,240,205,.5) 55%,rgba(255,240,205,0));opacity:0}
+/* "Open": each side gathers towards its pillar, curving in at the tie like the painted curtains, then fades into them */
+.an-open .an-cur{animation-duration:2.1s;animation-timing-function:cubic-bezier(.55,.05,.25,1);animation-fill-mode:forwards;animation-iteration-count:1;animation-delay:.1s;animation-direction:normal}
+.an-open .an-cur.l{animation-name:anPartL}.an-open .an-cur.r{animation-name:anPartR}
+.an-open .an-curtains .an-light{animation:anLight 2s ease .35s forwards}
+@keyframes anPartL{
+  0%{transform:none;clip-path:polygon(0 0,100% 0,100% 22%,100% 44%,100% 58%,100% 70%,100% 86%,100% 100%,0 100%);opacity:1}
+  80%{opacity:.95}
+  100%{transform:scaleX(.42);clip-path:polygon(0 0,62% 0,50% 22%,30% 44%,16% 58%,18% 70%,34% 86%,46% 100%,0 100%);opacity:0}}
+@keyframes anPartR{
+  0%{transform:none;clip-path:polygon(100% 0,0 0,0 22%,0 44%,0 58%,0 70%,0 86%,0 100%,100% 100%);opacity:1}
+  80%{opacity:.95}
+  100%{transform:scaleX(.42);clip-path:polygon(100% 0,38% 0,50% 22%,70% 44%,84% 58%,82% 70%,66% 86%,54% 100%,100% 100%);opacity:0}}
+@keyframes anLight{0%{opacity:0}40%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.an-cur{animation:none!important}.an-open .an-curtains{transition:opacity .6s;opacity:0}}
+
+/* a soft mist the first card comes out of */
+.an-mist{position:fixed;left:50%;top:38%;width:min(130vw,700px);aspect-ratio:1.4;transform:translate(-50%,-50%);z-index:2;pointer-events:none;opacity:0;
+  background:radial-gradient(closest-side at 40% 45%,rgba(255,255,255,.95),rgba(255,255,255,0)),radial-gradient(closest-side at 62% 55%,rgba(248,240,228,.9),rgba(248,240,228,0)),radial-gradient(closest-side at 50% 40%,rgba(236,226,212,.8),rgba(236,226,212,0));filter:blur(10px)}
+.an-open .an-mist{animation:anMist 2.6s ease 1.3s forwards}
+@keyframes anMist{0%{opacity:0;transform:translate(-50%,-50%) scale(.8)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-56%) scale(1.5)}}
+.layout-anim.an-open .hero.in>*{animation:anFromMist 1.6s cubic-bezier(.22,1,.36,1) both;animation-delay:1.5s}
+.layout-anim.an-open .hero.in>:nth-child(2){animation-delay:1.65s}.layout-anim.an-open .hero.in>:nth-child(3){animation-delay:1.8s}
+.layout-anim.an-open .hero.in>:nth-child(4){animation-delay:1.95s}.layout-anim.an-open .hero.in>:nth-child(n+5){animation-delay:2.1s}
+@keyframes anFromMist{from{opacity:0;filter:blur(14px);transform:scale(1.06)}to{opacity:1;filter:none;transform:none}}
+
+/* tablets: bigger type and a wider column */
+@media (min-width:700px){
+  .layout-anim .inv-card{font-size:clamp(1em,calc(min(100vw,74vh) / 480px * 1em),1.25em)}
+  .layout-anim .cover-card{width:min(600px,100%,56vh);font-size:1.3em}
+  .an-fly{--s:46px}
+}
+@media (prefers-reduced-motion:reduce){
+  .an-stage>i,.an-fly b,.layout-anim .btn-open,.layout-anim .btn-open::after{animation:none!important}
+  .an-flies{display:none}
+}
+
+/* no card frame lines (the arch is the frame); the guest name on a soft glass pill */
+.layout-anim .cover-card::before,.layout-anim .cover-card::after,.layout-anim .inv-card::before,.layout-anim .inv-card::after{display:none}
+.layout-anim .c-guest{border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:14px;background:rgba(255,252,246,.55);box-shadow:0 6px 18px rgba(120,90,50,.12)}
+.layout-anim .c-guest strong{color:var(--primary)}
+/* the shared page background layers would lie over the palace */
+.layout-anim .inv-bg,.layout-anim .cover::before{display:none}
+
+/* ---- hearts that float up and petals that drift down (anim.js) ---- */
+.an-pt{position:absolute;left:0;top:0;width:var(--s,16px);height:var(--s,16px);background:var(--img) center/contain no-repeat;will-change:transform,opacity;pointer-events:none}
+/* cover: the guest plaque picture stands on its own (no glass box around it), full width of the card */
+.layout-anim .c-guest.c-gplaque{border:0;background:none;box-shadow:none;padding:0;width:100%}
+.layout-anim .c-guest.c-gplaque .gb-img{width:min(100%,330px);margin:4px auto 0}
+
+/* guest name plaque: slimmer (ends scaled down with it, so the roses keep their shape), the name in gold with room for
+   the tall Moulpali letters */
+.layout-anim .gb-img.gb9.p2pl{min-height:58px!important;border-width:7px 44px!important;border-image-width:7px 44px!important;min-width:min(320px,94%)!important;padding:0!important;display:flex;align-items:center;justify-content:center;background:none!important}
+.layout-anim .gb-img.gb9.p2pl strong{display:block;white-space:nowrap;font-size:clamp(1.05rem,4.4vw,1.3rem);font-weight:400;line-height:1.5;padding:.45em 8px .4em;margin:-.45em 0 -.4em;
+  background:linear-gradient(105deg,#7a4a14 0%,#b88330 18%,#e9c66e 34%,#c9963c 52%,#9c6720 70%,#d9ae55 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.9))}
+/* the groom and the bride in matching gold oval frames, side by side, the "&" between them */
+.layout-anim .an-pair{position:relative;display:flex;justify-content:center;align-items:center;gap:2%;width:min(100%,440px);margin:6px auto 4px}
+.layout-anim .an-fr{position:relative;flex:0 1 46%;aspect-ratio:var(--af-ar);animation:anFrIn 1.4s cubic-bezier(.2,.8,.2,1) both}
+.layout-anim .an-fr.f2{animation-delay:.25s}
+.layout-anim .an-fr::after{content:"";position:absolute;inset:0;background:var(--af) center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(90,60,20,.25))}
+.layout-anim .an-ph{position:absolute;left:var(--af-l);top:var(--af-t);width:var(--af-w);height:var(--af-h);border-radius:var(--af-r,50%);overflow:hidden;-webkit-mask:var(--af-hole,none) var(--af-hpos,center)/var(--af-hsize,100% 100%) no-repeat;mask:var(--af-hole,none) var(--af-hpos,center)/var(--af-hsize,100% 100%) no-repeat;background:linear-gradient(160deg,#f6ecdc,#e9d9bf)}
+.layout-anim .an-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.layout-anim .an-amp{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:2;font:normal 2.1rem/1 var(--fl);color:var(--accent);text-shadow:0 1px 0 #fff,0 2px 6px rgba(120,80,20,.3)}
+@keyframes anFrIn{from{opacity:0;transform:translateY(14px) scale(.94);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@media (min-width:700px){.layout-anim .an-pair{width:min(100%,600px)}}
+@media (prefers-reduced-motion:reduce){.layout-anim .an-fr{animation:none}}
+/* the couple's initials: a flourished script in the same polished gold as the names */
+.layout-anim .monogram{container-type:inline-size}
+.layout-anim .monogram span{font-size:min(5.2rem,44cqi);line-height:1.6;padding:.1em .3em;white-space:nowrap;max-width:100%;letter-spacing:0;
+  background:linear-gradient(105deg,#5e350b 0%,#97661a 20%,#c99a3c 36%,#ecd07e 46%,#a8741f 58%,#7a4b12 76%,#c79a42 100%);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 rgba(255,255,255,.9));animation:anGold 5s ease-in-out infinite}
+/* selected text keeps a readable gold instead of turning black */
+.layout-anim .monogram span::selection,.layout-anim .c-names>span::selection,.layout-anim .hero .names .n::selection,.layout-anim .gb-img.gb9.p2pl strong::selection{-webkit-text-fill-color:#7a4b12;background:rgba(214,175,96,.3)}
+/* ---- per-set colours (body .an-<set>): the curtains, dust and glass match each painting ---- */
+.layout-anim.an-navy .an-cur{background:
+    linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0) 30%,rgba(0,0,0,.18) 80%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(120,150,210,.10) 29px,rgba(255,255,255,0) 53px),
+    repeating-linear-gradient(90deg,rgba(14,28,62,.92) 0,rgba(20,38,80,.9) 12px,rgba(10,22,50,.94) 21px,rgba(18,34,72,.9) 29px,rgba(12,26,58,.93) 41px);
+  filter:drop-shadow(0 0 1px rgba(214,169,76,.4))}
+.layout-anim.an-navy .an-cur::after{background:linear-gradient(90deg,rgba(214,169,76,0),rgba(231,200,115,.9),rgba(214,169,76,0))}
+.layout-anim.an-navy .an-mist{opacity:0}
+.layout-anim.an-navy .c-guest:not(.c-gplaque){background:rgba(15,29,58,.55);border-color:rgba(231,200,115,.35)}
+.layout-anim.an-lotus .an-cur,.layout-anim.an-sakura .an-cur{filter:drop-shadow(0 0 1px rgba(200,140,140,.3)) hue-rotate(-18deg) saturate(1.3)}
+.layout-anim.an-emerald .an-cur{filter:drop-shadow(0 0 1px rgba(140,160,120,.3)) hue-rotate(40deg) saturate(.8)}
+
+/* the closed curtains: edge to edge, and their meeting seam only a faint soft fold (it read as a gold bar) */
+.layout-anim .an-cur::after{width:3px;opacity:.28;filter:blur(1px)}
+.layout-anim .an-cur.l{box-shadow:inset -6px 0 14px -10px rgba(150,120,80,.18)}
+.layout-anim .an-cur.r{box-shadow:inset 6px 0 14px -10px rgba(150,120,80,.18)}
+.layout-anim.an-navy .an-cur::after{opacity:.22}
+
+/* ---- inside the letter: every piece arrives in its own way, not only a fade ---- */
+@media (prefers-reduced-motion:no-preference){
+  /* sections come in from alternate sides with a slight turn */
+  .layout-anim .reveal:not(.hero){transform:translate3d(-26px,30px,0) rotate(-1.2deg) scale(.97)}
+  .layout-anim .reveal:not(.hero):nth-of-type(even){transform:translate3d(26px,30px,0) rotate(1.2deg) scale(.97)}
+  .layout-anim .reveal.in:not(.hero){transform:none}
+  /* their content rises out of a blur one after another */
+  .layout-anim .reveal>*{transform:translate3d(0,22px,0) scale(.96)}
+  .layout-anim .reveal.in>*{transform:none}
+  /* titles open their letter spacing like a breath */
+  .layout-anim .reveal .sec-title{letter-spacing:.35em;transition:opacity .9s,transform 1s cubic-bezier(.22,1,.36,1),filter 1s,letter-spacing 1.4s cubic-bezier(.22,1,.36,1)}
+  .layout-anim .reveal.in .sec-title{letter-spacing:normal}
+  /* separators draw out from the middle, then a light runs along them */
+  .layout-anim .reveal .deco-div{clip-path:inset(0 50% 0 50%);transition:clip-path 1.3s cubic-bezier(.65,0,.35,1) .25s,opacity .6s}
+  .layout-anim .reveal.in .deco-div{clip-path:inset(0 0 0 0);animation:anDivGlow 4s ease-in-out 1.6s infinite}
+  @keyframes anDivGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18) drop-shadow(0 0 6px rgba(240,205,120,.55))}}
+  /* the guest plaque pops in like a card being placed */
+  .layout-anim .reveal .gb-img,.layout-anim .reveal .guestbox{transform:scale(.82) translateY(10px);transition:transform .9s cubic-bezier(.34,1.56,.64,1) .35s,opacity .7s .35s}
+  .layout-anim .reveal.in .gb-img,.layout-anim .reveal.in .guestbox{transform:none}
+  /* the two portrait frames swing in from both sides, then hang and sway gently */
+  .layout-anim .an-fr.f1{animation:anSwingL 1.5s cubic-bezier(.34,1.3,.64,1) both,anSway 6s ease-in-out 1.6s infinite}
+  .layout-anim .an-fr.f2{animation:anSwingR 1.5s cubic-bezier(.34,1.3,.64,1) .2s both,anSway 6s ease-in-out 2.4s infinite reverse}
+  .layout-anim .an-fr{transform-origin:50% 0}
+  @keyframes anSwingL{from{opacity:0;transform:translateX(-60px) rotate(-14deg) scale(.9);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+  @keyframes anSwingR{from{opacity:0;transform:translateX(60px) rotate(14deg) scale(.9);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+  @keyframes anSway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+  .layout-anim .an-amp{animation:anAmpIn 1s cubic-bezier(.34,1.56,.64,1) 1s both,anBeat 2.4s ease-in-out 2s infinite}
+  @keyframes anAmpIn{from{opacity:0;transform:translate(-50%,-50%) scale(0) rotate(-90deg)}to{opacity:1;transform:translate(-50%,-50%)}}
+  @keyframes anBeat{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.15)}}
+  /* the couple's names grow in from a soft glow */
+  .layout-anim .reveal .names .n,.layout-anim .hero .names .n{transition:opacity 1s,transform 1.2s cubic-bezier(.22,1,.36,1)}
+  /* the big date numbers bounce in */
+  .layout-anim .reveal .count-row>*{transform:translateY(16px) scale(.7);opacity:0;transition:transform .8s cubic-bezier(.34,1.56,.64,1),opacity .6s}
+  .layout-anim .reveal.in .count-row>*{transform:none;opacity:1}
+  .layout-anim .reveal.in .count-row>:nth-child(2){transition-delay:.1s}.layout-anim .reveal.in .count-row>:nth-child(3){transition-delay:.2s}.layout-anim .reveal.in .count-row>:nth-child(4){transition-delay:.3s}
+  /* gallery photos and other pictures drop in with a little tilt */
+  .layout-anim .reveal img:not(.deco-div){transition:transform 1s cubic-bezier(.34,1.3,.64,1),opacity .8s}
+}
+.layout-anim.an-navy .an-curtains .an-light{background:radial-gradient(ellipse 34% 46% at 50% 46%,rgba(240,205,120,.45),rgba(214,169,76,.18) 55%,rgba(214,169,76,0))}

@@ -1,0 +1,199 @@
+/* GOLDEN MIRROR HALL "mirror-hall" (layout "mhall", 2026-12-25; views/invite/mhall-*.ejs, public/js/mhall.js), after the owner's photos of a real
+   wedding front. The cover is measured in --H (the screen's height): one picture (.mh-gate, --fr wide for 1 high) is the velvet wall with the gold gate
+   and a see-through opening (--hl --ht --hw --hh, in % of it); behind it the satin curtains (canvas) and the hall full of flowers. mhall.js draws the
+   curtains and walks the view; only transforms, opacity and that small canvas move. --ml --mt --mw --mh: the opening of the oval mirror. */
+.layout-mhall{--H:max(100vh,560px);--H:max(100svh,560px);--sw:min(100vw,calc(var(--H)*.62));--soft:cubic-bezier(.22,.8,.24,1);--glow:255 200 122;--gold:linear-gradient(180deg,#fff3cf 8%,#f3cd7c 42%,#c98f3a 62%,#ffe9b4 92%);background:var(--bg);color-scheme:dark}
+.layout-mhall .inv-bg{background:linear-gradient(color-mix(in srgb,var(--bg) 40%,transparent),color-mix(in srgb,var(--bg) 58%,transparent) 62%,color-mix(in srgb,var(--bg) 26%,transparent)),var(--i-side) 50% 0/auto 142vh repeat-x,var(--bg)}
+.layout-mhall main.inv-card{max-width:none;margin:0;padding:0 0 calc(24px + env(safe-area-inset-bottom));background:none!important;border:0;border-radius:0;box-shadow:none;overflow:hidden;text-align:center;position:relative;z-index:1}
+.layout-mhall.has-nav main.inv-card{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.layout-mhall main .paper-tex,.layout-mhall .hero .deco-head,.layout-mhall .hero .h-orn{display:none}
+.layout-mhall img{max-width:none}
+
+/* ================= the cover ================= */
+.cover.cover-mhall{--k:1;display:block;padding:0;overflow:hidden;background:#0c0508;color:#fff4da;perspective:none;opacity:1}
+.cover.cover-mhall::before,.cover.cover-mhall::after{display:none}
+.cover.cover-mhall *{box-sizing:border-box}
+.cover.cover-mhall>:where(:not([class*="ca-"]):not(.mh-scene)){position:absolute;left:0;right:0;margin:0 auto;transition:opacity .5s,transform .7s}
+.mh-scene{position:absolute;inset:0;overflow:hidden}
+.mh-scene img,.mh-scene canvas{display:block;position:absolute}
+/* the hall behind the gate */
+.mh-hall{position:absolute;left:50%;top:0;height:var(--H);width:max(100vw,calc(var(--H)*.5625));transform:translateX(-50%);background:var(--i-hall) 50% 54%/cover;transform-origin:50% 50%;visibility:hidden;will-change:transform}
+.mh-live .mh-hall{visibility:visible}
+.mh-haze{position:absolute;inset:0;background:radial-gradient(40% 26% at 50% 47%,rgb(var(--glow)/.5),transparent);mix-blend-mode:screen;animation:mhBreath 5s ease-in-out infinite alternate}
+@keyframes mhBreath{from{opacity:.55}to{opacity:1}}
+/* the oval mirrors: --mz high when they stand at full size */
+.mh-walk,.mh-walk span,.mh-last,.mh-ln{position:absolute;left:50%;top:50%}
+.mh-walk span,.mh-last{--mz:calc(var(--H)*.5);height:var(--mz);width:calc(var(--mz)*var(--mr));margin:calc(var(--mz)/-2) 0 0 calc(var(--mz)*var(--mr)/-2);opacity:0;will-change:transform,opacity}
+.mh-walk img,.mh-mf{left:0;top:0;width:100%;height:100%}
+.mh-walk i,.mh-glass{position:absolute;left:calc(var(--ml) - 1%);top:calc(var(--mt) - .6%);width:calc(var(--mw) + 2%);height:calc(var(--mh) + 1.2%);border-radius:50%;overflow:hidden}
+.mh-walk i{background:linear-gradient(115deg,transparent 30%,rgb(255 255 255/.5) 46%,rgb(255 255 255/.08) 54%,transparent 62%),radial-gradient(60% 50% at 50% 74%,rgb(var(--glow)/.75),rgb(70 38 24/.85) 58%,rgb(22 9 12/.92));background-size:260% 100%,100% 100%;animation:mhShine 3.6s linear infinite}
+.mh-walk i.ph{background:rgb(22 9 12);animation:none}.mh-walk i.ph img{position:absolute;object-fit:cover}.mh-walk i.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgb(255 255 255/.38) 46%,rgb(255 255 255/.06) 54%,transparent 62%) 0 0/260% 100%;animation:mhShine 3.6s linear infinite}
+@keyframes mhShine{from{background-position:120% 0,0 0}to{background-position:-60% 0,0 0}}
+.mh-last{--mz:min(calc(var(--H)*.62),calc(100vw*1.35))}
+.mh-glass{background:var(--paper)}.mh-glass :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mh-glass::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 calc(var(--H)*.03) rgb(0 0 0/.45);background:linear-gradient(115deg,transparent 40%,rgb(255 255 255/.28) 48%,transparent 56%) 120% 0/260% 100%;transition:background-position 1.6s ease-in-out .3s}
+.mh-near .mh-glass::after{background-position:-60% 0}
+.mh-mono{position:absolute;inset:0;display:grid;place-items:center;font:400 calc(var(--H)*.09)/1 var(--fl);color:var(--accent)}
+/* the customer's own logo in any shape: whole inside the mirror, not cut by its round edge */
+.mh-glass:has(img.mp-free){overflow:visible}.mh-glass .mh-mono img.mono-pic.mp-free{inset:16%;width:68%;height:68%}
+.mh-ln{top:calc(50% + min(var(--H)*.31,67.5vw) - var(--H)*.035);width:min(92vw,calc(var(--sw)*1.05));margin-left:calc(min(92vw,var(--sw)*1.05)/-2);text-align:center;opacity:0;transform:translateY(12px);transition:opacity .8s,transform 1.1s var(--soft)}
+.mh-near .mh-ln{opacity:1;transform:none}.mh-past .mh-ln{opacity:0;transform:translateY(20px) scale(1.1);transition:opacity .4s,transform .6s}
+/* the wall with the gate, its curtains, the chandeliers */
+.mh-front{position:absolute;top:0;height:var(--H);width:calc(var(--H)*var(--fr));left:calc(50% - var(--H)*var(--fr)/2);transform-origin:calc((var(--hl) + var(--hw)/2)*1%) calc((var(--ht) + var(--hh)*.46)*1%);will-change:transform,opacity}
+.mh-gate{inset:0;width:100%;height:100%}
+.mh-cloth{left:calc(var(--hl)*1% - 2%);top:calc(var(--ht)*1% - 1%);width:calc(var(--hw)*1% + 4%);height:calc(var(--hh)*1% + 1.6%)}
+.mh-sd{display:none;position:absolute;top:0;height:100%;width:300%;right:calc(100% - 1px);background:var(--i-side) 100% 0/auto 100% repeat-x}.mh-sd.r{right:auto;left:calc(100% - 1px);background-position:0 0}
+@media (min-aspect-ratio:56/100){.mh-sd{display:block}}
+.mh-lamp{position:absolute;top:-1.5%;width:19%;left:calc(50% - min(50vw,var(--H)*.36) - 4%);transform-origin:50% 0;animation:mhSway 6s ease-in-out infinite alternate}
+.mh-lamp.r{left:auto;right:calc(50% - min(50vw,var(--H)*.36) - 4%);animation-delay:-2.6s}
+.mh-lamp img{position:relative;width:100%;filter:brightness(.92)}.mh-lamp .on{position:absolute;left:0;top:0;filter:brightness(1.15);opacity:.25;transition:opacity 1.4s}
+.mh-lamp i{position:absolute;left:-55%;right:-55%;top:8%;aspect-ratio:1;background:radial-gradient(closest-side,rgb(var(--glow)/.6),rgb(var(--glow)/.14) 48%,transparent);mix-blend-mode:screen;opacity:.25;transition:opacity 1.4s}
+.mh-lit .mh-lamp :is(.on,i){opacity:1}
+@keyframes mhSway{from{transform:rotate(-1.3deg)}to{transform:rotate(1.3deg)}}
+.cover-mhall .mh-front::after{content:"";position:absolute;inset:0 -100%;background:radial-gradient(60% 40% at 50% 26%,rgb(var(--glow)/.2),transparent 70%);opacity:0;transition:opacity 1.6s;mix-blend-mode:screen;pointer-events:none}.mh-lit .mh-front::after{opacity:1}
+
+/* the words of the cover */
+.cover.cover-mhall .c-headline{top:calc(var(--H)*.048 + env(safe-area-inset-top)*.4);width:min(calc(100vw - 116px),calc(var(--H)*.5));font-family:var(--fh);font-weight:400;font-size:min(5.8vw,calc(var(--H)*.034));line-height:1.65;color:#ffe7ae;text-align:center;text-shadow:0 1px 3px rgb(0 0 0/.9),0 0 16px rgb(0 0 0/.7);letter-spacing:0}
+.cover.cover-mhall .c-headline.c-headline{filter:drop-shadow(0 1px 1px rgb(30 6 14/.95)) drop-shadow(0 0 7px rgb(30 6 14/.75))!important}
+body.inv.layout-mhall .cover .c-headline:not(.tg-arc){background:none;-webkit-text-fill-color:currentColor;filter:none;animation:none}
+.cover.cover-mhall .c-headline .km+.en{display:block;font:400 max(14px,calc(var(--H)*.022))/1.3 var(--fl)!important;-webkit-text-fill-color:currentColor!important;text-transform:none!important;letter-spacing:0!important}
+html[lang=en] .cover.cover-mhall .c-headline{font-family:var(--fl);font-size:min(9vw,calc(var(--H)*.05));line-height:1.25}
+.mh-write{--ow:calc(var(--H)*var(--fr)*var(--hw)/100);top:calc(var(--H)*.4);height:calc(var(--H)*.185);width:calc(var(--ow)*.93);display:flex;align-items:center;justify-content:center;text-align:center}
+.cover.cover-mhall .c-names,.mh-ln{font-family:var(--fh);font-weight:400;line-height:1.4}
+.cover.cover-mhall .c-names{margin:0;font-size:calc(var(--k)*var(--H)*.05);color:#7a4a16;max-width:100%}
+.mh-ln{font-size:calc(var(--k,1)*var(--H)*.05);color:#f3cd7c}
+.cover.cover-mhall .c-names>span,.mh-ln b{display:block;font-weight:400;white-space:nowrap;line-height:1.5;padding:0 .08em}
+/* on the satin: deep gold thread */
+.cover.cover-mhall .c-names>span{background:linear-gradient(180deg,#a8701f 10%,#7a4510 48%,#a86c1c 88%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#7a4510;text-shadow:none!important;filter:drop-shadow(0 1px 0 rgb(255 250 235/.85))!important;animation:none!important;-webkit-text-stroke:0!important}
+.mh-ln b,.layout-mhall :is(h1.names .n,.t-names){background:var(--gold)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#f3cd7c;text-shadow:none!important;filter:drop-shadow(0 1px 1px rgb(0 0 0/.8)) drop-shadow(0 0 10px rgb(0 0 0/.5))!important;animation:none!important;-webkit-text-stroke:0!important}
+.layout-mhall :is(.c-names>span,.mh-ln b,h1.names .n,.t-names) *{-webkit-text-fill-color:inherit!important;background:none!important;filter:none!important;text-shadow:none!important;animation:none!important}
+.cover.cover-mhall .c-names .en,.mh-ln .en,html[lang=en] .cover.cover-mhall .c-names>span,html[lang=en] .mh-ln b{font-family:var(--fl);font-weight:400;font-size:1.22em;line-height:1.2}
+.cover.cover-mhall .c-names .amp,.mh-ln .amp{display:block;margin:-.12em 0;font:600 max(12px,calc(var(--H)*.016))/1.45 var(--fb);color:#6a4216;-webkit-text-fill-color:currentColor;background:none;text-shadow:none}.mh-ln .amp{color:#ffe9bd;text-shadow:0 1px 3px #000}
+html[lang=en] .cover.cover-mhall .c-names .amp,html[lang=en] .mh-ln .amp{font-family:var(--fl);font-size:max(18px,calc(var(--H)*.03));font-style:normal}
+.layout-mhall .two .c-names>span,.layout-mhall h1.names.two .n,.mh-ln.two b{white-space:normal!important;text-wrap:balance;line-height:1.36}
+.layout-mhall :is(.mh-board strong,.c-names,.mh-ln,h1.names) .w{display:inline-block;white-space:nowrap}
+.cover.cover-mhall .c-date{top:calc(var(--H)*.59);width:calc(var(--H)*.142);min-height:calc(var(--H)*.09);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 max(11.5px,calc(var(--H)*.0152))/1.55 var(--fb);color:#5b3715;text-align:center;text-shadow:0 1px 0 rgb(255 250 235/.7);text-wrap:balance}
+.cover-mhall .c-date .km+.en{display:none}
+.cover.cover-mhall.mh-both .mh-write{top:calc(var(--H)*.385);height:calc(var(--H)*.2)}.cover.cover-mhall.mh-both .c-names .km+.en,.mh-both .mh-ln .km+.en{font-size:.62em;line-height:1.25}.cover.cover-mhall.mh-both .c-names>span{line-height:1.3}.mh-both :is(.mh-write,.mh-ln) :is(.km,.en){display:block}
+.cover.cover-mhall.mh-both .c-headline{top:calc(var(--H)*.03);font-size:min(5.6vw,calc(var(--H)*.028))}.mh-both .mh-board small :is(.km,.en){display:inline}
+/* the guest's name on the ivory board with the gold rim */
+.cover.cover-mhall .mh-board{--bw:min(calc(100vw - 28px),calc(var(--H)*.52),640px);top:min(calc(var(--H)*.815),calc(var(--H)*.976 - 54px - var(--bw)/var(--pr)));width:var(--bw);height:calc(var(--bw)/var(--pr));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 calc(var(--bw)*.12);text-align:center;background:var(--i-plaque) 50%/100% 100% no-repeat;border:0;box-shadow:none;filter:drop-shadow(0 7px 10px rgb(0 0 0/.5))}
+.mh-board small{position:absolute;left:4%;right:4%;bottom:calc(100% - var(--bw)*.004);font:700 max(12.5px,calc(var(--H)*.0165))/1.4 var(--fb);color:#fff3d6;opacity:1;text-shadow:0 1px 3px #000,0 0 10px rgb(0 0 0/.9),0 0 4px #000;letter-spacing:0}
+.mh-board small :is(.km,.en){color:inherit!important;opacity:1!important}.mh-board small .km+.en{margin-left:.45em;font:400 1.2em/1.1 var(--fl);text-transform:none!important;letter-spacing:0!important}
+.mh-board strong{display:block;max-width:100%;font-family:var(--fk);font-weight:400;font-size:min(calc(var(--H)*.0265),calc(var(--bw)*.066));line-height:1.5;color:#5a2f12;text-wrap:balance;background:none!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;filter:none!important;animation:none!important}
+.mh-board.long strong{font-size:min(calc(var(--H)*.0215),calc(var(--bw)*.05))}.mh-board.xl strong{font-size:min(calc(var(--H)*.0175),calc(var(--bw)*.041));line-height:1.45}
+.cover.cover-mhall .btn-open{top:auto;bottom:calc(var(--H)*.024 + env(safe-area-inset-bottom));width:max-content;min-width:min(54vw,240px);min-height:48px;padding:.35em 1.8em;border:1px solid rgb(255 236 180/.75);border-radius:999px;background:linear-gradient(#ffe9b0,var(--btn) 55%,#d29a45);color:var(--btn-ink);font:700 clamp(16px,2.1svh,25px)/1.6 var(--fb);white-space:nowrap;box-shadow:0 0 26px -4px rgb(var(--glow)/.55),0 8px 20px -8px #000;animation:mhCall 3s ease-in-out 6s infinite;transform:none;z-index:4}
+@keyframes mhCall{0%,70%,100%{transform:none}80%{transform:translateY(-4px)}90%{transform:translateY(1px)}}
+.cover.cover-mhall .btn-open::before,.cover.cover-mhall .btn-open::after{display:none}
+.cover.cover-mhall .cv-skip{left:auto;right:66px;top:calc(14px + env(safe-area-inset-top));z-index:30;display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:0 16px;border:0;border-radius:999px;background:rgb(255 255 255/.92);color:#2c2a28;font:700 .95rem var(--fb);opacity:0;visibility:hidden;box-shadow:0 2px 10px -4px rgb(0 0 0/.35)}
+.cover-mhall .cv-skip .en{color:inherit!important;opacity:.75!important}.cover-mhall .cv-skip .ic{width:13px;height:13px}
+.cover.cover-mhall.opening{opacity:1!important;visibility:visible!important;transform:none!important;transition:none}
+.cover.cover-mhall.v1>:is(.c-headline,.mh-write,.c-date,.mh-board,.btn-open){opacity:0;pointer-events:none}
+.cover.cover-mhall.v1 .cv-skip{opacity:1;visibility:visible}.cover.cover-mhall.v2 .cv-skip{opacity:0;visibility:hidden}
+.mh-veil{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none}
+.cover.cover-mhall.mh-gone{opacity:0!important;transition:opacity .55s!important;pointer-events:none}
+
+/* ================= the letter ================= */
+.layout-mhall main.inv-card>section{--in:max(22px,calc((100% - 660px)/2));position:relative;margin:0;padding:52px var(--in) 40px;border:0;text-align:center;background:none}
+.layout-mhall main.inv-card>section.schedule{padding-inline:var(--in)!important}
+.layout-mhall main.inv-card>section.hero{padding:0 0 30px;opacity:1;transform:none;transition:none;will-change:auto}
+.layout-mhall main>section.hero>*{opacity:1;transform:none;transition:none}
+.layout-mhall .hero .headline.mh-hl{position:relative;margin:0 auto;padding-top:calc(var(--sw)*.07);width:min(calc(100% - 116px),calc(var(--sw)*.8));font-family:var(--fh);font-weight:400;font-size:max(15px,calc(var(--sw)*.05));line-height:1.65;color:#fff0c9;background:none;-webkit-text-fill-color:currentColor;text-shadow:0 1px 3px rgb(0 0 0/.7);filter:none;animation:none;letter-spacing:0;z-index:2}
+.layout-mhall .hero .headline.mh-hl .km+.en{display:block;font:400 .95em/1.3 var(--fl);text-transform:none!important;letter-spacing:0!important}
+html[lang=en] .layout-mhall .hero .headline.mh-hl{font-family:var(--fl);font-size:max(26px,calc(var(--sw)*.09));line-height:1.2}
+.mh-words{position:relative;width:min(90%,620px);margin:6px auto 0;display:flex;flex-direction:column;align-items:center}
+.layout-mhall h1.names{margin:.05em 0;font-family:var(--fh);font-weight:400;font-size:calc(var(--k,1)*min(11vw,62px));line-height:1.5;color:var(--primary);display:block}
+.layout-mhall h1.names .n{display:block;padding:0 .1em;line-height:1.55;white-space:nowrap}
+.layout-mhall h1.names .n .en,html[lang=en] .layout-mhall h1.names .n{font-family:var(--fl);font-size:1.25em;line-height:1.25}
+.layout-mhall h1.names .amp{display:block;margin:-.1em 0;font:600 max(14px,.34em)/1.45 var(--fb);color:var(--accent);background:none;-webkit-text-fill-color:currentColor}
+html[lang=en] .layout-mhall h1.names .amp{font-family:var(--fl);font-size:.6em}
+.layout-mhall .hero .date-badge{display:block;margin:.6em 0 0;padding:.35em 1.2em;border:0;border-radius:18px;background:none;box-shadow:none;font:600 max(14px,1.05rem)/1.65 var(--fb);color:var(--ink);text-align:center;max-width:96%;text-wrap:balance}
+.layout-mhall .date-badge>span{display:block;color:var(--ink);opacity:1}.layout-mhall .date-badge .d-lunar{font-size:.88em;font-weight:500;color:var(--muted);opacity:1}
+.layout-mhall h1.names.two{font-size:calc(var(--k,1)*min(9vw,52px))}
+.layout-mhall.bilingual h1.names .n .km+.en{display:block;font-size:.62em;line-height:1.35}
+/* the hall between the drawn curtains, the couple in the oval mirror */
+.mh-top{position:absolute;top:0;left:50%;width:100vw;margin-left:-50vw;height:calc(var(--sw)*1.5);overflow:hidden;-webkit-mask:linear-gradient(to bottom,#000 78%,transparent);mask:linear-gradient(to bottom,#000 78%,transparent)}
+.mh-hp{position:absolute;inset:0;background:linear-gradient(to bottom,rgb(0 0 0/.35),transparent 30%),var(--i-hall) 50% 46%/cover;transform:scale(1.02)}
+.mh-top::after{content:"";position:absolute;inset:0 0 auto;height:calc(var(--sw)*.27);background:var(--i-side) 50% 0/auto calc(var(--sw)*1.75) repeat-x;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
+.mh-cu{position:absolute;top:-1%;height:104%;width:auto;left:calc(50% - max(50vw,var(--sw)*.5) - var(--sw)*.13);transform-origin:50% 0;animation:mhCu 7s ease-in-out infinite alternate}
+.mh-cu.r{left:auto;right:calc(50% - max(50vw,var(--sw)*.5) - var(--sw)*.13);scale:-1 1;animation-delay:-3s}
+@keyframes mhCu{from{transform:skewX(-.5deg)}to{transform:skewX(.6deg)}}
+.mh-photo{position:relative;z-index:1;width:min(64vw,calc(var(--sw)*.66));margin:calc(var(--sw)*.05) auto 0!important}
+.mh-arch{aspect-ratio:var(--mr)}
+.mh-arch::before{content:"";position:absolute;inset:-8%;background:radial-gradient(closest-side,rgb(var(--glow)/.4),transparent)}
+.mh-arch .mh-ph,.mh-rp{position:absolute;left:calc(var(--ml) - 1%);top:calc(var(--mt) - .6%);width:calc(var(--mw) + 2%);height:calc(var(--mh) + 1.2%);border-radius:50%;overflow:hidden;background:var(--paper)}
+.layout-mhall .mh-arch .hero-photo{display:block;width:100%;height:100%;max-width:none;margin:0;aspect-ratio:auto;object-fit:cover;border:0;border-radius:0;outline:0;box-shadow:none}
+.mh-arch .mh-fr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 8px 14px rgb(0 0 0/.45))}
+.mh-photo:not(.mh-arch)+.mh-words{margin-top:calc(var(--sw)*.09)}
+.mh-hl+.mh-words{margin-top:calc(var(--sw)*.82)}
+.layout-mhall .mh-photo:not(.mh-arch){margin:calc(var(--sw)*.13) auto calc(var(--sw)*.05)!important}
+.mh-arch .mh-ph::after,.mh-rp::after{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,rgb(255 255 255/.26) 49%,transparent 56%) 130% 0/280% 100% no-repeat;animation:mhGlint 9s ease-in-out 1.5s infinite}
+@keyframes mhGlint{0%{background-position:130% 0}22%,100%{background-position:-70% 0}}
+.layout-mhall .mh-photo.hs-asset,.layout-mhall .mh-photo[class*=" hs-"]:not(.hs-asset){width:min(66vw,420px)}
+.mh-pair{display:flex;justify-content:center;gap:min(6vw,44px);margin:30px auto 0;width:min(90%,560px)}
+.mh-one{position:relative;flex:1 1 0;max-width:240px;margin:0}
+.mh-one::before{content:"";display:block;width:100%;aspect-ratio:var(--mr)}
+.mh-one .mh-box{position:absolute;left:0;top:0;width:100%;aspect-ratio:var(--mr)}
+.mh-one .mh-rp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mh-one .mh-rr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mh-one figcaption{margin-top:6px;line-height:1.4}.mh-one figcaption small{display:block;font:500 .9rem/1.5 var(--fb);color:var(--muted)}
+.mh-one figcaption b{display:block;font-family:var(--fh);font-weight:400;font-size:clamp(15px,4.4vw,24px);line-height:1.6;color:var(--accent)}.mh-one figcaption b .en{font-family:var(--fl);font-size:1.25em}
+
+/* between two parts: a garland of pearls and satin that swings a little */
+.layout-mhall main>section.mh-part{padding-top:128px}
+.mh-swag{position:absolute;left:50%;top:0;height:104px;width:calc(104px*var(--gr));margin-left:calc(-52px*var(--gr));background:var(--i-pearls) 50% 0/100% 100% no-repeat;transform-origin:50% 0;animation:mhSwag 5.5s ease-in-out infinite alternate;pointer-events:none;filter:drop-shadow(0 6px 8px rgb(0 0 0/.4))}
+.mh-swag::before,.mh-swag::after{content:"";position:absolute;top:0;width:100%;height:100%;background:inherit}.mh-swag::before{right:calc(100% - 8px)}.mh-swag::after{left:calc(100% - 8px)}
+@keyframes mhSwag{from{transform:skewX(-1.2deg) scaleY(.985)}to{transform:skewX(1.2deg) scaleY(1.01)}}
+.mh-off,.mh-off *,.mh-asleep .mh-swag,.mh-asleep .mh-cu{animation-play-state:paused!important}
+.mh-lite .mh-swag,.mh-lite .mh-cu,.mh-lite .mh-lamp{animation:none}
+/* titles */
+.layout-mhall .sec-title{margin:0 0 4px;font-family:var(--fh);font-weight:400;font-size:1.62rem;line-height:1.75;color:var(--primary);letter-spacing:0;text-shadow:0 1px 2px rgb(0 0 0/.5);background:none!important;-webkit-text-fill-color:currentColor!important;animation:none!important;filter:none!important}
+.layout-mhall .sec-title .en{display:block;font:400 .95em/1.3 var(--fl);letter-spacing:.01em;text-transform:none;color:var(--muted)}html[lang=en] .layout-mhall .sec-title{font-family:var(--fl);font-weight:400;font-size:2.4rem;line-height:1.3}
+.layout-mhall .deco-div{display:block;width:min(84%,360px);height:auto;margin:0 auto 20px}
+.layout-mhall:not(.embed) main>section.reveal:not(.hero) .deco-div{clip-path:inset(-10% 50%)}.layout-mhall main>section.reveal.in:not(.hero) .deco-div{clip-path:inset(-10% 0);transition:clip-path 1.5s var(--soft) .15s}
+.layout-mhall .message p{margin:0 auto;font-size:1.1rem;line-height:2;color:var(--ink);max-width:32em;text-wrap:pretty}
+.layout-mhall :is(.dc-month,.v-name){font-family:var(--fh);line-height:1.6;color:var(--accent)}.layout-mhall .dc-month{font-size:1.7rem;margin:0}
+.layout-mhall .dc-day{color:var(--primary);background:none;-webkit-text-fill-color:currentColor;text-shadow:0 0 22px rgb(var(--glow)/.35);filter:none}
+.layout-mhall .cd-grid>div{border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);background:color-mix(in srgb,var(--paper) 72%,transparent);box-shadow:none}
+.layout-mhall .cd-grid b{color:var(--primary);-webkit-text-fill-color:currentColor;background:none;text-shadow:none}.layout-mhall .cd-grid small{color:var(--muted)}
+.layout-mhall :is(.rsvp-form,.gift,.wish,.contact,.wish-form){border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);background:color-mix(in srgb,var(--paper) 80%,transparent);box-shadow:none;color:var(--ink)}
+.layout-mhall :is(.gift,.wish,.rsvp-form,.wish-form){border-radius:22px;padding:20px 16px}.layout-mhall .contact{border-radius:18px;padding:9px 10px 9px 18px}
+.layout-mhall .thanks .t-names{font-family:var(--fh);font-weight:400;line-height:1.7}
+.layout-mhall .thanks .t-names i{-webkit-text-fill-color:var(--accent)!important}
+.layout-mhall .thanks .t-names .en{font-family:var(--fl);font-size:1.25em}
+
+/* tablets: everything larger, not a phone column in the middle */
+@media (min-width:700px) and (min-height:700px){
+  .layout-mhall main.inv-card{font-size:1.25rem}
+  .layout-mhall main.inv-card>section{--in:max(40px,calc((100% - 860px)/2))}
+  .layout-mhall main>section.mh-part{padding-top:176px}.mh-swag{height:146px;width:calc(146px*var(--gr));margin-left:calc(-73px*var(--gr))}
+  .layout-mhall .sec-title{font-size:2.15rem}html[lang=en] .layout-mhall .sec-title{font-size:3rem}
+  .layout-mhall .message p{font-size:1.4rem}.layout-mhall .deco-div{width:min(76%,540px)}
+  .mh-photo{width:min(50vw,440px)}.mh-pair{width:min(84%,680px)}.mh-one{max-width:290px}
+  .layout-mhall .hero .date-badge{font-size:1.4rem}.mh-one figcaption small{font-size:1.15rem}
+}
+@media (prefers-reduced-motion:reduce){.layout-mhall *,.cover-mhall *{animation:none!important}}
+
+@media (min-aspect-ratio:1/1){.mh-swag::before{box-shadow:none}}
+
+/* the first page stands in the bright flower hall itself, the one the guest walked through, from side to side: no curtains in front of it
+   (owner, 2026-12-26). The names are in gold on the carpet, over a soft shade of the design's own colour; below, it melts into the velvet. */
+.layout-mhall .hero>.mh-top{height:var(--H);-webkit-mask:linear-gradient(#000 90%,transparent);mask:linear-gradient(#000 90%,transparent)}
+.layout-mhall .mh-top .mh-hp{inset:0;left:50%;right:auto;width:max(100vw,100%);height:100%;translate:-50% 0;transform:none;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 72%,transparent),transparent 21%),radial-gradient(80% 31% at 50% 74%,color-mix(in srgb,var(--bg) 88%,transparent),color-mix(in srgb,var(--bg) 62%,transparent) 55%,transparent),var(--i-hall) 50% 100%/cover no-repeat;filter:none;animation:none;-webkit-mask:none;mask:none}
+.layout-mhall .mh-top .mh-cu,.layout-mhall .mh-top::after,.layout-mhall .mh-top::before{display:none}
+.layout-mhall .hero .headline.mh-hl{font-size:max(19px,calc(var(--sw)*.066));width:calc(100% - 24px);padding-top:max(60px,calc(var(--sw)*.08))}
+.layout-mhall .hero .mh-photo.mh-arch{width:min(58vw,calc(var(--H)*.32));margin-top:calc(var(--sw)*.03)!important}
+.layout-mhall .hero .mh-words{margin-top:2px}
+.layout-mhall .hero h1.names{font-size:calc(var(--k,1)*min(8.2vw,46px))}.layout-mhall .hero h1.names.two{font-size:calc(var(--k,1)*min(7.4vw,42px))} /* (smaller: owner, 2026-12-26) */
+.layout-mhall .hero .mh-photo:not(.mh-arch){width:min(66vw,calc(var(--H)*.37));margin:calc(var(--H)*.02) auto calc(var(--sw)*.04)!important}.layout-mhall .hero .mh-photo:not(.mh-arch)+.mh-words{margin-top:calc(var(--H)*.035)}
+.layout-mhall main.inv-card>section.hero{min-height:var(--H);box-sizing:border-box}
+.layout-mhall .hero h1.names .n{background:linear-gradient(105deg,#e9bd62,#fff3c9 22%,#f0c768 40%,#fffbe8 52%,#edc265 66%,#fff0bd 82%,#e6b75a) 0 0/230% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;animation:mhLeaf 5.5s ease-in-out infinite alternate!important}
+@keyframes mhLeaf{to{background-position:100% 0}}
+.layout-mhall .hero .date-badge,.layout-mhall .hero h1.names .amp{text-shadow:0 1px 3px rgb(0 0 0/.75)}
+@media (min-aspect-ratio:1/1){.layout-mhall .mh-top .mh-hp{width:calc(var(--H)*.95);-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
+@media (prefers-reduced-motion:reduce){.layout-mhall .hero h1.names .n{animation:none!important}}
+/* tablets and computers: the two names side by side, larger; short screens: a smaller photo, so the names are on the first screen */
+@media (min-width:700px){.layout-mhall .hero .mh-words{width:min(92%,900px)}.layout-mhall .hero h1.names{font-size:calc(var(--k,1)*min(6.4vw,6vh,64px))}.layout-mhall .hero .headline.mh-hl{padding-top:calc(var(--H)*.03)}}
+@media (max-height:700px){.layout-mhall .hero .mh-photo.mh-arch{width:min(44vw,calc(var(--H)*.24))}.layout-mhall .hero .headline.mh-hl{padding-top:54px;font-size:20px}}
+@media (min-width:700px) and (max-height:900px){.layout-mhall .hero h1.names{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .45em;font-size:calc(var(--k,1)*min(4.6vw,6.4vh))}.layout-mhall .hero h1.names .amp{margin:0}.layout-mhall .hero .mh-photo:not(.mh-arch){width:calc(var(--H)*.38)}.layout-mhall .hero .mh-photo.mh-arch{width:calc(var(--H)*.27)}.layout-mhall .hero .date-badge{font-size:1.15rem}}
+@media (max-width:699px) and (min-height:760px){.layout-mhall .hero .mh-photo:not(.mh-arch)+.mh-words{margin-top:calc(var(--H)*.1)}}

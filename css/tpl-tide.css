@@ -1,0 +1,207 @@
+/* FRANGIPANI TIDE "frangipani-tide" (layout "tide", 2026-12-23; views/invite/tide-*.ejs, public/js/tide.js).
+   The cover is a beach at sunset, measured in --H (the screen's height): the horizon at 40%, the sea to 53%, the sand below.
+   Small waves run up the sand, one wave writes the names, the sun goes down; Open is a wave over the whole screen.
+   Inside: foam laps at the top of every part, frangipani drift down, shells lie on the sand. Only transforms and opacity move. */
+.layout-tide{--H:max(100vh,560px);--H:max(100svh,560px);--sw:min(100vw,calc(var(--H)*.62));--soft:cubic-bezier(.22,.8,.24,1);--pop:cubic-bezier(.3,1.4,.5,1);--sea-tint:#2a9aa0;--sand-tint:rgb(255 196 150/.16);background:var(--bg)}
+.layout-tide .inv-bg{background:linear-gradient(color-mix(in srgb,var(--bg) 80%,transparent),color-mix(in srgb,var(--bg) 80%,transparent)),linear-gradient(var(--sand-tint),var(--sand-tint)),var(--k-sand) 0 0/420px auto,var(--bg)}
+.layout-tide main.inv-card{max-width:none;margin:0;padding:0 0 calc(24px + env(safe-area-inset-bottom));background:none!important;border:0;border-radius:0;box-shadow:none;overflow:hidden;text-align:center}
+.layout-tide.has-nav main.inv-card{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.layout-tide main .paper-tex,.layout-tide .hero .deco-head,.layout-tide .hero .h-orn{display:none}
+.layout-tide img{max-width:none}
+
+/* ================= the cover: the beach ================= */
+.cover.cover-tide{--k:1;display:block;padding:0;overflow:hidden;background:#e8d3b4;color:var(--ink);perspective:none;opacity:1}
+.cover.cover-tide::before,.cover.cover-tide::after{display:none}
+.cover.cover-tide *{box-sizing:border-box}
+.td-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity .4s}
+.td-scene img{display:block;position:absolute}
+.td-sky{position:absolute;inset:0;overflow:hidden}
+.td-sky .td-sea{left:50%;top:40%;width:max(100vw,calc(var(--H)*.5));height:auto;transform:translate(-50%,-50%)}
+/* evening comes on slowly while the sun goes down */
+.td-dusk{position:absolute;inset:0 0 47% 0;background:linear-gradient(to bottom,rgb(58 30 82/.38),rgb(120 50 90/.12) 60%,transparent);opacity:0;animation:tdDusk 30s ease-in .5s forwards}
+@keyframes tdDusk{to{opacity:1}}
+.td-sunbox{position:absolute;left:0;right:0;top:0;height:40%;overflow:hidden}
+.td-sun{--d:calc(var(--sw)*.17);position:absolute;left:50%;top:100%;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%;background:radial-gradient(circle,#fffbea 0 40%,#ffe29a 56%,rgb(255 190 110/0) 71%);box-shadow:0 0 calc(var(--d)*.5) calc(var(--d)*.25) rgb(255 196 120/.5),0 0 calc(var(--d)*1.6) calc(var(--d)*.6) rgb(255 150 90/.25);transform:translateY(-120%);animation:tdSet 30s cubic-bezier(.45,0,.55,1) .5s forwards}
+.td-k1 .td-sun{transform:translateY(-190%);animation-name:tdSet1;background:radial-gradient(circle,#fffef6 0 42%,#fff1c4 58%,rgb(255 230 160/0) 71%)}
+.td-k2 .td-sun{transform:translateY(-55%);animation-name:tdSet2;background:radial-gradient(circle,#ffeef0 0 38%,#ffc2b8 56%,rgb(255 150 160/0) 71%)}
+@keyframes tdSet{to{transform:translateY(-8%)}}@keyframes tdSet1{to{transform:translateY(-95%)}}@keyframes tdSet2{to{transform:translateY(12%)}}
+/* the sun's path on the water: a shimmer that runs toward the beach */
+.td-glint{position:absolute;left:50%;top:40%;height:13%;width:calc(var(--sw)*.26);margin-left:calc(var(--sw)*-.13);background:repeating-linear-gradient(to bottom,transparent 0 5px,rgb(255 238 196/.7) 6px 7px,transparent 8px 13px);background-size:100% 26px;-webkit-mask:radial-gradient(50% 100% at 50% 0,#000 30%,transparent 100%);mask:radial-gradient(50% 100% at 50% 0,#000 30%,transparent 100%);mix-blend-mode:screen;opacity:.75;animation:tdGlint 2.6s linear infinite}
+@keyframes tdGlint{to{background-position:0 26px}}
+.td-boat{top:calc(40% - var(--sw)*.034);left:0;width:calc(var(--sw)*.12);opacity:.9;animation:tdBoat 90s linear -30s infinite}
+@keyframes tdBoat{from{transform:translateX(-20vw)}to{transform:translateX(115vw)}}
+/* frangipani floating on the water: smaller near the horizon, bobbing on the swell */
+.td-float img{left:var(--x);top:var(--y);width:calc(var(--sw)*.082*var(--s));transform:translate(-50%,-50%) scaleY(.78);animation:tdBob calc(3.6s + var(--i)*.6s) ease-in-out calc(var(--i)*-1.1s) infinite alternate}
+@keyframes tdBob{0%{transform:translate(-50%,-50%) scaleY(.78) rotate(-7deg)}100%{transform:translate(-38%,-64%) scaleY(.78) rotate(9deg)}}
+/* the sand; wet and dark where the waves have been */
+.td-beach{position:absolute;left:0;right:0;top:50.5%;bottom:0;background:linear-gradient(var(--sand-tint),var(--sand-tint)),linear-gradient(to bottom,rgb(255 240 215/.0),rgb(120 80 40/.12)),var(--k-sand) 50% 0/calc(var(--sw)*.75) auto;-webkit-mask:linear-gradient(to bottom,transparent,#000 2.5%);mask:linear-gradient(to bottom,transparent,#000 2.5%)}
+.td-wet{position:absolute;left:0;right:0;top:0;height:52%;background:linear-gradient(to bottom,rgb(90 62 40/.42),rgb(110 76 46/.22) 45%,rgb(120 84 50/0))}
+/* small waves running up the sand and back */
+.td-lap{position:absolute;left:-6%;right:-6%;top:49.6%;height:6.5%;overflow:visible}
+.td-lap i{position:absolute;left:0;right:0;top:0;height:100%;background:var(--k-foam) 0 100%/calc(var(--sw)*1.15) auto repeat-x;-webkit-mask:linear-gradient(to bottom,transparent,#000 62%);mask:linear-gradient(to bottom,transparent,#000 62%);transform-origin:50% 0;opacity:0;animation:tdLap 8s ease-in-out infinite}
+.td-lap .w2{background-position:calc(var(--sw)*.5) 100%;animation-delay:-4s}
+@keyframes tdLap{0%{transform:translateY(-40%) scaleY(.5);opacity:0}12%{opacity:1}45%{transform:translateY(8%) scaleY(1);opacity:1}62%{transform:translateY(4%) scaleY(1);opacity:.85}100%{transform:translateY(-36%) scaleY(.55);opacity:0}}
+/* the palms on the shore, the sun goes down behind them */
+.td-palm{bottom:44%;height:50%;width:auto;animation:tdSway 7s ease-in-out infinite alternate}
+.td-palm.l{left:calc(var(--H)*-.07);transform-origin:12% 100%}
+.td-palm.r{right:calc(var(--H)*-.07);height:45%;transform-origin:88% 100%;animation-delay:-3s}
+@keyframes tdSway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.4deg)}}
+.td-shells img{width:calc(var(--sw)*.1)}
+.td-shells .s1{left:calc(50% - var(--sw)*.49);top:71%;width:calc(var(--sw)*.11);transform:rotate(-18deg)}
+.td-shells .s2{right:calc(50% - var(--sw)*.49);top:69%;width:calc(var(--sw)*.09);transform:rotate(24deg)}
+.td-shells .s3{left:calc(50% - var(--sw)*.47);bottom:3%;width:calc(var(--sw)*.08)}
+.td-shells .s4{right:calc(50% - var(--sw)*.47);bottom:4%;width:calc(var(--sw)*.11);transform:rotate(-12deg)}
+
+/* the words */
+.cover.cover-tide>:where(:not([class*="ca-"]):not(.td-scene):not(.td-wash):not(.td-sweep)){position:absolute;left:0;right:0;margin:0 auto;transition:opacity .5s,transform .6s}
+.cover.cover-tide .c-headline{top:calc(var(--H)*.045);width:min(calc(100vw - 116px),calc(var(--H)*.5));font-family:var(--fh);font-weight:400;font-size:min(5.6vw,calc(var(--H)*.032));line-height:1.65;color:#fffaf0;text-align:center;text-shadow:0 1px 2px rgb(60 30 20/.55),0 0 18px rgb(90 40 30/.35);letter-spacing:0}
+body.inv.layout-tide .cover .c-headline:not(.tg-arc){background:none;-webkit-text-fill-color:currentColor;filter:none;animation:none}
+body.inv.layout-tide .cover .c-headline.tg-arc .g{color:#fffaf0;-webkit-text-fill-color:#fffaf0;background:none;filter:none;animation:none;-webkit-text-stroke:0}
+.cover.cover-tide .c-headline .km+.en{display:block;font:600 max(11px,calc(var(--H)*.016))/1.3 var(--fl)!important;letter-spacing:.03em;-webkit-text-fill-color:currentColor!important}
+html[lang=en] .cover.cover-tide .c-headline{font-family:var(--fl);font-size:min(8vw,calc(var(--H)*.045));line-height:1.25}
+/* the names written in the wet sand: pressed in, a light edge below and a shadow above */
+.td-write{top:calc(var(--H)*.572);height:calc(var(--H)*.172);width:calc(var(--sw)*.8);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:2}
+.cover.cover-tide .c-names{margin:0;font-family:var(--fh);font-weight:400;font-size:calc(var(--k)*var(--H)*.047);line-height:1.45;color:rgb(96 62 34/.8)}
+.cover.cover-tide .c-names>span{display:block;white-space:nowrap;line-height:1.5;padding:0}
+.cover.cover-tide .c-names,.cover.cover-tide .c-names *{background:none!important;-webkit-text-fill-color:currentColor!important;filter:none!important;animation:none!important;-webkit-text-stroke:0!important}
+.cover.cover-tide .c-names,.cover.cover-tide .c-date{text-shadow:0 1.5px 0 rgb(255 247 230/.75),0 -1px 1px rgb(70 40 15/.45)!important}
+.cover.cover-tide .c-names .en{font-family:var(--fl);font-weight:400;font-size:1.25em;line-height:1.2}
+.cover.cover-tide .c-names .amp{display:block;margin:-.1em 0;font:600 max(12px,calc(var(--H)*.017))/1.5 var(--fb);color:rgb(96 62 34/.8)}
+html[lang=en] .cover.cover-tide .c-names .amp{font-family:var(--fl);font-size:max(18px,calc(var(--H)*.03));font-style:normal}
+.cover.cover-tide .c-date{margin:.35em 0 0;max-width:92%;font:600 max(12px,calc(var(--k2,1)*var(--H)*.0165))/1.6 var(--fb);color:rgb(92 60 34/.85);text-wrap:balance}
+.cover.cover-tide .two .c-names>span{white-space:normal!important;text-wrap:balance;line-height:1.36}
+/* the wave that writes them: it washes over the middle of the beach and draws back */
+.td-wash{position:absolute;left:-6%;right:-6%;top:47%;height:33%;overflow:hidden;pointer-events:none;z-index:3;-webkit-mask:linear-gradient(to bottom,transparent,#000 16%);mask:linear-gradient(to bottom,transparent,#000 16%)}
+.td-wash i{position:absolute;left:0;right:0}
+.td-water{top:0;bottom:calc(var(--sw)*.03);background:var(--k-foam) 50% 100%/calc(var(--sw)*1.7) auto repeat-x,linear-gradient(to bottom,var(--shore),color-mix(in srgb,var(--shore) 62%,transparent) 55%,color-mix(in srgb,var(--shore) 34%,transparent) 82%,transparent);background-blend-mode:soft-light;transform:translateY(-100%)}
+.td-edge{bottom:0;height:calc(var(--sw)*.24);background:var(--k-foam) 30% 100%/calc(var(--sw)*1.25) auto repeat-x;-webkit-mask:linear-gradient(to bottom,transparent,#000 58%);mask:linear-gradient(to bottom,transparent,#000 58%);transform:translateY(-100%)}
+.td-play .td-water,.td-play .td-edge{animation:tdWash 4.2s cubic-bezier(.45,.05,.35,1) .5s both}
+.td-play .td-edge{animation-name:tdWashE}
+@keyframes tdWash{0%{transform:translateY(-100%)}38%,46%{transform:translateY(0)}100%{transform:translateY(-102%)}}
+@keyframes tdWashE{0%{transform:translateY(-500%)}38%,46%{transform:translateY(0)}100%{transform:translateY(-480%);opacity:.3}}
+.td-write .c-names,.td-write .c-date{clip-path:inset(0 0 100% 0)}
+.td-write .c-date .km+.en{display:none}
+/* Khmer and English: two lines per name, so the sand box is taller and the board's greeting is one line */
+.cover.cover-tide.td-two .td-write{top:calc(var(--H)*.522);height:calc(var(--H)*.243);width:calc(var(--sw)*.92)}
+.td-two .td-board small .km,.td-two .td-board small .en{display:inline}.td-two .td-board small .en{margin-left:.45em} /* both languages: the sand keeps the Khmer date, the letter has both */
+.cover-tide.td-play .td-write .c-names,.cover-tide.td-play .td-write .c-date{animation:tdWrite 4.2s linear .5s both!important}
+@keyframes tdWrite{0%,58%{clip-path:inset(0 0 100% 0);opacity:.6}92%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 0);opacity:1}}
+.td-still .td-write .c-names,.td-still .td-write .c-date{clip-path:none;animation:none}.td-still .td-wash{display:none}
+/* the guest's name on a piece of driftwood */
+.cover.cover-tide .td-board{--bh:calc(var(--sw)*.92/var(--pr,5.4));top:calc(var(--H)*.786);width:calc(var(--sw)*.92);height:auto;min-height:var(--bh);max-height:calc(var(--bh)*1.35);overflow:visible;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px calc(var(--sw)*.14) 4px calc(var(--sw)*.19);text-align:center;background:var(--k-plaque) 50%/100% 100% no-repeat;filter:drop-shadow(0 5px 6px rgb(90 60 30/.28));z-index:2}
+.td-board small{position:absolute;left:0;right:0;bottom:calc(100% + 2px);font:600 max(12px,calc(var(--H)*.0155))/1.35 var(--fb);color:#5c4632;opacity:1;text-shadow:0 1px 0 rgb(255 248 232/.8);letter-spacing:0}
+.td-board small .km,.td-board small .en{display:block;color:#5c4632!important;opacity:1!important}.td-board small .km+.en{font:400 1.1em/1.1 var(--fl)}
+.td-board strong{display:block;max-width:100%;font-family:var(--fk);font-weight:400;font-size:min(calc(var(--H)*.024),calc(var(--sw)*.055));line-height:1.5;color:#3a281a;text-wrap:balance;overflow-wrap:normal;background:none!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;filter:none!important;animation:none!important}
+.td-board.long strong{font-size:min(calc(var(--H)*.021),calc(var(--sw)*.047))}.td-board.xl strong{font-size:min(calc(var(--H)*.018),calc(var(--sw)*.041))}
+.layout-tide :is(.td-board strong,.c-names,h1.names) .w{display:inline-block;white-space:nowrap}
+.cover.cover-tide .btn-open{top:auto;bottom:calc(var(--H)*.03 + env(safe-area-inset-bottom));width:max-content;min-width:min(54vw,240px);min-height:48px;padding:.4em 1.8em;border:0;border-radius:999px;background:var(--btn);color:var(--btn-ink);font:700 clamp(16px,2.1svh,25px)/1.6 var(--fb);white-space:nowrap;box-shadow:0 8px 20px -8px rgb(40 30 20/.55);animation:tdCall 2.8s ease-in-out 5s infinite;transform:none;z-index:4}
+@keyframes tdCall{0%,70%,100%{transform:none}80%{transform:translateY(-4px)}90%{transform:translateY(1px)}}
+.cover.cover-tide .btn-open::before,.cover.cover-tide .btn-open::after{display:none}
+.cover.cover-tide .cv-skip{left:auto;right:14px;top:calc(14px + env(safe-area-inset-top));z-index:30;display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:0 16px;border:0;border-radius:999px;background:rgb(255 255 255/.9);color:#2c2a28;font:700 .95rem var(--fb);opacity:0;visibility:hidden;box-shadow:0 2px 10px -4px rgb(0 0 0/.3)}
+.cv-skip .ic{width:13px;height:13px}
+.cover.cover-tide.opening{opacity:1!important;visibility:visible!important;transform:none!important;transition:none}
+.cover.cover-tide.v1>:is(.c-headline,.td-write,.td-board,.btn-open){opacity:0;pointer-events:none;transform:translateY(-10px)}
+.cover.cover-tide.v1 .cv-skip{opacity:1;visibility:visible}.cover.cover-tide.v2 .cv-skip{opacity:0;visibility:hidden}
+/* Open: a big wave rolls up over the whole screen; behind it the letter is waiting */
+.td-sweep{position:absolute;left:0;right:0;top:100%;height:150%;z-index:20;pointer-events:none;transform:translate3d(0,45vh,0)} /* the curl waits below the screen */
+.td-sweep .td-curl{position:absolute;z-index:1;left:-6%;width:112%;bottom:calc(100% - 2px);height:auto;max-height:42vh;object-fit:cover;object-position:50% 100%;animation:tdRoll 3s ease-in-out infinite alternate}
+@keyframes tdRoll{from{transform:translateX(-2%)}to{transform:translateX(2%)}}
+.td-body{position:absolute;inset:0;background:linear-gradient(to bottom,#607574,color-mix(in srgb,var(--shore) 45%,#607574) 9%,color-mix(in srgb,var(--shore) 82%,#5b4a4a) 32%,color-mix(in srgb,var(--shore) 66%,#4a4550) 64%,color-mix(in srgb,var(--shore) 62%,#fff))}
+.td-body::before{content:"";position:absolute;inset:0;pointer-events:none}
+.td-body::before{background:var(--k-foam) 10% 6%/150% auto no-repeat,var(--k-foam) 70% 30%/170% auto no-repeat,var(--k-foam) 30% 58%/160% auto no-repeat,var(--k-foam) 60% 86%/150% auto no-repeat;opacity:.5;mix-blend-mode:screen}
+.td-tail{position:absolute;left:-4%;right:-4%;top:calc(100% - 2px);height:calc(var(--sw)*.28);background:var(--k-foam) 50% 100%/calc(var(--sw)*1.3) auto repeat-x;transform:scaleY(-1)}
+.td-in .td-sweep{transform:translate3d(0,-118%,0);transition:transform 1.25s cubic-bezier(.55,.02,.35,1)}
+.td-out .td-sweep{transform:translate3d(0,-270%,0);transition:transform 1.5s cubic-bezier(.4,.05,.45,1)}
+.td-out.cover-tide{background:none!important}.td-out .td-scene{opacity:0;transition:none}
+.td-quick .td-sweep{display:none}
+.td-quick.cover-tide{transition:opacity .45s!important;opacity:0!important}
+.td-off *,.td-lite .td-glint,.td-lite .td-lap .w2{animation-play-state:paused!important}
+.td-lite .td-glint{display:none}
+
+/* ================= the letter ================= */
+.layout-tide main.inv-card>section{--in:max(22px,calc((100% - 660px)/2));position:relative;margin:0;padding:64px var(--in) 46px;border:0;text-align:center;background:none}
+.layout-tide main.inv-card>section.schedule{padding-inline:var(--in)!important}
+/* the first page */
+.layout-tide main.inv-card>section.hero{padding:0 0 30px;opacity:1;transform:none;transition:none;will-change:auto}
+.layout-tide main>section.hero>*{opacity:1;transform:none;transition:none}
+.td-top{position:relative;height:calc(var(--sw)*1.02);left:50%;width:100vw;margin-left:-50vw;overflow:hidden;-webkit-mask:linear-gradient(to bottom,#000 86%,transparent);mask:linear-gradient(to bottom,#000 86%,transparent)}
+.td-top img{position:absolute;display:block}
+.td-top .td-sea{left:50%;top:44%;width:max(100vw,calc(var(--sw)*1.3));height:auto;transform:translate(-50%,-50%)}
+.td-top .td-sunbox{height:44%}.td-top .td-sun{--d:calc(var(--sw)*.15);transform:translateY(-62%);animation:none}
+.td-top.td-k1 .td-sun{transform:translateY(-110%)}.td-top.td-k2 .td-sun{transform:translateY(-35%)}
+.td-top .td-glint{top:44%;height:20%}
+.td-top .td-float img{width:calc(var(--sw)*.075*var(--s))}
+.td-top .td-palm{bottom:18%;height:70%}
+.td-top .td-palm.l{left:calc(var(--sw)*-.16)}.td-top .td-palm.r{right:calc(var(--sw)*-.16);height:62%}
+.td-top .td-lap{top:auto;bottom:6%;height:22%}
+.td-top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(to bottom,transparent,var(--bg) 92%)}
+.layout-tide .hero .headline.td-hl{position:absolute;left:0;right:0;top:calc(var(--sw)*.06);margin:0 auto;width:min(calc(100% - 116px),560px);font-family:var(--fh);font-weight:400;font-size:max(15px,calc(var(--sw)*.055));line-height:1.65;color:#fffaf0;background:none;-webkit-text-fill-color:currentColor;text-shadow:0 1px 2px rgb(60 30 20/.55),0 0 16px rgb(90 40 30/.3);filter:none;animation:none;letter-spacing:0;z-index:2}
+.layout-tide .hero .headline.td-hl .km+.en{display:block;font:600 .62em/1.3 var(--fl);letter-spacing:.03em}
+html[lang=en] .layout-tide .hero .headline.td-hl{font-family:var(--fl);font-size:max(26px,calc(var(--sw)*.085));line-height:1.2}
+/* the couple's photo or clip in the frangipani wreath, rising out of the water */
+.td-photo{position:relative;z-index:1;width:calc(var(--sw)*.74);margin:calc(var(--sw)*-.52) auto 0!important}
+.td-oval{aspect-ratio:var(--wr,.75)}
+.td-oval .td-ph{position:absolute;left:var(--wl,15%);top:var(--wt,12%);width:var(--ww,70%);height:var(--wh,76%);border-radius:50%;overflow:hidden;background:#e9dccb}
+.layout-tide .td-oval .hero-photo{display:block;width:100%;height:100%;max-width:none;margin:0;aspect-ratio:auto;object-fit:cover;border:0;border-radius:0;outline:0;box-shadow:none}
+.td-oval .td-wr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.layout-tide .td-photo.hs-asset,.layout-tide .td-photo[class*=" hs-"]:not(.hs-asset){width:min(74vw,460px)}
+.td-words{position:relative;width:min(90%,620px);margin:18px auto 0;display:flex;flex-direction:column;align-items:center}
+.layout-tide h1.names{margin:.05em 0;font-family:var(--fh);font-weight:400;font-size:calc(var(--k,1)*min(10vw,52px));line-height:1.5;color:var(--primary);display:block}
+.layout-tide h1.names .n{display:block;padding:0;line-height:1.55;white-space:nowrap;background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--primary);text-shadow:0 1px 0 #fff;filter:none!important;animation:none!important}
+.layout-tide h1.names .n .en,html[lang=en] .layout-tide h1.names .n{font-family:var(--fl);font-size:1.3em;line-height:1.25}
+.layout-tide h1.names .amp{display:block;margin:-.1em 0;font:600 max(14px,.34em)/1.4 var(--fb);color:var(--accent);background:none;-webkit-text-fill-color:currentColor}
+html[lang=en] .layout-tide h1.names .amp{font-family:var(--fl);font-size:.6em}
+.layout-tide .two h1.names .n,.layout-tide h1.names.two .n{white-space:normal;text-wrap:balance;line-height:1.36}
+.layout-tide .hero .date-badge{display:block;margin:.5em 0 0;padding:.3em 1.2em;border:0;border-radius:999px;background:color-mix(in srgb,var(--paper) 70%,transparent);box-shadow:none;font:600 max(14px,1.05rem)/1.6 var(--fb);color:var(--ink);text-align:center;max-width:94%}
+.layout-tide .date-badge>span{display:block;color:var(--ink);opacity:1}.layout-tide .date-badge .d-lunar{font-size:.88em;font-weight:500;color:var(--muted);opacity:1}
+/* the groom and the bride, each in a round wreath (the second one turned the other way) */
+.td-pair{display:flex;justify-content:center;gap:min(4vw,30px);margin:26px auto 0;width:min(94%,640px)}
+.td-one{position:relative;flex:1 1 0;max-width:290px;margin:0}
+.td-one .td-rp{position:relative;margin:0 auto;width:100%;aspect-ratio:1;overflow:hidden;border-radius:50%;clip-path:circle(var(--rr,37%) at 50% 50%);background:#e9dccb}
+.td-one .td-rp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.td-one .td-rr{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none}
+.td-one.flip .td-rr{transform:scaleX(-1)}
+.td-one figcaption{margin-top:6px;line-height:1.4}.td-one figcaption small{display:block;font:500 .9rem/1.5 var(--fb);color:var(--muted)}
+.td-one figcaption b{display:block;font-family:var(--fh);font-weight:400;font-size:clamp(15px,4.4vw,24px);line-height:1.6;color:var(--primary)}
+.td-one figcaption b .en{font-family:var(--fl);font-size:1.25em}
+
+/* every part of the letter: the sea's foam laps at its top edge, a little shine of wet sand under it */
+.td-fm{position:absolute;left:0;right:0;top:-4px;height:58px;pointer-events:none;overflow:hidden}
+.td-fm i{position:absolute;left:-10%;right:-10%;top:0;height:100%;background:var(--k-foam) 0 100%/min(130vw,820px) auto repeat-x;-webkit-mask:linear-gradient(to bottom,transparent,#000 60%);mask:linear-gradient(to bottom,transparent,#000 60%);transform-origin:50% 0;animation:tdEdge 7s ease-in-out infinite}
+.td-fm i+i{background-position:40% 100%;opacity:.7;animation-duration:9s;animation-delay:-3s}
+@keyframes tdEdge{0%,100%{transform:translate3d(-3%,-14%,0) scaleY(.82)}50%{transform:translate3d(3%,6%,0) scaleY(1)}}
+.layout-tide main>section.td-shore{padding-top:84px}
+.layout-tide main>section.td-shore::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(to bottom,rgb(110 80 50/.1),transparent);pointer-events:none}
+.td-sh{position:absolute;pointer-events:none;width:46px;opacity:.95}
+.td-sh.a{left:calc(var(--in) - 14px);bottom:16px;transform:rotate(-16deg)}.td-sh.b{right:calc(var(--in) - 12px);bottom:22px;transform:rotate(20deg)}
+@media (max-width:420px){.td-sh{width:38px}.td-sh.a{left:8px}.td-sh.b{right:8px}}
+/* frangipani drifting down the page */
+.layout-tide main.inv-card{position:relative;z-index:1}
+.td-drift{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;transition:opacity .8s}
+.td-drift img{position:absolute;top:-10%;left:calc(var(--x)*1%);width:calc(30px*var(--s));opacity:0;animation:tdDrift calc(15s + var(--i)*2.2s) linear calc(var(--i)*-3.4s) infinite}
+@keyframes tdDrift{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}6%{opacity:.6}35%{transform:translate3d(calc(var(--d)*7px),38vh,0) rotate(110deg)}68%{transform:translate3d(calc(var(--d)*-5px),78vh,0) rotate(230deg)}94%{opacity:.6}100%{transform:translate3d(calc(var(--d)*6px),118vh,0) rotate(330deg);opacity:0}}
+body:not(.opened) .td-drift{display:none}
+/* titles */
+.layout-tide .sec-title{margin:0 0 4px;font-family:var(--fh);font-weight:400;font-size:1.62rem;line-height:1.75;color:var(--primary);letter-spacing:0;text-shadow:none;background:none!important;-webkit-text-fill-color:currentColor!important;animation:none!important;filter:none!important}
+.layout-tide .sec-title .en{display:block;font:400 .9em/1.3 var(--fl);letter-spacing:.01em;text-transform:none;color:var(--muted)}html[lang=en] .layout-tide .sec-title{font-family:var(--fl);font-weight:400;font-size:2.4rem;line-height:1.3}
+.layout-tide .deco-div{display:block;width:min(64%,260px);height:auto;margin:0 auto 20px}
+.layout-tide:not(.embed) main>section.reveal:not(.hero) .deco-div{opacity:0;transform:translateY(6px) scale(.9)}.layout-tide main>section.reveal.in:not(.hero) .deco-div{opacity:1;transform:none;transition:opacity .6s,transform .9s var(--soft) .1s}
+.layout-tide .message p{margin:0 auto;font-size:1.1rem;line-height:2;color:var(--ink);max-width:32em;text-wrap:pretty}
+.layout-tide .dc-month{font-family:var(--fh);font-size:1.7rem;line-height:1.6;margin:0;color:var(--primary)}
+.layout-tide .dc-day{color:var(--primary);background:none;-webkit-text-fill-color:currentColor;text-shadow:none;filter:none}
+/* the thanks: written in the sand once more */
+.layout-tide .thanks .t-names{font-family:var(--fh);font-weight:400;color:var(--primary);background:none!important;-webkit-text-fill-color:currentColor!important;text-shadow:0 1.5px 0 rgb(255 255 255/.8),0 -1px 1px rgb(70 40 15/.25)!important;filter:none!important;animation:none!important}
+.layout-tide .thanks .t-names .en{font-family:var(--fl);font-size:1.25em}
+
+/* tablets: everything larger, not a phone column in the middle */
+@media (min-width:700px) and (min-height:700px){
+  .layout-tide main.inv-card{font-size:1.25rem}
+  .layout-tide main.inv-card>section{--in:max(40px,calc((100% - 860px)/2))}
+  .layout-tide .sec-title{font-size:2.15rem}html[lang=en] .layout-tide .sec-title{font-size:3rem}
+  .layout-tide .message p{font-size:1.4rem}
+  .td-pair{width:min(90%,760px)}.td-one{max-width:340px}
+  .td-sh{width:64px}.td-fm{height:78px}
+  .layout-tide .hero .date-badge{font-size:1.4rem}
+  .td-one figcaption small{font-size:1.15rem}
+}
+@media (prefers-reduced-motion:reduce){.layout-tide *,.cover-tide *{animation:none!important}.td-drift{display:none}}

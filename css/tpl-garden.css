@@ -1,0 +1,506 @@
+/* DOORS layout only (page.ejs loads it when tpl.layout === 'doors', template "White Garden Doors"): closed flower doors with
+   the guest's name; "Open" plays a video of the doors swinging open onto the aisle under a Save The Date card; then white
+   rounded cards over the softened aisle picture, deep green pills with gold, and white petals (public/js/garden.js).
+   Views: garden-cover.ejs, garden-hero.ejs. Art: public/img/garden/ (tool/anim/gen.mjs, set "garden").
+   Nothing here touches another template. */
+.layout-doors .inv-card{background:var(--paper);padding-top:64px}
+.layout-doors .inv-card>section{position:relative;z-index:1}
+.layout-doors{--gd-gold:var(--accent);--gd-gold2:#ecd08c;--gd-g1:color-mix(in srgb,var(--primary) 84%,#fff);--gd-g2:var(--primary);--gd-line:color-mix(in srgb,var(--accent) 42%,#fff);
+  --gd-pill:linear-gradient(135deg,var(--gd-g1),var(--gd-g2) 60%);background:var(--bg);color:var(--ink);--gd-ft:'Moulpali',var(--fk)}
+/* English: Latin serif letters first (the Khmer heading fonts draw heavy Latin) */
+html[lang=en] .layout-doors{--gd-ft:'Cormorant Garamond','Moulpali',serif;--fk:'Cormorant Garamond','Moul',serif}
+html[lang=en] .layout-doors :is(.headline,.c-headline,.sec-title,.names,.gd-std-n,.t-names,.cp-dear,.btn-open,.v-name,.c-guest strong,.gd-dear strong,.dc-month,.dc-year){font-weight:700!important;letter-spacing:.01em}
+html[lang=en] .layout-doors .cover .c-headline{font-size:calc(var(--u)*13)}html[lang=en] .layout-doors .hero .headline{font-size:clamp(1.8rem,8vw,2.6rem);line-height:1.4}html[lang=en] .layout-doors .hero .gd-names .names{font-size:clamp(1.15rem,5.4vw,1.6rem);line-height:1.35}
+html[lang=en] .layout-doors .cover .c-guest strong{font-size:calc(var(--u)*7);line-height:1.45}
+.layout-doors .fx{display:none}
+.layout-doors .inv-bg{background:var(--bg)}
+.layout-doors .inv-bg::before{content:"";position:absolute;inset:0;background:var(--gd-aisle) center/cover no-repeat;opacity:.5}
+.layout-doors .inv-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,253,248,.35),rgba(255,253,248,.12) 40%,rgba(255,253,248,.3))}
+.gd-fx{position:fixed;inset:0;width:100%;height:100%;z-index:82;pointer-events:none}
+.opened .gd-fx{z-index:-1} /* on the page the petals fall behind the cards, so they never cover a name or a QR code */
+
+/* ---------- cover ---------- */
+.layout-doors .cover-garden{padding:0;display:block;overflow:hidden;background:#d8cdb9;perspective:none;transition:opacity 1s ease;
+  --pw:max(100vw,56.25svh,min(122vw,68svh));--u:calc(var(--pw)*.0055)} /* --pw: width of the doors picture, --u: 1% of the width of the doors in it */
+.layout-doors .cover-garden::before{display:none}
+.layout-doors .cover-garden.opening{opacity:1;visibility:visible}
+.layout-doors .cover-garden.done{opacity:0;pointer-events:none}
+/* the picture stage: .gd-pic is the 9:16 picture itself, as large as needed to cover a phone screen; on a wide screen it
+   stands whole in the middle over its own blurred copy */
+.gd-stage{position:absolute;inset:0;overflow:hidden;background:#d8cdb9}
+.gd-pic{position:absolute;left:50%;top:50%;width:var(--pw);aspect-ratio:9/16;transform:translate(-50%,-50%);perspective:1400px;perspective-origin:50% 52%}
+.gd-pic>*{position:absolute;inset:0;width:100%;height:100%}
+.gd-shut,.gd-wall,.gd-door{background:var(--gd-doors) center/100% 100% no-repeat}
+.gd-aisle{background:var(--gd-aisle) center/100% 100% no-repeat;transform-origin:50.2% 52%;transform:scale(.68);visibility:hidden}
+.gd-door,.gd-wall{visibility:hidden}
+/* the two door leaves and the wall around them, cut from the one picture */
+.gd-door.l{clip-path:inset(20% 49.75% 16.1% 21.8%);transform-origin:21.8% 52%}
+.gd-door.r{clip-path:inset(20% 21.4% 16.1% 50.25%);transform-origin:78.6% 52%}
+.gd-wall{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,21.8% 20%,78.6% 20%,78.6% 83.9%,21.8% 83.9%,21.8% 20%)}
+.gd-vid{object-fit:cover;visibility:hidden}
+.gd-front{position:absolute;z-index:3;left:50%;width:calc(var(--u)*100);margin-left:calc(var(--u)*-50);top:calc(50svh - var(--pw)*.522);height:calc(var(--pw)*1.105);box-sizing:border-box;padding:calc(var(--u)*3) 0;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:calc(var(--u)*2);text-align:center;transition:opacity .55s ease,transform .7s ease}
+/* a light shade on the wood only, so the words read clearly; gone when the doors open */
+.gd-shade{clip-path:inset(20.2% 21.2% 16.2% 21.6%);background:rgba(28,13,4,.3);transition:opacity .6s ease}
+.opening .gd-shade{opacity:0}
+.opening .gd-front{opacity:0;transform:scale(1.04);pointer-events:none}
+.gd-front>*{animation:gdUp 1.1s cubic-bezier(.22,1,.36,1) both}
+.gd-front>:nth-child(2){animation-delay:.15s}.gd-front>:nth-child(3){animation-delay:.3s}.gd-front>:nth-child(4){animation-delay:.45s}
+@keyframes gdUp{from{opacity:0;transform:translateY(24px)}}
+.gd-top{width:100%;flex:none}
+.gd-lotus{display:block;width:calc(var(--u)*12);margin:0 auto calc(var(--u)*1.5);color:#f7c236;filter:drop-shadow(0 1px 0 #7d4a06)}
+.layout-doors .cover .c-headline{font-family:var(--fk);font-weight:400;color:#fff1cf;font-size:calc(var(--u)*12);line-height:1.8;margin:0;text-shadow:0 1px 2px rgba(45,22,5,.85),0 2px 10px rgba(45,22,5,.65);background:none;-webkit-text-fill-color:currentColor}
+.layout-doors .cover .c-headline .en{display:block;font-family:var(--fs);font-weight:600;font-size:.6em;letter-spacing:.08em;line-height:1.4}
+/* the title on a soft arch: each Khmer letter group turned a little (garden.js) */
+.gd-arc.on{padding-top:.1em}
+.layout-doors .cover .cp-dear .en,.layout-doors .cover .c-date .en{color:#fff6e2;opacity:1;font-family:'Cormorant Garamond',serif;font-weight:700;text-shadow:0 1px 2px rgba(45,22,5,.85),0 2px 10px rgba(45,22,5,.65)}
+.layout-doors .cover .c-headline .en{color:#f7c43c;opacity:1;font-family:'Cormorant Garamond',serif;font-weight:700;text-shadow:none}
+.bilingual .gd-arc .en{margin-top:.5em}
+.gd-arc .g{display:inline-block;transform:translateY(var(--y)) rotate(var(--a));transform-origin:50% 80%;white-space:pre}
+/* the title in the deep yellow gold of jewellery: bright bands between darker ones and a thin hard edge, no blur; a shine runs along it (below) */
+.layout-doors .cover .gd-arc{position:relative;color:#f5bf35;text-shadow:none;filter:drop-shadow(0 -.5px 0 #fff0a8) drop-shadow(0 1px 0 #7d4a06) drop-shadow(0 .5px 0 #2b1402)}
+.layout-doors .cover .gd-arc.on .g{padding:.7em .24em;margin:-.7em -.24em;color:transparent;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(105deg,transparent 42%,#fffdf0 50%,transparent 58%),linear-gradient(172deg,#f0b429 24%,#ffe27a 33%,#f7bd2f 41%,#d98f12 48%,#ffd24d 51%,#fff3ae 54%,#f9c537 59%,#e09a17 65%,#b86f0a 71%,#f3b62c 78%);background-size:320% 100%,100% 100%;background-position:125% 0,0 0;background-repeat:no-repeat}
+.gd-arc::before,.gd-arc::after{content:"";position:absolute;width:calc(var(--u)*7);aspect-ratio:1;opacity:0;pointer-events:none;background:radial-gradient(circle,#fff 0 8%,rgba(255,236,170,.7) 16%,transparent 34%),linear-gradient(90deg,transparent,#fff6d2 50%,transparent) center/100% 7% no-repeat,linear-gradient(transparent,#fff6d2 50%,transparent) center/7% 100% no-repeat}
+.gd-arc::before{left:13%;top:22%}.gd-arc::after{right:19%;top:4%}
+.gd-crest{position:relative;flex:0 1 calc(var(--u)*72);min-height:calc(var(--u)*44);aspect-ratio:var(--gd-car,.8)}
+.gd-crest img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(1.12) drop-shadow(0 4px 6px rgba(45,22,5,.45));animation:gdSway 7s ease-in-out infinite alternate}
+@keyframes gdSway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
+.layout-doors .cover .c-mono{position:absolute;inset:20% 24%;display:grid;place-items:center;width:auto;height:auto;margin:0;border:0;background:none;box-shadow:none;--mono-fit:1}
+.layout-doors .cover .c-mono::before,.layout-doors .cover .c-mono::after{display:none}
+.layout-doors .cover .c-mono span,.layout-doors .gd-ring .monogram span{font-family:var(--fl);color:transparent;background:linear-gradient(135deg,#8a6224,#d6ab58 45%,#a47c33 70%,#7c561d);-webkit-background-clip:text;background-clip:text;line-height:1.25;padding:.1em .16em}
+.layout-doors .c-mono,.layout-doors .gd-ring .monogram{container-type:inline-size}
+.layout-doors .cover .c-mono span.gd-st,.layout-doors .gd-ring .monogram span.gd-st{display:flex;flex-direction:column;align-items:center;font-size:62cqw!important;line-height:.92;padding:0 .1em}
+.layout-doors .cover .c-mono span{background-image:linear-gradient(135deg,#f0b429,#fff0a0 45%,#e09a17 70%,#ffd24d);filter:drop-shadow(0 -.5px 0 #fff0a8) drop-shadow(0 1px 0 #7d4a06) drop-shadow(0 .5px 0 #2b1402)}
+.gd-st b{font-weight:600}.gd-st i{font-style:normal;font-size:.42em;line-height:1}
+.gd-info{width:100%;flex:none;display:flex;flex-direction:column;align-items:center}
+.layout-doors .cover .cp-dear{display:block;font-family:var(--gd-ft);font-size:calc(var(--u)*6.8);line-height:1.6;color:#fff1cf;margin:0 0 calc(var(--u)*1.5);text-shadow:0 1px 2px rgba(45,22,5,.85),0 2px 10px rgba(45,22,5,.65)}
+/* the guest pill is as wide as the doors; only a long name makes it wider, up to the edge of the screen */
+.layout-doors .cover .c-guest{box-sizing:border-box;width:max-content;min-width:96%;max-width:min(calc(100vw - 32px),calc(var(--pw)*.96));margin:0 0 calc(var(--u)*3.5);padding:0;background:none;border:0}
+.layout-doors .cover .c-guest strong{box-sizing:border-box;display:block;margin:0!important;padding:.5em 1.1em .42em!important;border-radius:999px;background:var(--gd-pill)!important;-webkit-text-fill-color:#fff;color:#fff;font-family:var(--fk);font-weight:400;font-size:calc(var(--u)*6.2);line-height:1.65;border:1px solid rgba(236,208,140,.5);box-shadow:0 6px 16px rgba(30,50,36,.28);animation:none;filter:none;overflow:hidden;text-overflow:ellipsis}
+.layout-doors .cover .c-date{display:flex;align-items:flex-start;justify-content:center;gap:calc(var(--u)*2.6);margin:0 0 calc(var(--u)*1);color:#fffaf0;font-size:calc(var(--u)*5.7);font-weight:600;line-height:1.55;text-shadow:0 1px 2px rgba(45,22,5,.85),0 2px 10px rgba(45,22,5,.65)}
+.layout-doors .cover .c-date .ic{width:1.1em;height:1.1em;margin-top:.24em;color:var(--gd-gold2);filter:drop-shadow(0 1px 2px rgba(45,22,5,.8))}
+.layout-doors .cover .gd-where{display:block;max-width:94%;font-weight:500;font-size:calc(var(--u)*5.1);text-wrap:balance}
+.layout-doors .cover .gd-where .ic{margin:0 6px 0 0;vertical-align:-.15em}
+.layout-doors .cover .c-date .en{display:block}
+.layout-doors .cover .btn-open{flex:none;max-width:100%;box-sizing:border-box;gap:calc(var(--u)*4);padding:calc(var(--u)*2.2) calc(var(--u)*2.6) calc(var(--u)*2.2) calc(var(--u)*8);background:var(--gd-pill);color:#fff;border:1.5px solid #cda44f;box-shadow:0 10px 24px rgba(30,50,36,.35);font-family:var(--gd-ft);font-weight:400;font-size:calc(var(--u)*6.8);animation:gdUp 1.1s cubic-bezier(.22,1,.36,1) .45s both,gdPulse 2.6s ease-in-out 2s infinite}
+.layout-doors .cover .btn-open::before{display:none}
+.gd-open i{display:grid;place-items:center;flex:none;width:calc(var(--u)*12);height:calc(var(--u)*12);border-radius:50%;background:rgba(236,208,140,.28);border:1px solid rgba(236,208,140,.65)}
+.gd-open i .ic{width:calc(var(--u)*5.6);height:calc(var(--u)*5.6)}
+@keyframes gdPulse{50%{box-shadow:0 10px 24px rgba(30,50,36,.35),0 0 0 7px rgba(205,164,79,.2)}}
+/* opening: the video when it plays, else the door leaves swing inwards and the view walks through them to the aisle */
+.gd-play .gd-vid{visibility:visible}
+.gd-play.run .gd-shut{visibility:hidden}
+.novid .gd-aisle,.novid .gd-door,.novid .gd-wall{visibility:visible}
+.novid .gd-shut{visibility:hidden}
+.novid .gd-pic{animation:gdWalk 4.6s cubic-bezier(.6,.02,.25,1) .7s both;transform-origin:50% 52%}
+.novid .gd-aisle{animation:gdNear 6.2s cubic-bezier(.3,.1,.3,1) both}
+.novid .gd-door.l{animation:gdDoorL 2.8s cubic-bezier(.45,.05,.3,1) .1s both}
+.novid .gd-door.r{animation:gdDoorR 2.8s cubic-bezier(.45,.05,.3,1) .1s both}
+@keyframes gdDoorL{to{transform:rotateY(80deg)}}
+@keyframes gdDoorR{to{transform:rotateY(-80deg)}}
+@keyframes gdWalk{from{transform:translate(-50%,-50%)}to{transform:translate(-50%,-50%) scale(1.86)}}
+@keyframes gdNear{from{transform:scale(.68)}to{transform:scale(.74)}}
+/* Save The Date card over the aisle */
+.gd-std{position:absolute;z-index:4;left:50%;top:50%;width:min(82vw,340px);box-sizing:border-box;padding:18px 18px 22px;text-align:center;color:#fff;border-radius:18px;border:1px solid rgba(236,208,140,.6);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--primary) 74%,transparent),color-mix(in srgb,var(--primary) 88%,transparent));box-shadow:0 18px 44px rgba(20,35,25,.4);
+  opacity:0;visibility:hidden;transform:translate(-50%,-44%) scale(.94);transition:opacity .9s ease,transform 1.1s cubic-bezier(.22,1,.36,1),visibility 0s linear 1s}
+.std .gd-std{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition-delay:0s}
+.gd-std p{margin:0}
+.gd-std-t{font-family:'Great Vibes','Italianno',cursive;font-size:1.9rem;line-height:1.35;color:var(--gd-gold2)}
+.gd-std-n{font-family:var(--fk);font-size:1.12rem;line-height:1.85;color:#f5e2b4}
+.gd-std-n .km{display:block}
+.gd-std-n .en{display:block;font-family:'Great Vibes',cursive;font-size:1.08em;line-height:1.35;color:#fff}
+.gd-std-amp{font-family:'Great Vibes',cursive;font-size:1.5rem;line-height:1.1;color:var(--gd-gold2)}
+/* two photos: each with its name under it */
+.layout-doors .gd-std .an-pair{width:100%;gap:4%;margin:6px 0 0;align-items:flex-start}
+.gd-std-f{flex:1 1 0;min-width:0}
+.layout-doors .gd-std .an-fr{width:min(100%,21svh);margin:0 auto 4px}
+.layout-doors .gd-std .an-amp{top:clamp(50px,18vw,74px);color:var(--gd-gold2);text-shadow:0 1px 6px rgba(15,30,20,.7)}
+.gd-std.faces .gd-std-n{font-size:calc(1rem*var(--nf,1));line-height:1.75;overflow-wrap:anywhere;text-wrap:balance}
+/* the gold flower line between the names and the date */
+.gd-std-l{display:block;width:min(230px,84%);height:auto;margin:8px auto 6px;filter:brightness(1.45) saturate(1.1) drop-shadow(0 1px 2px rgba(10,25,15,.5))}
+.gd-std-l.line{height:1px;background:linear-gradient(90deg,transparent,var(--gd-gold2),transparent)}
+.gd-std>.gd-sprig{position:absolute;z-index:-1;width:104px;height:auto;pointer-events:none}
+.gd-std-d{font-size:.92rem;font-weight:600;line-height:1.6}
+.layout-doors .cover .gd-std-d .en,.layout-doors .cover .gd-skip .en{color:#fff!important;opacity:.95!important}.gd-std-d .en{display:block;font-size:.95em}
+.gd-std-v{font-size:.85rem;opacity:.92;line-height:1.6}
+.gd-skip{position:absolute;z-index:5;top:calc(16px + env(safe-area-inset-top));right:72px;display:flex;align-items:center;gap:6px;min-height:40px;padding:4px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(45,38,28,.6);color:#fff;font:600 .88rem var(--fb);cursor:pointer;opacity:0;visibility:hidden;transition:opacity .5s}
+.gd-skip .ic{width:14px;height:14px}.gd-skip .en{font-weight:400;opacity:.85}
+.opening .gd-skip{opacity:1;visibility:visible}
+
+/* ---------- page ---------- */
+.layout-doors .inv-card{background:none;box-shadow:none;max-width:520px;padding:calc(44px + env(safe-area-inset-top)) 12px calc(96px + env(safe-area-inset-bottom));overflow:visible}
+.layout-doors .inv-card>.paper-tex{display:none}
+.layout-doors main>section{margin:0 0 72px;padding:24px 20px 26px;background:color-mix(in srgb,var(--paper) 95%,transparent);border-radius:22px;border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 34px rgba(90,75,45,.13)}
+.layout-doors .sec-title{font-family:var(--gd-ft);font-weight:400;font-size:1.65rem;line-height:1.7;color:var(--primary);margin:0 0 8px}
+.layout-doors .sec-title .en{font-size:.55em}
+.layout-doors .orn-divider,.layout-doors .h-orn{display:none}
+.layout-doors .deco-div{width:min(210px,62%);margin:4px auto 16px}
+/* round green icon and a small gold label above each title */
+.layout-doors main>section:not(.hero)::before{content:"";display:block;width:46px;height:46px;margin:0 auto 12px;border-radius:50%;background:var(--gi) center/21px no-repeat,var(--gd-pill);border:1px solid #cda44f;box-shadow:0 4px 10px rgba(30,50,36,.25)}
+.layout-doors main>section>.sec-title::before,.layout-doors .datecal .dc-month::before,.layout-doors .thanks::after,.layout-doors .pr-card>.sec-title::before{content:var(--gk,"");display:table;margin:0 auto 10px;padding:4px 15px;border-radius:999px;border:1px solid var(--gd-line);background:#fbf5ea;color:#8a6426;font:600 .68rem/1.6 'Montserrat','Kantumruy Pro',sans-serif;letter-spacing:.17em}
+.layout-doors main>section.gallery{background:none;border-color:transparent;box-shadow:none;padding:0}
+.layout-doors main>section.gallery .sec-title{text-shadow:0 0 10px #fff,0 0 4px #fff}
+.layout-doors main>section.datecal{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ecd08c%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%225%22 width=%2218%22 height=%2216%22 rx=%222%22/%3E%3Cpath d=%22M3 10h18M8 3v4M16 3v4%22/%3E%3C/svg%3E");--gk:"SAVE THE DATE"}
+.layout-doors main>section.countdown{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ecd08c%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M12 7v5l3 2%22/%3E%3C/svg%3E");--gk:"SAVE OUR DATE"}
+.layout-doors main>section.schedule{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ecd08c%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M10 6h10M10 12h10M10 18h10%22/%3E%3Cpath d=%22m3.5 6 1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5%22/%3E%3Cpath d=%22M4 18h3%22/%3E%3C/svg%3E");--gk:"PROGRAMME"}
+.layout-doors main>section.venue{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ecd08c%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z%22/%3E%3Ccircle cx=%2212%22 cy=%229.5%22 r=%222.5%22/%3E%3C/svg%3E");--gk:"VENUE"}
+.layout-doors main>section.gallery{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ecd08c%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 8a2 2 0 0 1 2-2h2.5l1.5-2h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z%22/%3E%3Ccircle cx=%2212%22 cy=%2213%22 r=%223.5%22/%3E%3C/svg%3E");--gk:"OUR MOMENTS"}
+.layout-doors main>section.video{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ecd08c%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%224%22 width=%2218%22 height=%2216%22 rx=%222%22/%3E%3Ccircle cx=%228.5%22 cy=%229.5%22 r=%221.5%22/%3E%3Cpath d=%22m21 16-5-5-9 9%22/%3E%3C/svg%3E");--gk:"OUR FILM"}
+.layout-doors main>section.rsvp{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ecd08c%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%225%22 width=%2218%22 height=%2214%22 rx=%222%22/%3E%3Cpath d=%22m3 7 9 6 9-6%22/%3E%3C/svg%3E");--gk:"CONFIRM ATTENDANCE"}
+.layout-doors main>section.gifts{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ecd08c%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%228%22 width=%2218%22 height=%224%22 rx=%221%22/%3E%3Cpath d=%22M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 8v13%22/%3E%3Cpath d=%22M12 8S10.5 3.5 8 4c-2 .4-1.5 4 4 4zM12 8s1.5-4.5 4-4c2 .4 1.5 4-4 4z%22/%3E%3C/svg%3E");--gk:"GIFT"}
+.layout-doors main>section.wishes{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ecd08c%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z%22/%3E%3C/svg%3E");--gk:"WARM WISHES"}
+.layout-doors main>section.contacts{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ecd08c%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2%22/%3E%3C/svg%3E");--gk:"CONTACT"}
+.layout-doors main>section.thanks{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ecd08c%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.3 12 20 12 20z%22/%3E%3C/svg%3E");--gk:"WITH GRATITUDE"}
+.layout-doors main>section.procession{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ecd08c%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%229%22 cy=%228%22 r=%223.5%22/%3E%3Cpath d=%22M2.5 20c0-3.5 2.9-5.8 6.5-5.8s6.5 2.3 6.5 5.8%22/%3E%3Cpath d=%22M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5c2.2.6 3.5 2.6 3.5 5.5%22/%3E%3C/svg%3E");--gk:"PROCESSION"}
+.layout-doors main>section.hosts{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23ecd08c%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%229%22 cy=%228%22 r=%223.5%22/%3E%3Cpath d=%22M2.5 20c0-3.5 2.9-5.8 6.5-5.8s6.5 2.3 6.5 5.8%22/%3E%3Cpath d=%22M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5c2.2.6 3.5 2.6 3.5 5.5%22/%3E%3C/svg%3E");--gk:"HOSTS"}
+
+/* first card */
+.layout-doors .hero .headline{font-family:var(--gd-ft);font-size:clamp(1.2rem,6.1vw,2.1rem);line-height:1.8;color:var(--primary);margin:0 0 14px}
+.layout-doors .hero .headline .en{display:block;font-family:var(--fs);font-weight:600;font-size:.62em;line-height:1.4}
+.layout-doors .hero section{margin:0;padding:0;background:none}
+.layout-doors .hero .parents{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:start;padding:16px 10px 14px;margin:0 -4px 20px;border-radius:20px;background:#fff;border:1px solid #f3ecdf;box-shadow:0 8px 22px rgba(90,75,45,.09)}
+.layout-doors .parents .pcol small{display:inline-block;padding:3px 11px;margin-bottom:6px;border-radius:999px;border:1px solid #e9e0d0;background:#f8f4ec;color:#8a6426;font-size:.74rem;font-weight:600}
+.layout-doors .parents .pcol p{margin:0;color:var(--primary);font-size:.95rem;font-weight:600;line-height:1.9}
+.gd-heart{position:relative;align-self:stretch;width:18px;display:grid;place-items:center;color:#d9a673}
+.gd-heart svg{width:18px;background:#fff;position:relative}
+.gd-heart::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(transparent,var(--gd-line) 20%,var(--gd-line) 80%,transparent)}
+.layout-doors .hero .message p{color:color-mix(in srgb,var(--ink) 88%,#fff);font-size:.97rem;line-height:2;margin:0 2px 20px;text-wrap:pretty}
+.layout-doors .hero .message .en{display:block}
+/* the groom's and the bride's portraits in their flower ovals */
+.layout-doors .an-pair{position:relative;display:flex;justify-content:center;gap:3%;width:min(100%,420px);margin:0 auto 14px}
+.layout-doors .an-fr{position:relative;flex:0 1 47%;aspect-ratio:var(--af-ar)}
+.layout-doors .an-fr::after{content:"";position:absolute;inset:0;background:var(--af) center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(90,70,40,.2))}
+.layout-doors .an-ph{position:absolute;left:calc(var(--af-l) - .6%);top:calc(var(--af-t) - .5%);width:calc(var(--af-w) + 1.2%);height:calc(var(--af-h) + 1%);border-radius:var(--af-r,50%);overflow:hidden;background:linear-gradient(160deg,#f7f1e4,#e6ddc8);-webkit-mask:var(--af-hole,none) var(--af-hpos,center)/var(--af-hsize,100% 100%) no-repeat;mask:var(--af-hole,none) var(--af-hpos,center)/var(--af-hsize,100% 100%) no-repeat}
+.layout-doors .an-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.layout-doors .an-amp{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:2;font:normal 1.9rem/1 'Great Vibes',cursive;color:var(--gd-gold);text-shadow:0 0 6px #fff,0 0 2px #fff}
+.layout-doors .hero>.photo-wrap{margin:0 auto 18px;max-width:100%}
+.layout-doors .hero>.photo-wrap .hero-photo:is(:only-child,:first-child:has(+.pe-hero-pen)){border-radius:20px;border:4px solid #fff;box-shadow:0 10px 26px rgba(90,75,45,.2)}
+/* names on both sides of the initials ring */
+.gd-names{position:relative;margin:0 -4px 16px;padding:16px 8px;border-radius:18px;border:1px solid var(--gd-line);background:linear-gradient(120deg,#fff,#fdf8f2 60%,#faf3ea)}
+.layout-doors .hero .gd-names .names{display:grid;grid-template-columns:1fr 1fr;column-gap:104px;align-items:center;min-height:118px;margin:0;font-family:var(--fk);font-weight:400;font-size:clamp(1rem,4.7vw,1.4rem);line-height:1.75;color:var(--primary);background:none;-webkit-text-fill-color:currentColor;text-shadow:none;filter:none}
+.layout-doors .gd-names .names .n{display:block;min-width:0;color:inherit;background:none;-webkit-text-fill-color:currentColor;text-shadow:none;overflow-wrap:anywhere;text-wrap:balance}
+.layout-doors .gd-names .names .en{display:block;font-family:'Great Vibes',var(--fl);font-size:1.02em;line-height:1.35}
+.layout-doors .gd-names .gd-lab{display:table;margin:0 auto 7px;padding:3px 12px;border-radius:999px;background:var(--gd-pill);color:#fff;font:600 .74rem/1.7 var(--fb)!important;white-space:nowrap}
+.layout-doors .gd-names .gd-lab .en{display:none}.layout-doors .gd-names .gd-lab .km{font:inherit!important}
+.layout-doors .gd-ring{position:absolute!important;left:50%;top:50%;width:104px;height:130px;margin:-65px 0 0 -52px;padding:0;border:0;background:none;box-shadow:none;aspect-ratio:auto}
+.layout-doors .gd-ring::before,.layout-doors .gd-ring::after{display:none}
+.layout-doors .gd-ring .deco-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;margin:0;max-width:none;filter:drop-shadow(0 3px 6px rgba(90,70,40,.18))}
+.layout-doors .gd-ring .monogram{position:absolute;inset:20% 22%;width:auto;height:auto;margin:0;border:0;background:none;box-shadow:none;display:grid;place-items:center;--mono-fit:1}
+.layout-doors .gd-ring .monogram::before,.layout-doors .gd-ring .monogram::after{display:none}
+.gd-names.one .names{display:block!important;min-height:0!important;padding-top:142px}
+.gd-names.one .gd-ring{top:16px;margin-top:0}
+.layout-doors .gd-pill{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;gap:9px;width:auto;max-width:none;margin:0 0 10px;padding:9px 16px;border:1px solid var(--gd-line);border-radius:24px;background:#fff;color:var(--primary);font-family:var(--fb);font-size:.92rem;line-height:1.6;font-weight:500;text-wrap:balance;box-shadow:none}
+.layout-doors .date-badge.gd-pill{font-size:clamp(.74rem,3.4vw,.95rem);gap:6px;padding-left:8px;padding-right:8px;text-wrap:wrap}
+.layout-doors .gd-pill::before,.layout-doors .gd-pill::after{display:none}
+.layout-doors .gd-pill .ic{width:16px;height:16px;color:var(--gd-gold)}
+.layout-doors .gd-pill .en{display:block;font-size:.92em}
+/* the place: a tap goes down to its map */
+.layout-doors a.gd-pill{cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:background .2s}
+.layout-doors a.gd-pill:active{background:#fbf5ea}
+.layout-doors a.gd-pill .ic:last-child{width:14px;height:14px;transform:rotate(90deg)}
+.gd-dear{margin:18px 0 0}
+.gd-dear small{display:block;color:var(--muted);font-size:.85rem}
+.gd-dear strong{font-family:var(--fk);font-weight:400;color:var(--primary);font-size:1.1rem;line-height:1.9}
+.gd-eng{margin:16px 0 0;padding-top:16px;border-top:1px solid var(--gd-line)}
+.gd-eng b{font:600 1.05rem/1.5 'Cormorant Garamond',serif;letter-spacing:.16em;text-transform:uppercase;color:var(--primary)}
+.gd-eng p{margin:5px 0 0;font-size:.86rem;font-style:italic;line-height:1.7;color:color-mix(in srgb,var(--ink) 82%,#fff);text-wrap:pretty}
+
+/* date, countdown */
+.layout-doors .datecal .dc-month,.layout-doors .datecal .dc-year{font-family:var(--gd-ft);color:var(--primary)}
+.layout-doors .datecal .dc-day{font-family:'Cormorant Garamond',var(--fk);font-weight:600;color:var(--gd-gold)}
+.layout-doors .datecal .dc-row{border-color:var(--gd-line)}
+.layout-doors .cd-grid{gap:9px;max-width:none}
+.layout-doors .cd-grid>div{background:#fff;border:1px solid #f2ebdd;border-radius:16px;padding:14px 4px 12px;box-shadow:0 6px 16px rgba(90,75,45,.08)}
+.layout-doors .cd-grid b{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.75rem;color:var(--primary)}
+.layout-doors .cd-grid small{color:#8a6426;font-weight:600}
+/* programme: a white card per item, its icon on a gold line at the left, the time in a green pill */
+.layout-doors .timeline{--tl-c:40px;max-width:none;padding:0;margin:8px 0 0}
+.layout-doors .timeline::before{left:19px;top:30px;bottom:30px;width:2px;background:linear-gradient(180deg,var(--gd-gold),color-mix(in srgb,var(--gd-gold) 25%,#fff))}
+.layout-doors .tl-day{margin:20px 0 12px 54px;background:#fbf5ea;border:1px solid var(--gd-line);color:#8a6426;font-size:.86rem}
+.layout-doors .tl-item{display:grid;grid-template-columns:40px 1fr auto;gap:0 14px;align-items:center;margin:0 0 14px;padding:0}
+.layout-doors .tl-item::before{content:"";grid-column:2/4;grid-row:1;align-self:stretch;border-radius:16px;background:#fff;border:1px solid #f2ebdd;box-shadow:0 6px 16px rgba(90,75,45,.08)}
+.layout-doors .tl-icon,.layout-doors .tl-dot{grid-column:1;grid-row:1;width:40px;height:40px;background:#fff;border:1.5px solid #cda44f;box-shadow:0 3px 8px rgba(30,50,36,.18)}
+.layout-doors .tl-dot{background:var(--gd-pill)}
+.layout-doors .tl-time,.layout-doors .tl-body{background:none!important;border:0!important;box-shadow:none!important;border-radius:0}
+.layout-doors .tl-time::after,.layout-doors .tl-body::before{display:none}
+.layout-doors .tl-body{grid-column:2;grid-row:1;padding:14px 0 14px 14px;align-self:center}
+.layout-doors .tl-body b{font-weight:600;font-size:.95rem;color:var(--ink)}
+.layout-doors .tl-time{grid-column:3;grid-row:1;align-self:center;margin-right:12px;padding:4px 12px!important;border-radius:999px;background:var(--gd-pill)!important;border:1px solid #cda44f!important;color:#fff;font-size:.8rem;font-weight:600;line-height:1.5}
+/* venue, gifts, forms */
+.layout-doors .v-name{font-family:var(--fk);font-weight:400;font-size:1.08rem;line-height:1.9;color:var(--primary)}
+.layout-doors .map{border-radius:18px;border:1px solid var(--gd-line);overflow:hidden}
+.layout-doors .btn:not(.ghost){background:var(--gd-pill);color:#fff;border:1px solid #cda44f;box-shadow:0 6px 14px rgba(30,50,36,.2)}
+.layout-doors .btn.ghost{background:#fff;color:var(--primary);border:1px solid var(--gd-line)}
+.layout-doors .field{background:#fff;border:1px solid var(--gd-line);border-radius:14px}
+.layout-doors .rsvp .pills span{border-radius:16px}
+.layout-doors .wish{background:#fff;border:1px solid #f2ebdd;border-radius:16px;box-shadow:0 6px 16px rgba(90,75,45,.07)}
+.layout-doors .procession .pr-card{border-radius:18px;background:#fff}
+/* thank you */
+.layout-doors .thanks{display:flex;flex-direction:column;align-items:center}
+.layout-doors .thanks::after{order:-1}
+.layout-doors .thanks::before{order:-2}
+.layout-doors .thanks .t-names{font-family:var(--fk);font-weight:400;color:var(--primary)}
+.layout-doors .credit,.layout-doors .watermark{color:#5d5a4a}
+
+/* bottom menu: a white pill with green line icons, the active one in a green circle; the music button is a white disc */
+.layout-doors .sec-nav{background:rgba(255,255,255,.96)!important;border:1px solid #f1eadb!important;box-shadow:0 10px 28px rgba(80,65,35,.2)!important;padding:6px;gap:4px}
+.layout-doors .sec-nav a{width:46px;height:46px;color:color-mix(in srgb,var(--primary) 85%,#fff)}
+.layout-doors .sec-nav a.on{color:var(--gd-gold2)}
+.layout-doors .sec-nav .sn-pill{top:6px;bottom:6px;background:var(--gd-pill)!important;box-shadow:0 0 0 1px #cda44f,0 4px 10px rgba(30,50,36,.3)!important}
+.layout-doors .music-btn{background:#fffdf8;color:var(--gd-gold);border:1px solid #f1e6d0;box-shadow:0 6px 18px rgba(80,65,35,.22)}
+.layout-doors.has-nav .music-btn{width:46px;height:46px}
+
+/* small and short phones */
+@media (max-width:379px){.layout-doors .hero .gd-names .names{column-gap:84px}.layout-doors .gd-ring{width:84px;height:105px;margin:-52px 0 0 -42px}}@media (max-width:359px){.layout-doors .sec-nav a{width:40px;height:40px}}
+/* tablets: everything larger, the card column wider (owner's rule) */
+@media (min-width:700px) and (min-height:600px){
+  .layout-doors .inv-card{max-width:820px;margin:0 auto;padding:64px 24px 130px;font-size:1.22rem}
+  .layout-doors main>section{padding:44px 56px 46px;border-radius:30px;margin-bottom:90px}
+  .layout-doors .hero .headline{font-size:3rem}.layout-doors .sec-title{font-size:2.3rem}
+  .layout-doors main>section:not(.hero)::before{width:64px;height:64px;background-size:29px,auto}
+  .layout-doors main>section>.sec-title::before,.layout-doors .datecal .dc-month::before,.layout-doors .thanks::after{font-size:.88rem;padding:6px 20px}
+  .layout-doors .hero .message p{font-size:1.3rem}.layout-doors .parents .pcol p{font-size:1.28rem}.layout-doors .parents .pcol small{font-size:.98rem;padding:5px 16px}.layout-doors .hero .parents{padding:26px 20px 22px}
+  .layout-doors .an-pair{width:min(100%,600px)}.layout-doors .an-amp{font-size:3rem}
+  .gd-names{padding:26px 16px}.layout-doors .hero .gd-names .names{font-size:1.95rem;column-gap:176px;min-height:210px}.layout-doors .gd-names .gd-lab{font-size:1rem!important;padding:5px 18px}
+  .layout-doors .gd-ring{width:172px;height:215px;margin:-107px 0 0 -86px}.gd-names.one .names{padding-top:232px}
+  .layout-doors .gd-pill{font-size:1.22rem;padding:14px 22px;border-radius:30px}.layout-doors .gd-pill .ic{width:22px;height:22px}
+  .layout-doors .date-badge.gd-pill{font-size:1.22rem}
+  .layout-doors .datecal .dc-month,.layout-doors .datecal .dc-year{font-size:1.6rem}.layout-doors .datecal .dc-day{font-size:5.4rem}.layout-doors .datecal .dc-side{font-size:1.2rem}.layout-doors .datecal .dc-lunar{font-size:1.15rem}.layout-doors .addcal-t{font-size:1.05rem}.layout-doors .thanks .t-msg{font-size:1.22rem}.layout-doors .thanks .t-names{font-size:2rem}
+  .gd-dear small{font-size:1.1rem}.gd-dear strong{font-size:1.5rem}.gd-eng b{font-size:1.45rem}.gd-eng p{font-size:1.12rem}
+  .layout-doors .cd-grid{gap:16px}.layout-doors .cd-grid b{font-size:2.8rem}.layout-doors .cd-grid small{font-size:1.05rem}
+  .layout-doors .timeline::before{left:27px}.layout-doors .tl-item{grid-template-columns:56px 1fr auto;gap:0 22px}.layout-doors .tl-icon,.layout-doors .tl-dot{width:56px;height:56px}.layout-doors .tl-body{padding:22px 0 22px 22px}.layout-doors .tl-body b{font-size:1.22rem}.layout-doors .tl-time{font-size:1.05rem;margin-right:20px;padding:7px 18px!important}.layout-doors .tl-day{font-size:1.1rem;margin-left:78px}
+  .layout-doors .v-name{font-size:1.5rem}.layout-doors .btn{font-size:1.12rem;padding:13px 26px}.layout-doors .field{font-size:1.15rem;padding:15px 18px}
+  .layout-doors .sec-nav a{width:62px;height:62px}.layout-doors .sec-nav a .ic{width:28px;height:28px}.layout-doors.has-nav .music-btn{width:62px;height:62px;right:24px;top:24px}
+  .gd-std{width:500px;padding:26px 28px 28px}.gd-std-t{font-size:2.8rem}.gd-std-n{font-size:1.6rem}.gd-std-amp{font-size:2.1rem}.gd-std.faces .gd-std-n{font-size:calc(1.45rem*var(--nf,1))}.layout-doors .gd-std .an-amp{top:104px}.gd-std>.gd-sprig{width:160px}.gd-std-l{width:320px}.gd-std-d{font-size:1.28rem}.gd-std-v{font-size:1.15rem}.gd-skip{font-size:1.1rem;padding:8px 22px;top:26px;right:104px}
+}
+/* wide screens: the doors picture stands whole in the middle, its blurred copy fills the sides */
+@media (min-aspect-ratio:4/5){
+  .gd-stage::before{content:"";position:absolute;inset:-40px;background:var(--gd-doors) center/cover no-repeat;filter:blur(28px) brightness(.97);transition:opacity 1s}
+  .gd-stage::after{content:"";position:absolute;inset:-40px;z-index:0;background:var(--gd-aisle) center/cover no-repeat;filter:blur(28px);opacity:0;transition:opacity 1.6s 1s}
+  .opening .gd-stage::after{opacity:1}
+  .layout-doors .cover-garden{--pw:63svh}.gd-pic{z-index:1;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+}
+/* ---------- movement (all of it off in picker previews and with "reduce motion", see the end) ----------
+   The aisle behind the page is redrawn by a small canvas so its leaves, curtains and water move (.gd-live, garden.js). */
+.gd-live{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.gd-live.on{opacity:1}
+.inv-bg .gd-live.on{opacity:.5}
+.layout-doors .inv-bg::before{transition:opacity .8s}.layout-doors .inv-bg.live::before{opacity:0}
+.gd-pic>.gd-fl{inset:auto;width:15%;height:auto;aspect-ratio:1;margin:-7.5% 0 0 -7.5%;border-radius:50%;background:radial-gradient(circle,rgba(255,214,130,.85),rgba(255,190,90,.3) 34%,transparent 68%);transition:opacity .4s}
+.opening .gd-fl{opacity:0!important;animation:none!important}
+.gd-flies{position:fixed;inset:0;z-index:84;pointer-events:none;overflow:hidden;transition:opacity .5s}.gd-flies.away{opacity:0}
+.gd-fly{position:absolute;left:0;top:0;width:var(--s,32px);height:calc(var(--s,32px)*.86);perspective:200px;will-change:transform;filter:sepia(.55) saturate(.95) brightness(.97) drop-shadow(0 5px 4px rgba(90,70,30,.34))}
+.gd-fly b{position:absolute;top:0;width:50%;height:100%;background:var(--fly) 0 0/200% 100% no-repeat;transform-origin:100% 50%;animation:gdFlapL .17s ease-in-out infinite alternate}
+.gd-fly b+b{right:0;background-position:100% 0;transform-origin:0 50%;animation-name:gdFlapR}
+.gd-fly.rest b{animation-duration:1.3s}
+@keyframes gdFlapL{from{transform:rotateY(6deg)}to{transform:rotateY(70deg)}}
+@keyframes gdFlapR{from{transform:rotateY(-6deg)}to{transform:rotateY(-70deg)}}
+/* roses on two corners of a card, growing out when the card comes in, then moving in the breeze */
+.layout-doors main>section.reveal{position:relative}
+.layout-doors .reveal>.gd-sprig{position:absolute;z-index:3;width:clamp(76px,22vw,108px);max-width:none;height:auto;margin:0;pointer-events:none;transition:none}
+.gd-sprig.tl{left:-13px;top:-15px;scale:1 -1;translate:0 -84%;transform-origin:8% 92%}
+.gd-sprig.br{right:-13px;bottom:-15px;scale:-1 1;translate:84% 0;transform-origin:8% 92%}
+@media (max-width:640px){.layout-doors .inv-card{overflow-x:clip}}
+@media (min-width:700px) and (min-height:600px){.layout-doors .reveal>.gd-sprig{width:190px}.gd-sprig.tl{left:-24px;top:-28px}.gd-sprig.br{right:-24px;bottom:-28px}}
+
+@media (prefers-reduced-motion:no-preference){
+  .inv:not(.embed) .gd-fl{animation:gdFlame 2.3s ease-in-out var(--fd,0s) infinite}
+  @keyframes gdFlame{0%,100%{opacity:.75;scale:1}18%{opacity:1;scale:1.1}31%{opacity:.62;scale:.93}47%{opacity:.95;scale:1.06}63%{opacity:.7;scale:.97}80%{opacity:1;scale:1.12}}
+  /* front: the title's letters come in one after another, then pass a slow wave along */
+  .inv:not(.embed) .gd-arc.on .g{animation:gdLetter .9s cubic-bezier(.2,1.3,.4,1) calc(.2s + var(--i)*.06s) backwards,gdWave 4.2s ease-in-out calc(2s + var(--i)*.13s) infinite,gdShine 4.2s ease-in-out calc(1.3s + var(--i)*.09s) infinite}
+  @keyframes gdShine{0%{background-position:125% 0,0 0}32%,100%{background-position:-25% 0,0 0}}
+  .inv:not(.embed) .gd-arc::before,.inv:not(.embed) .gd-arc::after{animation:gdTwinkle 4.2s ease-in-out 1.7s infinite}.inv:not(.embed) .gd-arc::after{animation-delay:2.5s}
+  @keyframes gdTwinkle{0%,34%,100%{opacity:0;scale:.2;rotate:0deg}14%{opacity:1;scale:1.15;rotate:45deg}}
+  @keyframes gdLetter{from{opacity:0;translate:0 -26px;scale:.6}}
+  @keyframes gdWave{0%,34%,100%{translate:0 0}14%{translate:0 -.2em}}
+  .inv:not(.embed) .gd-lotus{animation:gdLotus 3.4s ease-in-out infinite}
+  @keyframes gdLotus{50%{transform:translateY(-4px) scale(1.14)}}
+  .inv:not(.embed) .gd-crest{animation:gdUp 1.1s cubic-bezier(.22,1,.36,1) .15s both,gdFloat 5.2s ease-in-out 1.4s infinite}
+  @keyframes gdFloat{50%{transform:translateY(-8px)}}
+  .inv:not(.embed) .gd-crest img{animation:gdSway2 5.5s ease-in-out infinite alternate}
+  @keyframes gdSway2{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+  .inv:not(.embed) .gd-ring .monogram span{background-image:linear-gradient(110deg,#5d3d0c 0%,#a3752a 30%,#7d5518 42%,#fff0c2 50%,#a3752a 58%,#53360a 100%);background-size:260% 100%;animation:gdGold 4.6s ease-in-out infinite}
+  .inv:not(.embed) .cover .c-mono span{background-image:linear-gradient(110deg,#f0b429 0%,#ffdc6a 22%,#d98f12 38%,#fffbe0 50%,#e09a17 60%,#ffd24d 80%,#f0b429 100%);background-size:260% 100%;animation:gdGold 4.6s ease-in-out infinite}
+  @keyframes gdGold{0%{background-position:110% 0}55%,100%{background-position:-30% 0}}
+  /* a band of light over the green pills and buttons */
+  .layout-doors .cover .c-guest,.layout-doors .cover .btn-open,.layout-doors .gd-std{position:relative}
+  .layout-doors .gd-std{position:absolute}
+  .layout-doors .cover .c-guest,.layout-doors .cover .btn-open{overflow:hidden;border-radius:999px}
+  .inv:not(.embed) .cover .c-guest::after,.inv:not(.embed) .cover .btn-open::after,.inv:not(.embed) .btn:not(.ghost)::after{content:"";position:absolute;inset:0;width:auto;height:auto;border:0;border-radius:inherit;opacity:1;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,244,210,.55) 50%,transparent 60%) no-repeat;background-size:250% 100%;background-position:130% 0;animation:gdSheen 4.2s ease-in-out 1.6s infinite}
+  .inv:not(.embed) .cover .btn-open::after{animation-delay:2.4s}
+  .layout-doors .btn:not(.ghost){position:relative;overflow:hidden}
+  @keyframes gdSheen{0%{background-position:130% 0}45%,100%{background-position:-50% 0}}
+  .inv:not(.embed) .cover .btn-open{animation:gdUp 1.1s cubic-bezier(.22,1,.36,1) .45s both,gdPulse 2.2s ease-in-out 1.6s infinite,gdCall 4.4s ease-in-out 2.6s infinite}
+  @keyframes gdCall{0%,16%,100%{scale:1}5%{scale:1.05}10%{scale:.99}}
+  .inv:not(.embed) .gd-open i .ic{animation:gdNudge 1.3s ease-in-out infinite}
+  @keyframes gdNudge{50%{transform:translateX(5px)}}
+  /* the Save The Date card: springs open, the roses grow, the title is written, photos swing in, the line draws itself, then it floats */
+  .inv:not(.embed) .std .gd-std{animation:gdCard .8s cubic-bezier(.2,1.2,.35,1) backwards,gdHover 4.6s ease-in-out 1s infinite;box-shadow:0 18px 44px rgba(20,35,25,.4),0 0 20px 1px rgba(236,208,140,.35)} /* no rim pulse: box-shadow repainted every frame and stuttered on phones (2026-12-20) */
+  @keyframes gdCard{from{opacity:0;transform:translate(-50%,-38%) scale(.55) rotate(-4deg)}}
+  @keyframes gdHover{50%{translate:0 -9px}}
+  @keyframes gdRim{50%{border-color:#f6dc9c;box-shadow:0 18px 44px rgba(20,35,25,.4),0 0 24px 2px rgba(236,208,140,.55)}}
+  .inv:not(.embed) .std .gd-std-t{animation:gdWrite 1.1s cubic-bezier(.5,.1,.3,1) .08s backwards}
+  @keyframes gdWrite{from{clip-path:inset(-20% 102% -20% -4%)}to{clip-path:inset(-20% -4% -20% -4%)}}
+  .inv:not(.embed) .std .gd-std>.gd-sprig.tl{animation:gdGrow 1.1s cubic-bezier(.25,1.35,.45,1) .05s backwards,gdWindA 3.6s ease-in-out infinite alternate}
+  .inv:not(.embed) .std .gd-std>.gd-sprig.br{animation:gdGrowR 1.1s cubic-bezier(.25,1.35,.45,1) .15s backwards,gdWindB 4.1s ease-in-out infinite alternate}
+  .inv:not(.embed) .std .gd-std-f .an-fr{transform-origin:50% 0;animation:gdPairL 1s cubic-bezier(.2,1.1,.35,1) .12s backwards,gdHang 4s ease-in-out 1.7s infinite alternate}
+  .inv:not(.embed) .std .gd-std-f~.gd-std-f .an-fr{animation-name:gdPairR,gdHangR}
+  .inv:not(.embed) .std :is(.gd-std-n,.gd-std-amp){animation:gdLine .7s cubic-bezier(.22,1,.36,1) .3s backwards}
+  .inv:not(.embed) .std :is(.gd-std-f~.gd-std-f .gd-std-n,.gd-std-amp){animation-delay:.4s}.inv:not(.embed) .std .gd-std-amp+.gd-std-n{animation-delay:.5s}
+  .inv:not(.embed) .std .gd-std .an-amp{animation:gdAmp .8s cubic-bezier(.3,1.6,.5,1) .35s backwards,gdHeart 1.9s ease-in-out 2s infinite}
+  @keyframes gdAmp{from{opacity:0;transform:translate(-50%,-50%) scale(0) rotate(-90deg)}}
+  .inv:not(.embed) .std .gd-std-l{animation:gdDraw 1.1s cubic-bezier(.5,0,.2,1) 1.25s backwards}
+  .inv:not(.embed) .std .gd-std-d{animation:gdLine .8s cubic-bezier(.22,1,.36,1) 1.5s backwards}.inv:not(.embed) .std .gd-std-v{animation:gdLine .8s cubic-bezier(.22,1,.36,1) 1.65s backwards}
+  @keyframes gdLine{from{opacity:0;transform:translateY(16px)}}
+
+  /* inside: each card comes in, then its parts one after another */
+  .layout-doors:not(.embed) main>section.reveal{transform:translate3d(0,60px,0) scale(.95);transition:opacity .7s ease,transform .95s cubic-bezier(.2,1.1,.35,1)}
+  .layout-doors:not(.embed) main>section.reveal.in{transform:none}
+  .layout-doors:not(.embed) .reveal.in::before{animation:gdIcon .9s cubic-bezier(.3,1.6,.5,1) .15s backwards,gdBeat 3.4s ease-in-out 1.6s infinite}
+  .layout-doors:not(.embed) .hero.in::before{animation:none}
+  @keyframes gdIcon{from{opacity:0;transform:scale(0) rotate(-160deg)}}
+  @keyframes gdBeat{0%,30%,100%{scale:1;rotate:0deg}8%{scale:1.1;rotate:-7deg}16%{scale:1.04;rotate:7deg}}
+  .layout-doors:not(.embed) .reveal:not(.in)>.sec-title{transform:translate3d(0,22px,0) scale(.9)}
+  .layout-doors:not(.embed) .reveal.in>.deco-div{animation:gdDraw 1.3s cubic-bezier(.5,0,.2,1) .3s backwards,gdSway 5s ease-in-out 1.8s infinite alternate}
+  @keyframes gdDraw{from{clip-path:inset(0 50%)}to{clip-path:inset(0 0)}}
+  .layout-doors:not(.embed) .in>.gd-sprig.tl{animation:gdGrow 1.2s cubic-bezier(.25,1.35,.45,1) .25s backwards,gdWindA 4.6s ease-in-out infinite alternate}
+  .layout-doors:not(.embed) .in>.gd-sprig.br{animation:gdGrowR 1.2s cubic-bezier(.25,1.35,.45,1) .45s backwards,gdWindB 5.3s ease-in-out infinite alternate}
+  @keyframes gdGrow{from{scale:0 0;opacity:0}to{scale:1 -1}}
+  @keyframes gdGrowR{from{scale:0 0;opacity:0}to{scale:-1 1}}
+  @keyframes gdWindA{from{rotate:-3deg}to{rotate:5deg}}
+  @keyframes gdWindB{from{rotate:4deg}to{rotate:-4deg}}
+  /* a light passes over the headline and the names; the colour is the text's own */
+  .layout-doors:not(.embed) :is(.hero.in>.headline,.thanks.in .t-names){background:linear-gradient(105deg,currentColor 42%,var(--gd-gold2) 50%,currentColor 58%) no-repeat!important;background-size:300% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;animation:gdText 5s ease-in-out 1s infinite}
+  @keyframes gdText{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+  .layout-doors:not(.embed) .hero.in .parents .pcol{animation:gdFromL .9s cubic-bezier(.22,1,.36,1) .35s backwards}
+  .layout-doors:not(.embed) .hero.in .parents .pcol:last-child{animation-name:gdFromR}
+  @keyframes gdFromL{from{opacity:0;transform:translateX(-40px)}}
+  @keyframes gdFromR{from{opacity:0;transform:translateX(40px)}}
+  .layout-doors:not(.embed) .gd-heart svg,.layout-doors:not(.embed) .an-amp{animation:gdHeart 1.9s ease-in-out infinite}
+  @keyframes gdHeart{0%,40%,100%{scale:1}12%{scale:1.28}22%{scale:1.02}30%{scale:1.16}}
+  .layout-doors:not(.embed) .an-pair.seen .an-fr{animation:gdPairL 1.2s cubic-bezier(.2,1.1,.35,1) backwards,gdHang 5s ease-in-out 1.3s infinite alternate;transform-origin:50% 0}
+  .layout-doors:not(.embed) .an-pair.seen .an-fr~.an-fr{animation-name:gdPairR,gdHangR}
+  .gd-js .hero .an-pair:not(.seen) .an-fr,.gd-js .gd-names:not(.seen)>*,.gd-js .hero .gd-pill:not(.seen){opacity:0}
+  @keyframes gdPairL{from{opacity:0;transform:translateX(-70px) rotate(-14deg)}}
+  @keyframes gdPairR{from{opacity:0;transform:translateX(70px) rotate(14deg)}}
+  @keyframes gdHang{from{transform:rotate(0)}to{transform:rotate(-1.8deg) translateY(-5px)}}
+  @keyframes gdHangR{from{transform:rotate(0)}to{transform:rotate(1.8deg) translateY(-5px)}} /* starts upright, where the entrance ends: starting tilted made the bride's frame jump */
+  .layout-doors:not(.embed) .an-pair.seen .an-ph img{animation:gdZoom 9s ease-in-out infinite alternate}
+  @keyframes gdZoom{to{transform:scale(1.07)}}
+  .layout-doors:not(.embed) .gd-names.seen .n{animation:gdFromL 1s cubic-bezier(.22,1,.36,1) .35s backwards}
+  .layout-doors:not(.embed) .gd-names.seen .n~.n{animation-name:gdFromR}
+  .layout-doors:not(.embed) .gd-names.seen .gd-ring{animation:gdPop 1s cubic-bezier(.3,1.5,.5,1) backwards}
+  .layout-doors:not(.embed) .gd-names.seen .gd-ring .deco-frame{animation:gdSway2 5s ease-in-out infinite alternate}
+  @keyframes gdPop{from{opacity:0;transform:scale(.3) rotate(-30deg)}}
+  .layout-doors:not(.embed) .hero .gd-pill.seen{animation:gdPop2 .8s cubic-bezier(.25,1.3,.45,1) backwards}
+  @keyframes gdPop2{from{opacity:0;transform:translateY(26px) scale(.92)}}
+  .layout-doors:not(.embed) .gd-pill .ic,.layout-doors:not(.embed) .venue.in .v-name{animation:gdHop 3s ease-in-out infinite}
+  @keyframes gdHop{0%,24%,100%{translate:0 0}8%{translate:0 -4px}16%{translate:0 0}20%{translate:0 -2px}}
+  .layout-doors:not(.embed) .datecal.in .dc-day{animation:gdPop 1.1s cubic-bezier(.3,1.5,.5,1) .35s backwards,gdGlow 3.2s ease-in-out 1.6s infinite}
+  @keyframes gdGlow{50%{scale:1.07;filter:drop-shadow(0 0 10px rgba(236,208,140,.95))}}
+  .layout-doors:not(.embed) .countdown.in .cd-grid>div{animation:gdPop2 .8s cubic-bezier(.25,1.4,.45,1) backwards}
+  .layout-doors:not(.embed) .countdown.in .cd-grid>div:nth-child(2){animation-delay:.1s}.layout-doors:not(.embed) .countdown.in .cd-grid>div:nth-child(3){animation-delay:.2s}.layout-doors:not(.embed) .countdown.in .cd-grid>div:nth-child(4){animation-delay:.3s}
+  .layout-doors:not(.embed) .schedule.in .tl-item::before{animation:gdFromR .8s cubic-bezier(.2,.9,.25,1) var(--d) backwards}
+  .layout-doors:not(.embed) .schedule.in .tl-time{animation:gdPop2 .7s cubic-bezier(.3,1.6,.5,1) calc(var(--d) + .3s) backwards}
+  .layout-doors:not(.embed) .reveal.in .g-pola .g-item{transform-origin:50% 0;animation:gpDrop .9s cubic-bezier(.2,.9,.25,1.15) var(--dl) backwards,gdPola 4.4s ease-in-out calc(var(--dl) + .9s) infinite}
+  @keyframes gdPola{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r)*-.35))}}
+  .layout-doors:not(.embed) .contacts.in .c-list>*{animation:gdFromL .8s cubic-bezier(.22,1,.36,1) .3s backwards}
+  .layout-doors:not(.embed) .contacts.in .c-list>:nth-child(even){animation-name:gdFromR}
+}
+
+/* what moves for ever rests while its card is off the screen (garden.js) */
+.layout-doors main>section.gd-off,.layout-doors main>section.gd-off *,.layout-doors main>section.gd-off::before,.layout-doors main>section.gd-off *::after{animation-play-state:paused!important}
+
+/* pictures, edit previews and slow-motion settings: nothing moves */
+.embed.layout-doors .gd-front>*{animation:none}
+@media (prefers-reduced-motion:reduce){.layout-doors .cover *{animation:none!important}}
+/* owner preview only: the empty initials circle under a main photo (guests don't get it) */
+.gd-ring.gd-ring-empty{opacity:.35;transform:scale(.7);transition:opacity .2s}.gd-ring.gd-ring-empty:hover{opacity:.8}
+.gd-ring-note{position:absolute;left:50%;bottom:-1.6em;transform:translateX(-50%);white-space:nowrap;font-size:12px;color:#8a7350;background:rgba(255,255,255,.85);padding:2px 8px;border-radius:99px}
+/* guests, the initials circle left out (hidden, or empty under a main photo): the names alone, no empty space or card border */
+.gd-names.no-ring{padding:4px 8px;border:0;background:none!important;box-shadow:none}
+.layout-doors .hero .gd-names.no-ring .names{padding-top:0!important;min-height:0!important;column-gap:28px}
+@media (min-width:600px){.layout-doors .hero .gd-names.no-ring .names{column-gap:48px}}
+/* Android: a hopping icon, a beating heart or "&" made the phone draw the whole letter again on every frame */
+@media (prefers-reduced-motion:no-preference){.layout-doors.layout-doors:not(.embed) :is(.gd-heart svg,.hero .an-amp,.gd-pill .ic,.venue.in .v-name,.gd-open .ic){animation:none}.layout-doors.layout-doors:not(.embed) :is(.hero.in>.headline,.thanks.in .t-names){animation:none!important;background-position:0 0!important}.layout-doors .schedule.in :is(.tl-icon,.tl-dot){animation:tlPop .7s cubic-bezier(.3,1.6,.5,1) var(--d) backwards!important}}
+/* Android, scrolling (measured: 28 -> 51 pictures a second): the icon and the line at the top of a section come in with the section.
+   Moving by themselves they made the phone draw the whole section again about 25 times, and so did a layer of its own for every section */
+.layout-doors.layout-doors main>section::before,.layout-doors.layout-doors main>section>.deco-div{animation:none!important}
+/* the address bar of a phone sliding away makes the screen taller: the picture behind the letter, the flowers round it and the petals
+   keep the size of the tallest screen, so nothing zooms or jumps in the middle of a scroll */
+@supports (height:100lvh){.layout-doors .inv-bg,.layout-doors .gd-fx,.layout-doors .gd-flies,.layout-doors .bp-frame{bottom:auto;height:100lvh}}
+/* Android only (garden.js sets gd-lite): one drawing layer per section for good, nothing inside it moves by itself, and every section is
+   there from the start (the first one waits under the cover). Otherwise the phone runs out of drawing memory and the card breaks into
+   pieces, and a fast swipe shows an empty page until the sections have faded in */
+.gd-lite.layout-doors.layout-doors:not(.embed) main>section{will-change:transform;opacity:1;transform:none;transition:none}
+.gd-lite.layout-doors.layout-doors main>section *,.gd-lite.layout-doors.layout-doors main>section *::before,.gd-lite.layout-doors.layout-doors main>section *::after,.gd-lite.layout-doors.layout-doors main>section::before,.gd-lite.layout-doors.layout-doors main>section::after{animation:none!important;will-change:auto!important}
+.gd-lite.layout-doors.layout-doors main>section.schedule *,.gd-lite.layout-doors.layout-doors main>section.schedule *::before,.gd-lite.layout-doors.layout-doors main>section.schedule *::after{transition:none;animation:none!important}
+.gd-lite.layout-doors.layout-doors:not(.embed) main>section.reveal>*{opacity:1;transform:none;transition:none}
+.gd-lite .bp-frame.bp-frame{will-change:auto}.gd-lite .bp-frame .e{will-change:transform}
+.gd-lite .gallery img{filter:none!important}
+/* PREMIUM SAVE THE DATE (White Garden Doors, owner 2026-12-20; only templates without a look: the looks style their own card): an arched card of
+   tinted glass with a double gold frame, gold-foil lettering, glowing gold photo rings and the date in a gold-edged badge */
+.layout-doors .gd-std.prem{padding:34px 22px 26px;border-radius:170px 170px 20px 20px/118px 118px 20px 20px;border:1px solid rgba(240,214,150,.9);
+  background:radial-gradient(120% 60% at 50% 0%,rgba(255,232,180,.2),transparent 62%),linear-gradient(180deg,color-mix(in srgb,var(--primary) 66%,transparent),color-mix(in srgb,var(--primary) 90%,#000 6%));
+  -webkit-backdrop-filter:blur(10px) saturate(1.25);backdrop-filter:blur(10px) saturate(1.25);box-shadow:0 26px 60px rgba(8,18,12,.55),inset 0 1px 0 rgba(255,240,200,.4)}
+.layout-doors .gd-std.prem::before{content:"";position:absolute;inset:7px;border:1px solid rgba(240,214,150,.55);border-radius:163px 163px 14px 14px/111px 111px 14px 14px;pointer-events:none}
+.layout-doors .gd-std.prem :is(.gd-std-t,.gd-std-n,.gd-std-amp,.an-amp){background:linear-gradient(100deg,#c08f3e,#f8e6ad 28%,#d6aa56 48%,#fff3c9 68%,#c08f3e);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 1px 1.5px rgba(10,20,12,.55))}
+.layout-doors .gd-std.prem .gd-std-n .en{color:transparent}
+.layout-doors .gd-std.prem .gd-std-t{font-size:2.15rem;margin-bottom:4px}
+.layout-doors .gd-std.prem .an-fr::after{filter:drop-shadow(0 0 7px rgba(240,205,130,.5))}
+.layout-doors .gd-std.prem .an-ph{box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.layout-doors .gd-std.prem .gd-std-d{display:inline-block;margin:4px auto 6px;padding:7px 20px;border:1px solid rgba(240,214,150,.75);border-radius:999px;background:rgba(10,20,14,.22);box-shadow:inset 0 0 0 3px rgba(240,214,150,.12);letter-spacing:.02em}
+.layout-doors .gd-std.prem .gd-std-v{font-size:.8rem;letter-spacing:.06em;color:#f3e3bb;opacity:1}
+.layout-doors .gd-std.prem>.gd-sprig.tl{left:-14px;top:22px}.layout-doors .gd-std.prem>.gd-sprig.br{right:-14px;bottom:-14px}
+@media (min-width:600px){.layout-doors .gd-std.prem{padding:46px 34px 32px;border-radius:250px 250px 24px 24px/170px 170px 24px 24px}
+  .layout-doors .gd-std.prem::before{inset:9px;border-radius:241px 241px 16px 16px/161px 161px 16px 16px}.layout-doors .gd-std.prem .gd-std-t{font-size:3rem}.layout-doors .gd-std.prem .gd-std-d{padding:9px 28px}.layout-doors .gd-std.prem .gd-std-v{font-size:1.05rem}}
+
+/* =========== Khmer halls: the couple's photos slide in a gold arch, the names under it (replaces the initials seal, 2026-12-20) ===========
+   one photo at a time fades in and drifts slowly; only opacity and transform move */
+.gd-slides{position:relative;flex:0 1 calc(var(--u)*64);min-height:calc(var(--u)*40);aspect-ratio:4/5;max-width:min(62vw,300px);margin:0 auto;padding:5px;border-radius:999px 999px 18px 18px;
+  background:linear-gradient(135deg,#f7dd92,#b8862c 35%,#fff0b8 55%,#a8761f 80%,#f2d17f);box-shadow:0 10px 30px rgba(20,0,0,.45),0 0 0 1px rgba(255,236,180,.5)}
+.gd-sl-win{position:relative;width:100%;height:100%;overflow:hidden;border-radius:inherit;background:#3a0a0c;isolation:isolate}
+.gd-sl-win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;opacity:0;
+  animation:gdSl2 calc(var(--n) * 4.5s) linear calc(var(--i) * 4.5s - 1.125s) infinite}
+.gd-sl-win img:first-child{opacity:1}
+.gd-sl-win img:only-child{animation:gdDrift 14s ease-in-out infinite alternate}
+.gd-sl-win:has(img:nth-child(3)) img{animation-name:gdSl3}.gd-sl-win:has(img:nth-child(4)) img{animation-name:gdSl4}.gd-sl-win:has(img:nth-child(5)) img{animation-name:gdSl5}
+@keyframes gdSl2{0%{opacity:0;transform:scale(1.12)}12.50%{opacity:1}62.50%{opacity:1}75.00%{opacity:0;transform:scale(1.01)}100%{opacity:0;transform:scale(1.01)}}
+@keyframes gdSl3{0%{opacity:0;transform:scale(1.12)}8.33%{opacity:1}41.67%{opacity:1}50.00%{opacity:0;transform:scale(1.01)}100%{opacity:0;transform:scale(1.01)}}
+@keyframes gdSl4{0%{opacity:0;transform:scale(1.12)}6.25%{opacity:1}31.25%{opacity:1}37.50%{opacity:0;transform:scale(1.01)}100%{opacity:0;transform:scale(1.01)}}
+@keyframes gdSl5{0%{opacity:0;transform:scale(1.12)}5.00%{opacity:1}25.00%{opacity:1}30.00%{opacity:0;transform:scale(1.01)}100%{opacity:0;transform:scale(1.01)}}
+@keyframes gdDrift{from{transform:scale(1)}to{transform:scale(1.08)}}
+.gd-sl-names{display:flex;align-items:center;justify-content:center;gap:.4em;margin:10px auto 0;max-width:92vw;font-family:var(--fk,'Moul'),serif;font-size:clamp(1rem,5vw,1.5rem);line-height:1.6;
+  color:#ffe7a6;text-shadow:0 2px 6px rgba(30,0,0,.7)}
+.gd-sl-names span{flex:1 1 0;min-width:0;white-space:nowrap;word-break:keep-all} /* a Khmer name never breaks inside (it split mid-word) */
+.gd-sl-names span:first-child{text-align:right}.gd-sl-names span:last-child{text-align:left}
+.gd-sl-names i{flex:0 0 auto;font-style:normal;font-family:"Battambang",serif;font-weight:700;font-size:.62em;opacity:.95}
+@media (prefers-reduced-motion:reduce){.gd-sl-win img{animation:none}.gd-sl-win img:not(:first-child){display:none}}
+/* with the generated gold Khmer frame: no gold pill edge; the photos sit in the frame's straight opening, the frame on top */
+.gd-slides.sl-fr{padding:0;border-radius:0;background:none;box-shadow:none;max-width:min(66vw,320px);filter:drop-shadow(0 10px 22px rgba(20,0,0,.45))}
+.gd-slides.sl-fr .gd-sl-win{position:absolute;left:var(--sl-l);top:var(--sl-t);right:var(--sl-r);bottom:var(--sl-b);width:auto;height:auto;border-radius:2px}
+.gd-sl-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.gd-slides.sl-fr{flex:0 1 calc(var(--u)*92);min-height:calc(var(--u)*60);max-width:min(64vw,330px)}
+
+/* smaller Open button on every hall and garden cover (owner 2026-12-21: "make these button smaller"): about three quarters
+   of the old size (words, padding and the arrow circle) */
+.layout-doors .cover .btn-open.gd-open{gap:calc(var(--u)*3);padding:calc(var(--u)*1.5) calc(var(--u)*1.8) calc(var(--u)*1.5) calc(var(--u)*6);font-size:calc(var(--u)*5.1)}
+.layout-doors .cover .gd-open i{width:calc(var(--u)*9);height:calc(var(--u)*9)}
+.layout-doors .cover .gd-open i .ic{width:calc(var(--u)*4.3);height:calc(var(--u)*4.3)}
+
+/* a round ring gets a round place for the initials (a tall one before: the letters touched the ring; owner 2026-12-29). .rd: src/framesize.js */
+.layout-doors .cover .gd-crest.rd .c-mono{inset:auto;left:16%;top:50%;width:68%;height:auto;aspect-ratio:1;margin-top:-34%;--mono-fit:.8}
+.layout-doors .cover .gd-crest.rd .c-mono span.gd-st{font-size:35cqw!important}
+.layout-doors .cover .gd-crest.rd .c-mono img.mono-pic:not(.mp-arch){width:calc(90cqw * var(--mp-s,1))!important;height:calc(90cqw * var(--mp-s,1))!important}
+.layout-doors.gd-applered .cover .gd-crest.rd .c-mono{left:15%;width:70%;margin-top:-35%;background:radial-gradient(circle at 42% 36%,#c01822,#a40f18 70%)}
+/* the stone ring is open in the middle: its cream backing lies behind the ring, not over it (owner 2026-12-29) */
+.layout-doors.gd-sandstone .cover .gd-crest.rd .c-mono{background:none;box-shadow:none}
+.layout-doors.gd-sandstone .cover .gd-crest.rd::before{content:"";position:absolute;left:12%;top:50%;width:76%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,#fbf3e4 0,#efe3cf 100%)}
+.layout-doors:not(.gd-blue,.gd-gold,.gd-red,.gd-romdoul,.gd-matcha,.gd-applered,.gd-sandstone) .gd-ring.rd .monogram{inset:auto;left:16%;top:50%;width:68%;height:auto;aspect-ratio:1;margin-top:-34%;--mono-fit:.8}
+.layout-doors:not(.gd-blue,.gd-gold,.gd-red,.gd-romdoul,.gd-matcha,.gd-applered,.gd-sandstone) .gd-ring.rd .monogram span.gd-st{font-size:35cqw!important}
+html:not([lang=km]) .layout-doors:is(.gd-matcha,.gd-sandstone) .gd-ring.rd .monogram span.gd-st{font-size:46cqw!important}
+html:not([lang=km]) .layout-doors.gd-applered .gd-ring.rd .monogram span.gd-st{font-size:35cqw!important}
+.layout-doors .hero section.parents>.pe-btn{top:-17px;right:2px} /* owner preview: beside the card, not over the parents' label */
+.gd-applered .gd-ring>.monogram.pe-mono{z-index:3!important} /* owner preview: the word was behind the red disc */

@@ -1,0 +1,734 @@
+/* REEL covers (views/invite/reel-cover.ejs, public/js/reel.js; 2026-12-20): the couple's video on the cover, then after
+   "Open" the video full screen, the photos dropping onto it into a stack, a Save The Date card, then the letter.
+   Looks: .rl-angkor (gold, full-screen video), .rl-film (Cinema Love: bright, words at the bottom), .rl-arch (ivory silk, gold arch window).
+   --k scales the type up on tablets and computers. */
+.cover-reel:where(.cover){--k:1;--gold:color-mix(in srgb,var(--accent) 85%,#fff);padding:0;display:block;overflow:hidden;background:#0b0806;perspective:none;color:#fff;transition:none;touch-action:manipulation}
+@media (min-width:700px) and (min-height:700px){.cover-reel:where(.cover){--k:1.35}}
+.cover-reel:where(.cover)::before{display:none}
+.cover-reel:where(.cover).opening{opacity:1;visibility:visible}
+.cover-reel:where(.cover).done{opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
+
+/* ---- the video and the still under it ---- */
+.rl-media{position:absolute;inset:0;overflow:hidden}
+.rl-blur{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(28px) brightness(.5) saturate(1.15);opacity:0;transition:opacity 1.3s ease}
+.rl-win{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden;isolation:isolate;
+  transition:top 1.5s cubic-bezier(.65,0,.25,1),right 1.5s cubic-bezier(.65,0,.25,1),bottom 1.5s cubic-bezier(.65,0,.25,1),left 1.5s cubic-bezier(.65,0,.25,1),border-radius 1.5s cubic-bezier(.65,0,.25,1),box-shadow 1.2s ease}
+.rl-still,.rl-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+/* the still is the clip's first frame at exactly the video's size, so the video takes over without a jump (owner 2026-12-21: "not
+   smooth from pic to video"); it only moves slowly when no video plays (rl-novid) */
+.rl-still{transform-origin:50% 40%}
+:where(.rl-novid) .rl-still{animation:rlStill 18s ease-in-out infinite alternate}
+@keyframes rlStill{from{transform:none}to{transform:scale(1.13) translateY(-1.5%)}}
+.rl-vid{opacity:0;transition:opacity .25s linear}
+.cover-reel:where(.cover).rl-live .rl-vid{opacity:1}
+/* the clip starts again: its last second melts into the still (= its first frame) instead of a hard cut (reel.js) */
+.cover-reel:where(.cover).rl-live.rl-loop .rl-vid{opacity:0;transition:opacity .9s ease-in-out}
+@keyframes rlKen{from{transform:scale(1.02)}to{transform:scale(1.15) translateY(-1.5%)}}
+.rl-tint{position:absolute;inset:0;pointer-events:none}
+.rl-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.08) 26%,rgba(0,0,0,0) 46%,rgba(0,0,0,.72) 100%);transition:opacity 1.2s ease}
+/* reel.js: the blur is made once in a small canvas; the gold arch is reached by moving and scaling only (rl-flip) */
+.rl-blur.rl-soft{filter:none;will-change:opacity}
+.rl-blur canvas{display:block;width:100%;height:100%;object-fit:cover}
+.cover-reel:where(.cover).rl-flip .rl-win{transition:none;transform-origin:0 0;will-change:transform}
+.cover-reel:where(.cover).rl-flip .rl-win::after{transition:none}
+.rl-flip :is(.rl-still,.rl-vid){will-change:transform,translate,scale}
+/* wide screens: the portrait video stays a tall column in the middle, its blurred copy fills the sides */
+@media (min-aspect-ratio:4/5){
+  .rl-angkor .rl-blur,.rl-film .rl-blur{opacity:1}
+  .rl-angkor .rl-win,.rl-film .rl-win{left:calc(50% - 30svh);right:calc(50% - 30svh);box-shadow:0 0 80px rgba(0,0,0,.6)}
+  /* the words stay inside the video's column (owner 2026-12-21: long names ran past it on wider screens) */
+  .rl-angkor :is(.rl-top,.rl-bottom){left:calc(50% - 30svh);right:calc(50% - 30svh);padding:0 14px}
+}
+
+/* ---- the first screen: title, names, guest, date, Open ---- */
+.rl-front{position:absolute;inset:0;z-index:3;transition:opacity .7s ease,transform 1s cubic-bezier(.6,0,.3,1)}
+.rl-top,.rl-bottom{position:absolute;left:0;right:0;text-align:center;padding:0 22px}
+.rl-top{top:calc(30px + env(safe-area-inset-top))}
+.rl-bottom{bottom:calc(24px + env(safe-area-inset-bottom))}
+.cover-reel:where(.cover) .c-headline{font-size:calc(1.3rem * var(--k));margin:0 0 6px;background:linear-gradient(180deg,#fff6d8,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px rgba(0,0,0,.55))}
+.cover-reel:where(.cover) .c-names{color:#fff;font-size:calc(1.6rem * var(--k));line-height:1.4;margin:0;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.cover-reel:where(.cover) .c-names span{display:inline}
+.cover-reel:where(.cover) .c-names .amp{display:inline;margin:0 .3em;font-family:var(--fk),var(--fl);font-size:.6em;color:#fff3cf;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 14px rgba(0,0,0,.6)}
+.cover-reel:where(.cover) .c-names .en{display:block}
+.cover-reel:where(.cover) .cp-dear{display:block;font-size:calc(1rem * var(--k));color:#fff;margin:0 0 2px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.cover-reel:where(.cover) .plaque2{margin:2px auto 8px}
+.cover-reel:where(.cover) .c-date{font-size:calc(.95rem * var(--k));color:#fff;margin:4px 0 14px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.cover-reel:where(.cover) .c-date .en{color:rgba(255,255,255,.85)}
+.cover-reel:where(.cover) .btn-open{font-size:calc(1rem * var(--k));background:linear-gradient(180deg,#f8e6ae,#d9b05a 55%,#b98a32);color:#3a2408;box-shadow:0 10px 28px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.6)}
+.cover-reel:where(.cover).rl-go .rl-front{opacity:0;transform:translateY(-3%);pointer-events:none}
+.cover-reel:where(.cover).rl-go .rl-shade{opacity:.35}
+
+/* ---- the names as a caption while the video plays ---- */
+.rl-cap{position:absolute;left:0;right:0;bottom:calc(13svh + env(safe-area-inset-bottom));z-index:4;margin:0;padding:0 24px;text-align:center;font-family:var(--fh);font-size:calc(1.5rem * var(--k));line-height:1.5;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.65);opacity:0;transform:translateY(16px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.8,.3,1);pointer-events:none}
+.rl-cap i{font-family:var(--fk),var(--fl);font-style:normal;color:#fff3cf;font-size:.62em;margin:0 .25em;text-shadow:0 1px 3px rgba(0,0,0,.8),0 0 14px rgba(0,0,0,.6)}
+.rl-cap .en{display:block;font-family:var(--fl);font-size:.62em;opacity:.9}
+.cover-reel:where(.cover).rl-capon .rl-cap{opacity:1;transform:none}
+.cover-reel:where(.cover).rl-stacking .rl-cap{opacity:0;transform:translateY(-10px)}
+
+/* ---- the photos stacking up ---- */
+.rl-stack{position:absolute;inset:0;z-index:5;pointer-events:none}
+.rl-card{position:absolute;left:50%;top:47%;box-sizing:border-box;width:min(64vw,calc(300px * var(--k)),42svh);aspect-ratio:4/5;margin:0;padding:8px 8px 30px;background:#fbf8f1;border-radius:3px;box-shadow:0 22px 44px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.25);opacity:0;
+  transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r));transition:transform .95s cubic-bezier(.2,.9,.3,1.12),opacity .35s ease,filter .8s ease}
+.rl-ci{position:relative;display:block;width:100%;height:100%;overflow:hidden}
+.rl-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%;background:#e8e1d3}
+.rl-card.in{opacity:1}
+.cover-reel:where(.cover).rl-std-on .rl-card{filter:brightness(.8)}
+.cover-reel:where(.cover).rl-std-on .rl-stack{transform:translateY(-7svh);transition:transform 1s cubic-bezier(.3,.8,.3,1)}
+
+/* ---- Save The Date ---- */
+.rl-std{position:absolute;left:50%;top:72%;z-index:6;box-sizing:border-box;width:min(80vw,calc(340px * var(--k)));padding:calc(24px * var(--k)) 20px;text-align:center;color:#fff;background:rgba(18,10,4,.58);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.45);opacity:0;transform:translate(-50%,-50%) scale(.88);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.9,.3,1.1);pointer-events:none}
+.cover-reel:where(.cover).rl-std-on .rl-std{opacity:1;transform:translate(-50%,-50%)}
+.rl-std-t{margin:0;font-family:"Great Vibes",var(--fl),cursive;font-size:calc(2.3rem * var(--k));line-height:1.1;color:var(--gold)}
+.rl-std-n{margin:8px 0 0;font-family:var(--fh);font-size:calc(1.15rem * var(--k));line-height:1.5}
+.rl-std-n i{font-style:normal;color:var(--gold);font-size:.8em}
+.rl-std-n .en{display:block;font-family:var(--fl);font-size:.75em;opacity:.9}
+.rl-std-l{display:block;width:90px;height:1px;margin:12px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.rl-std-d{margin:0;font-size:calc(.95rem * var(--k))}
+.rl-std-d .en{display:block;opacity:.85}
+.cover-reel:where(.cover).rl-calm .rl-front{opacity:0}
+
+.rl-flash{position:absolute;inset:0;z-index:8;background:#fff;opacity:0;pointer-events:none}
+.rl-skip{position:absolute;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;display:inline-flex;align-items:center;gap:4px;padding:7px 14px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:rgba(0,0,0,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:inherit;font-size:.85rem;opacity:0;pointer-events:none;transition:opacity .6s ease 1s}
+.rl-skip svg{width:14px;height:14px}
+.cover-reel:where(.cover).rl-go .rl-skip{opacity:.9;pointer-events:auto}
+.cover-reel:where(.cover).rl-out .rl-skip{opacity:0;transition-delay:0s}
+
+/* =========== ANGKOR: full-screen video, gold petals; the video settles into a gold arch, the prints fall from above =========== */
+.rl-petals{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.rl-petals i{position:absolute;top:-24px;left:var(--x);width:calc(13px * var(--s));height:calc(9px * var(--s));border-radius:80% 0 80% 0;background:linear-gradient(135deg,#fff3c4,#e2b555 55%,#a8781e);box-shadow:0 0 6px rgba(255,220,140,.45);opacity:.9;animation:rlFall var(--d) linear var(--w) infinite}
+@keyframes rlFall{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(18px,26svh) rotate(120deg)}50%{transform:translate(-10px,52svh) rotate(220deg)}75%{transform:translate(16px,78svh) rotate(320deg)}100%{transform:translate(-6px,106svh) rotate(420deg)}}
+.rl-angkor .rl-win::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 0 transparent;transition:box-shadow 1.2s ease .6s}
+.rl-angkor.rl-go .rl-blur{opacity:1}
+.rl-angkor.rl-go .rl-win{top:calc(12svh + env(safe-area-inset-top));bottom:20svh;left:max(9vw,calc(50% - 25svh));right:max(9vw,calc(50% - 25svh));border-radius:50% 50% 14px 14px/26% 26% 14px 14px;
+  box-shadow:0 0 0 3px #e9c877,0 0 0 9px rgba(30,16,4,.55),0 0 0 10.5px #c99a3e,0 30px 70px rgba(0,0,0,.6)}
+.rl-angkor.rl-go .rl-win::after{box-shadow:inset 0 0 0 1.5px rgba(255,236,180,.7),inset 0 -60px 80px -30px rgba(0,0,0,.35)}
+.rl-angkor .rl-card{transform:translate(-50%,-50%) translate(var(--x),calc(var(--y) - 110svh)) rotate(calc(var(--r) * -4))}
+.rl-angkor .rl-card.in{transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r))}
+.rl-angkor.rl-out .rl-flash{background:radial-gradient(circle at 50% 45%,#fff6d6,#f0cf7f 45%,rgba(240,207,127,0) 75%);animation:rlGlow 1.1s ease forwards}
+.rl-angkor.rl-out .rl-stack,.rl-angkor.rl-out .rl-std{transform:translateY(-8svh);opacity:0;transition:transform 1s cubic-bezier(.6,0,.3,1),opacity .8s ease}
+@keyframes rlGlow{0%{opacity:0}35%{opacity:.95}100%{opacity:0}}
+
+/* =========== FILM, "Cinema Love" (owner 2026-12-20: no film strip, not dark): the couple's photo / video full screen and
+   bright; the title, names, guest and Open sit together at the bottom on a soft gradient blur; prints thrown on, a flash =========== */
+.rl-film{background:#0d0b09}
+.rl-film .rl-shade{background:linear-gradient(180deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,0) 12%,rgba(0,0,0,0) 44%,rgba(14,10,6,.28) 62%,rgba(14,10,6,.58) 100%)}
+.rl-fade{position:absolute;left:0;right:0;bottom:0;height:54%;z-index:2;pointer-events:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  -webkit-mask:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.5) 32%,#000 64%);mask:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.5) 32%,#000 64%);transition:opacity 1s ease}
+.rl-film.rl-go .rl-fade{opacity:0}
+.rl-film .rl-front{display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 calc(3svh + env(safe-area-inset-bottom))}
+.rl-film .rl-top,.rl-film .rl-bottom{position:static}
+.rl-film .c-headline{font-size:calc(.95rem * var(--k));letter-spacing:.03em;margin:0 0 2px;background:none;color:#f7e9c8;filter:none;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.rl-film .c-names{font-size:calc(1.8rem * var(--k));line-height:1.45;color:#fff;margin:0 0 12px;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.rl-film .c-names .amp{font-family:var(--fl);font-style:italic;color:#f7e9c8}
+.rl-film .cp-dear{color:#fff}
+.rl-film .c-date{margin:4px 0 12px}
+.rl-film .btn-open{background:linear-gradient(180deg,#fdf5df,#ecd7a4);color:#2a1c0a;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.8);animation:pulse 2.4s ease-in-out 1s infinite}
+.rl-film .btn-open::before{border-radius:999px}
+.rl-film .rl-card{padding:7px 7px 26px;transform:translate(-50%,-50%) translate(calc(var(--x) - 130vw),var(--y)) rotate(-48deg)}
+.rl-film .rl-card:nth-child(even){transform:translate(-50%,-50%) translate(calc(var(--x) + 130vw),var(--y)) rotate(48deg)}
+.rl-film .rl-card.in{transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r));transition:transform .8s cubic-bezier(.15,.85,.3,1),opacity .2s ease,filter .8s ease}
+.rl-film .rl-std{background:rgba(20,16,12,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:14px;border-color:rgba(247,233,200,.55)}
+.rl-film .rl-std-t{color:#f7e9c8}
+.rl-film.rl-out .rl-flash{animation:rlFlash .9s ease forwards}
+@keyframes rlFlash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+
+/* =========== ARCH: ivory silk, the video in a tall gold arch window; the arch grows to the whole screen, the prints fan out =========== */
+.rl-arch{color:var(--ink,#3a2b1a);background:radial-gradient(120% 60% at 50% 0%,#fffaf1,rgba(255,250,241,0) 60%),linear-gradient(115deg,#f2e8d6 0%,#fbf6ec 32%,#efe2cb 52%,#fbf5ea 72%,#ece0c8 100%)}
+.rl-arch::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background:repeating-linear-gradient(135deg,rgba(255,255,255,.35) 0 2px,rgba(255,255,255,0) 2px 9px),radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--accent) 35%,transparent) 1px,transparent 1.6px) 0 0/22px 22px}
+.rl-arch .rl-media{z-index:1}
+.rl-arch .rl-shade{display:none}
+.rl-arch{--at:10svh;--ah:44svh}
+@media (min-width:700px) and (min-height:700px){.rl-arch{--at:7svh;--ah:58svh}}
+.rl-arch .rl-win{top:calc(var(--at) + env(safe-area-inset-top));bottom:calc(100svh - var(--at) - var(--ah) - env(safe-area-inset-top));left:max(11vw,calc(50% - var(--ah) * .39));right:max(11vw,calc(50% - var(--ah) * .39));border-radius:50% 50% 8px 8px/32% 32% 8px 8px;
+  box-shadow:0 0 0 2px var(--gold),0 0 0 8px #fbf6ec,0 0 0 9.5px color-mix(in srgb,var(--accent) 75%,#fff),0 24px 50px rgba(90,60,20,.28)}
+.rl-arch.rl-go .rl-win{top:0;right:0;bottom:0;left:0;border-radius:0 0 0 0/0 0 0 0;box-shadow:none}
+.rl-arch .rl-front{z-index:3}
+.rl-arch .rl-top{top:calc(3svh + env(safe-area-inset-top))}
+.rl-arch .c-headline{font-size:calc(1.2rem * var(--k));background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 60%,#6b4a14),#8a6420);-webkit-background-clip:text;background-clip:text;color:transparent;filter:none}
+.rl-arch .c-names{position:absolute;left:0;right:0;top:calc(var(--at) + var(--ah) - 3svh + 8px);padding:0 22px;color:var(--primary);text-shadow:none;font-size:calc(1.55rem * var(--k))}
+.rl-arch .c-names .amp{color:var(--accent);text-shadow:none}
+.rl-arch .cp-dear{color:var(--muted,#7a6a55);text-shadow:none}
+.rl-arch .c-date{color:var(--ink,#3a2b1a);text-shadow:none}
+.rl-arch .c-date .en{color:var(--muted,#7a6a55)}
+.rl-arch .rl-skip{border-color:rgba(255,255,255,.6)}
+.rl-arch .rl-card{transform-origin:50% 135%;transform:translate(-50%,-50%) translateY(70svh) rotate(0deg)}
+.rl-arch .rl-card.in{transform:translate(-50%,-50%) rotate(var(--r));transition:transform 1s cubic-bezier(.2,.9,.25,1.08),opacity .3s ease,filter .8s ease}
+.rl-arch.rl-gather .rl-card.in{transform:translate(-50%,-50%) rotate(calc(var(--r) * .22)) translateY(calc(var(--i) * -3px));transition-duration:.8s}
+.rl-arch .rl-std{background:rgba(253,249,241,.9);color:var(--ink,#3a2b1a);border:1.5px solid var(--gold);border-radius:999px 999px 14px 14px/42% 42% 14px 14px;padding-top:calc(44px * var(--k));box-shadow:0 0 0 6px rgba(253,249,241,.75),0 0 0 7px color-mix(in srgb,var(--accent) 60%,transparent),0 24px 60px rgba(60,40,10,.35)}
+.rl-arch .rl-std-t{color:color-mix(in srgb,var(--accent) 70%,#5a3c0c)}
+.rl-arch .rl-std-n{color:var(--primary)}
+.rl-arch .rl-std-n i{color:var(--accent)}
+.rl-arch.rl-out .rl-flash{background:#fbf6ec;animation:rlGlow 1.2s ease forwards}
+
+
+/* ---- ENVELOPE (owner 2026-12-20): a calm first screen while the video loads unseen. A closed envelope in the palette's
+   colour (emerald by default) with gold Kbach corners and a wax seal; Open: the seal goes (rl-open), the flap turns up and
+   drops behind (rl-flapback), the couple's photo rises out (rl-rise), grows to the whole screen (rl-full) and plays as the video.
+   Layers: envelope back 1 < the photo card (.rl-win) 2 < the front pocket 3 < the flap 4 (1 once it is up) < the words 5. */
+.rl-envelope{--W:min(78vw,36svh,calc(340px * var(--k)));--H:calc(var(--W) * 1.15);--et:calc(48svh - var(--H) / 2);
+  --e1:color-mix(in srgb,var(--primary) 86%,#fff);--e2:color-mix(in srgb,var(--primary) 78%,#000);--e3:color-mix(in srgb,var(--primary) 52%,#000);
+  background:radial-gradient(120% 85% at 50% 40%,color-mix(in srgb,var(--primary) 80%,#000) 0%,color-mix(in srgb,var(--primary) 42%,#000) 72%,color-mix(in srgb,var(--primary) 26%,#000) 100%)}
+.rl-envelope::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background:linear-gradient(45deg,transparent 48.5%,color-mix(in srgb,var(--accent) 22%,transparent) 49.5% 50.5%,transparent 51.5%) 0 0/38px 38px,linear-gradient(-45deg,transparent 48.5%,color-mix(in srgb,var(--accent) 22%,transparent) 49.5% 50.5%,transparent 51.5%) 0 0/38px 38px;
+  -webkit-mask:radial-gradient(90% 70% at 50% 45%,transparent 30%,#000 100%);mask:radial-gradient(90% 70% at 50% 45%,transparent 30%,#000 100%);transition:opacity 1s ease}
+.rl-envelope:not(.rl-full) .rl-shade,.rl-envelope .rl-tint{opacity:0;transition:opacity 1.2s ease}
+.rl-envback,.rl-envfront,.rl-flap{position:absolute;left:calc(50% - var(--W) / 2);top:var(--et);width:var(--W);height:var(--H);
+  transition:transform 1.1s cubic-bezier(.55,0,.35,1),opacity .9s ease}
+.rl-envback{z-index:1;border-radius:6px;background:linear-gradient(180deg,var(--e3),var(--e2));box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent)}
+.rl-lining{position:absolute;inset:5% 5% 40%;border-radius:4px;opacity:.7;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--accent) 45%,transparent) 1.2px,transparent 1.8px) 0 0/14px 14px,linear-gradient(180deg,color-mix(in srgb,var(--accent) 18%,transparent),transparent)}
+.rl-envelope .rl-media{z-index:2}
+/* the photo card, inside the envelope */
+.rl-envelope .rl-win{top:calc(var(--et) + var(--H) * .07);bottom:calc(100% - var(--et) - var(--H) * .07 - var(--W) * 1.02);left:calc(50% - var(--W) * .41);right:calc(50% - var(--W) * .41);
+  border-radius:3px;box-shadow:0 0 0 calc(var(--W) * .025) #fbf6e8,0 10px 30px rgba(0,0,0,.35);
+  transition:top 1.4s cubic-bezier(.65,0,.25,1),right 1.4s cubic-bezier(.65,0,.25,1),bottom 1.4s cubic-bezier(.65,0,.25,1),left 1.4s cubic-bezier(.65,0,.25,1),border-radius 1.4s ease,box-shadow 1.2s ease,transform .95s cubic-bezier(.3,0,.2,1)}
+.rl-envelope.rl-rise .rl-win{transform:translateY(calc(var(--H) * -.62))}
+.rl-envelope.rl-full .rl-win{top:0;right:0;bottom:0;left:0;border-radius:0;box-shadow:none;transform:none}
+/* growing: the lift is undone on the same curve and time as the grow, so the photo goes straight up (it dipped down first) */
+.rl-envelope.rl-full .rl-win{transition-property:top,right,bottom,left,border-radius,box-shadow,transform;transition-duration:1.4s,1.4s,1.4s,1.4s,1.4s,1.2s,1.4s;
+  transition-timing-function:cubic-bezier(.65,0,.25,1),cubic-bezier(.65,0,.25,1),cubic-bezier(.65,0,.25,1),cubic-bezier(.65,0,.25,1),ease,ease,cubic-bezier(.65,0,.25,1)}
+/* the video only once the photo fills the screen: until then it loads and loops unseen */
+.rl-envelope:not(.rl-full) .rl-vid{opacity:0 !important}
+.rl-envelope:not(.rl-full) .rl-still{animation:none}
+/* the front pocket: a V with a gold edge, gold Kbach in the two lower corners */
+.rl-envfront{z-index:3;pointer-events:none;background:color-mix(in srgb,var(--accent) 80%,#fff);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:6px}
+.rl-envfront::before{content:"";position:absolute;inset:1.5px;border-radius:5px;clip-path:polygon(0 1.5%,50% 60%,100% 1.5%,100% 100%,0 100%);
+  background:radial-gradient(130% 80% at 30% 100%,rgba(255,255,255,.10),transparent 60%),linear-gradient(170deg,var(--e1),var(--e2) 70%)}
+/* the drawn gold Kbach corners (views/invite/env-corner.ejs) carry the frame line along the bottom and up the sides */
+.rl-kc{position:absolute;bottom:4%;width:36%;aspect-ratio:1;z-index:1;color:color-mix(in srgb,var(--accent) 90%,#fff);filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.rl-kc svg{position:static;display:block;width:100%;height:100%;margin:0;inset:auto}
+.rl-kc.bl{left:4%;transform:scaleY(-1)}
+.rl-kc.br{right:4%;transform:scale(-1,-1)}
+/* the flap with its seal; the whole envelope opens on a tap */
+.rl-flap{z-index:4;padding:0;margin:0;border:0;background:none;cursor:pointer;transform-origin:50% 0;transform:perspective(900px) rotateX(0deg);-webkit-tap-highlight-color:transparent}
+.rl-flapedge,.rl-flap::before{position:absolute;left:0;right:0;top:0;height:62%;content:"";display:block}
+.rl-flapedge{background:color-mix(in srgb,var(--accent) 80%,#fff);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:6px 6px 0 0}
+.rl-flap::before{z-index:1;left:2px;right:2px;height:calc(62% - 3px);clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 70%,#fff 4%),var(--e2) 90%);border-radius:5px 5px 0 0}
+.rl-wax{position:absolute;z-index:2;left:50%;top:62%;width:calc(var(--W) * .25);aspect-ratio:1;transform:translate(-50%,-55%);filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));transition:opacity .35s ease,transform .45s cubic-bezier(.3,1.6,.5,1);animation:rlWax 2.6s ease-in-out infinite}
+.rl-wax svg{display:block;width:100%;height:100%}
+@keyframes rlWax{0%,100%{transform:translate(-50%,-55%) scale(1)}50%{transform:translate(-50%,-55%) scale(1.06)}}
+.rl-envelope.rl-open .rl-wax{opacity:0;transform:translate(-50%,-55%) scale(1.4);animation:none}
+.rl-envelope.rl-open .rl-flap{transform:perspective(900px) rotateX(180deg);transition:transform .8s cubic-bezier(.5,0,.3,1) .25s;pointer-events:none}
+.rl-envelope.rl-open .rl-flap::before{filter:brightness(.7)}
+.rl-envelope.rl-flapback .rl-flap{z-index:1}
+.rl-envelope.rl-full .rl-envback,.rl-envelope.rl-full .rl-envfront,.rl-envelope.rl-full .rl-flap{transform:translateY(55svh);opacity:0}
+.rl-envelope.rl-full .rl-flap{transform:perspective(900px) translateY(55svh) rotateX(180deg)}
+.rl-envelope.rl-full::after{opacity:0}
+.rl-envelope.rl-full .rl-shade{opacity:.35}
+/* the words: names above the envelope, guest, date and Open below; taps go through to the envelope */
+.rl-envelope .rl-front{z-index:5;pointer-events:none}
+.rl-envelope .rl-front button,.rl-envelope .rl-front a{pointer-events:auto}
+.rl-envelope .rl-top{top:calc(max(18px,var(--et) - 132px * var(--k)) + env(safe-area-inset-top))}
+.rl-envelope .rl-bottom{bottom:auto;top:calc(var(--et) + var(--H) + 14px)}
+@media (max-height:700px){.rl-envelope .rl-bottom .cp-dear{display:none}.rl-envelope .c-date{margin-bottom:8px}}
+.rl-envelope .btn-open{background:linear-gradient(180deg,#f8e6ae,#d9b05a 55%,#b98a32)}
+.rl-envelope .rl-skip{z-index:7}
+/* wide screens: the full photo and video stay a tall column, the blurred copy at the sides */
+@media (min-aspect-ratio:4/5){
+  .rl-envelope.rl-full .rl-blur{opacity:1}
+  .rl-envelope.rl-full .rl-win{left:calc(50% - 30svh);right:calc(50% - 30svh);box-shadow:0 0 80px rgba(0,0,0,.6)}
+}
+.rl-envelope.rl-out .rl-flash{background:color-mix(in srgb,var(--accent) 40%,#fff8e6);animation:rlGlow 1.2s ease forwards}
+/* Emerald Envelope, lively (owner 2026-12-21: "animated lively, not just static"). Before Open: the envelope floats gently, a
+   gold light runs across its front and flap, the lattice glimmers, the title and names shimmer gold and rise in one by one,
+   gold romdoul flowers and a gold butterfly drift (reel-cover.ejs .rl-edrift). After the video: the photos are pulled up out of
+   the bottom with a turn and land with a bounce and a gold glint, then drift slowly (Ken Burns). transform / opacity only. */
+.rl-edrift{z-index:4}
+.rl-envelope.rl-full .rl-edrift{opacity:0}
+.rl-envelope .rl-fl0{left:8%;top:64%}
+.rl-envelope:not(.rl-go) :is(.rl-envback,.rl-envfront,.rl-flap,.rl-win){animation:rlBob 4.2s ease-in-out infinite}
+@keyframes rlBob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.rl-envelope:not(.rl-go)::after{animation:rlLattice 5s ease-in-out infinite}
+@keyframes rlLattice{0%,100%{opacity:.4}50%{opacity:.7}}
+.rl-envfront::after,.rl-flapedge::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:40%;pointer-events:none;z-index:2;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,240,200,.32) 50%,rgba(255,255,255,0));transform:translateX(-130%) skewX(-14deg);animation:rlSweep 6s ease-in-out 1.4s infinite}
+.rl-flapedge::after{background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,246,214,.55) 50%,rgba(255,255,255,0));animation-delay:1.1s}
+.rl-envelope.rl-open :is(.rl-envfront,.rl-flapedge)::after{display:none}
+.rl-envelope .rl-wax{filter:drop-shadow(0 4px 8px rgba(0,0,0,.45)) drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 55%,transparent))}
+.rl-envelope .c-headline,.rl-envelope .c-names span{background:linear-gradient(100deg,#b98a34 0%,#e6c26e 36%,#fff4d0 50%,#e6c26e 64%,#b98a34 100%) 0 0/260% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45));animation:rlGold 5.5s ease-in-out 1s infinite}
+.rl-envelope .c-names span{animation-delay:1.6s}
+.rl-envelope .rl-top,.rl-envelope .rl-bottom > *{animation:rlRise .9s cubic-bezier(.2,.8,.25,1) backwards}
+.rl-envelope .rl-top{animation-delay:.1s}
+.rl-envelope .rl-bottom > :nth-child(1){animation-delay:.55s}.rl-envelope .rl-bottom > :nth-child(2){animation-delay:.7s}
+.rl-envelope .rl-bottom > :nth-child(3){animation-delay:.85s}.rl-envelope .rl-bottom > :nth-child(4){animation-delay:1s}
+.rl-envelope .rl-card{transition:opacity .2s ease,filter .8s ease}
+.rl-envelope .rl-card.in{animation:rlEnvIn 1.15s cubic-bezier(.25,.8,.3,1) both}
+@keyframes rlEnvIn{
+  0%{opacity:0;transform:translate(-50%,-50%) translate(var(--x),calc(var(--y) + 62svh)) rotate(calc(var(--r) * -7)) scale(.5)}
+  55%{opacity:1;transform:translate(-50%,-50%) translate(var(--x),calc(var(--y) - 5svh)) rotate(calc(var(--r) * 1.8)) scale(1.07)}
+  78%{transform:translate(-50%,-50%) translate(var(--x),calc(var(--y) + 1svh)) rotate(calc(var(--r) * .8)) scale(.98)}
+  100%{opacity:1;transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r))}}
+.rl-envelope .rl-ci::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:45%;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,244,210,.6) 50%,rgba(255,255,255,0));transform:translateX(-130%) skewX(-14deg)}
+.rl-envelope .rl-card.in .rl-ci::after{animation:rlSweep 1.6s ease-out .75s both}
+.rl-envelope .rl-card.in img{animation:rlKen 7s ease-out .4s both}
+@keyframes rlKen{from{transform:scale(1.14)}to{transform:scale(1)}}
+.rl-envelope.rl-out .rl-stack,.rl-envelope.rl-out .rl-std{transform:translateY(-8svh);opacity:0;transition:transform 1s cubic-bezier(.6,0,.3,1),opacity .8s ease}
+@media (prefers-reduced-motion:reduce){.rl-envelope *,.rl-envelope::after{animation:none!important}.rl-edrift{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .rl-still,.rl-petals i,.rl-wax{animation:none}
+}
+
+/* =========== generated art of a reel (src/templates.js reelArt; Angkor Golden: public/img/reel/angkor/) =========== */
+/* the Open button is the gold button picture (its ends keep their shape, the middle stretches) */
+.cover-reel:where(.cover) .btn-open.rl-picbtn{background:none;border-style:solid;border-radius:0;box-shadow:none;padding:0 6px;min-height:0;line-height:1.2;color:#4a2a10;
+  font-weight:700;text-shadow:0 1px 0 rgba(255,246,214,.7);filter:drop-shadow(0 8px 16px rgba(0,0,0,.35));animation:none}
+.cover-reel:where(.cover) .btn-open.rl-picbtn::before,.cover-reel:where(.cover) .btn-open.rl-picbtn::after{display:none}
+.cover-reel:where(.cover) .rl-plq{display:flex;justify-content:center;margin:2px 0 6px}
+/* the letter on the cream Kbach silk paper */
+body.rl-paper{background:linear-gradient(rgba(251,247,238,.78),rgba(251,247,238,.78)),var(--rl-paper) top center/100% auto repeat-y #f8f3e6}
+body.rl-paper .inv-card{background:transparent}
+/* the gold corners crown the top of the letter: the two upper ones, a little bigger */
+body.rl-paper .deco-corners .bl,body.rl-paper .deco-corners .br{display:none}
+body.rl-paper .deco-corners img{width:min(150px,36%)}
+.cover-reel:where(.cover) .btn-open.rl-picbtn{min-width:min(78vw,340px);min-height:56px;font-size:calc(1.05rem * var(--k))}
+/* Angkor Golden front text (owner 2026-12-20: new fonts): the title in Moul, polished gold; the names in Taprom, white-gold */
+.rl-angkor .c-headline{font-family:"Moul",var(--fh);font-size:calc(1.15rem * var(--k));letter-spacing:.02em;background:linear-gradient(180deg,#fff8dc 0%,#f3d28a 45%,#c48a2c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.rl-angkor .c-names{font-family:"Taprom",var(--fh);font-size:calc(2.05rem * var(--k));line-height:1.5;background:linear-gradient(180deg,#ffffff 30%,#fbe7b6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 8px rgba(0,0,0,.55));text-shadow:none}
+.rl-angkor .c-names .amp{-webkit-text-fill-color:#fbe7b6;font-size:.55em}
+.rl-angkor .cp-dear{font-family:"Taprom",var(--fb);font-size:calc(1.1rem * var(--k))}
+/* the Angkor Golden letter (owner 2026-12-20: gold text): titles, names, initials and the big date in polished gold, with a
+   thin dark edge so they stay clear on the cream paper; the same fonts as its cover (Moul titles, Taprom names) */
+body.rl-l-angkor .headline,body.rl-l-angkor .sec-title,body.rl-l-angkor h1.names,body.rl-l-angkor .monogram span,body.rl-l-angkor .dc-day,body.rl-l-angkor .t-names{
+  background:linear-gradient(180deg,#e8c46c 0%,#c9973a 38%,#9a6518 62%,#d8ad52 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(255,250,235,.9)) drop-shadow(0 1px 1.5px rgba(80,45,5,.35));text-shadow:none}
+body.rl-l-angkor .headline,body.rl-l-angkor .sec-title{font-family:"Moul",var(--fh)}
+body.rl-l-angkor h1.names,body.rl-l-angkor .t-names{font-family:"Taprom",var(--fh);line-height:1.5}
+body.rl-l-angkor h1.names{font-size:2.5rem}
+body.rl-l-angkor h1.names *{-webkit-text-fill-color:transparent;background:inherit;-webkit-background-clip:text;background-clip:text}
+/* the couple's video (or photo) above the names, in a slim gold edge */
+.hero-media{position:relative;width:min(100%,420px);aspect-ratio:4/5;margin:18px auto 14px;border-radius:14px;overflow:hidden;
+  box-shadow:0 0 0 1.5px #c9973a,0 0 0 6px rgba(251,247,238,.9),0 0 0 7.5px rgba(201,151,58,.55),0 18px 40px rgba(90,55,15,.22)}
+.hero-media video,.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+/* the two names side by side, ជាគូ between them */
+h1.names.n-side{display:flex;align-items:center;justify-content:center;gap:.4em;flex-wrap:nowrap;margin-top:6px}
+h1.names.n-side .n{flex:1 1 0;min-width:0;text-align:center;display:block}
+h1.names.n-side .n:first-child{text-align:right}
+h1.names.n-side .n:last-child{text-align:left}
+h1.names.n-side .amp{flex:0 0 auto;display:block;margin:0 .1em;font-size:.5em;line-height:1.4;font-family:"Battambang",var(--fb);font-weight:700;letter-spacing:0}
+body.rl-l-angkor h1.names.n-side{font-size:clamp(1.6rem,8.4vw,2.4rem)}
+
+/* =========== the lively letter (Angkor Golden; generated pictures from reelArt.live): only transforms and opacity move =========== */
+.lv-vines{position:absolute;left:0;right:0;top:0;z-index:2;pointer-events:none;height:0}
+.lv-vines img{display:block;width:100%;transform-origin:50% 0;animation:lvSway 7s ease-in-out infinite alternate}
+@keyframes lvSway{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg) translateY(4px)}}
+.lv-roses{position:relative;height:0;pointer-events:none;z-index:2}
+.lv-roses img{position:absolute;bottom:0;width:min(46%,230px);transform-origin:0 100%;animation:lvBreath 6s ease-in-out infinite alternate}
+.lv-roses .l{left:-6px}
+.lv-roses .r{right:-6px;transform:scaleX(-1);transform-origin:50% 100%;animation-name:lvBreathR} /* flipped from its middle: from its right edge the flip threw it off the card (owner 2026-12-21: "right corner bottom is missing") */
+@keyframes lvBreath{from{transform:rotate(0)}to{transform:rotate(-1.6deg)}}
+@keyframes lvBreathR{from{transform:scaleX(-1) rotate(0)}to{transform:scaleX(-1) rotate(-1.6deg)}}
+/* drifting flowers and the butterfly over the letter, once it is open */
+.lv-air{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s ease}
+body.opened .lv-air{opacity:1}
+.lv-p{position:absolute;top:-8%;left:var(--x);width:calc(22px * var(--s));animation:lvFall var(--d) linear var(--w) infinite}
+.lv-p img{display:block;width:100%;animation:lvSpin calc(var(--d) / 2) ease-in-out infinite alternate}
+@keyframes lvFall{from{transform:translate3d(0,0,0)}50%{transform:translate3d(var(--sw),55vh,0)}to{transform:translate3d(calc(var(--sw) * -.5),112vh,0)}}
+@keyframes lvSpin{from{transform:rotate(-30deg) scale(1)}to{transform:rotate(200deg) scale(.85)}}
+.lv-fly{position:absolute;left:0;top:0;width:44px;height:44px;animation:lvRoute 26s ease-in-out infinite;will-change:transform}
+.lv-fly b{position:absolute;inset:0;background:var(--src) center/contain no-repeat;animation:lvFlap .32s ease-in-out infinite alternate}
+@keyframes lvFlap{from{transform:scaleX(1)}to{transform:scaleX(.35)}}
+@keyframes lvRoute{0%{transform:translate(-60px,70vh) rotate(20deg)}20%{transform:translate(30vw,48vh) rotate(8deg)}40%{transform:translate(72vw,30vh) rotate(-6deg)}50%{transform:translate(110vw,18vh) rotate(-12deg)}
+  50.01%,100%{transform:translate(110vw,18vh) rotate(-12deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lv-air{display:none}.lv-vines img,.lv-roses img{animation:none}}
+/* the generated guest plaque on the cover: big enough to read (a cover rule had set its border to 0, leaving a 28px strip) */
+.cover-reel:where(.cover) .rl-plq .gb-img.p2pl{border-style:solid!important;border-width:16px 74px!important;min-width:min(320px,84vw)!important;min-height:60px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:2px 0;background:none}
+.cover-reel:where(.cover) .rl-plq .gb-img.p2pl strong{font-family:"Moul",var(--fk,serif);font-weight:400;font-size:1.05rem;line-height:1.5;color:#5a3a12;text-shadow:none;white-space:nowrap}
+
+/* =========== Silk Arch letter (owner 2026-12-20: generated pictures, nothing drawn) =========== */
+body.rl-l-arch,body.rl-l-envelope{background:linear-gradient(rgba(255,253,248,.55),rgba(255,253,248,.55)),var(--rl-paper) top center/100% auto repeat-y #fbf7ef}
+.medal .wr-img{position:absolute;inset:-6%;width:112%;height:112%;max-width:none;object-fit:contain;pointer-events:none} /* max-width: a 100% limit pushed the wreath left of the name (owner 2026-12-29) */
+.names.medals .rings-img{width:clamp(54px,16vw,84px);height:auto;flex:0 0 auto;filter:drop-shadow(0 3px 5px rgba(120,85,30,.25))}
+.info-icons .ii.ii-img{border:0!important;background:none!important;box-shadow:none!important;width:clamp(54px,15vw,70px);height:clamp(54px,15vw,70px);padding:0}
+.info-icons .ii.ii-img img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(120,85,30,.22))}
+body.rl-l-arch .inv-card.deco-on::after,body.rl-l-envelope .inv-card.deco-on::after{display:none} /* the drawn arch outline: the generated corners frame the letter instead */
+body.rl-l-arch .deco-topper img,body.rl-l-envelope .deco-topper img{width:min(62%,300px)!important;max-width:62%}
+body.rl-l-arch .deco-corners img,body.rl-l-envelope .deco-corners img{width:min(120px,30%)}
+/* Silk Arch cover = one generated picture (Flow, owner 2026-12-20: no rounded "nail" arch): silk drapes, a gold frame with roses,
+   flowers down both sides; the couple's photo shows through the frame's window (cover.json, % insets; tool/anim/covercut.mjs).
+   The picture fills the phone (sides and a little of the top cropped), and fades as the photo grows to the full screen. */
+.rl-arch:has(.rl-art){--cw0:min(max(100vw,110svh * .5625),68svh);--ch0:calc(var(--cw0) * 1.7778);--cx0:calc((100vw - var(--cw0)) / 2);--cy0:max(calc(100svh - var(--ch0)),-10svh);--cw:var(--cw0);--ch:calc(var(--cw) * 1.7778);--cx:calc((100vw - var(--cw)) / 2);--cy:max(calc(100svh - var(--ch)),-10svh)}
+.rl-arch:has(.rl-art)::after{display:none}
+.rl-art{position:absolute;z-index:2;pointer-events:none;left:var(--cx);top:var(--cy);width:var(--cw);height:var(--ch);max-width:none;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,#000 90%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent) intersect,linear-gradient(180deg,#000 90%,transparent);transition:opacity .6s ease}
+.rl-arch:has(.rl-art) .rl-win{left:calc(var(--cx) + var(--cw) * var(--fl) / 100 - 3px);right:calc(100vw - var(--cx) - var(--cw) + var(--cw) * var(--fr) / 100 - 3px);
+  top:calc(var(--cy) + var(--ch) * var(--ft) / 100 - 3px);bottom:calc(100svh - var(--cy) - var(--ch) + var(--ch) * var(--fb) / 100 - 3px);border-radius:0;box-shadow:none}
+.rl-arch.rl-go:has(.rl-art) .rl-win{top:0;right:0;bottom:0;left:0}
+.rl-arch.rl-go .rl-art{opacity:0}
+.rl-arch:has(.rl-art) .c-names{top:calc(var(--cy) + var(--ch) * .688)}
+.rl-arch:has(.rl-art) .rl-std{border-radius:18px}
+/* Silk Arch cover, lively (owner 2026-12-20): generated rose petals and butterflies, twinkles in the flowers, a light sweep over
+   the photo, the words rising in one by one, a shine across the button. transform / opacity only (smooth on phones). */
+.rl-drift{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;transition:opacity .6s ease}
+.rl-arch.rl-go .rl-drift{opacity:0}
+.rl-pt{position:absolute;top:-30px;left:var(--x);width:calc(16px * var(--s));height:calc(16px * var(--s));background:center/contain no-repeat;opacity:.92;will-change:transform;animation:rlFall var(--d) linear var(--w) infinite}
+.rl-fl{position:absolute;width:38px;will-change:transform;filter:drop-shadow(0 3px 4px rgba(90,60,20,.25))}
+.rl-fl img{display:block;width:100%;animation:rlFlap .32s ease-in-out infinite alternate}
+.rl-fl0{left:6%;top:58%;animation:rlFly0 16s ease-in-out infinite}
+.rl-fl1{right:8%;top:72%;width:30px;animation:rlFly1 19s ease-in-out -6s infinite}
+@keyframes rlFlap{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
+@keyframes rlFly0{0%,100%{transform:translate(0,0) rotate(-12deg)}25%{transform:translate(12vw,-9svh) rotate(14deg)}50%{transform:translate(4vw,-20svh) rotate(-6deg)}75%{transform:translate(-2vw,-8svh) rotate(10deg)}}
+@keyframes rlFly1{0%,100%{transform:translate(0,0) rotate(10deg)}30%{transform:translate(-14vw,-6svh) rotate(-14deg)}60%{transform:translate(-6vw,-16svh) rotate(8deg)}80%{transform:translate(2vw,-5svh) rotate(-8deg)}}
+.rl-tw{position:absolute;left:var(--x);top:var(--y);width:14px;height:14px;margin:-7px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,236,190,.9) 25%,rgba(255,220,150,0) 70%);opacity:0;animation:rlTw 2.8s ease-in-out var(--w) infinite}
+@keyframes rlTw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.15)}}
+.rl-arch:has(.rl-art) .rl-win{overflow:hidden}
+.rl-arch:has(.rl-art) .rl-win::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:45%;z-index:2;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,250,235,.38) 50%,rgba(255,255,255,0));transform:translateX(-120%) skewX(-12deg);animation:rlSweep 7s ease-in-out 1.6s infinite}
+.rl-arch.rl-go .rl-win::after{display:none}
+@keyframes rlSweep{0%{transform:translateX(-120%) skewX(-12deg)}30%,100%{transform:translateX(330%) skewX(-12deg)}}
+.rl-arch:has(.rl-art) .rl-top > *,.rl-arch:has(.rl-art) .rl-bottom > *{animation:rlRise .9s cubic-bezier(.2,.8,.25,1) backwards}
+.rl-arch:has(.rl-art) .c-headline{animation-delay:.15s}.rl-arch:has(.rl-art) .c-names{animation-delay:.45s}
+.rl-arch:has(.rl-art) .rl-bottom > :nth-child(1){animation-delay:.65s}.rl-arch:has(.rl-art) .rl-bottom > :nth-child(2){animation-delay:.8s}
+.rl-arch:has(.rl-art) .rl-bottom > :nth-child(3){animation-delay:.95s}.rl-arch:has(.rl-art) .rl-bottom > :nth-child(4){animation-delay:1.1s}
+@keyframes rlRise{from{opacity:0;transform:translateY(16px)}}
+.rl-arch:has(.rl-art) .c-names{animation-name:rlRiseN}
+@keyframes rlRiseN{from{opacity:0;letter-spacing:.12em}}
+.rl-arch:has(.rl-art) .rl-picbtn{position:relative;overflow:hidden}
+.rl-arch:has(.rl-art) .rl-picbtn::after{content:"";position:absolute;inset:0 auto 0 0;width:30%;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.55) 50%,rgba(255,255,255,0));transform:translateX(-120%) skewX(-18deg);animation:rlShine 4.5s ease-in-out 2.2s infinite}
+@keyframes rlShine{0%{transform:translateX(-120%) skewX(-18deg)}35%,100%{transform:translateX(420%) skewX(-18deg)}}
+@media (prefers-reduced-motion:reduce){.rl-drift{display:none}.rl-arch:has(.rl-art) .rl-win::after,.rl-arch:has(.rl-art) .rl-picbtn::after{animation:none;display:none}.rl-arch:has(.rl-art) .rl-top > *,.rl-arch:has(.rl-art) .rl-bottom > *{animation:none}}
+/* Silk Arch cover, more life (owner 2026-12-20): a gold shimmer passes over the title and the names, a light sweeps across the
+   guest box, and the photo breathes gently in its frame */
+.rl-arch:has(.rl-art) .c-headline,.rl-arch:has(.rl-art) .c-names span{background:linear-gradient(100deg,#7a5418 0%,#b98a34 38%,#fff1c6 50%,#b98a34 62%,#7a5418 100%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rlGold 5.5s ease-in-out infinite}
+.rl-arch:has(.rl-art) .c-headline{animation:rlRise .9s cubic-bezier(.2,.8,.25,1) .15s backwards,rlGold 5.5s ease-in-out 1s infinite}
+.rl-arch:has(.rl-art) .c-names span{animation-delay:1.6s}
+@keyframes rlGold{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.rl-arch:has(.rl-art) .rl-plq .p2pl{position:relative;overflow:hidden}
+.rl-arch:has(.rl-art) .rl-plq .p2pl::after{content:"";position:absolute;top:0;bottom:0;left:0;width:28%;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,236,190,.7) 50%,rgba(255,255,255,0));transform:translateX(-140%) skewX(-18deg);animation:rlShine 6s ease-in-out 3.2s infinite}
+@media (prefers-reduced-motion:reduce){.rl-arch:has(.rl-art) .c-headline,.rl-arch:has(.rl-art) .c-names span,.rl-arch:has(.rl-art) .rl-plq .p2pl::after{animation:none}}
+
+/* Emerald Envelope (owner 2026-12-20: redesign the inside and the name box): generated emerald and gold art (public/img/reel/envelope,
+   tool/anim/gen.mjs envreel). The name box is deep emerald velvet, so the guest's name is gold on it, on the cover and in the letter. */
+.rl-envelope .rl-plq .gb-img.p2pl strong,body.rl-l-envelope .gb-img.p2pl strong{color:transparent!important;background:linear-gradient(180deg,#fff3c4,#e8c46a 45%,#b8892c);-webkit-background-clip:text;background-clip:text;text-shadow:none!important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+/* its palette paints the page deep emerald: the generated ivory paper goes on the letter card itself */
+body.rl-l-envelope .inv-card{background:linear-gradient(rgba(255,253,248,.5),rgba(255,253,248,.5)),var(--rl-paper) top center/100% auto repeat-y #fbf7ef!important}
+.rl-kc .rl-kci{display:block;width:100%;height:100%;object-fit:contain}
+/* Blush Appliqué Reel: deeper rose gold words on the blush tulle cover, and the date on a soft blush band over the tassels */
+.rl-arch:has(.rl-art[src*="/reel/blush/"]) .c-headline,.rl-arch:has(.rl-art[src*="/reel/blush/"]) .c-names span{background-image:linear-gradient(100deg,#6e3a2e 0%,#a0614c 38%,#f6d2c2 50%,#a0614c 62%,#6e3a2e 100%)}
+.rl-arch:has(.rl-art[src*="/reel/blush/"]) .c-date{color:#5a3a33!important;text-shadow:none!important;background:rgba(255,246,242,.78);border-radius:99px;padding:3px 12px;display:block;width:fit-content;max-width:100%;margin-inline:auto}
+@media (max-width:430px){.rl-arch:has(.rl-art[src*="/reel/blush/"]) .c-date{white-space:nowrap;font-size:min(.92rem,3.5vw)!important}}
+.rl-arch:has(.rl-art[src*="/reel/blush/"]) .c-date .en{color:#7a5a52!important}
+
+/* =========== every Open button is alive (owner 2026-12-20) =========== */
+/* templates with generated art: maroon velvet, double gold line, gold words in the middle, an arrow that keeps moving right */
+.cover-reel:where(.cover) .btn-open.rl-velvet{position:relative;display:inline-flex;justify-content:center;align-items:center;min-width:min(74vw,300px);
+  padding:13px 54px;border-radius:12px;font-weight:700;font-size:calc(1.05rem * var(--k));line-height:1.3;color:#f8dc93;text-shadow:0 1px 2px rgba(0,0,0,.45);
+  background:linear-gradient(180deg,var(--vb1,#8e1a26),var(--vb2,#5c0b14));border:1.5px solid #e2bc65;outline:1px solid rgba(226,188,101,.6);outline-offset:3px;
+  clip-path:none;filter:none;box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,220,170,.25);animation:rlVelvet 2.6s ease-in-out 1s infinite}
+.cover-reel:where(.cover) .btn-open.rl-velvet::before{display:none}
+.cover-reel:where(.cover) .btn-open.rl-velvet::after{border-radius:inherit;background:linear-gradient(105deg,transparent 38%,rgba(255,236,190,.4) 48%,rgba(255,220,150,.18) 54%,transparent 64%) 160% 0/250% 100% no-repeat}
+.rl-velvet .rl-bt{position:relative}
+.rl-velvet .rl-arr{position:absolute;right:16px;top:50%;width:22px;height:22px;margin-top:-11px;display:block}
+.rl-velvet .rl-arr svg{width:100%;height:100%;fill:none;stroke:#f3cf7a;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;overflow:visible;animation:rlArr 1.4s ease-in-out infinite}
+.rl-velvet .rl-arr path:first-child{opacity:.45}
+@keyframes rlArr{0%,100%{transform:translateX(-3px);opacity:.75}50%{transform:translateX(4px);opacity:1}}
+@keyframes rlVelvet{0%,100%{transform:scale(1);box-shadow:0 10px 24px rgba(0,0,0,.5),0 0 0 rgba(226,188,101,0),inset 0 1px 0 rgba(255,220,170,.25)}
+  50%{transform:scale(1.04);box-shadow:0 12px 26px rgba(0,0,0,.5),0 0 22px rgba(240,200,110,.55),inset 0 1px 0 rgba(255,220,170,.25)}}
+/* a cover with cloth added at the sides (cover-wide.webp): the old middle keeps its place, the cloth runs on to the screen's edges; the
+   page behind is the same cloth, so a very wide or tall screen still shows no cream bands (owner 2026-12-22) */
+.rl-art.rl-wide{left:calc(var(--cx) - var(--cw) * var(--ext));width:calc(var(--cw) * (1 + 2 * var(--ext)))}
+/* the cover in two layers (src/reelart.js): the script in reel-cover.ejs makes --cw and the rest smaller when the words need the room; the cloth
+   with its flowers keeps the full size (--cw0 ...), behind the photo, and only the frame and the photo follow (owner 2026-12-24: "not full width") */
+.rl-art.rl-back{z-index:0;left:var(--cx0);top:var(--cy0);width:var(--cw0);height:var(--ch0)}
+.rl-art.rl-back.rl-wide{left:calc(var(--cx0) - var(--cw0) * var(--ext));width:calc(var(--cw0) * (1 + 2 * var(--ext)))}
+.rl-art.rl-frame{left:calc(var(--cx) + var(--cw) * var(--pl) / 100);top:calc(var(--cy) + var(--ch) * var(--pt) / 100);width:calc(var(--cw) * var(--pw) / 100);height:calc(var(--ch) * var(--ph) / 100);-webkit-mask:none;mask:none}
+.rl-arch:has(.rl-back) .rl-win{z-index:1}
+.rl-arch:has(.rl-art[src*="/reel/blush/"]){background:linear-gradient(180deg,#decfc6,#d6c5bb 55%,#cbb4ab)}
+.rl-arch:has(.rl-art[src*="/reel/blush/"]) .rl-velvet{--vb1:#8f3448;--vb2:#5e1a2a}
+
+/* Angkor Golden front text: polished metal gold with a light that runs across, and two twinkles beside the title */
+.rl-angkor .c-headline{position:relative;display:inline-block;padding:0 .2em;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) -150% 0/55% 100% no-repeat,
+    linear-gradient(180deg,#fffbe6 0%,#ffe9a8 22%,#f0c45c 44%,#b47a1e 55%,#d9a441 70%,#fbe39c 88%,#fff3c4 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 0 #4a2e06) drop-shadow(0 3px 6px rgba(0,0,0,.7)) drop-shadow(0 0 12px rgba(255,200,90,.35));
+  animation:rlGoldRun 4.8s ease-in-out 1.2s infinite}
+.rl-angkor .c-names{background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%) -150% 0/50% 100% no-repeat,
+    linear-gradient(180deg,#ffffff 0%,#fff6dc 30%,#f7dc95 62%,#e6b95a 80%,#fbe6ae 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(74,46,6,.9)) drop-shadow(0 3px 10px rgba(0,0,0,.6)) drop-shadow(0 0 16px rgba(255,205,110,.3));
+  animation:rlGoldRun 4.8s ease-in-out 2.6s infinite}
+.rl-angkor .c-names .amp{-webkit-text-fill-color:#f6d27a}
+@keyframes rlGoldRun{0%{background-position:-150% 0,0 0}55%,100%{background-position:250% 0,0 0}}
+.rl-angkor .c-headline::before,.rl-angkor .c-headline::after{content:"";position:absolute;top:50%;width:.9em;height:.9em;margin-top:-.45em;pointer-events:none;
+  background:radial-gradient(circle,#fff 0 12%,#ffe7a3 26%,rgba(255,215,120,0) 60%);
+  clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:rlTwinkle 2.8s ease-in-out infinite}
+.rl-angkor .c-headline::before{left:-.75em}
+.rl-angkor .c-headline::after{right:-.75em;animation-delay:1.4s}
+@keyframes rlTwinkle{0%,100%{transform:scale(.3) rotate(0);opacity:.2}50%{transform:scale(1.15) rotate(90deg);opacity:1}}
+
+@media (prefers-reduced-motion:reduce){
+  .cover-reel:where(.cover) .btn-open.rl-velvet,.rl-velvet .rl-arr svg,.rl-angkor .c-headline,.rl-angkor .c-names,.rl-angkor .c-headline::before,.rl-angkor .c-headline::after{animation:none}
+}
+
+/* =========== Angkor Golden letter, "ivory arch" look (owner 2026-12-21, Gemini art): plain ivory paper, one small gold crown,
+   the couple's video in a gold arch frame picture, a lotus divider; no garland, no corners, fewer drifting flowers =========== */
+.hero-media.hm-arch{aspect-ratio:var(--hm-ar);width:min(88%,400px);border-radius:0;overflow:visible;box-shadow:none;margin:10px auto 8px}
+.hero-media.hm-arch .hm-win{position:absolute;top:calc(var(--hm-t) - .4%);left:calc(var(--hm-l) - .4%);right:calc(var(--hm-r) - .4%);bottom:calc(var(--hm-b) - .4%);
+  overflow:hidden;border-radius:50% 50% 0 0 / var(--hm-ry) var(--hm-ry) 0 0;background:#efe6d2}
+.hero-media.hm-arch .hm-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;z-index:1;filter:drop-shadow(0 6px 14px rgba(120,80,20,.18))}
+body.rl-l-angkor .deco-topper img{width:min(96px,26%)!important;max-width:26%;margin-left:auto;margin-right:auto}
+body.rl-l-angkor .deco-corners{display:none}
+body.rl-l-angkor.rl-paper{background:var(--rl-paper) top center/100% auto repeat-y #f8f1e2}
+body.rl-l-angkor .inv-card::before,body.rl-l-angkor .inv-card>.frame{display:none} /* the damask lattice and the drawn corners */
+/* the Share button at the end of reel letters with generated art (owner 2026-12-21: "redesign the button to fit"): a small maroon
+   velvet pill with a double gold line and a share mark, like the cover's Open button; a gold light passes over it now and then */
+body.rl-paper #shareBtn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 26px;border:1.5px solid #e2bc65;border-radius:999px;
+  background:linear-gradient(180deg,var(--vb1,#8e1a26),var(--vb2,#5c0b14));color:#fff3d6;font-weight:700;letter-spacing:.02em;text-shadow:0 1px 1px rgba(0,0,0,.35);
+  outline:1px solid color-mix(in srgb,#e2bc65 70%,transparent);outline-offset:3px;box-shadow:0 8px 20px rgba(92,11,20,.28),inset 0 1px 0 rgba(255,255,255,.22);margin-top:6px}
+body.rl-paper #shareBtn::before{content:"";width:16px;height:16px;flex:none;background:#f1d48a;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='18' cy='5' r='3'/%3E%3Ccircle cx='6' cy='12' r='3'/%3E%3Ccircle cx='18' cy='19' r='3'/%3E%3Cpath d='M8.6 13.5l6.8 4M15.4 6.5l-6.8 4' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='18' cy='5' r='3'/%3E%3Ccircle cx='6' cy='12' r='3'/%3E%3Ccircle cx='18' cy='19' r='3'/%3E%3Cpath d='M8.6 13.5l6.8 4M15.4 6.5l-6.8 4' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat}
+body.rl-paper #shareBtn::after{content:"";position:absolute;inset:0 auto 0 0;width:35%;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,240,200,.4) 50%,rgba(255,255,255,0));
+  transform:translateX(-130%) skewX(-18deg);animation:rlShine 5s ease-in-out 1.5s infinite}
+body.rl-paper #shareBtn:hover{filter:brightness(1.08)}
+body.rl-paper #shareBtn:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){body.rl-paper #shareBtn::after{animation:none;display:none}}
+
+/* =========== Cinema Love cover (owner 2026-12-21): no blur anywhere; the words sit on a black gradient that turns opaque
+   at the bottom, and the guest's name is a black box with a thin gold double line and gold diamonds (no cream plaque) =========== */
+.rl-film .rl-fade{-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask:none;mask:none;height:58%;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.42) 26%,rgba(0,0,0,.78) 50%,rgba(0,0,0,.94) 74%,#000 100%)}
+.rl-film .rl-blur{display:none}
+.rl-film .rl-std{background:linear-gradient(180deg,rgba(14,11,8,.94),rgba(0,0,0,.97));-webkit-backdrop-filter:none;backdrop-filter:none}
+.rl-film .rl-skip{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.72)}
+.cover-reel:where(.cover).rl-film .plaque2.p9{position:relative;border:0;border-image:none;min-height:0;min-width:min(290px,78vw);max-width:min(88vw,460px);
+  margin:6px auto 12px;padding:12px 46px;border-radius:3px;background:linear-gradient(180deg,#17120c,#050403);
+  box-shadow:inset 0 0 0 1px rgba(232,200,130,.9),inset 0 0 0 4px #0b0906,inset 0 0 0 5px rgba(232,200,130,.45),0 10px 28px rgba(0,0,0,.55)}
+.cover-reel:where(.cover).rl-film .plaque2.p9::before,.cover-reel:where(.cover).rl-film .plaque2.p9::after{content:"";position:absolute;top:50%;width:22px;height:1px;
+  background:linear-gradient(90deg,rgba(232,200,130,0),#e8c882)}
+.cover-reel:where(.cover).rl-film .plaque2.p9::before{left:12px}
+.cover-reel:where(.cover).rl-film .plaque2.p9::after{right:12px;transform:scaleX(-1)}
+.cover-reel:where(.cover).rl-film .plaque2.p9 .pq-mid{position:relative;background:none}
+.cover-reel:where(.cover).rl-film .plaque2.p9 .pq-mid::before,.cover-reel:where(.cover).rl-film .plaque2.p9 .pq-mid::after{content:"";position:absolute;top:50%;width:7px;height:7px;
+  background:linear-gradient(135deg,#fff1c8,#c9973f);transform:translateY(-50%) rotate(45deg)}
+.cover-reel:where(.cover).rl-film .plaque2.p9 .pq-mid::before{left:-14px}
+.cover-reel:where(.cover).rl-film .plaque2.p9 .pq-mid::after{right:-14px}
+.cover-reel:where(.cover).rl-film .plaque2.p9 .pq-mid strong{min-height:0;padding:0 4px;font-size:calc(1.15rem * var(--k,1));color:transparent!important;
+  background:linear-gradient(180deg,#fff3cf,#ecc979 48%,#c18f3a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:none}
+
+/* =========== Silk Arch and Blush Appliqué letters (owner 2026-12-21): the place and the time each on their own row (a slim
+   ivory card: badge on the left, words on the right) instead of side by side, and the letter moves: the corner sprays
+   sway, the crest and the name wreaths catch a light, the rings shine, the badges float =========== */
+body.rl-l-arch .info-icons{display:flex;flex-direction:column;gap:10px;max-width:420px;width:calc(100% - 28px);margin:10px auto 14px;text-align:left}
+body.rl-l-arch .info-icons>div{position:relative;display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,253,247,.92),rgba(250,243,228,.86));border:1px solid rgba(201,163,92,.55);
+  box-shadow:0 6px 18px rgba(120,85,30,.10),inset 0 0 0 3px rgba(255,255,255,.6)}
+body.rl-l-arch .info-icons>div::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,244,210,.75),rgba(255,255,255,0));transform:skewX(-18deg)}
+body.rl-l-arch .info-icons .ii.ii-img{flex:none;width:58px;height:58px;margin:0}
+body.rl-l-arch .info-icons p{flex:1;min-width:0;font-size:1rem;line-height:1.5}
+body.rl-l-arch .info-icons small{margin-top:2px}
+@media (min-width:700px){body.rl-l-arch .info-icons{max-width:560px}body.rl-l-arch .info-icons .ii.ii-img{width:72px;height:72px}body.rl-l-arch .info-icons p{font-size:1.15rem}}
+@media (prefers-reduced-motion:no-preference){
+  body.rl-l-arch:not(.embed) .info-icons>div::after{animation:arSweep 6s ease-in-out infinite}
+  body.rl-l-arch:not(.embed) .info-icons>div:nth-child(2)::after{animation-delay:3s}
+  body.rl-l-arch:not(.embed) .info-icons .ii.ii-img img{animation:arFloat 4.2s ease-in-out infinite}
+  body.rl-l-arch:not(.embed) .info-icons>div:nth-child(2) .ii.ii-img img{animation-delay:-2.1s}
+  body.rl-l-arch:not(.embed) .deco-corners img{animation:arSway 7s ease-in-out infinite alternate}
+  body.rl-l-arch:not(.embed) .deco-corners img:is(.tr,.br){animation-delay:-3.5s}
+  body.rl-l-arch:not(.embed) .deco-topper img{animation:arGlint 5s ease-in-out infinite}
+  body.rl-l-arch:not(.embed) .medal .wr-img{animation:arGlint 6s ease-in-out infinite}
+  body.rl-l-arch:not(.embed) .medal:nth-of-type(2) .wr-img{animation-delay:-3s}
+  body.rl-l-arch:not(.embed) .rings-img{animation:arRings 3.6s ease-in-out infinite}
+}
+@keyframes arSweep{0%,55%{left:-40%}85%,100%{left:120%}}
+@keyframes arFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes arSway{0%{rotate:0deg}100%{rotate:1.6deg}}
+@keyframes arGlint{0%,60%,100%{filter:drop-shadow(0 3px 6px rgba(120,85,30,.2)) brightness(1)}75%{filter:drop-shadow(0 0 10px rgba(255,220,140,.75)) brightness(1.12)}}
+@keyframes arRings{0%,100%{scale:1;filter:drop-shadow(0 2px 4px rgba(120,85,30,.25))}50%{scale:1.06;filter:drop-shadow(0 0 9px rgba(255,214,130,.8))}}
+
+/* =========== Cinema Love letter (owner 2026-12-21: "use flow to decor all asset including & sign and separator, decoration
+   and corner and animation, and effect"): Flow art in polished gold with cream romdoul flowers and sugar-palm leaves
+   (public/img/reel/film/): corners, an Angkor sunrise crest, the initials in a palm and romdoul ring, a gold "&", gold
+   dividers, romdoul sprays at the end, drifting romdoul flowers and a gold butterfly. The letter moves: corners sway, the
+   crest's sun glints, the ring and the "&" catch a light, the dividers shimmer =========== */
+body.rl-l-film{background:radial-gradient(120% 60% at 50% 0,#fff6df 0,rgba(255,246,223,0) 60%),#f4ede0}
+body.rl-l-film .inv-card{background:linear-gradient(180deg,#fffcf4,#fbf5e8)}
+body.rl-l-film .deco-corners img{width:min(150px,36%)}
+body.rl-l-film .deco-topper{width:min(330px,78%);margin-bottom:2px}
+body.rl-l-film .photo-wrap.no-mono{display:block}
+body.rl-l-film .monogram{width:min(170px,44vw);height:auto;aspect-ratio:600/562;border:0!important;border-radius:0;box-shadow:none;margin:4px auto 6px;
+  background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-7@226d2881129e3c11c8c6dc3facac1ad7f859b48f/img/reel/film/ring.webp) center/contain no-repeat;display:grid;place-items:center}
+body.rl-l-film .monogram::before,body.rl-l-film .monogram::after{display:none}
+body.rl-l-film .monogram span{font-family:var(--fl);font-size:min(2.4rem,10vw);letter-spacing:.08em;translate:0 -4%;
+  background:linear-gradient(180deg,#f7e3a6,#c8962f 55%,#8e6119);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+body.rl-l-film .names .amp.amp-img{display:block;line-height:0;margin:2px auto 4px}
+body.rl-l-film .names .amp.amp-img img{height:clamp(54px,15vw,78px);width:auto;display:inline-block;filter:drop-shadow(0 3px 6px rgba(120,85,30,.25))}
+body.rl-l-film .deco-div img,body.rl-l-film img.deco-div{width:min(360px,84%)}
+@media (prefers-reduced-motion:no-preference){
+  body.rl-l-film:not(.embed) .deco-corners img{animation:arSway 7s ease-in-out infinite alternate}
+  body.rl-l-film:not(.embed) .deco-corners img:is(.tr,.br){animation-delay:-3.5s}
+  body.rl-l-film:not(.embed) .deco-topper img{animation:arGlint 5s ease-in-out infinite}
+  body.rl-l-film:not(.embed) .monogram{animation:arGlint 6s ease-in-out 1s infinite}
+  body.rl-l-film:not(.embed) .names .amp.amp-img img{animation:clAmp 4.5s ease-in-out infinite}
+  body.rl-l-film:not(.embed) :is(.deco-div img,img.deco-div){animation:arGlint 7s ease-in-out 2s infinite}
+}
+@keyframes clAmp{0%,100%{scale:1;filter:drop-shadow(0 3px 6px rgba(120,85,30,.25)) brightness(1)}50%{scale:1.05;filter:drop-shadow(0 0 12px rgba(255,214,130,.85)) brightness(1.1)}}
+
+/* =========== Angkor Golden names like gold jewellery (owner 2026-12-21, k-invitation.com/i/zmqz: "name use gold reflect and look
+   like gold jewelry ... make it lively"): polished yellow gold with hard light bands (a mirror finish), a thin dark rim and a
+   raised edge, a white light that runs across every few seconds and two small diamond sparkles; on the cover and in the letter =========== */
+.rl-angkor .c-names>span,body.rl-l-angkor h1.names .n{
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 49%,rgba(255,255,255,.95) 51%,transparent 60%) -160% 0/45% 100% no-repeat,
+    linear-gradient(180deg,#fffbe8 0%,#ffe9a6 18%,#f3c75a 36%,#a8701a 50%,#e2ad44 60%,#fff0b5 76%,#c98f2a 90%,#8a5a12 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#d7a640;
+  animation:agJewel 5.2s ease-in-out 1.4s infinite}
+.rl-angkor .c-names{filter:drop-shadow(0 1px 0 #5a3906) drop-shadow(0 -1px 0 rgba(255,246,210,.55)) drop-shadow(0 2px 0 #3d2604) drop-shadow(0 6px 10px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(255,200,90,.35));animation:none}
+body.rl-l-angkor h1.names{filter:drop-shadow(0 1px 0 #6b4509) drop-shadow(0 -1px 0 rgba(255,250,225,.9)) drop-shadow(0 2px 0 #4a2f06) drop-shadow(0 5px 8px rgba(90,58,10,.3))}
+body.rl-l-angkor h1.names .n:last-child{animation-delay:2.2s}
+.rl-angkor .c-names>span:last-child{animation-delay:2.2s}
+@keyframes agJewel{0%{background-position:-160% 0,0 0}50%,100%{background-position:260% 0,0 0}}
+/* the sparkles: one on each name, at different moments */
+.rl-angkor .c-names>span,body.rl-l-angkor h1.names .n{position:relative}
+.rl-angkor .c-names>span::after,body.rl-l-angkor h1.names .n::after{content:"";position:absolute;right:-.1em;top:.12em;width:.42em;height:.42em;pointer-events:none;
+  background:radial-gradient(circle,#fff 0 14%,#fff3c4 30%,rgba(255,225,140,0) 62%);-webkit-text-fill-color:initial;
+  clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);opacity:0;animation:agSpark 5.2s ease-in-out 2.4s infinite}
+.rl-angkor .c-names>span:first-child::after,body.rl-l-angkor h1.names .n:first-child::after{right:auto;left:.15em;top:.25em;animation-delay:4.2s}
+@keyframes agSpark{0%,62%,100%{opacity:0;transform:scale(.2) rotate(0)}72%{opacity:1;transform:scale(1.1) rotate(45deg)}84%{opacity:0;transform:scale(.3) rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){.rl-angkor .c-names>span,body.rl-l-angkor h1.names .n,.rl-angkor .c-names>span::after,body.rl-l-angkor h1.names .n::after{animation:none}}
+/* the Angkor letter's top moves a little: the gold crown floats and catches the light, the title shines */
+@media (prefers-reduced-motion:no-preference){
+  body.rl-l-angkor:not(.embed) .deco-topper img{animation:agCrown 5s ease-in-out infinite}
+}
+@keyframes agCrown{0%,100%{transform:translateY(0);filter:drop-shadow(0 3px 6px rgba(120,80,20,.25)) brightness(1)}50%{transform:translateY(-4px);filter:drop-shadow(0 0 12px rgba(255,210,120,.8)) brightness(1.12)}}
+/* Cinema Love letter, fixes (owner 2026-12-21): the title, the section titles and the names in polished gold (they were
+   black); the romdoul sprays at the end smaller and at the sides, so they no longer cover the "made by" badge */
+body.rl-l-film :is(.headline,h1.names .n,h1.names>span:not(.amp),.t-names){
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) -160% 0/45% 100% no-repeat,
+    linear-gradient(180deg,#f9e6a8 0%,#e7bd5c 30%,#a8701a 52%,#d9a441 66%,#f3d488 82%,#9c6716 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#b8862e;
+  filter:drop-shadow(0 1px 0 rgba(255,250,232,.9)) drop-shadow(0 2px 2px rgba(110,72,14,.3))}
+body.rl-l-film .sec-title{color:#a8782a}
+body.rl-l-film h1.names{color:#a8782a}
+@media (prefers-reduced-motion:no-preference){
+  body.rl-l-film:not(.embed) :is(.headline,h1.names .n,h1.names>span:not(.amp),.t-names){animation:agJewel 5.2s ease-in-out 1.4s infinite}
+}
+body.rl-l-film .lv-roses img{width:min(30%,170px)}
+body.rl-l-film .k-made{position:relative;z-index:3}
+/* Angkor Golden letter names (owner 2026-12-22, k-invitation.com/i/cq4s: "bride name should be on right of ជាគូ and groom name left";
+   it replaces the three rows of 2026-12-21): one row, ជាគូ in the middle of the page, in Moul Pali gold leaf like the cover title (rim,
+   a light that runs across). --nl = the letters of the longest line (page.ejs) and so the size:
+   a longer name breaks between its words and stays on its side; one with a very long word (.n-far) is read in three rows, centred */
+body.rl-l-angkor h1.names.n-side{--nw:min(90vw,460px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:.38em;width:var(--nw);margin:8px 0 10px 50%;transform:translateX(-50%);
+  font-size:clamp(1.12rem,calc(var(--nw)*.36/var(--nl,6)),var(--nx,2rem));line-height:1.55;filter:none}
+@media (min-width:700px){body.rl-l-angkor h1.names.n-side{--nw:610px;--nx:2.7rem}}
+body.rl-l-angkor h1.names.n-side .n{display:block;width:auto;font-family:"Moulpali",var(--fh),serif;font-weight:400;
+  padding:.35em .1em;margin:-.35em -.1em;white-space:nowrap;
+  /* the light gold leaf and thin golden-brown rim of today's cover title (owner 2026-12-22: the dark leaf was the old look) */
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.92) 50%,transparent 60%) 125% 0/320% 100% no-repeat,url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets@cc8c1001366192a3c95bfcae7fcecbdad1f947c2/img/gold/leaf-light.webp) 0 50%/auto 190% repeat!important;
+  -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#d9b45a;
+  filter:drop-shadow(0 .8px 0 #9a6512) drop-shadow(.4px 0 0 #9a6512) drop-shadow(-.4px 0 0 #9a6512);
+  animation:agLeaf 5.2s ease-in-out 1.4s infinite}
+body.rl-l-angkor h1.names.n-side .n:first-child{text-align:right}
+body.rl-l-angkor h1.names.n-side .n:last-child{text-align:left;animation-delay:2.2s}
+body.rl-l-angkor h1.names.n-side .amp{justify-self:center;margin:0;font-size:max(.82rem,.5em);line-height:1.2;color:#8a6414;-webkit-text-fill-color:#8a6414;background:none}
+body.rl-l-angkor h1.names.n-side.n-two .n{line-height:1.42}
+body.rl-l-angkor h1.names.n-side.n-far{grid-template-columns:minmax(0,1fr);font-size:clamp(1.12rem,calc(var(--nw)*.86/var(--nl,12)),1.9rem)}body.rl-l-angkor h1.names.n-side.n-far .n:is(:first-child,:last-child){text-align:center}
+body.rl-l-angkor h1.names.n-side .n::after{display:none}
+@keyframes agLeaf{0%,30%{background-position:125% 0,0 50%}70%,100%{background-position:-25% 0,0 50%}}
+@media (prefers-reduced-motion:reduce){body.rl-l-angkor h1.names.n-side .n{animation:none}}
+/* =========== Angkor Golden cover (owner 2026-12-21): four carved gold corners (Google Flow art) sit on the video and leave when it
+   opens; the names are polished gold with a running light and only a thin rim, no heavy shadow. The Open button is the plain drawn
+   velvet button of the other REEL covers (.rl-velvet above), no picture frame (owner: "just draw like the other") ===== */
+.rl-angkor .rl-win::before{content:"";position:absolute;inset:6px;z-index:4;pointer-events:none;
+  background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-6@b3a6c818706cccc804c24d0ba6138a07a40552c6/img/reel/angkor/cover-c-tl.webp) left top/38% auto no-repeat,url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-4@35b829588c4e82a5840c58305ef710aa0f2cfbf4/img/reel/angkor/cover-c-tr.webp) right top/38% auto no-repeat,
+    url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-12@aca55ca03314387eec0eda2df47a4c4cc12c3461/img/reel/angkor/cover-c-bl.webp) left bottom/30% auto no-repeat,url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-12@aca55ca03314387eec0eda2df47a4c4cc12c3461/img/reel/angkor/cover-c-br.webp) right bottom/30% auto no-repeat;
+  filter:brightness(1.7) saturate(1.1) drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.rl-angkor.rl-go .rl-win::before{opacity:0}
+/* names: a polished gold mirror with a running light; only a thin dark rim keeps them readable on the video */
+.rl-angkor .c-names{filter:drop-shadow(0 1px 0 rgba(60,36,4,.85)) drop-shadow(0 0 1px rgba(60,36,4,.5))}
+.rl-angkor .c-headline{text-shadow:none;filter:drop-shadow(0 1px 0 rgba(60,36,4,.85))}
+
+/* =========== long names (owner 2026-12-21, "fix names"): a name is never split over two lines. Names that do not fit side by side
+   each get their own line with the "and" between them (rl-n3, set by fitNames in reel.js, which also shrinks a very long one) =========== */
+.cover-reel:where(.cover) .c-names>span,.rl-cap>span{display:inline-block;max-width:100%}
+.cover-reel:where(.cover) .c-names>.amp+span{padding-top:0}
+.cover-reel.rl-n3 .c-names{display:flex;flex-direction:column;align-items:center}
+.cover-reel.rl-n3 .c-names>span{white-space:nowrap;max-width:none;line-height:1.45;padding-top:0}
+.cover-reel.rl-n3 .c-names .amp{display:block;margin:.1em 0 .15em;line-height:1.3;font-size:.48em}
+.cover-reel.rl-n3s .c-names .amp{margin:.8em 0 .3em}
+.cover-reel.rl-n3 .rl-cap{display:flex;flex-direction:column;align-items:center}
+.cover-reel.rl-n3 .rl-cap>span{white-space:nowrap;max-width:none}
+.cover-reel.rl-n3 .rl-cap>i{line-height:1.2;margin:0}
+/* room for the extra lines: the envelope's words start higher and a little smaller, Silk Arch's picture ends higher (its script reads this height) */
+.rl-envelope.rl-n3 .rl-top{top:calc(max(14px,var(--et) - 176px * var(--k)) + env(safe-area-inset-top))}
+.rl-envelope.rl-n3 .c-names{font-size:calc(1.4rem * var(--k))}
+.rl-arch:has(.rl-art) .c-names{padding-bottom:10px}.rl-arch.rl-n3:has(.rl-art) .c-names{font-size:calc(1.35rem * var(--k));padding-bottom:14px}
+
+
+/* =========== Angkor Golden, owner 2026-12-22 (k-invitation.com/i/cq4s) ===========
+   1. the gold lotus sprays leave the end of the letter (they covered the "Made with" card) and hang from its top corners,
+      turned to grow down from each corner, swaying a little like a branch in the wind */
+body.rl-l-angkor .lv-roses{display:none}
+.lv-corner{display:none}
+body.rl-l-angkor .lv-corner{display:block;position:absolute;left:0;right:0;top:0;height:0;z-index:2;pointer-events:none}
+body.rl-l-angkor .lv-corner img{position:absolute;top:-4px;width:min(40%,260px);animation:lvHangL 6.5s ease-in-out infinite alternate}
+body.rl-l-angkor .lv-corner .l{left:-4px;transform-origin:0 100%} /* the spray's own corner: it turns about it */
+body.rl-l-angkor .lv-corner .r{right:-4px;transform-origin:100% 100%;animation-name:lvHangR;animation-delay:-2.4s}
+@keyframes lvHangL{from{transform:translateY(-100%) scaleY(-1) rotate(0)}to{transform:translateY(-100%) scaleY(-1) rotate(-2.4deg)}}
+@keyframes lvHangR{from{transform:translate(-100%,-100%) scale(-1,-1) rotate(0)}to{transform:translate(-100%,-100%) scale(-1,-1) rotate(-2.4deg)}}
+@media (prefers-reduced-motion:reduce){body.rl-l-angkor .lv-corner img{animation:none}}
+/* 2. the letter's buttons (Open Google Maps, reply, add to calendar...): the maroon velvet pill with a double gold line of the
+      cover's Open and the Share button, a gold light passing over it now and then, instead of the flat gold arrow shape */
+body.rl-l-angkor .inv-card .btn:not(.ghost):not(#shareBtn){position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:9px 26px;border:1.5px solid #e2bc65;border-radius:999px;clip-path:none;filter:none;
+  background:linear-gradient(180deg,var(--vb1,#8e1a26),var(--vb2,#5c0b14));color:#fff3d6;font-weight:700;letter-spacing:.02em;text-shadow:0 1px 1px rgba(0,0,0,.35);
+  outline:1px solid color-mix(in srgb,#e2bc65 70%,transparent);outline-offset:3px;box-shadow:0 8px 20px rgba(92,11,20,.28),inset 0 1px 0 rgba(255,255,255,.22)}
+body.rl-l-angkor .inv-card .btn:not(.ghost):not(#shareBtn) .ic{color:#f1d48a}
+body.rl-l-angkor .inv-card .btn:not(.ghost):not(#shareBtn)::after{content:"";position:absolute;inset:0 auto 0 0;width:35%;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,240,200,.4) 50%,rgba(255,255,255,0));transform:translateX(-130%) skewX(-18deg);animation:rlShine 5s ease-in-out 2.5s infinite}
+body.rl-l-angkor .inv-card .btn:not(.ghost):not(#shareBtn):active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){body.rl-l-angkor .inv-card .btn:not(.ghost):not(#shareBtn)::after{display:none}}
+/* 3. the cover's wedding title and names sit low, just above the guest card (--rb: its height, set by reel-cover.ejs), so they
+      no longer cover the couple's faces; a soft shade behind them keeps the gold readable on any photo */
+.rl-angkor .rl-top{top:auto;bottom:calc(var(--rb,300px) + 24px + env(safe-area-inset-bottom))}
+.rl-angkor .rl-front::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--rb,300px) + 230px);pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,0),rgba(20,10,0,.38) 40%,rgba(20,10,0,.55));transition:opacity .6s}
+.rl-angkor.rl-go .rl-front::before{opacity:0}
+/* Angkor Golden cover names (owner 2026-12-22: "use the first image on the front cover also"): the letter's Moul Pali light
+   gold leaf with its thin golden-brown rim and running light; a soft dark halo keeps it clear on any photo */
+.rl-angkor .c-names{font-family:"Moulpali",var(--fh),serif;font-weight:400;line-height:1.6;filter:drop-shadow(0 1px 1px rgba(70,40,0,.4)) drop-shadow(0 2px 5px rgba(0,0,0,.16))}
+.rl-angkor .c-names>span{padding:.35em .2em;margin:-.35em -.2em;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.92) 50%,transparent 60%) 125% 0/320% 100% no-repeat,url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets@cc8c1001366192a3c95bfcae7fcecbdad1f947c2/img/gold/leaf-light.webp) 0 50%/auto 190% repeat!important;
+  -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#d9b45a;
+  filter:drop-shadow(0 .8px 0 #9a6512) drop-shadow(.4px 0 0 #9a6512) drop-shadow(-.4px 0 0 #9a6512);animation:agLeaf 5.2s ease-in-out 1.4s infinite}
+.rl-angkor .c-names>span:last-child{animation-delay:2.2s}
+.rl-angkor .c-names .amp{font-family:"Battambang",var(--fb);font-weight:700;color:#f3d58a;-webkit-text-fill-color:#f3d58a}
+@media (prefers-reduced-motion:reduce){.rl-angkor .c-names>span{animation:none}}
+/* the photos flying in after Open come without a caption (owner 2026-12-22: "no text needed while the images come"); the names
+   come back on the Save The Date card. The photos are the gallery's 640 px copies (reel-cover.ejs: sm(src, 'thumb')) */
+.cover-reel:where(.cover) .rl-cap{display:none}
+/* Blush Appliqué Reel: the date box is small, without the clock picture, its box hugs the date and sits in the middle, text centred
+   (owner 2026-12-22). Silk Arch Reel shares the arch look and keeps its icon rows. */
+body.rl-l-arch .info-icons:has(img[src*="/reel/blush/"]){width:max-content;max-width:calc(100% - 40px);align-items:center;text-align:center}
+body.rl-l-arch .info-icons>div:has(img[src*="/reel/blush/"]){justify-content:center;gap:0;padding:8px 20px;border-radius:14px;width:max-content;max-width:100%}
+body.rl-l-arch .info-icons>div:has(img[src*="/reel/blush/"]) .ii{display:none}
+body.rl-l-arch .info-icons>div:has(img[src*="/reel/blush/"]) p{flex:none;font-size:.9rem;line-height:1.45;text-align:center}
+@media (min-width:700px){body.rl-l-arch .info-icons>div:has(img[src*="/reel/blush/"]) p{font-size:1rem}}
+/* Angkor Golden Reel, long names on two lines: the names' glow box (-.35em margins above) used to swallow the space around
+   "និង", so the second name's marks sat on it (owner 2026-12-22, /i/cq4s); give it back: .35em of the names = .73em of the "and" */
+.cover-reel.rl-angkor.rl-n3 .c-names .amp{margin:.55em 0 1.5em;line-height:1.2;position:relative;z-index:1}
+/* the "និង" in the same gold leaf as the names, no dark shadow (owner 2026-12-22) */
+.rl-angkor .c-names .amp{font-family:"Moulpali",var(--fh),serif;font-weight:400;text-shadow:none;padding:.2em .15em;
+  background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets@cc8c1001366192a3c95bfcae7fcecbdad1f947c2/img/gold/leaf-light.webp) 0 50%/auto 190% repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#d9b45a;
+  filter:drop-shadow(0 .8px 0 #9a6512) drop-shadow(.4px 0 0 #9a6512) drop-shadow(-.4px 0 0 #9a6512)}
+
+/* Android phones: no live blur over moving pictures (it flickers and drops frames there), a plain darker panel instead */
+.cover-reel:where(.cover).rl-and :is(.rl-std,.rl-skip,.rl-fade){-webkit-backdrop-filter:none;backdrop-filter:none}
+.rl-and:not(.rl-arch) .rl-std{background:rgba(18,10,4,.8)}
+.rl-and .rl-skip{background:rgba(0,0,0,.5)}
+.cover-reel:where(.cover).rl-and.rl-std-on .rl-card{filter:none}
+.rl-and .rl-petals i{box-shadow:none}
+/* ... and little graphics memory (body.rl-wait, reel.js): the letter is laid out but not drawn until the cover leaves; the cover keeps
+   few big layers: no empty tint, the flash only for the exit, no wide soft shadow round the arch */
+body.rl-wait:not(.rl-near) > :is(.inv-bg,.inv-card),body.rl-wait:not(.rl-near) > :is(.inv-bg,.inv-card) *,
+body.rl-wait > .inv-card > section:not(.hero),body.rl-wait > .inv-card > section:not(.hero) *,
+body.rl-wait > :is(.lv-air,.sec-nav),body.rl-wait > :is(.lv-air,.sec-nav) *{visibility:hidden !important}
+.rl-and .rl-tint,.rl-and:not(.rl-out) .rl-flash{display:none}
+.rl-angkor.rl-and.rl-go .rl-win{box-shadow:0 0 0 3px #e9c877,0 0 0 9px rgba(30,16,4,.55),0 0 0 10.5px #c99a3e}
+/* Angkor on Android: the scene is one canvas (scene() in reel.js); the layers it stands for are not drawn */
+.rl-scene{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.cover-reel:where(.cover).rl-cvon :is(.rl-media,.rl-petals){display:none}
+.medals .pe-names-pen,.pe-names.medals>.pe-names-pen{top:-14px!important;right:50%!important;left:auto!important;bottom:auto!important;transform:translateX(50%)}

@@ -1,0 +1,17 @@
+/* GOLDEN KHMER GATE (look "khmerrose", after tpl-hall.css): the flowers of the arch are cut out (wall.webp) and stay where they are while the red
+   silk curtains (curtain.webp) are drawn aside behind them; then the view walks through into the rose hall. */
+body.gd-khmerrose .gd-pic .gd-wall{background-image:var(--kr-wall);clip-path:none;-webkit-mask:none;mask:none}
+body.gd-khmerrose .gd-pic .gd-door{background-image:var(--kr-curtain);-webkit-mask:none;mask:none}
+body.gd-khmerrose .gd-pic .gd-door.l{clip-path:inset(0 49.9% 0 0);transform-origin:27% 60%}
+body.gd-khmerrose .gd-pic .gd-door.r{clip-path:inset(0 0 0 50.1%);transform-origin:73.2% 60%}
+:is(body.gd-khmerrose.novid,body.gd-khmerrose .novid) .gd-pic .gd-door.l{animation:krDraw 2.7s cubic-bezier(.45,.05,.25,1) .1s both,krGone 1.2s ease 3s both!important}
+:is(body.gd-khmerrose.novid,body.gd-khmerrose .novid) .gd-pic .gd-door.r{animation:krDraw 2.7s cubic-bezier(.45,.05,.25,1) .1s both,krGone 1.2s ease 3s both!important}
+@keyframes krGone{to{opacity:0}}
+@keyframes krDraw{to{transform:scaleX(.17)}}
+body.gd-khmerrose .gd-pic .gd-fl{display:none}
+/* the title: above the gold arch on the blush silk, ivory gold on a soft wine shade (gold on the gold arch could not be read) */
+.gd-khmerrose .gd-lotus{display:none}
+.gd-khmerrose .gd-top{position:relative;padding-bottom:calc(var(--u)*9);top:max(calc(12px + env(safe-area-inset-top) - 50svh + var(--pw)*.522),calc(var(--pw)*-.2))}
+.gd-khmerrose .gd-top::before{content:"";position:absolute;left:4%;right:4%;top:calc(var(--u)*-6);bottom:0;background:radial-gradient(closest-side,rgba(92,12,28,.62),rgba(92,12,28,.34) 55%,transparent)}
+.gd-khmerrose.layout-doors .cover .gd-top .gd-arc.gd-arc{color:#ffeec2;filter:drop-shadow(0 1px 0 #5a0a18) drop-shadow(0 0 3px rgba(74,6,20,.9))!important}
+.gd-khmerrose.layout-doors .cover .gd-top .gd-arc.on .g{background-image:linear-gradient(105deg,transparent 42%,#fff 50%,transparent 58%),linear-gradient(180deg,#fffdf0 30%,#ffdf96 72%)!important}

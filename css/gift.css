@@ -1,0 +1,36 @@
+/* Gift QR pictures (views/invite/page.ejs, #s-gifts): one low card per account, QR left, words right; a tap shows it large */
+.gift:has(>.gq){width:100%;max-width:350px}
+.gq{width:100%;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,132px) minmax(0,1fr);gap:14px;align-items:center;padding:10px;background:#fff;color:#1d1d1f;border-radius:10px;text-align:left;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);box-shadow:0 8px 22px rgba(0,0,0,.12);font-family:'Kantumruy Pro',var(--fb),sans-serif}
+.gq-qr{position:relative;display:block;aspect-ratio:1;border-radius:7px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #e9e4dc inset}
+.gq-qr img{width:100%;height:100%;object-fit:contain;display:block}
+.gq-tx{min-width:0;display:grid;gap:5px;justify-items:start}
+.gq-tx p{margin:0!important}
+.g-who{margin:0 0 6px;font-size:1rem;font-weight:700;line-height:1.55;color:#1d1d1f;overflow-wrap:anywhere}
+.gq-tx .g-who{color:var(--primary);color:color-mix(in srgb,var(--primary) 45%,#1d1d1f)}
+.gq-scan{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;line-height:1.5;color:#666}.gq-scan .ic{width:14px;height:14px}
+.gq-tx .g-who .en{display:block;margin:0;padding:0;font-size:.82em;line-height:1.2;color:#777}
+.gq-name{padding-top:5px;border-top:1px solid #eee6d8;justify-self:stretch;line-height:1.35}.gq-name small{display:block;font-size:.7rem;line-height:1.5;color:#777}.gq-name b{display:block;font-weight:700;font-size:.9rem;letter-spacing:.03em;text-transform:uppercase;color:#1d1d1f;overflow-wrap:anywhere}
+.g-cur{padding:1px 10px;border-radius:99px;background:#f3eee6;color:#5a4320;font-size:.76rem;font-weight:700;line-height:1.7}
+.gq-save{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border:1px solid #cdbf9f;border-radius:99px;color:#4c3a1c!important;font-size:.82rem;font-weight:600;text-decoration:none}
+.gq-act{display:flex;gap:6px}.gq-see{padding:0 9px}
+.gq-save .ic{width:14px;height:14px}
+.gq-big{border:0;border-radius:14px;padding:16px;width:min(88vw,400px);box-sizing:border-box;background:#fff;color:#1d1d1f;text-align:center;font-family:'Kantumruy Pro',var(--fb),sans-serif}
+.gq-big::backdrop{background:rgba(0,0,0,.72)}
+.gq-big img{display:block;width:100%;max-height:66vh;object-fit:contain}
+.gq-big p{margin:10px 0;font-weight:700}
+.gq-big button{min-height:42px;padding:0 24px;border:0;border-radius:99px;background:#1d1d1f;color:#fff;font:inherit;font-weight:600}
+@media (min-width:768px){.gift:has(>.gq){max-width:430px}.gq{grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:18px;padding:14px}.gq-tx .g-who{font-size:1.2rem}.gq-scan,.gq-save,.g-cur{font-size:.94rem}.gq-name small{font-size:.84rem}.gq-name b{font-size:1.08rem}}
+/* the KHQR card (src/khqrcard.js): the National Bank's guideline: Nunito Sans, a soft shadow (0 0 16px, 10% black) */
+@font-face{font-family:'Nunito Sans';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets@cc8c1001366192a3c95bfcae7fcecbdad1f947c2/fonts/NunitoSans-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Nunito Sans';font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets@cc8c1001366192a3c95bfcae7fcecbdad1f947c2/fonts/NunitoSans-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF}
+.kq{display:block;width:100%;height:auto;aspect-ratio:20/29;border-radius:6%/4.14%;box-shadow:0 0 16px rgba(0,0,0,.1)}
+.kq-t{font-family:'Nunito Sans','Kantumruy Pro',sans-serif;letter-spacing:0}
+.kq-box{width:236px;max-width:100%;margin:0 auto}
+.gq.kh{grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px}.gq.kh .gq-tx{grid-template-columns:minmax(0,1fr)}.gq.kh .gq-qr{aspect-ratio:auto;overflow:visible;box-shadow:none;background:none}
+.gq-save{white-space:nowrap}.gq.kh .gq-act{gap:4px}.gq.kh .gq-save{padding:0 9px;font-size:.78rem;gap:4px}.gq.kh .gq-see{padding:0 7px}
+.gq-big .kq{width:min(100%,46vh);margin:0 auto}
+@media (min-width:768px){.gift:has(>.gq.kh){max-width:480px}.gq.kh{grid-template-columns:minmax(0,220px) minmax(0,1fr)}.kq-box{width:300px}.gq.kh .gq-save{font-size:.94rem;padding:0 14px}}
+/* nothing drifts or shines over a QR while it is on screen: a phone must be able to read it */
+#s-gifts .gift-list{position:relative;z-index:3}
+:is(.fx,.bflies,.sc-diamonds,.sc-rays,.an-flies,.ak-pdust,.cv-fx,.cl-fx,.gd-fx,.gd-flies,.lv-air){transition:opacity .5s}
+.qr-in :is(.fx,.bflies,.sc-diamonds,.sc-rays,.an-flies,.ak-pdust,.cv-fx,.cl-fx,.gd-fx,.gd-flies,.lv-air){opacity:0!important}

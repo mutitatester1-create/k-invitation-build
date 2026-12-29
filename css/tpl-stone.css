@@ -1,0 +1,203 @@
+/* STONE (layout "stone"; src/stone.js): through a gallery of carved sandstone pillars. Cover: views/invite/stone-cover.ejs +
+   public/js/stone.js; the letter below. --u is one design pixel of a 390-wide stage, so tablets get a bigger stage, not a small one.
+   Pictures: public/img/stone/<set>/ (tool/stone/cut.py). Moves are transforms and opacity only.
+   .gl = a sweep of warm light over a carving: the carving's own picture is its mask, so only the stone lights up. */
+.layout-stone{--u:calc(min(100vw,55svh) / 390);--haze:#d6bf98;--sun1:#fff7e4;--sun2:#f3cd8c;--stone:#5d3d1f}
+.gl{position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat;
+  background:linear-gradient(104deg,rgba(255,236,190,0) 38%,rgba(255,236,190,.78) 50%,rgba(255,236,190,0) 62%) 0 0/320% 100% no-repeat;background-position:115% 0;mix-blend-mode:screen;opacity:.75}
+.gp{--m:var(--s-pillar)}.gd{--m:var(--s-door)}.gli{--m:var(--s-lintel)}.gn{--m:var(--s-fwin)}.ga{--m:var(--s-fband)}.gv{--m:var(--s-fdivider)}
+
+/* ================= cover ================= */
+.cover.cover-stone{position:fixed;inset:0;z-index:50;overflow:hidden;background:#2b1e12;color:#fff;text-align:center}
+.cover.cover-stone img{max-width:none;-webkit-user-select:none;user-select:none;pointer-events:none}
+.sp-cam{position:absolute;inset:0;overflow:hidden;transform-origin:var(--fx,50%) var(--fy,52%);animation:spDrift 16s ease-in-out infinite alternate}
+/* the scene: the hall picture (w0) and the doorway set into its far doorway (w1) share one box, the picture's cover box, which
+   stone.js sets (--wx --wy --ww --wh) and moves as one camera. The couple's photo (.sp-ph) lies between them, at the size it has
+   when it fills the screen, so it is sharp when it does. Until stone.js has laid them out, the hall covers the screen. */
+.sp-world{position:absolute;left:var(--wx,0);top:var(--wy,0);width:var(--ww,100%);height:var(--wh,100%);transform-origin:var(--ox,50%) var(--oy,52%)}
+.sp-hall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sp-soft{filter:blur(2.5px) brightness(.93);opacity:0}
+.sp-glow{position:absolute;inset:0;background:radial-gradient(22% 13% at var(--gx) var(--gy),rgba(255,226,160,.5),rgba(255,210,140,0) 70%);animation:spGlow 6s ease-in-out infinite}
+.sp-shafts{position:absolute;inset:0;overflow:hidden;mix-blend-mode:screen}
+.sp-shafts i{position:absolute;top:-30%;height:150%;width:calc(var(--u)*46);background:linear-gradient(90deg,rgba(255,214,150,0),rgba(255,214,150,.28) 50%,rgba(255,214,150,0));transform:rotate(-31deg);transform-origin:50% 0;filter:blur(calc(var(--u)*4));animation:spShaft 7s ease-in-out infinite alternate}
+.sp-shafts i:nth-child(1){left:12%;animation-delay:-1s}.sp-shafts i:nth-child(2){left:30%;width:calc(var(--u)*26);animation-delay:-3.5s}.sp-shafts i:nth-child(3){left:52%;width:calc(var(--u)*60);animation-delay:-5s}.sp-shafts i:nth-child(4){left:76%;width:calc(var(--u)*30);animation-delay:-2s}
+.sp-shadow{position:absolute;background:radial-gradient(closest-side,rgba(28,14,2,.62),rgba(28,14,2,.3) 55%,rgba(28,14,2,0));pointer-events:none}
+/* the doorway: the hall's stone and light (cut.py), a little darker than the lit floor, hazy while it is far */
+.sp-world.w1{opacity:0}.sp-laid .sp-world.w1{opacity:1}.sp-laid:not(.sp-go) .sp-world.w1{transition:opacity .6s ease}
+.sp-door{position:absolute}
+.sp-dimg{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.84) contrast(.96)}
+.sp-haze{position:absolute;inset:0;-webkit-mask:var(--s-door) 0 0/100% 100% no-repeat;mask:var(--s-door) 0 0/100% 100% no-repeat;background:linear-gradient(180deg,color-mix(in srgb,var(--haze) 80%,#fff),var(--haze) 70%,color-mix(in srgb,var(--haze) 88%,#000));opacity:.5}
+.sp-door::after{content:"";position:absolute;left:-2%;right:-2%;bottom:-1%;height:9%;background:linear-gradient(180deg,rgba(150,120,84,0),rgba(150,120,84,.45));pointer-events:none}
+.sp-bloom{position:absolute;opacity:0;background:radial-gradient(closest-side,rgba(255,251,236,.95),rgba(255,236,196,.7) 60%,rgba(255,226,170,0));transform:scale(1.5);mix-blend-mode:screen;pointer-events:none}
+/* the photo: out of the light in the doorway's opening */
+.sp-ph{position:absolute;left:0;top:0;width:100px;height:100px;overflow:hidden;background:#f3e3c4;display:grid;place-items:center;opacity:0;transform-origin:0 0}
+.sp-ph img,.sp-ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sp-ph video{opacity:0;transition:opacity .6s ease}.sp-play .sp-ph video{opacity:1}
+.sp-ph.none{background:radial-gradient(circle at 50% 40%,#fff8e8,var(--sun2))}.sp-ph b{position:relative;z-index:1;color:var(--stone);font:400 calc(var(--phw,300px)*.17)/1.6 var(--fk);padding:0 6%}.sp-ph b svg{width:calc(var(--phw,300px)*.36);height:calc(var(--phw,300px)*.36)}.sp-ph b img{position:static;width:calc(var(--phw,300px)*.26);height:auto}
+
+/* the pillars in front: the near pair carries the lintel */
+.sp-fore{position:absolute;inset:0;transform-origin:var(--fx,50%) var(--fy,52%)}
+.sp-col{position:absolute;bottom:calc(var(--u)*-10);height:calc(100svh + var(--u)*20);filter:drop-shadow(0 0 calc(var(--u)*14) rgba(20,10,2,.55)) brightness(.9)}
+.sp-col img{display:block;height:100%;width:auto}
+.sp-col.near.l{right:calc(50% + var(--u)*124)}.sp-col.near.r{left:calc(50% + var(--u)*124)}
+.sp-col .gl{opacity:.6}
+.sp-lintel{position:absolute;left:50%;top:calc(env(safe-area-inset-top) - var(--u)*4);width:calc(var(--u)*480);margin-left:calc(var(--u)*-240);filter:drop-shadow(0 calc(var(--u)*8) calc(var(--u)*10) rgba(20,10,2,.6))}
+.sp-lintel img{display:block;width:100%}
+.sp-dust{position:absolute;inset:0;pointer-events:none;transform-origin:var(--fx,50%) var(--fy,52%)}
+.sp-dust i{position:absolute;left:var(--x);top:var(--y);width:calc(var(--u)*5*var(--z));aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,244,214,.95),rgba(255,226,170,0) 70%);animation:spMote var(--d) ease-in-out var(--w) infinite alternate}
+
+.sp-names{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + var(--u)*124);height:calc(var(--u)*262);width:calc(var(--u)*236);margin-left:calc(var(--u)*-118);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*6)}
+.sp-names::before{content:"";position:absolute;z-index:-1;inset:-6% -24%;background:radial-gradient(closest-side,rgba(36,20,6,.58),rgba(36,20,6,.3) 55%,rgba(36,20,6,0))}
+.sp-names .c-headline{margin:0;font-size:calc(var(--u)*20);line-height:1.55;color:var(--sun1);text-shadow:0 1px 2px rgba(30,14,2,.9),0 0 calc(var(--u)*12) rgba(40,20,4,.6);text-wrap:balance}
+.sp-names .c-headline .en{font-size:.62em;color:inherit;margin-top:0}
+.cover.cover-stone .c-names{margin:0;font:400 calc(var(--u)*34)/1.5 var(--fk);color:var(--sun1);text-shadow:none;filter:drop-shadow(0 1px 0 rgba(70,36,8,.95)) drop-shadow(0 calc(var(--u)*2) calc(var(--u)*4) rgba(20,8,0,.7));max-width:100%}
+.cover.cover-stone .c-names>span{display:block;color:transparent;background:linear-gradient(180deg,var(--sun1) 15%,var(--sun2) 62%,var(--sun1) 94%);-webkit-background-clip:text;background-clip:text;padding:.3em .15em;margin:-.3em 0;overflow-wrap:anywhere}
+.cover.cover-stone .c-names.lg{font-size:calc(var(--u)*27)}.cover.cover-stone .c-names.xl{font-size:calc(var(--u)*21)}
+.cover.cover-stone .c-names .amp{display:block;font:400 .52em/1.7 var(--fk);color:var(--sun1);opacity:.95}
+.cover.cover-stone .c-names .en{font-family:var(--fl);color:inherit;font-size:.74em}
+
+.sp-front{position:absolute;left:50%;bottom:calc(var(--u)*22 + env(safe-area-inset-bottom));width:calc(var(--u)*330);margin-left:calc(var(--u)*-165);display:flex;flex-direction:column;align-items:center}
+.sp-front::before{content:"";position:absolute;z-index:-1;inset:-14% -22% -10%;background:radial-gradient(closest-side,rgba(36,20,6,.5),rgba(36,20,6,0))}
+.sp-front .cp-dear{font:400 calc(var(--u)*14)/1.6 var(--fb);color:#fff6e6;text-shadow:0 1px 2px rgba(30,14,2,.95),0 0 8px rgba(40,20,4,.8)}
+.sp-front .cp-dear .en{color:inherit}
+.sp-plate{border-style:solid;border-width:1em;font-size:calc(var(--u)*12.5);min-width:calc(var(--u)*210);max-width:calc(var(--u)*300);padding:0;margin:calc(var(--u)*3) 0 calc(var(--u)*4);background:none;filter:drop-shadow(0 calc(var(--u)*4) calc(var(--u)*7) rgba(30,14,2,.5));display:grid;place-items:center;min-height:calc(var(--u)*50);box-sizing:border-box}
+.cover.cover-stone .sp-plate{background:none;border-radius:0}
+.cover.cover-stone .sp-plate strong{display:block;font:400 calc(var(--u)*18)/1.45 var(--fk);color:var(--primary)!important;background:none!important;-webkit-text-fill-color:currentColor!important;filter:none!important;text-shadow:0 1px 0 rgba(255,255,255,.55)!important;margin:calc(var(--u)*-4) 0;padding:0 calc(var(--u)*6)!important;overflow-wrap:anywhere;white-space:normal!important;text-wrap:balance!important;animation:none!important}
+.cover.cover-stone .sp-plate strong.lg{font-size:calc(var(--u)*15)}.cover.cover-stone .sp-plate strong.xl{font-size:calc(var(--u)*13)}
+.bilingual .sp-front .cp-dear .en,.bilingual .sp-front .c-date .t .en,.bilingual .sp-front .sdot{display:none}.sp-front .sdot{font-style:normal}
+.sp-cap strong:is(.lg,.xl)>*{display:block!important;line-height:1.5}.sp-cap strong:is(.lg,.xl)>i{line-height:1.2}.bilingual .sp-cap .en{display:none!important}
+.sp-front .c-date{margin:0;max-width:calc(var(--u)*240);text-wrap:balance;font:700 calc(var(--u)*13.5)/1.5 var(--fb);color:#fff6e6;text-shadow:0 1px 2px rgba(30,14,2,.95),0 0 8px rgba(40,20,4,.85)}
+.sp-front .c-date .km,.sp-front .c-date .t{display:inline}.sp-front .c-date .t{display:inline-block;margin-left:.3em}.sp-front .c-date .en{color:inherit}
+.sp-open.sp-open{position:relative;width:calc(var(--u)*214);height:calc(var(--u)*54);margin:calc(var(--u)*8) 0 0;padding:0;border:0;border-radius:99px;background-color:transparent;background-size:100% 100%;background-repeat:no-repeat;box-shadow:0 calc(var(--u)*5) calc(var(--u)*14) rgba(30,14,2,.5);color:#fff5e2;font:400 calc(var(--u)*17)/1.2 var(--fk);display:grid;place-items:center;overflow:hidden;animation:spPulse 3.2s ease-in-out 1.5s infinite}
+.sp-open span{text-shadow:0 1px 2px rgba(30,6,0,.75)}.sp-open .en{color:inherit}
+.sp-open::after{content:"";position:absolute;inset:3px auto 3px 0;width:30%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,240,205,.5) 50%,rgba(255,255,255,0));transform:translateX(-140%) skewX(-18deg);animation:spShine 4.4s ease-in-out 1.4s infinite}
+
+.sp-cap{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + var(--u)*64);display:flex;justify-content:center;opacity:0;transform:translateY(18px)}
+.sp-cap .sp-plate{max-width:calc(var(--u)*340);min-width:calc(var(--u)*230)}
+@media (orientation:landscape){.sp-cap{display:none}} /* the doorway's opening takes the screen's height there */
+.sp-cap strong i{font-style:normal;font-size:.72em;opacity:.85;margin:0 .2em}.sp-cap strong span,.sp-cap strong .km,.sp-cap strong .en{display:inline-block;color:inherit}
+.sp-air{position:absolute;z-index:1;inset:0;pointer-events:none;overflow:hidden}.sp-names,.sp-front{z-index:2}
+.sp-air i,.st-air i{position:absolute;left:var(--x);top:-60px;width:calc(22px*var(--z));animation:spFall var(--d) linear var(--w) infinite}
+.sp-air img,.st-air b{width:100%;display:block;animation:spSpin calc(var(--d)*.6) ease-in-out var(--w) infinite alternate}
+@media (min-width:700px){.sp-air i,.st-air i{width:calc(34px*var(--z))}}
+.sp-skip{position:absolute;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;display:none;align-items:center;gap:4px;border:1px solid rgba(255,255,255,.65);border-radius:99px;background:color-mix(in srgb,var(--primary) 62%,rgba(20,10,2,.7));color:#fff;padding:7px 15px;font:400 calc(max(14px,var(--u)*14))/1.4 var(--fb)}
+.sp-skip .en,.sp-skip .km{display:inline;color:inherit}.sp-skip svg{width:1em;height:1em}
+
+/* first screen: alive but calm (light now and then over the carvings, dust in the shafts) */
+.cover-stone:not(.sp-go) .gp{animation:spGlint 7s ease-in-out var(--gd) infinite}
+.cover-stone:not(.sp-go) .gli{animation:spGlint 7s ease-in-out 1.6s infinite}
+
+/* its own opening: not the site's cover fade */
+.cover.cover-stone.opening{opacity:1;visibility:visible;transition:none}
+/* ---- the opening (classes from stone.js) ---- */
+.sp-go .sp-skip{display:inline-flex}
+.sp-go .sp-front,.sp-go .sp-names{transition:opacity .45s ease,transform .6s ease;opacity:0;pointer-events:none}
+.sp-go .sp-front{transform:translateY(24px)}.sp-go .sp-names{transform:scale(.94)}
+.sp-light .gl{animation:spGlint 1.5s ease-in-out both}.sp-light .near .gl{animation-delay:.1s}.sp-light .gli{animation-delay:0s}.sp-light .gd{animation-delay:.3s}
+.sp-light .sp-shafts{animation:spBright 1.6s ease-out both}.sp-light .sp-glow{animation:none;opacity:1}
+.sp-go .sp-cam{animation:none}
+/* the camera itself is one move made in stone.js (Web Animations): hall, doorway, photo, pillars and dust in perspective */
+.sp-named .sp-cap{opacity:1;transform:none;transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.sp-through .sp-cap,.sp-through .sp-air{opacity:0;transform:translateY(30px);transition:opacity .4s ease,transform .6s ease}
+.cover.cover-stone.sp-out{opacity:0;pointer-events:none;transition:opacity .75s ease}
+.sp-calm .sp-fore{opacity:0;transition:opacity .6s ease}
+
+@keyframes spDrift{from{transform:scale(1)}to{transform:scale(1.035)}}
+@keyframes spGlow{0%,100%{opacity:.85}50%{opacity:1}}
+@keyframes spShaft{from{opacity:.35}to{opacity:.95}}
+@keyframes spBright{0%{opacity:1}40%{opacity:1;filter:brightness(1.8)}100%{opacity:1;filter:brightness(1.3)}}
+@keyframes spMote{from{transform:translate3d(0,0,0);opacity:.25}50%{opacity:1}to{transform:translate3d(var(--dx),calc(var(--u)*-36),0);opacity:.35}}
+@keyframes spGlint{0%{background-position:115% 0}22%,100%{background-position:-15% 0}}
+@keyframes spPulse{0%,100%{transform:none}50%{transform:scale(1.035)}}
+@keyframes spShine{0%,40%{transform:translateX(-140%) skewX(-18deg)}75%,100%{transform:translateX(480%) skewX(-18deg)}}
+@keyframes spFall{to{transform:translate3d(var(--dx),calc(100vh + 90px),0)}}
+@keyframes spSpin{from{transform:rotate(-40deg)}to{transform:rotate(150deg)}}
+@media (prefers-reduced-motion:reduce){.cover.cover-stone *,.cover.cover-stone *::after{animation:none!important}.sp-air,.sp-dust{display:none}}
+
+/* ================= the letter: pale sandstone between carved stone sides, in the warm gallery ================= */
+.layout-stone .inv-bg{background:linear-gradient(rgba(40,24,8,.3),rgba(40,24,8,.42)),var(--s-hall) 50% 51%/cover no-repeat,#3b2a18}
+.layout-stone .inv-card{--bw:22px;padding:0 26px calc(40px + env(safe-area-inset-bottom));
+  background:var(--s-fside) 0 0/var(--bw) auto repeat-y,var(--s-fside) 100% 0/var(--bw) auto repeat-y,linear-gradient(90deg,rgba(40,20,4,.22),transparent 34px calc(100% - 34px),rgba(40,20,4,.22)),radial-gradient(130% 700px at 50% 0,rgba(255,255,255,.75),transparent),var(--paper)}
+.layout-stone .paper-tex{display:none} /* flat paper (owner 2026-12-23) */
+.layout-stone .inv-card section{position:relative}
+.layout-stone .sec-title{color:var(--primary);text-shadow:0 1px 0 rgba(255,255,255,.8),0 -1px 0 rgba(60,30,8,.25)}
+
+/* the top: the side borders turn the corner and run across, so the page has one whole frame; the lotus carving stands inside it,
+   on a line that joins both sides (it lay loose over the sides before; owner 2026-12-29) */
+.layout-stone .hero{padding-top:118px}
+.layout-stone .inv-card::before{content:"";display:block;position:absolute;z-index:1;left:0;right:0;top:0;height:var(--bw);opacity:1;animation:none;pointer-events:none;
+  background:var(--s-fcorner) 0 0/var(--bw) var(--bw) no-repeat,var(--s-fcorner) 100% 0/var(--bw) var(--bw) no-repeat,var(--s-fband) 50% 0/auto var(--bw) repeat-x,var(--paper)}
+.layout-stone .hero::before{content:"";display:block;position:absolute;z-index:1;left:-4px;right:-4px;top:calc(var(--bw) + 4px);height:80px;opacity:1;animation:none;background:var(--s-flintel) 50% 100%/100% auto no-repeat}
+.st-gl{position:absolute;z-index:2;pointer-events:none}
+.layout-stone .hero>.st-gl.top{left:-4px;right:-4px;top:calc(var(--bw) + 4px);height:80px;-webkit-mask:var(--s-flintel) 50% 100%/100% auto no-repeat;mask:var(--s-flintel) 50% 100%/100% auto no-repeat}
+.layout-stone .hero .headline{margin:0 0 6px;padding:0;font-size:1.32rem;line-height:1.7;color:var(--primary);text-wrap:balance}
+/* the title ("សិរីមង្គលអាពាហ៍ពិពាហ៍") in Moulpali, the owner's choice (2026-12-23); English keeps the letter's own */
+html:not([lang=en]) .layout-stone .hero .headline,html:not([lang=en]) .cover-stone .sp-names .c-headline{font-family:"Moulpali",var(--fb);font-weight:400}
+html:not([lang=en]) .layout-stone .hero .headline{font-size:1.4rem;line-height:1.8}
+
+/* the carved niche frame (photo, groom and bride) */
+.sn{position:relative;aspect-ratio:var(--nr);margin:0 auto}
+.sn>.sn-stone{position:absolute;inset:0;width:100%;height:100%;max-width:none;border:0;border-radius:0;box-shadow:none;margin:0;pointer-events:none}
+.sn>.sn-ph{position:absolute;left:calc(var(--nl) * 1% - .6%);top:calc(var(--nt) * 1% - .6%);width:calc(var(--nw) * 1% + 1.2%);height:calc(var(--nh) * 1% + 1%);-webkit-mask:var(--s-fmask) 0 0/100% 100% no-repeat;mask:var(--s-fmask) 0 0/100% 100% no-repeat;overflow:hidden;background:color-mix(in srgb,var(--primary) 12%,var(--paper));display:grid;place-items:center}
+.layout-stone .sn-ph :is(img,video){position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:cover;border:0;border-radius:0;box-shadow:none;margin:0;padding:0;outline:0;animation:none}
+.sn>.gl{opacity:.8}
+.layout-stone .sn-wrap{position:relative;width:100%;max-width:none;margin:0 auto 8px;padding:12px 0 0;border:0;background:none;box-shadow:none;border-radius:0;overflow:visible;aspect-ratio:auto}
+.layout-stone .sn-wrap::before,.layout-stone .sn-wrap::after{display:none}
+.sn-hero{width:min(78%,300px)}
+.sn-mono .sn-ph{background:radial-gradient(circle at 50% 40%,#fff8e8,var(--sun2))}
+.layout-stone .sn-mono .monogram{position:static;inset:auto;width:auto;height:auto;margin:0;border:0;background:none;box-shadow:none;color:var(--stone);font-size:2.2rem}
+.st-tower{position:absolute;z-index:0;bottom:4%;width:23%;aspect-ratio:.78;background:var(--s-tower) 50% 100%/contain no-repeat;opacity:.9;filter:drop-shadow(0 4px 5px rgba(60,30,8,.25))}
+.st-tower.l{left:-4px}.st-tower.r{right:-4px}
+body.st-in .hero.in .sn-hero>.gl{animation:spGlint 6s ease-in-out .8s infinite}
+body.st-in .hero.in>.st-gl.top{animation:spGlint 7s ease-in-out .3s infinite}
+
+/* the names, the date, the guest's plate */
+.layout-stone .names{color:var(--primary);font-size:2rem;margin:4px 0 10px}
+.layout-stone .names.n-side{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 14px}
+.layout-stone .names.n-side.n-tall{flex-direction:column;align-items:center;font-size:1.65rem}
+.layout-stone .names .n{line-height:1.6;overflow-wrap:anywhere}
+.layout-stone .names .amp{font:400 1.05rem/1.6 var(--fk);color:var(--accent);margin:0}
+.layout-stone .p2pl strong{color:var(--primary)!important;background:none!important;-webkit-text-fill-color:currentColor!important;filter:none!important;text-shadow:none!important;animation:none!important}
+
+/* groom and bride in two niches */
+.s-couple{display:flex;justify-content:center;gap:6px;margin-left:-8px;margin-right:-8px;padding-top:6px}
+.sc-p{flex:1 1 0;min-width:0;max-width:220px;text-align:center}
+.sc-p .sn{width:88%;margin-bottom:6px}
+.sc-p small{display:block;font:400 .95rem/1.5 var(--fb);color:var(--muted)}
+.sc-p b{display:block;font:400 1.12rem/1.6 var(--fk);color:var(--primary);overflow-wrap:anywhere}
+.sc-p b .en{font-family:var(--fl)}
+.sn-none{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#fff8e8,var(--sun2))}
+body.st-in .s-couple.in .sn>.gl{animation:spGlint 6.5s ease-in-out .6s infinite}body.st-in .s-couple.in .sc-p+.sc-p .sn>.gl{animation-delay:1.4s}
+
+/* the carved divider and the apsara band: light runs over them when they come on screen */
+.layout-stone .deco-div:not(.div-pick):not(.div-none){width:min(230px,66%);margin:2px auto 14px}
+.st-cv{position:relative;display:block;width:min(230px,66%);margin:2px auto 14px}.st-cv>.deco-div{display:block;width:100%!important;margin:0!important}
+.st-cv>.gl{--m:var(--s-fdivider)}
+.reveal.in .st-cv>.gl,.st-band.in>.gl{animation:spGlint 5.5s ease-in-out .5s infinite}
+.st-band{position:relative;margin:8px -4px 16px;height:46px;background:var(--s-fband) 50% 50%/auto 100% repeat-x;opacity:0;transform:translateY(24px) scale(.97);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.st-band.in{opacity:1;transform:none}.st-band>.gl{-webkit-mask:var(--s-fband) 50% 50%/auto 100% repeat-x;mask:var(--s-fband) 50% 50%/auto 100% repeat-x}
+
+/* sections rise like stone blocks set in place, warm from sepia */
+.layout-stone .reveal:not(.hero){transform:translate3d(0,46px,0);filter:sepia(.7) blur(2px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.9,.25,1),filter 1.1s ease}
+.layout-stone .reveal.in:not(.hero){transform:none;filter:none}
+
+/* countdown blocks, flat like the ornaments */
+.layout-stone .cd-grid>*{background:color-mix(in srgb,var(--accent) 14%,var(--paper));border:1.5px solid color-mix(in srgb,var(--primary) 55%,transparent);border-radius:6px;box-shadow:none;color:var(--primary)}
+
+/* the foot of the letter: Angkor's towers behind a naga balustrade */
+body.st-footed .inv-card{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+.st-foot{position:absolute;left:var(--bw);right:var(--bw);bottom:0;height:170px;pointer-events:none;overflow:hidden}
+.st-foot i{position:absolute;bottom:0;background:center bottom/contain no-repeat}
+.st-foot .tw{bottom:26px;width:72px;height:96px;background-image:var(--s-ftower);opacity:.95}.st-foot .tw.c{left:50%;margin-left:-45px;width:90px;height:120px}.st-foot .tw.l{left:calc(50% - 112px)}.st-foot .tw.r{left:calc(50% + 40px)}
+.st-foot .ng{width:50%;height:96px;background-image:var(--s-fnaga);background-size:auto 100%}.st-foot .ng.r{right:0;background-position:100% 100%}.st-foot .ng.l{left:0;background-position:100% 100%;transform:scaleX(-1)}
+.st-air{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.st-air b{aspect-ratio:1;background:center/contain no-repeat}.st-air .f1{background-image:var(--s-flower1)}.st-air .f2{background-image:var(--s-flower2)}.st-air .f3{background-image:var(--s-flower3)}.st-air .f4{background-image:var(--s-petal)}
+.st-air i{opacity:.85;transition:opacity .8s ease}.st-air .more{opacity:0}.st-air.busy .more{opacity:.9}
+.st-motes{position:absolute;left:0;right:0;top:0;height:520px;pointer-events:none;overflow:hidden;z-index:2}
+.st-motes i{position:absolute;left:var(--x);top:var(--y);width:calc(5px*var(--z));aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.95),rgba(255,220,160,0) 70%);animation:spMote var(--d) ease-in-out var(--w) infinite alternate;--u:1px}
+
+/* tablets: the whole letter grows, not only its margins */
+@media (min-width:700px) and (min-height:600px){.layout-stone:not(.embed) .inv-card{zoom:1.36;max-width:600px}.layout-stone .inv-card{box-shadow:0 0 44px rgba(40,20,4,.45)}.sn-hero{width:320px}.s-couple{gap:18px}}
+@media (prefers-reduced-motion:reduce){.layout-stone .gl,.st-band{animation:none!important}.st-air,.st-motes{display:none}.layout-stone .reveal:not(.hero){filter:none}}
+.layout-stone .thanks .t-names i{font:400 .7em/1.6 var(--fk);color:var(--accent);margin:0 .3em}
+.bilingual .cover.cover-stone .c-names .en{font-size:.62em;white-space:nowrap}

@@ -1,0 +1,159 @@
+/* POP-UP TALE (layout + cover "ptale"; views/invite/ptale-*.ejs, public/js/ptale.js; 2026-12-22).
+   A paper-cut light box in a book: white lace-cut paper tinted to one colour, each layer of the scene a deeper shade (back pale, front
+   deep). The cover is the closed book; Open lifts its cover, the layers stand up from the page one after another, the paper moon lights
+   up with the couple's photo, the scene follows the phone, then the page turns over into the letter. Inside, every section stands up
+   from the page like a pop-up card, with a small cut-paper piece rising behind it. Pictures: public/img/ptale/ (tool/ptale/).
+   Moving parts use transform and opacity only. Tablets: the root text size grows, so everything set in rem grows with it. */
+@media (min-width:768px) and (min-height:760px){html:has(body.layout-ptale){font-size:21.5px}}
+.layout-ptale{--e:cubic-bezier(.22,.8,.25,1);--pop:cubic-bezier(.25,1.45,.45,1);--ink2:color-mix(in srgb,var(--ink) 82%,var(--primary));font-size:1rem}
+.layout-ptale .inv-bg{background:var(--pt-page) 50% 0/100% auto repeat-y,linear-gradient(var(--pt-s1),var(--bg) 40%);background-blend-mode:multiply,normal}
+
+/* ================= the scene (cover page and first page) ================= */
+.pt-scene{position:absolute;inset:0;overflow:hidden;perspective:900px;perspective-origin:50% 30%;--px:0;--py:0;border-radius:inherit}
+.pt-sky{position:absolute;inset:0;background:radial-gradient(ellipse 70% 45% at 50% 32%,var(--pt-glow),transparent 70%),linear-gradient(var(--pt-s1),var(--pt-s2))}
+.pt-light{position:absolute;left:10%;right:10%;top:12%;height:60%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--pt-glow) 85%,#fff),transparent);opacity:.55;filter:blur(6px);animation:ptBreath 5s ease-in-out infinite alternate}
+@keyframes ptBreath{to{opacity:.85;transform:scale(1.06)}}
+.pt-l{position:absolute;display:block;transform-origin:50% 100%;will-change:transform}
+.pt-l>*{display:block;transform:translate3d(calc(var(--px)*var(--z)*-22px),calc(var(--py)*var(--z)*-12px),0)}
+.pt-l img{width:100%;height:auto;max-width:none;user-select:none;-webkit-user-drag:none}
+.pt-l:not(.pt-moon) img{filter:drop-shadow(0 .35rem .45rem color-mix(in srgb,var(--ink) 26%,transparent))}
+.pt-clouds{left:-6%;width:112%;top:1%}
+.pt-moon{left:25%;width:50%;top:5%;transform-origin:50% 100%}
+.pt-moon>*{position:relative}
+.pt-ph{position:absolute;left:var(--rl);top:var(--rt);right:var(--rr);bottom:var(--rb);border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--pt-glow) 60%,#fff);box-shadow:inset 0 0 1.2rem color-mix(in srgb,var(--ink) 30%,transparent)}
+.pt-ph>:is(img,video){position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 25%;margin:0;border:0;border-radius:0;box-shadow:none;aspect-ratio:auto}
+.pt-ph .monogram{position:absolute;inset:0;display:grid;place-items:center;margin:0;width:auto;height:auto;background:none;border:0;box-shadow:none}
+.pt-ph .monogram span{font-size:2.4rem;color:var(--primary)}
+.pt-ring{position:relative}
+.pt-temple{left:-4%;width:108%;bottom:31%}
+.pt-village{left:-10%;width:120%;bottom:15%}
+.pt-side{top:-1%;width:44%}
+.pt-side.l{left:-7%}
+.pt-side.r{right:-7%}
+.pt-side.r>img{transform:translate3d(calc(var(--px)*var(--z)*-22px),calc(var(--py)*var(--z)*-12px),0) scaleX(-1)}
+.pt-pond{left:-6%;width:112%;bottom:-9%}
+/* paper birds cross the sky now and then */
+.pt-bird{position:absolute;top:18%;left:0;width:11%;opacity:0;pointer-events:none}
+.pt-bird img{width:100%}
+.pt-bird.b2{top:25%;width:8%}
+.pt-on .pt-bird{animation:ptFly 9s linear infinite}
+.pt-on .pt-bird.b2{animation-delay:.8s}
+@keyframes ptFly{0%{opacity:0;transform:translate3d(-20%,40%,0) rotate(-8deg)}6%{opacity:1}30%{transform:translate3d(450%,-40%,0) rotate(4deg)}46%{opacity:1}52%,100%{opacity:0;transform:translate3d(980%,-70%,0) rotate(-6deg)}}
+
+/* standing up: every layer lies flat on the page, then rises in turn from the back with a little spring */
+.pt-flat .pt-l{transform:rotateX(88deg);opacity:0}
+.pt-up .pt-l{transform:none;opacity:1;transition:transform 1.05s var(--pop) calc(var(--i)*.15s),opacity .25s ease calc(var(--i)*.15s)}
+.pt-flat .pt-moon .pt-ph{opacity:0;transform:scale(.6)}
+.pt-lit .pt-moon .pt-ph{opacity:1;transform:none;transition:transform 1s var(--e),opacity .7s ease}
+.pt-flat .pt-light{opacity:0}
+.pt-lit .pt-light{transition:opacity 1.4s ease}
+
+/* ================= the cover ================= */
+.cover-ptale:where(.cover){padding:0;display:block;overflow:hidden;perspective:none;transition:none;touch-action:manipulation;color:var(--ink);background:none}
+.cover-ptale:where(.cover)::before{display:none}
+.cover-ptale:where(.cover).opening{opacity:1;visibility:visible}
+.pt-desk{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 38%,#fff 0,transparent 70%),var(--pt-page) 50%/cover,linear-gradient(var(--pt-s1),var(--bg));transition:opacity 1s ease;background-blend-mode:normal,multiply,normal}
+/* the book: 3:4, as big as the room above the label allows */
+.pt-book{--bw:min(86vw,calc((100vh - 14.5rem) * .75),30rem);--bw:min(86vw,calc((100dvh - 14.5rem) * .75),30rem);position:absolute;left:50%;top:max(calc(env(safe-area-inset-top) + .9rem),calc((100vh - 13rem - var(--bw) * 4 / 3) / 2));top:max(calc(env(safe-area-inset-top) + .9rem),calc((100dvh - 13rem - var(--bw) * 4 / 3) / 2));width:var(--bw);aspect-ratio:3/4;margin-left:calc(var(--bw) * -.5);perspective:1400px;transform-origin:50% 0;transition:transform 1.4s var(--e);z-index:1}
+.pt-leaf,.pt-lid{position:absolute;inset:0;border-radius:.35rem .7rem .7rem .35rem;transform-style:preserve-3d}
+.pt-leaf{transform-origin:0 50%;box-shadow:0 1.4rem 2.6rem -1rem color-mix(in srgb,var(--ink) 45%,transparent)}
+.pt-front,.pt-back{position:absolute;inset:0;border-radius:inherit;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pt-paper{position:absolute;inset:0;background:var(--pt-page) 50%/cover,#fff;background-blend-mode:multiply}
+.pt-back{transform:rotateY(180deg);background:var(--pt-garland) 50% 88%/62% auto no-repeat,var(--pt-page) 50%/cover,var(--pt-s1);background-blend-mode:normal,multiply,normal;box-shadow:inset -1.2rem 0 2rem -1rem color-mix(in srgb,var(--ink) 22%,transparent)}
+.pt-lid{transform-origin:0 50%;z-index:2;transition:transform 1.5s cubic-bezier(.55,.05,.25,1)}
+.pt-face,.pt-inside{position:absolute;inset:0;border-radius:inherit;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pt-face{box-shadow:inset .55rem 0 .7rem -.4rem rgba(0,0,0,.25),0 .2rem .4rem rgba(0,0,0,.08)}
+.pt-board{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.pt-inside{transform:rotateY(180deg);background:var(--pt-page) 50%/cover,#fff;background-blend-mode:multiply;box-shadow:inset 0 0 2rem color-mix(in srgb,var(--ink) 15%,transparent)}
+.pt-title{position:absolute;left:19%;right:19%;top:21%;bottom:21%;display:flex;align-items:center;justify-content:center;text-align:center}
+.pt-title .pt-fit{width:100%}
+.pt-title .pt-fit>*{margin:0}
+.cover-ptale .c-headline{font-size:.95rem;line-height:1.75;color:#fff;text-shadow:0 1px 0 color-mix(in srgb,var(--ink) 40%,transparent);filter:none}
+.cover-ptale .c-names{font-size:1.55rem;line-height:1.5;color:#fff;margin:.3rem 0!important;text-shadow:0 .12rem 0 color-mix(in srgb,var(--ink) 35%,transparent),0 0 .8rem color-mix(in srgb,var(--ink) 25%,transparent)}
+.cover-ptale .c-names>span{display:block}
+.cover-ptale .c-names .amp{display:block;font-family:var(--fb);font-style:normal;font-weight:700;font-size:.82rem;line-height:1.6;opacity:.9}
+.cover-ptale .c-date{font-size:.9rem;line-height:1.7;color:#fff;opacity:.95}
+/* the guest and the button under the book */
+.pt-low{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + .9rem);display:flex;justify-content:center;transition:opacity .5s ease,transform .5s ease}
+.pt-low .pt-fit{width:min(100%,27rem);padding:0 1.25rem;text-align:center}
+.pt-guest small{display:block;font-size:.9rem;line-height:1.7;color:var(--ink)}
+.pt-guest strong{display:flex;align-items:center;justify-content:center;width:min(100%,20rem);min-height:4.1rem;margin:.15rem auto 0;padding:.45rem 14% 1.05rem;background:var(--pt-plaque) 50%/100% 100% no-repeat;font-family:var(--fb);font-size:1.05rem;line-height:1.55;color:var(--ink);text-wrap:balance}
+.layout-ptale .pt-open{padding:.5rem 1.7rem;font-size:1rem;min-height:2.8rem;margin-top:.5rem;animation:none;box-shadow:0 .35rem .9rem color-mix(in srgb,var(--btn) 28%,transparent)}
+.layout-ptale .pt-open::before,.layout-ptale .pt-open::after{display:none}
+.cover-ptale :is(.c-headline,.c-date,.pt-open,.pt-skip,.pt-guest small) .en{display:none}
+.pt-skip{position:absolute;right:.8rem;top:calc(env(safe-area-inset-top) + .6rem);z-index:6;display:none;align-items:center;gap:.2rem;padding:.35rem .7rem;border:0;border-radius:2rem;background:color-mix(in srgb,#fff 70%,transparent);color:var(--ink);font:inherit;font-size:.85rem;cursor:pointer}
+.pt-skip svg{width:1rem;height:1rem}
+.cover-ptale.opening .pt-skip{display:inline-flex}
+/* the names over the pond, once the scene stands */
+.pt-cap{position:absolute;left:0;right:0;z-index:4;margin:0;padding:0 1rem;text-align:center;color:#fff;font-family:var(--fh);font-size:1.5rem;line-height:1.5;text-shadow:0 .1rem .5rem color-mix(in srgb,var(--ink) 70%,transparent);opacity:0;transform:translateY(.8rem);pointer-events:none;transition:opacity .8s ease,transform .8s var(--e)}
+.pt-cap i{display:block;font-family:var(--fb);font-style:normal;font-size:.8rem}
+.pt-cap span{display:block}
+.pt-lit~.pt-cap,.cover-ptale.pt-cap-on .pt-cap{opacity:1;transform:none}
+/* romdoul blooms drifting down while the guest waits */
+.pt-blooms{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.pt-blooms img{position:absolute;top:-8%;left:var(--x);width:calc(2.3rem * var(--s));opacity:0;animation:ptFall var(--t) linear var(--d) infinite}
+@keyframes ptFall{0%{opacity:0;transform:translate3d(0,0,0) rotate(0)}10%{opacity:.9}50%{transform:translate3d(var(--w),55vh,0) rotate(160deg)}90%{opacity:.8}100%{opacity:0;transform:translate3d(calc(var(--w)*-.5),112vh,0) rotate(320deg)}}
+
+/* the opening (classes on .cover-ptale, set by ptale.js) */
+.cover-ptale.pt-go .pt-low{opacity:0;transform:translateY(1.5rem);pointer-events:none}
+.cover-ptale.pt-go .pt-blooms{opacity:.5;transition:opacity 1s}
+.cover-ptale.pt-go .pt-lid{transform:rotateY(-172deg)}
+.cover-ptale.pt-turn .pt-leaf{transform:rotateY(-178deg);transition:transform 1.5s cubic-bezier(.55,.05,.25,1)}
+.cover-ptale.pt-turn .pt-lid{opacity:0;transition:opacity .4s}
+.cover-ptale.pt-turn .pt-desk,.cover-ptale.pt-turn .pt-cap,.cover-ptale.pt-turn .pt-blooms{opacity:0;transition:opacity .9s ease .3s}
+.cover-ptale.pt-gone{opacity:0!important;transition:opacity .5s ease!important}
+.cover-ptale.pt-turn{pointer-events:none}
+
+/* ================= the letter ================= */
+.layout-ptale .hero{padding-top:1rem}
+.pt-box{position:relative;width:min(100%,26rem,calc((100vh - 6rem) * .75));width:min(100%,26rem,calc((100dvh - 6rem) * .75));margin:0 auto 1.2rem;aspect-ratio:3/4;padding:.55rem;border-radius:.6rem;background:var(--pt-page) 50%/cover,#fff;background-blend-mode:multiply;box-shadow:0 1.2rem 2.4rem -1.2rem color-mix(in srgb,var(--ink) 50%,transparent),0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent)}
+.pt-open-book{position:relative;width:100%;height:100%;border-radius:.3rem;overflow:hidden;box-shadow:inset 0 0 1.4rem color-mix(in srgb,var(--ink) 30%,transparent)}
+.pt-open-book .pt-scene{border-radius:.3rem}
+.layout-ptale .hero .headline{font-size:1.15rem;line-height:1.8;color:var(--ink2);margin:.4rem 0 0}
+.layout-ptale .hero .names{margin:.4rem 0 .6rem;font-size:2.05rem;line-height:1.55;color:var(--primary)}
+.layout-ptale .hero .names .n{display:block;white-space:nowrap}
+.layout-ptale .hero .names .amp{display:block;font-family:var(--fb);font-style:normal;font-weight:700;font-size:.95rem;line-height:1.6;color:var(--muted)}
+.layout-ptale .pt-date{background:none;border:0;box-shadow:none;padding:.4rem 0}
+.layout-ptale .hero .pt-guest{margin-top:1rem}
+/* every section stands up from the page like a pop-up card, a cut-paper piece rising behind its title */
+.layout-ptale main>section.reveal:not(.hero){position:relative;margin:1.4rem auto;max-width:34rem;padding:1.6rem 1.2rem 1.5rem;border-radius:.5rem;background:var(--pt-page) 50%/cover,var(--card,#fff);background-blend-mode:multiply;box-shadow:0 1rem 1.8rem -1.2rem color-mix(in srgb,var(--ink) 50%,transparent),0 0 0 1px color-mix(in srgb,var(--ink) 7%,transparent);
+  transform:perspective(1000px) rotateX(-82deg);transform-origin:50% 100%;opacity:.001;transition:transform 1.05s var(--pop),opacity .35s ease}
+.layout-ptale main>section.reveal.in:not(.hero){transform:none;opacity:1}
+.layout-ptale main>section.reveal:not(.hero)::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:color-mix(in srgb,var(--ink) 14%,transparent)} /* the fold */
+.pt-pop{display:block;margin:0 auto .4rem;transform-origin:50% 100%;transform:perspective(600px) rotateX(85deg);transition:transform .95s var(--pop) .45s}
+.in .pt-pop{transform:none}
+img.pt-pop{width:min(62%,15rem);height:auto}
+.layout-ptale .deco-div{display:block;width:min(70%,17rem);height:auto;margin:.2rem auto .6rem;transform-origin:50% 100%;transform:perspective(600px) rotateX(85deg);transition:transform .9s var(--pop) .35s}
+.layout-ptale .in .deco-div{transform:none}
+/* the couple: groom and bride in lace ovals, the paper couple between them */
+.pt-couple{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:.4rem;text-align:center}
+.pt-cp small{display:block;color:var(--muted);font-size:.85rem;margin-top:.3rem}
+.pt-cp b{display:block;font-family:var(--fh);font-weight:400;color:var(--primary);font-size:1.05rem;line-height:1.6}
+.pt-oval{position:relative;width:100%;aspect-ratio:3/4}
+.pt-oph{position:absolute;left:var(--ol);top:var(--ot);right:var(--or);bottom:var(--ob);border-radius:50%;overflow:hidden;background:var(--pt-s1)}
+.pt-oph img{width:100%;height:100%;object-fit:cover;max-width:none}
+.pt-ofr{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.pt-couple .pt-cpl{width:clamp(3.5rem,18vw,6rem);margin:0}
+/* reduced motion and the story recorder: no rising, no turning */
+.pt-still .pt-l,.pt-still main>section.reveal,.pt-still .pt-pop,.pt-still .deco-div{transition:none!important}
+.pt-still .pt-flat .pt-l{transform:none}
+@media (prefers-reduced-motion:reduce){.layout-ptale main>section.reveal:not(.hero){transform:none;opacity:1}.pt-pop,.layout-ptale .deco-div{transform:none}.pt-light,.pt-blooms img,.pt-on .pt-bird{animation:none}}
+/* the words stamped on the cover are white paper on the coloured board, whatever name colour is picked */
+.cover-ptale .pt-title :is(.c-headline,.c-names,.c-names *,.c-date,.c-date *){background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;filter:none!important}
+.cover-ptale .pt-cap :is(span,i){-webkit-text-fill-color:#fff;color:#fff}
+/* the page darkens as it turns away from the light */
+.pt-front::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,0) 60%);opacity:0;pointer-events:none;transition:opacity .75s ease-in}
+.cover-ptale.pt-turn .pt-front::after{opacity:1}
+/* the letter's own drifting paper: two butterflies crossing and a few romdoul blooms falling */
+.pt-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s ease}
+body.opened .pt-fx{opacity:1}
+.pt-bf{position:absolute;left:0;top:30%;width:2.6rem;animation:ptBfly 19s linear infinite}
+.pt-bf.f1{top:62%;width:2rem;animation-duration:23s;animation-delay:-9s;animation-direction:reverse}
+.pt-bf img{width:100%;animation:ptFlap .32s ease-in-out infinite alternate;transform-origin:50% 50%}
+@keyframes ptBfly{0%{transform:translate3d(-15vw,0,0) rotate(8deg)}25%{transform:translate3d(25vw,-12vh,0) rotate(-6deg)}50%{transform:translate3d(60vw,4vh,0) rotate(10deg)}75%{transform:translate3d(85vw,-10vh,0) rotate(-4deg)}100%{transform:translate3d(115vw,-2vh,0) rotate(6deg)}}
+@keyframes ptFlap{to{transform:scaleX(.35)}}
+.pt-fl{position:absolute;top:-6%;left:var(--x);width:1.1rem;opacity:0;animation:ptFall var(--t) linear var(--d) infinite}
+@media (prefers-reduced-motion:reduce){.pt-fx{display:none}}
+/* the house arch of the cover title (invite.js .tg-arc) stays, in white paper instead of gold leaf */
+body.inv.layout-ptale .cover .c-headline.tg-arc .g{color:#fff;-webkit-text-fill-color:#fff;background:none;filter:none;animation:none;-webkit-text-stroke:0;text-shadow:0 1px 0 color-mix(in srgb,var(--ink) 35%,transparent)!important}
+.pt-p-bird{width:3.6rem!important}.pt-p-butterfly{width:4.6rem!important}.pt-p-couple{width:6.5rem!important;margin-top:.8rem!important}

@@ -1,0 +1,114 @@
+/* "Royal Gold Palace" only (body.gd-blue.gd-gold, loaded after tpl-blue.css): the Blue Palace opening, cover and pages in ivory,
+   gold and deep red. Only colours and the door shapes of its own picture change. Art: public/img/goldpalace/. */
+.gd-gold{--bp-deep:color-mix(in srgb,var(--primary) 80%,#2a1606);--bp-soft:color-mix(in srgb,var(--accent) 20%,#fff);--bp-line:color-mix(in srgb,var(--accent) 55%,#fff);--gd-gold2:#f6e3b0;
+  --bp-metal:linear-gradient(178deg,#e9c873 22%,#b8872c 40%,#7a5414 50%,#d9b25a 60%,#a8791f 78%)}
+.gd-gold .cover-garden,.gd-gold .bp-wall,.gd-gold .bp-intro{background:#f7efe0}
+.gd-gold .bp-shine .en,.gd-gold .bp-h .en,.gd-gold .bp-n .en{-webkit-text-fill-color:var(--bp-deep)}
+.gd-gold .gd-crest img{filter:drop-shadow(0 5px 8px rgba(120,85,30,.25))}
+.gd-gold .cover .btn-open{background:linear-gradient(180deg,#d8b25c,#a8791f 70%);box-shadow:0 10px 22px rgba(120,80,20,.35)}
+.gd-gold .bp-spark{background:radial-gradient(circle,#fff 0 9%,rgba(255,224,150,.85) 17%,transparent 36%),linear-gradient(90deg,transparent,#fff 50%,transparent) center/100% 7% no-repeat,linear-gradient(transparent,#fff 50%,transparent) center/7% 100% no-repeat}
+.gd-gold .bp-names .bp-halo::after{background:repeating-conic-gradient(rgba(240,205,130,.3) 0 4deg,transparent 9deg 20deg)}
+.gd-gold .bp-ov{filter:drop-shadow(0 10px 16px rgba(120,85,30,.3))}
+.gd-gold .bp-n{filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 5px rgba(140,95,25,.3))}
+.gd-gold .bp-amp{color:#a8791f}
+.gd-gold .an-ph{background:linear-gradient(160deg,#fbf5e8,#eadbb8)}
+/* the carved doors of this picture: their own doorway (tool/anim/palace-wall.mjs goldpalace) */
+.gd-gold .gd-door.l{transform-origin:27% 56%;clip-path:polygon(50.0% 24.5%,47.0% 24.6%,44.0% 24.9%,41.2% 25.4%,38.5% 26.0%,36.0% 26.9%,33.7% 27.9%,31.8% 29.0%,30.1% 30.3%,28.8% 31.6%,27.8% 33.0%,27.2% 34.5%,27.0% 36.0%,27.0% 79.0%,50% 79.0%)}
+.gd-gold .gd-door.r{transform-origin:73% 56%;clip-path:polygon(50.0% 24.5%,53.0% 24.6%,56.0% 24.9%,58.8% 25.4%,61.5% 26.0%,64.0% 26.9%,66.3% 27.9%,68.2% 29.0%,69.9% 30.3%,71.2% 31.6%,72.2% 33.0%,72.8% 34.5%,73.0% 36.0%,73.0% 79.0%,50% 79.0%)}
+/* page: warm gold where the blue palace has blue */
+.gd-gold .inv-bg::after{background:linear-gradient(180deg,rgba(252,247,238,.62),rgba(252,247,238,.42) 45%,rgba(252,247,238,.68))}
+.gd-gold main>section{box-shadow:0 14px 34px rgba(120,85,30,.14)}
+.gd-gold main>section:not(.hero)::before{box-shadow:0 5px 12px rgba(120,85,30,.3)}
+.gd-gold .gd-fly{filter:drop-shadow(0 5px 4px rgba(110,75,20,.28))}
+.gd-gold .hero .parents,.gd-gold .cd-grid>div,.gd-gold .tl-item::before,.gd-gold .wish{box-shadow:0 6px 16px rgba(120,85,30,.1)}
+.gd-gold .sec-nav .sn-pill{box-shadow:0 0 0 1px var(--accent),0 4px 10px rgba(120,80,20,.35)!important}
+.gd-gold .bp-frame .c,.gd-gold .bp-frame .f{filter:drop-shadow(0 4px 6px rgba(120,85,30,.25))}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes bpPulse{50%{box-shadow:0 10px 22px rgba(120,80,20,.35),0 0 0 9px color-mix(in srgb,var(--accent) 26%,transparent)}}
+  @keyframes bpRim{50%{outline-color:var(--accent);box-shadow:0 14px 34px rgba(120,85,30,.14),inset 0 0 26px color-mix(in srgb,var(--accent) 20%,transparent)}}
+  @keyframes bpGlow{50%{scale:1.06;filter:drop-shadow(0 0 12px rgba(214,170,80,.75))}}
+}
+
+/* ---------- the names scene is also the cover (blue.js "hold"): dark warm light over the hall, bright gold foil words, the
+   guest's name on a deep red plaque and the Open button under them ---------- */
+.gd-gold .cover.hold .bp-intro{display:block}
+.gd-gold .cover.hold .gd-skip{opacity:0!important;visibility:hidden!important}
+.gd-gold .bp-intro.hall :is(.gd-door,.gd-wall,.gd-shut,.gd-vid){visibility:hidden!important}
+.gd-gold .bp-intro.hall .gd-aisle{visibility:visible;transform:none}
+.gd-gold .bp-intro.hall .gd-pic{animation:none!important;transform:translate(-50%,-50%)}
+.gd-gold .gd-vid.off{visibility:hidden!important}
+.gd-gold .bp-intro::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity 1.4s ease;
+  background:radial-gradient(120% 70% at 50% 48%,rgba(34,14,4,.42),rgba(34,14,4,.66) 70%,rgba(20,8,2,.82)),linear-gradient(180deg,rgba(20,8,2,.55),transparent 22%,transparent 78%,rgba(20,8,2,.6))}
+.gd-gold .names::after{opacity:1}
+.gd-gold .bp-names{top:50%;color:#f3d58a;--gp-foil:linear-gradient(178deg,#fff4cc 18%,#f3d37c 36%,#c9952f 50%,#ffe9a6 60%,#e0ae4a 78%)}
+.gd-gold .bp-names .bp-halo{display:none}
+.gd-gold .bp-h span,.gd-gold .bp-n span{background-image:linear-gradient(105deg,transparent 44%,#fff 50%,transparent 56%),var(--gp-foil)}
+.gd-gold .bp-h{filter:drop-shadow(0 2px 2px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(0,0,0,.35))}
+.gd-gold .bp-n{filter:drop-shadow(0 2px 2px rgba(0,0,0,.6)) drop-shadow(0 0 12px rgba(0,0,0,.35))}
+.gd-gold .bp-h .en,.gd-gold .bp-n .en{-webkit-text-fill-color:#f6e3b0}
+.gd-gold .bp-amp{color:#f3d37c;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.gd-gold .bp-sw{stroke:#e9c873}.gd-gold .bp-sw circle{fill:#f6e3b0}
+.gd-gold .bp-ov{width:min(84%,21svh);filter:drop-shadow(0 12px 18px rgba(0,0,0,.45))}
+.gd-gold .one>.bp-ov{width:min(50%,26svh)}
+.gd-gold .bp-div{width:58%;margin-top:calc(var(--w)*.02);filter:brightness(1.15) drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.gd-gold .bp-day{color:#fff1d2;text-shadow:0 1px 2px rgba(0,0,0,.7),0 0 10px rgba(0,0,0,.4);font-size:calc(var(--w)*.044)}
+.gd-gold .bp-day .en{color:#f6e3b0}
+.gp-inv{position:relative;display:flex;flex-direction:column;align-items:center;gap:calc(var(--w)*.022);margin-top:calc(var(--w)*.03);pointer-events:auto;visibility:hidden}
+.hold .gp-inv{visibility:visible}
+.gd-gold .cover .gp-dear{margin:0;font-family:var(--gd-ft);font-size:calc(var(--w)*.05);line-height:1.6;color:#f6e3b0;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.gd-gold .cover .gp-dear .en{color:#f6e3b0;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.gd-gold .cover .gp-guest{width:auto;min-width:62%;max-width:96%;margin:0;border-radius:12px!important;overflow:visible!important}
+.gd-gold .cover .gp-guest strong{border-radius:12px!important;padding:.42em 1.3em .32em!important;font-size:calc(var(--w)*.056)!important;line-height:1.7!important;white-space:normal!important;text-wrap:balance;
+  color:#fff3d2;-webkit-text-fill-color:#fff3d2;background:linear-gradient(180deg,#9b2228,#6a1015)!important;border:1px solid #e9c873;outline:1px solid rgba(233,200,115,.55);outline-offset:3px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.gd-gold .cover .gp-inv .btn-open{font-size:calc(var(--w)*.05);padding:calc(var(--w)*.022) calc(var(--w)*.026) calc(var(--w)*.022) calc(var(--w)*.075);gap:calc(var(--w)*.04);
+  background:linear-gradient(180deg,#f2d27c,#c4912f 55%,#9c6c1c);color:#fff;border:1px solid #fff3c4;outline:1px solid rgba(233,200,115,.6);outline-offset:3px;box-shadow:0 10px 24px rgba(0,0,0,.45);text-shadow:0 1px 2px rgba(80,45,5,.6)}
+.gd-gold .gp-inv .gd-open i{width:calc(var(--w)*.1);height:calc(var(--w)*.1)}
+@media (prefers-reduced-motion:no-preference){
+  .hold .gp-dear{animation:gdLine .9s cubic-bezier(.22,1,.36,1) .1s backwards}
+  .hold .gp-guest strong{animation:bpGuest 1.1s cubic-bezier(.2,1,.3,1) .35s backwards}
+  .inv:not(.embed) .hold .gp-inv .btn-open{animation:gdPop2 1s cubic-bezier(.25,1.4,.45,1) .8s backwards,bpPulse 2.2s ease-in-out 2s infinite}
+  .gd-gold .cover.opening .bp-intro{animation:bpLeave 1.2s ease both;pointer-events:none}
+}
+.gd-gold.embed .bp-intro{display:block}
+/* short phones: smaller portraits, no divider, so the whole scene fits between the top buttons and the bottom */
+@media (max-height:760px){
+  .gd-gold .bp-names{top:53%}
+  .gd-gold .bp-ov{width:min(80%,15.5svh)}.gd-gold .one>.bp-ov{width:min(44%,20svh)}.gd-gold .bp-ov.ring{width:min(40%,19svh)}
+  .gd-gold .bp-h{font-size:calc(var(--w)*.062)}
+  .gd-gold .bp-div{display:none}
+  .gd-gold .two .bp-amp{margin-top:calc(min(var(--w)*.2,10svh))}
+  .gp-inv{gap:calc(var(--w)*.015);margin-top:calc(var(--w)*.02)}
+}
+/* the arched cover panel is not used here: opening goes from the names scene straight into the letter */
+.gd-gold .bp-wall{display:none}
+.gd-gold .cover-garden{background:#2a1406}
+/* fitted by blue.js (--fit): centred in the room under the top buttons (84px) and above the bottom edge (22px) */
+.gd-gold .bp-names,.gd-gold.embed .bp-names{top:calc(50% + 31px);transform:translate(-50%,-50%) scale(var(--fit,1))}
+.gd-gold .gp-inv .btn-open{margin-top:calc(var(--w)*.035)}
+.gd-gold .cover .gp-inv .btn-open{font-size:calc(var(--w)*.04);padding:calc(var(--w)*.018) calc(var(--w)*.022) calc(var(--w)*.018) calc(var(--w)*.065)}
+.gd-gold .gp-inv .gd-open i{width:calc(var(--w)*.085);height:calc(var(--w)*.085)}
+
+/* ---------- smooth on phones ----------
+   Opening: the dark names scene dissolves into the letter (no white flash). The page: no rippling background (garden.js), and
+   only one-time entrances - nothing that keeps repainting big areas or filtered pictures (frame flowers, card rims, photos). */
+.gd-gold .bp-light{display:none}
+.gd-gold .bp-frame .c,.gd-gold .bp-frame .f{filter:none}
+.gd-gold .bp-frame .e::after{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .gd-gold .cover.opening .bp-intro{animation:gpLeave .9s ease-out both}
+  @keyframes gpLeave{to{opacity:0;transform:scale(1.04)}}
+  .gd-gold .opening .gp-inv,.gd-gold .opening .bp-names>*{transition:opacity .4s;opacity:0}
+  .gd-gold.opened .bp-frame .f{animation:bpRise 1.5s cubic-bezier(.2,1.1,.35,1) .6s backwards}
+  .gd-gold.opened .bp-frame .f.up{animation:bpDrop 1.5s cubic-bezier(.2,1.1,.35,1) .9s backwards}
+  .gd-gold:not(.embed) .reveal.in{animation:none}
+  .gd-gold:not(.embed) .reveal.in::before{animation:gdIcon .9s cubic-bezier(.3,1.6,.5,1) .15s backwards}
+  .gd-gold:not(.embed) .reveal.in>.deco-div{animation:gdDraw 1.3s cubic-bezier(.5,0,.2,1) .3s backwards}
+  .gd-gold:not(.embed) .in>.gd-sprig.tl{animation:gdGrow 1.2s cubic-bezier(.25,1.35,.45,1) .25s backwards}
+  .gd-gold:not(.embed) .in>.gd-sprig.br{animation:gdGrowR 1.2s cubic-bezier(.25,1.35,.45,1) .45s backwards}
+  .gd-gold:not(.embed) .an-pair.seen .an-fr{animation:gdPairL 1.2s cubic-bezier(.2,1.1,.35,1) backwards}
+  .gd-gold:not(.embed) .an-pair.seen .an-ph img{animation:none}
+  .gd-gold:not(.embed) .gd-names.seen .gd-ring .deco-frame{animation:none}
+  .gd-gold:not(.embed) .datecal.in .dc-day{animation:gdPop 1.1s cubic-bezier(.3,1.5,.5,1) .35s backwards}
+}
+@media (prefers-reduced-motion:no-preference){.gd-gold:not(.embed) .an-pair.seen .an-fr~.an-fr{animation:gdPairR 1.2s cubic-bezier(.2,1.1,.35,1) backwards}}
+.gd-gold .cover-garden.opening{background:transparent}

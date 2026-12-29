@@ -1,0 +1,49 @@
+/* LIVE3D templates only (body.layout-live3d): cover picture zooming in, red curtains, then the hall
+   (views/invite/live3d.ejs, public/js/live3d.js). Nothing here applies to other templates. */
+.layout-live3d{--l3d-w:min(100vw,calc(100lvh * .5625))} /* the pictures keep their 9:16 shape */
+body.layout-live3d{background:#1a0306}
+
+.l3d{position:fixed;top:0;left:50%;width:var(--l3d-w);height:100vh;height:100lvh;transform:translateX(-50%);overflow:hidden;z-index:0;pointer-events:none;background:#1a0306}
+.l3d-pic{position:absolute;inset:0;display:block;background:center/cover no-repeat;will-change:transform}
+/* cover: the camera walks slowly toward the stage (one picture, scaled) */
+.l3d-cover{transform-origin:50% 46%;animation:l3dWalk 14s cubic-bezier(.3,0,.25,1) forwards}
+@keyframes l3dWalk{from{transform:scale(1)}to{transform:scale(1.22)}}
+.l3d-glow{position:absolute;left:50%;top:14%;width:62%;height:30%;transform:translateX(-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,214,140,.3),transparent);mix-blend-mode:screen;animation:l3dGlow 4s ease-in-out infinite}
+@keyframes l3dGlow{0%,100%{opacity:.6}50%{opacity:1}}
+/* hall: hidden under the cover, gently drifts in once shown */
+.l3d-hall{opacity:0;transform:scale(1.08)}
+body.l3d-hall-on .l3d-hall{opacity:1;transform:scale(1);transition:transform 6s cubic-bezier(.2,.6,.2,1)}
+body.l3d-hall-on .l3d-cover,body.l3d-hall-on .l3d-glow{display:none}
+/* curtains: each half of the curtain picture; off to the sides at first, close over the cover, then part */
+.l3d-curtain{position:absolute;top:0;bottom:0;width:50%;display:block;background-size:200% 100%;background-repeat:no-repeat;z-index:3;
+  transition:transform .75s cubic-bezier(.6,0,.4,1);box-shadow:0 0 30px rgba(0,0,0,.6)}
+.l3d-curtain.l{left:0;background-position:0 0;transform:translateX(-102%)}
+.l3d-curtain.r{right:0;background-position:100% 0;transform:translateX(102%)}
+body.l3d-close .l3d-curtain{transform:none}
+body.l3d-part .l3d-curtain{transition:transform 1.9s cubic-bezier(.45,0,.2,1)}
+body.l3d-part .l3d-curtain.l{transform:translateX(-102%) skewY(-2deg)}
+body.l3d-part .l3d-curtain.r{transform:translateX(102%) skewY(2deg)}
+
+/* the cover: no card, the text floats in the arch; the names glow; a tap or swipe up anywhere opens it */
+.layout-live3d .cover{background:transparent!important;padding:0;transition:none!important}
+.layout-live3d .cover::before{display:none}
+.layout-live3d .cover-card{width:var(--l3d-w);height:100vh;height:100lvh;background:transparent;border:0;box-shadow:none;border-radius:0;padding:30% 16% 42%;display:flex;flex-direction:column;justify-content:center}
+.layout-live3d .cover-card::after{display:none}
+.layout-live3d .c-headline,.layout-live3d .c-names,.layout-live3d .sec-title{background:linear-gradient(180deg,#fff7d6,#f3d58c 30%,#c99a3e 60%,#f0d08a);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 0 #6b4a14) drop-shadow(0 3px 6px rgba(0,0,0,.7))}
+.layout-live3d .c-names{font-size:2.2rem;line-height:1.5;animation:l3dNameGlow 5s ease-in-out 1.5s infinite}
+@keyframes l3dNameGlow{0%,100%{filter:drop-shadow(0 1px 0 #6b4a14) drop-shadow(0 3px 6px rgba(0,0,0,.7))}50%{filter:drop-shadow(0 0 6px rgba(255,200,90,.9)) drop-shadow(0 0 18px rgba(255,170,60,.7)) drop-shadow(0 2px 4px rgba(0,0,0,.5))}}
+.layout-live3d .c-date,.layout-live3d .c-guest small{color:#f8e6c2;text-shadow:0 2px 6px rgba(0,0,0,.8)}
+.layout-live3d .btn-open{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0}
+body.l3d-close .cover-card{opacity:0;transition:opacity .4s}
+
+/* the letter: over the hall, a soft warm panel the width of the scene */
+.layout-live3d main.inv-card{position:relative;z-index:1;width:var(--l3d-w);max-width:none;margin:0 auto;
+  background:linear-gradient(180deg,rgba(40,10,8,0),rgba(40,10,8,.62) 32vh,rgba(40,10,8,.78));box-shadow:none;color:#f8e6c2;padding:44vh 9% 120px;
+  opacity:0;transform:translateY(24px);transition:opacity 1s ease .3s,transform 1.2s ease .3s}
+body.l3d-hall-on main.inv-card{opacity:1;transform:none}
+.layout-live3d main.inv-card .paper-tex{display:none}
+.layout-live3d .muted,.layout-live3d main small{color:#e3cba0}
+@media (min-width:768px){.layout-live3d .c-names{font-size:2.6rem}}
+@media (prefers-reduced-motion:reduce){.l3d-cover,.l3d-glow,.layout-live3d .c-names{animation:none}.l3d-curtain{transition:none}}

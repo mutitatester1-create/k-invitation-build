@@ -1,0 +1,187 @@
+/* ពិធីបុណ្យ CEREMONY layout (layout "ceremony", src/templates.js cer()): memorial days, longevity and merit ceremonies.
+   The cover and the letter are each one paper card in a gold border made from the owner's frames (public/img/cer/borders,
+   tool/cer/import.mjs + tool/cer/nine.mjs). The border is a CSS border-image 9-slice whose size follows the card's width
+   (--cw), so corners keep their shape however long the letter grows; a border cut by hand in the slice editor ("cer")
+   is drawn as pieces instead (views/invite/cer-frame.ejs, body.cr-sliced).
+   Set in page.ejs: --cr-border, --cr-slice, --cr-t/-r/-b/-l (each side as a share of the picture's width), --cr-band,
+   --cr-stage (painted scene, some templates), --cr-flank (the gold kbach flame / naga beside the title).
+   Only this layout loads this file (and public/js/ceremony.js), so no other template changes. */
+
+body.layout-ceremony{background:var(--bg)}
+body.layout-ceremony::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 80% 60% at 50% 35%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),
+    radial-gradient(ellipse 120% 80% at 50% 110%,color-mix(in srgb,var(--primary) 18%,transparent),transparent 70%),var(--bg)}
+body.layout-ceremony.cr-stage::before{background:linear-gradient(color-mix(in srgb,var(--bg) 25%,transparent),color-mix(in srgb,var(--bg) 25%,transparent)),var(--cr-stage) center/cover no-repeat,var(--bg)}
+.layout-ceremony .paper-tex{display:none}
+
+/* ---- the gold-bordered paper card (cover and letter) ---- */
+.layout-ceremony .cover-card,.layout-ceremony .inv-card{
+  --cwk:calc(var(--cw) * var(--cr-k,1)); /* how big the gold border is drawn: the card's width x the owner's border size (--cr-k) */
+  --crb:calc(var(--cwk) * var(--cr-band) + 4px); /* the room the straight band takes from the text */
+  position:relative;box-sizing:border-box;border-radius:0;
+  background:none;
+  border:var(--crb) solid transparent;
+  border-image:var(--cr-border) var(--cr-slice) / calc(var(--cwk) * var(--cr-t)) calc(var(--cwk) * var(--cr-r)) calc(var(--cwk) * var(--cr-b)) calc(var(--cwk) * var(--cr-l)) / 0 stretch round}
+/* the paper: its own layer under the border, starting --cr-cut (0-1 of the straight band) in from the outer edge, so
+   the owner can stop it inside the frame (Admin > Templates > Edit > Ceremony pictures > Paper edge) */
+.layout-ceremony .cover-card>.cr-paper,.layout-ceremony .inv-card>.cr-paper,.layout-ceremony .cover-card>.cr-pat,.layout-ceremony .inv-card>.cr-pat{
+  position:absolute;inset:calc(var(--crb) * (var(--cr-cut,0) - 1));z-index:0;pointer-events:none}
+.layout-ceremony .cr-paper{background:radial-gradient(ellipse 90% 70% at 50% 40%,color-mix(in srgb,var(--paper) 88%,#fff),var(--paper) 75%)}
+.layout-ceremony.tpl-dark .cr-paper{background:radial-gradient(ellipse 90% 70% at 50% 40%,color-mix(in srgb,var(--paper) 80%,var(--accent) 20%),var(--paper) 72%)}
+.layout-ceremony.cr-sliced .cover-card,.layout-ceremony.cr-sliced .inv-card{border-image:none}
+/* the paper's light pattern: a fine kbach lattice in the template's gold (public/img/cer/pattern-kbach.svg as a mask),
+   strongest in the middle and fading to the edges, plus a warm sheen across the paper (owner's request, 2026-12-08) */
+.layout-ceremony .cover-card>.cr-pat,.layout-ceremony .inv-card>.cr-pat{
+  background:linear-gradient(135deg,transparent 30%,color-mix(in srgb,var(--accent) 10%,transparent) 50%,transparent 70%),
+    linear-gradient(color-mix(in srgb,var(--accent) 55%,var(--primary)),color-mix(in srgb,var(--accent) 55%,var(--primary)));
+  -webkit-mask:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-4@35b829588c4e82a5840c58305ef710aa0f2cfbf4/img/cer/pattern-kbach.svg) 0 0/56px 56px repeat,radial-gradient(ellipse 75% 65% at 50% 45%,#000 0,rgba(0,0,0,.55) 60%,rgba(0,0,0,.25) 100%);
+  -webkit-mask-composite:source-in;mask:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-4@35b829588c4e82a5840c58305ef710aa0f2cfbf4/img/cer/pattern-kbach.svg) 0 0/56px 56px repeat,radial-gradient(ellipse 75% 65% at 50% 45%,#000 0,rgba(0,0,0,.55) 60%,rgba(0,0,0,.25) 100%);mask-composite:intersect;
+  opacity:.16}
+.layout-ceremony.tpl-dark .cover-card>.cr-pat,.layout-ceremony.tpl-dark .inv-card>.cr-pat{opacity:.13}
+.layout-ceremony .cover-card>.cr-pat::after,.layout-ceremony .inv-card>.cr-pat::after{content:none}
+.layout-ceremony .cover-inner,.layout-ceremony .inv-card>section{position:relative;z-index:1}
+.layout-ceremony .cr-sl{position:absolute;inset:calc(-1 * var(--crb));container-type:size;pointer-events:none;z-index:5}
+.layout-ceremony .cr-sl i{position:absolute;display:block}
+
+/* the gold's reflection: a soft band of light sweeps over the border now and then (the border itself is the mask) */
+.layout-ceremony .cover-card::after,.layout-ceremony .inv-card::after{content:"";display:block!important;position:absolute;inset:calc(-1 * var(--crb));pointer-events:none;z-index:6;border:0;border-radius:0;
+  background:linear-gradient(115deg,transparent 40%,rgba(255,250,225,.9) 50%,transparent 60%) no-repeat;background-size:300% 100%;background-position:120% 0;
+  -webkit-mask-box-image:var(--cr-border) var(--cr-slice) / calc(var(--cwk) * var(--cr-t)) calc(var(--cwk) * var(--cr-r)) calc(var(--cwk) * var(--cr-b)) calc(var(--cwk) * var(--cr-l)) stretch round;
+  mask-border:var(--cr-border) var(--cr-slice) / calc(var(--cwk) * var(--cr-t)) calc(var(--cwk) * var(--cr-r)) calc(var(--cwk) * var(--cr-b)) calc(var(--cwk) * var(--cr-l)) stretch round;
+  mix-blend-mode:screen}
+.layout-ceremony.cr-sliced .cover-card::after,.layout-ceremony.cr-sliced .inv-card::after{display:none!important}
+.layout-ceremony .cover-card::before{display:none}
+
+/* ---- cover: the card in the middle of the screen (the whole screen on phones) ---- */
+/* the cover paints the page's own backdrop, so the letter's card underneath never shows around it (a second frame) */
+.layout-ceremony .cover{padding:0;overflow:auto;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse 80% 60% at 50% 35%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),
+    radial-gradient(ellipse 120% 80% at 50% 110%,color-mix(in srgb,var(--primary) 18%,transparent),transparent 70%),var(--bg)}
+.layout-ceremony.cr-stage .cover{background:linear-gradient(color-mix(in srgb,var(--bg) 25%,transparent),color-mix(in srgb,var(--bg) 25%,transparent)),var(--cr-stage) center/cover no-repeat,var(--bg)}
+.layout-ceremony .cover-card{--cw:min(100vw,560px,calc(100dvh * .74));width:var(--cw)!important;max-width:none;min-height:min(100dvh,calc(var(--cw) * 1.45));margin:auto;box-shadow:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(var(--cwk) * (var(--cr-t) - var(--cr-band)) * .5) 12px calc(var(--cwk) * (var(--cr-b) - var(--cr-band)) * .4);
+  filter:drop-shadow(0 18px 40px rgba(40,25,5,.35))}
+@media (max-width:600px){.layout-ceremony .cover-card{--cw:100vw;min-height:100dvh;filter:none}}
+.layout-ceremony .cover-inner{width:100%;max-width:440px;padding:0}
+.layout-ceremony .cover-card .c-gplaque{margin-left:-30px;margin-right:-30px;width:auto}
+
+/* ---- letter: one long card ---- */
+.layout-ceremony .inv-card{--cw:min(100vw - 16px,620px);width:var(--cw);max-width:none;margin:14px auto 28px;min-height:0;box-shadow:none;overflow:visible;
+  padding:calc(var(--cwk) * (var(--cr-t) - var(--cr-band)) * .55) 10px calc(var(--cwk) * (var(--cr-b) - var(--cr-band)) * .5 + env(safe-area-inset-bottom));
+  filter:drop-shadow(0 18px 34px rgba(60,40,20,.28))}
+.layout-ceremony.tpl-dark .inv-card{filter:drop-shadow(0 20px 40px rgba(0,0,0,.55))}
+/* phones: the letter fills the width like the cover does (owner 2026-12-24: "not full width"; it left a strip of the hall down both sides) */
+@media (max-width:600px){.layout-ceremony main.inv-card{--cw:100vw;margin:0 auto;filter:none}}
+.layout-ceremony .inv-card section{background:none;box-shadow:none;padding-left:0;padding-right:0}
+.layout-ceremony .photo-wrap .hfa{width:min(74%,330px)}
+
+/* the set's plaque (CINE art sets) and the dividers */
+.layout-ceremony .gb-img.gb9.p2pl{min-width:min(420px,94%)!important;box-sizing:border-box;height:auto;min-height:84px;padding:0;display:flex;align-items:center;justify-content:center;background:none!important;margin:0 auto;max-width:100%}
+.layout-ceremony .gb-img.gb9.p2pl strong{padding:0 6px;white-space:nowrap;font-size:clamp(1.15rem,4.6vw,1.45rem);color:var(--primary);font-weight:400}
+.layout-ceremony.tpl-dark .gb-img.gb9.p2pl strong{color:var(--accent)}
+.layout-ceremony .deco-div{width:min(300px,78%)}
+
+/* ---- gold decoration ---- */
+/* kbach flames (or naga heads) on both sides of the title, turned to face it */
+.layout-ceremony .c-headline,.layout-ceremony .hero .headline{display:flex;align-items:center;justify-content:center;gap:clamp(6px,2.4vw,14px)}
+.layout-ceremony .cr-fl{
+  display:block;flex:none;width:clamp(22px,7vw,36px);aspect-ratio:.49;background:var(--cr-flank) center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(60,35,0,.35))}
+.layout-ceremony .cr-fl.l{transform:scaleX(-1)}
+.layout-ceremony.cr-naga-head .cr-fl{width:clamp(26px,8vw,42px);aspect-ratio:.62}
+/* the decoration at the foot of the cover and of the letter: one in the middle, or a pair facing each other */
+.layout-ceremony .cr-foot{display:flex;justify-content:center;align-items:flex-end;height:clamp(64px,19vw,104px);margin:14px auto 0;pointer-events:none}
+.layout-ceremony .cr-foot img{height:100%;width:auto;max-width:46%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(50,30,0,.3))}
+.layout-ceremony .cr-foot.pair{justify-content:space-between;width:min(84%,340px)}
+.layout-ceremony .cr-foot.pair img.r{transform:scaleX(-1)}
+.layout-ceremony .thanks .cr-foot{margin-top:18px}
+
+/* the dedication name: gold lettering with a slow reflection */
+.layout-ceremony .c-names span,.layout-ceremony .hero .names .n{
+  background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 70%,#5a3a00) 0%,color-mix(in srgb,var(--accent) 55%,#fff6d8) 22%,color-mix(in srgb,var(--accent) 80%,#6a4400) 45%,
+    color-mix(in srgb,var(--accent) 40%,#fffbe8) 50%,color-mix(in srgb,var(--accent) 80%,#6a4400) 55%,color-mix(in srgb,var(--accent) 60%,#fff0c8) 78%,color-mix(in srgb,var(--accent) 70%,#5a3a00) 100%);
+  background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.25)) drop-shadow(0 2px 3px rgba(60,35,0,.28));padding:.08em .06em}
+.layout-ceremony:not(.tpl-dark) .c-names span,.layout-ceremony:not(.tpl-dark) .hero .names .n{
+  background-image:linear-gradient(100deg,color-mix(in srgb,var(--primary) 85%,#000) 0%,var(--accent) 22%,color-mix(in srgb,var(--primary) 90%,#000) 45%,
+    color-mix(in srgb,var(--accent) 45%,#fff8e0) 50%,color-mix(in srgb,var(--primary) 90%,#000) 55%,var(--accent) 78%,color-mix(in srgb,var(--primary) 85%,#000) 100%)}
+
+/* ---- for this layout only (owner's request, 2026-12-08) ---- */
+/* no names line under the thank-you message */
+.layout-ceremony .thanks .t-names{display:none}
+/* one contact: label above the buttons, both centred (no empty gap between them) */
+.layout-ceremony .c-list>.contact:only-child{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
+.layout-ceremony .c-list>.contact:only-child>div{justify-content:center;flex-wrap:wrap}
+
+/* ---- motion: smooth entrances for the title and the name (public/js/ceremony.js sets cr-go / cr-in) ---- */
+@media (prefers-reduced-motion:no-preference){
+  .layout-ceremony .cover-card::after,.layout-ceremony .inv-card::after{animation:crShine 7s ease-in-out 1.6s infinite}
+
+  /* before ceremony.js starts them, the pieces wait out of sight (only when the script runs: html.cr-js) */
+  html.cr-js .layout-ceremony .cover .c-headline,html.cr-js .layout-ceremony .cover .c-names,html.cr-js .layout-ceremony .cover .c-cphoto,
+  html.cr-js .layout-ceremony .cover .c-lead,html.cr-js .layout-ceremony .cover .c-date,html.cr-js .layout-ceremony .cover .cr-foot,
+  html.cr-js .layout-ceremony .hero .headline,html.cr-js .layout-ceremony .hero .names,html.cr-js .layout-ceremony .hero .cer-lead{opacity:0}
+
+  .layout-ceremony.cr-go .cover .c-headline,.layout-ceremony.cr-in .hero .headline{animation:crTitle 1.4s cubic-bezier(.2,.7,.2,1) .15s both}
+  .layout-ceremony.cr-go .cover .cr-fl.l,.layout-ceremony.cr-in .hero .cr-fl.l{animation:crFlankL 1.3s cubic-bezier(.2,.8,.25,1) .55s both}
+  .layout-ceremony.cr-go .cover .cr-fl.r,.layout-ceremony.cr-in .hero .cr-fl.r{animation:crFlankR 1.3s cubic-bezier(.2,.8,.25,1) .55s both}
+  .layout-ceremony.cr-go .cover .c-cphoto{animation:crPhoto 1.5s cubic-bezier(.2,.7,.2,1) .45s both}
+  .layout-ceremony.cr-go .cover .c-lead,.layout-ceremony.cr-in .hero .cer-lead{animation:crFade 1.1s ease-out .85s both}
+  .layout-ceremony.cr-go .cover .c-names,.layout-ceremony.cr-in .hero .names{animation:crName 1.8s cubic-bezier(.16,.8,.2,1) 1.05s both}
+  .layout-ceremony.cr-go .cover .c-names span,.layout-ceremony.cr-in .hero .names .n{animation:crSheen 6s ease-in-out 2.4s infinite}
+  .layout-ceremony.cr-go .cover .c-date{animation:crFade 1s ease-out 1.6s both}
+  .layout-ceremony.cr-go .cover .cr-foot{animation:crFoot 1.4s cubic-bezier(.2,.7,.2,1) 1.8s both}
+  .layout-ceremony .thanks.in .cr-foot{animation:crFoot 1.4s cubic-bezier(.2,.7,.2,1) .2s both}
+}
+@keyframes crShine{0%{background-position:120% 0}35%,100%{background-position:-20% 0}}
+@keyframes crTitle{from{opacity:0;transform:translateY(16px) scale(.96);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes crFlankL{from{opacity:0;transform:scaleX(-1) translateX(-22px) rotate(-14deg) scale(.6)}to{opacity:1;transform:scaleX(-1)}}
+@keyframes crFlankR{from{opacity:0;transform:translateX(-22px) rotate(-14deg) scale(.6)}to{opacity:1;transform:none}}
+@keyframes crPhoto{from{opacity:0;transform:translateY(18px) scale(.92);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes crName{0%{opacity:0;transform:translateY(22px) scale(.94);filter:blur(10px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:blur(0)}}
+@keyframes crSheen{0%{background-position:100% 0}45%,100%{background-position:-60% 0}}
+@keyframes crFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes crFoot{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ---- the photo's window in its frame (Admin > Templates > Edit > Ceremony pictures > Photo window) ----
+   --cr-mx / --cr-my move it (% of the frame), --cr-ms sizes it (1 = as cut); "frame" keeps the frame picture's own
+   window shape, the others draw a shape around the same middle. --ol/--ot/--ow/--oh: the window's box in the frame. */
+.layout-ceremony .hfa.has-hole .hfa-ph{-webkit-mask-size:calc(100% * var(--cr-ms,1)) calc(100% * var(--cr-ms,1));mask-size:calc(100% * var(--cr-ms,1)) calc(100% * var(--cr-ms,1));
+  -webkit-mask-position:calc(50% + var(--cr-mx,0%)) calc(50% + var(--cr-my,0%));mask-position:calc(50% + var(--cr-mx,0%)) calc(50% + var(--cr-my,0%))}
+.layout-ceremony .hfa{--cx:calc(var(--ol,20%) + var(--ow,60%) / 2 + var(--cr-mx,0%));--cy:calc(var(--ot,20%) + var(--oh,60%) / 2 + var(--cr-my,0%));
+  --hw:calc(var(--ow,60%) / 2 * var(--cr-ms,1));--hh:calc(var(--oh,60%) / 2 * var(--cr-ms,1))}
+.layout-ceremony[class*=" cr-mk-"] .hfa.has-hole .hfa-ph{-webkit-mask:none;mask:none}
+.layout-ceremony.cr-mk-oval .hfa .hfa-ph{clip-path:ellipse(var(--hw) var(--hh) at var(--cx) var(--cy))}
+.layout-ceremony.cr-mk-rect .hfa .hfa-ph{clip-path:inset(calc(var(--cy) - var(--hh)) calc(100% - var(--cx) - var(--hw)) calc(100% - var(--cy) - var(--hh)) calc(var(--cx) - var(--hw)) round 4%)}
+.layout-ceremony.cr-mk-arch .hfa .hfa-ph{clip-path:inset(calc(var(--cy) - var(--hh)) calc(100% - var(--cx) - var(--hw)) calc(100% - var(--cy) - var(--hh)) calc(var(--cx) - var(--hw)) round 50% 50% 3% 3% / 32% 32% 3% 3%)}
+
+/* a window made in the frame designer: polygons, squares, circles and ovals joined into one SVG mask (--cr-win) */
+.layout-ceremony.cr-mk-custom .hfa.hfa .hfa-ph.hfa-ph{inset:0;left:0;top:0;width:100%;height:100%;border-radius:0;clip-path:none;-webkit-mask:var(--cr-win) 0 0/100% 100% no-repeat;mask:var(--cr-win) 0 0/100% 100% no-repeat}
+/* pieces laid on the photo frame (views/invite/cer-layers.ejs): over the frame, or behind it ("b") but over the photo's paper */
+.layout-ceremony .hfa .cr-lay{position:absolute;z-index:3;height:auto;max-width:none;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(50,30,0,.25))}
+.layout-ceremony .hfa .cr-lay.b{z-index:1} /* after the photo in the page: over it, under the frame (z 2) */
+/* a coloured piece: the picture is the mask, the colour shows through it (the hidden img gives the height) */
+.layout-ceremony .hfa .cr-lay.tint{display:block;filter:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.layout-ceremony .hfa .cr-lay.tint img{display:block;width:100%;height:auto;visibility:hidden}
+/* the cover's framed photo fills its window like the letter's and the frame designer's (it kept the page-wide 4:5 photo shape and sat at the top) */
+.layout-ceremony .c-cphoto.hfa .hero-photo{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border:0;outline:0;box-shadow:none;border-radius:0;margin:0}
+/* a border without a 9-slice cut is drawn by a layer over the paper (the paper layer would hide the card's own
+   border-image, since children paint over their parent's border) */
+.layout-ceremony:not(.cr-sliced) .cover-card,.layout-ceremony:not(.cr-sliced) .inv-card{border-image:none}
+.layout-ceremony:not(.cr-sliced) .cover-card::before,.layout-ceremony:not(.cr-sliced) .inv-card::before{content:"";display:block!important;position:absolute;inset:calc(-1 * var(--crb));z-index:4;pointer-events:none;
+  box-sizing:border-box;background:none;opacity:1;-webkit-mask:none;mask:none;animation:none;border-radius:0;
+  border:var(--crb) solid transparent;
+  border-image:var(--cr-border) var(--cr-slice) / calc(var(--cwk) * var(--cr-t)) calc(var(--cwk) * var(--cr-r)) calc(var(--cwk) * var(--cr-b)) calc(var(--cwk) * var(--cr-l)) / 0 stretch round}
+/* the ceremony's title (cover and letter): Moulpali calligraphy filled with a gold gradient, slightly raised */
+.layout-ceremony .c-headline,.layout-ceremony .inv-card .headline{font-family:"Moulpali","Moul",var(--f-head,serif);font-weight:400;font-size:1.2em;letter-spacing:.02em;line-height:1.5;
+  background:linear-gradient(180deg,#d29a34 0%,#a06a12 46%,#c08a32 62%,#7c4d0c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#9a6814;
+  filter:drop-shadow(0 1px 0 rgba(255,248,225,.9)) drop-shadow(0 2px 2px rgba(90,55,10,.28))}
+.layout-ceremony.tpl-dark .c-headline,.layout-ceremony.tpl-dark .inv-card .headline{background-image:linear-gradient(180deg,#fff3c4 0%,#f4cf72 44%,#c99530 60%,#f8de94 100%);color:#f4cc70;
+  filter:drop-shadow(0 1px 0 rgba(60,25,0,.7)) drop-shadow(0 3px 4px rgba(30,10,0,.45))}
+.layout-ceremony .c-headline .cr-fl,.layout-ceremony .inv-card .headline .cr-fl{-webkit-text-fill-color:initial}
+/* on the dark (amber) cards the guest name's gold shine uses light golds only: its dark stops vanished into the paper */
+.layout-ceremony.tpl-dark.nc-gold .c-guest strong,.layout-ceremony.tpl-dark.nc-gold .gb-frame strong,.layout-ceremony.tpl-dark.nc-gold .gb-band strong,.layout-ceremony.tpl-dark .pq-mid strong{
+  background-image:linear-gradient(100deg,#f3cf74 0%,#fff0c0 20%,#f8dc8e 34%,#e6b858 47%,#fbe6a8 62%,#f0c766 78%,#fff3c8 100%)}
+/* the gold fill only paints the title's own box: tall lines give it room for the marks above and below the Khmer
+   letters (taken back with a negative margin, so the layout does not move; the owner's padding adds to it) */
+.layout-ceremony .c-headline,.layout-ceremony .inv-card .headline{line-height:2.3;margin-top:-.4em;margin-bottom:-.1em}

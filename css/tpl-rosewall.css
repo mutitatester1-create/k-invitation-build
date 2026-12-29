@@ -1,0 +1,18 @@
+/* ROSE & LEAF WALL, the closer view (body.gd-rosewall, loaded after tpl-garden.css and tpl-hall.css; owner 2026-12-22: "move a
+   bit closer so user see only flower"): the entrance picture shows a white room around the rose wall. The view stands closer,
+   so the roses reach every edge of the screen; when the doors open it eases back to the whole picture while the video itself
+   walks in. --rw-z: how much closer; --rw-y: the height of the picture that stays where it is. */
+.gd-rosewall{--rw-z:1.38;--rw-y:65%}
+.gd-rosewall .gd-pic>:is(.gd-shut,.gd-vid,.gd-shade){transform:scale(var(--rw-z));transform-origin:50% var(--rw-y)}
+.gd-rosewall .gd-play.run .gd-vid{transform:none;transition:transform 3s cubic-bezier(.5,0,.5,1) .8s}
+/* the door is taller now: the title stays on the roses above it, not on the gold of the door frame */
+.gd-rosewall .gd-top{translate:0 calc(var(--u)*-29)}
+/* no video: the walk through the doors starts from the closer view (the same place as above, with this animation's own centre) */
+.gd-rosewall .novid .gd-pic{animation-name:rwWalk}
+@keyframes rwWalk{from{transform:translate(-50%,-54.94%) scale(1.38)}to{transform:translate(-50%,-50%) scale(1.86)}}
+/* wide screens: the same wall carried on to both sides, at the same size and height as the picture in the middle, instead of a
+   blurred copy of the white room (wide.webp, tool/anim/rosewide.py: 3 pictures wide, from 17.5% of the picture's height) */
+@media (min-aspect-ratio:4/5){
+  .gd-rosewall .gd-stage::before{inset:0;filter:none;background:var(--rw-wide) 50% calc(50svh + var(--pw)*16/9*(.65 - .5 - .475*var(--rw-z)))/calc(var(--pw)*3*var(--rw-z)) auto no-repeat}
+  .gd-rosewall .opening .gd-stage::after{transition-delay:3s;animation-delay:3s} /* the roses stay at the sides until the view is through the door */
+}

@@ -1,0 +1,107 @@
+/* REGAL "lace" (lace-roses): arches of paper lace one behind another, a medallion that turns round, roses of many colours */
+.rg-lace{--ftx:var(--text);--fsh:0 0 6px rgba(255,255,255,.95),0 0 14px rgba(255,255,255,.9);--btn1:var(--primary);--btn2:color-mix(in srgb,var(--primary) 76%,#000)}
+.cover-regal[data-look=lace]{--px:0;--py:0;--mh:min(calc(var(--u)*428),calc(100svh - var(--u)*330));--mw:calc(var(--mh)*var(--or));--mt:calc(var(--u)*92 + env(safe-area-inset-top) + max(0px,(100svh - var(--u)*762)*.4))}
+.rl-sky{position:absolute;inset:0;background:radial-gradient(70% 46% at 50% 40%,#fff,color-mix(in srgb,var(--bg) 26%,#fff) 60%,color-mix(in srgb,var(--bg) 62%,#fff))}
+.rl-rays{position:absolute;left:50%;top:40%;width:170vmax;height:170vmax;margin:-85vmax;background:repeating-conic-gradient(rgba(255,255,255,.55) 0 5deg,rgba(255,255,255,0) 9deg 14deg,rgba(255,255,255,.55) 18deg);-webkit-mask:radial-gradient(circle,#000,transparent 46%);mask:radial-gradient(circle,#000,transparent 46%);opacity:.35;animation:rlTurn 90s linear infinite}
+.rg-lit .rl-rays{opacity:.9;transition:opacity 1.2s ease}
+.rl-lay{position:absolute;inset:0;transform:translate3d(calc(var(--px)*var(--dp)*1px),calc(var(--py)*var(--dp)*1px),0);transition:transform .5s ease-out}
+.rl-lay img{position:absolute}
+.rl-lay:is(.a1,.a2,.a3) img{left:50%;top:50%;width:max(100vw,calc(100svh*.5625))!important;height:100svh;transform:translate(-50%,-50%) scale(var(--s));transform-origin:50% 45%;filter:drop-shadow(0 calc(var(--u)*7) calc(var(--u)*8) rgba(120,80,40,.2))}
+.rl-lay.a3{--dp:8}.rl-lay.a3 img{--s:.8}
+.rl-lay.a2{--dp:18}.rl-lay.a2 img{--s:1.0}
+.rl-lay.a1{--dp:34}.rl-lay.a1 img{--s:1.24}
+.rl-lay.cur{--dp:4}.rl-lay.cur img{top:0;height:104svh;width:calc(var(--u)*200);transform-origin:0 0}.rl-lay.cur .l{left:calc(50% - var(--u)*190)}.rl-lay.cur .r{right:calc(50% - var(--u)*190);transform:scaleX(-1);transform-origin:50% 0}
+.rl-lay.gar{--dp:40}.rl-lay.gar img{left:50%;top:calc(var(--u)*-26);width:max(100vw,calc(var(--u)*430));margin-left:calc(max(100vw,var(--u)*430)/-2);transform-origin:50% 0;animation:rlSway 6s ease-in-out infinite}
+.rl-lay.ros{--dp:46}.rl-lay.ros img{bottom:calc(var(--u)*-8);width:calc(var(--u)*226)}.rl-lay.ros .l{left:calc(50% - max(50vw,var(--u)*195) - var(--u)*12);transform-origin:0 100%;animation:rlRose 6s ease-in-out infinite}.rl-lay.ros .r{right:calc(50% - max(50vw,var(--u)*195) - var(--u)*12);transform-origin:50% 100%;animation:rlRoseR 6.6s ease-in-out infinite}
+.rg-cam.front{pointer-events:none}
+.cover.cover-regal[data-look=lace] .rg-front{isolation:isolate}.cover.cover-regal[data-look=lace] .rg-front :is(.cp-dear,.c-date),.cover.cover-regal[data-look=lace] .rg-front :is(.cp-dear,.c-date) *{color:color-mix(in srgb,var(--primary) 62%,#1c0f06)}
+.rg-lace .rg-front::before{content:"";position:absolute;z-index:-1;inset:calc(var(--u)*-26) calc(var(--u)*-30) calc(var(--u)*-40);background:radial-gradient(closest-side,rgba(255,255,255,.94) 40%,rgba(255,255,255,0))}
+/* the medallion: the names on one side, the photo on the other */
+.rl-med{position:absolute;left:50%;top:var(--mt);width:var(--mw);height:var(--mh);margin-left:calc(var(--mw)/-2);perspective:1100px;animation:rlFloat 6.5s ease-in-out infinite}
+.rl-spin{position:absolute;inset:0;transform-style:preserve-3d}
+.rl-face{position:absolute!important;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.rl-face.back{transform:rotateY(180deg)}
+.rl-face>.rf-gold{filter:drop-shadow(0 calc(var(--u)*7) calc(var(--u)*9) rgba(90,56,20,.34))}
+.rf-ph.rl-paper{background:radial-gradient(circle at 50% 38%,#fff,var(--paper))}
+.rg-lace .rg-names{left:calc(var(--ol)*1% + 1%);top:calc(var(--ot)*1% + 9%);width:calc(var(--ow)*1% - 2%);height:calc(var(--oh)*1% - 14%)}
+.rg-lace .rg-names .c-headline{font-size:calc(var(--mw)*.046);width:78%;line-height:1.6;margin:0 0 calc(var(--u)*4);color:var(--primary)}
+.cover.cover-regal[data-look=lace] .c-names{font:400 calc(var(--mw)*.125)/1.5 var(--fk);color:var(--primary)}
+.cover.cover-regal[data-look=lace] .c-names.lg{font-size:calc(var(--mw)*.096)}.cover.cover-regal[data-look=lace] .c-names.xl{font-size:calc(var(--mw)*.074)}
+.cover.cover-regal[data-look=lace] .c-names .amp{font:400 .58em/1.6 var(--fk);color:var(--accent)}
+.rl-bloom{position:absolute;left:var(--x);top:var(--y);width:calc(var(--u)*84*var(--z));aspect-ratio:1;margin:calc(var(--u)*-42*var(--z));background:center/contain no-repeat;transform:scale(0) rotate(-140deg);filter:drop-shadow(0 calc(var(--u)*3) calc(var(--u)*4) rgba(80,40,20,.3))}
+/* open: through the arches */
+.rg-in .rl-lay.a1 img{transform:translate(-50%,-50%) scale(3);opacity:0;transition:transform 1.7s cubic-bezier(.5,0,.6,1),opacity .6s ease .75s}
+.rg-in .rl-lay.a2 img{--s:1.24;transition:transform 2s cubic-bezier(.4,0,.3,1) .15s}
+.rg-in .rl-lay.a3 img{--s:1;transition:transform 2s cubic-bezier(.4,0,.3,1) .25s}
+.rg-in .rl-lay.ros img,.rg-in .rl-lay.gar img{animation:none;transition:transform 1.7s cubic-bezier(.45,0,.4,1)}
+.rg-in .rl-lay.ros .l{transform:translate(-26%,18%) scale(1.2)}.rg-in .rl-lay.ros .r{transform:scaleX(-1) translate(-26%,18%) scale(1.2)}.rg-in .rl-lay.gar img{transform:translateY(-14%) scale(1.14)}
+.rg-in .rl-lay.cur .l{transform:translateX(-12%) skewX(2deg);transition:transform 1.6s ease}.rg-in .rl-lay.cur .r{transform:translateX(12%) scaleX(-1) skewX(2deg);transition:transform 1.6s ease}
+.rg-turn .rl-spin{transform:rotateY(540deg) scale(1.04);transition:transform 1.9s cubic-bezier(.45,.05,.2,1.08)}
+.rg-go[data-look=lace] .rg-names{opacity:1;transform:none}
+.rg-rise .rl-bloom{transform:none;transition:transform .95s cubic-bezier(.25,1.6,.45,1) calc(var(--n)*.075s)}
+.rg-lace .rg-cap{top:calc(var(--mt) + var(--mh) + var(--u)*20)}
+.rg-calm .rl-spin{transform:rotateY(180deg)}.rg-calm .rl-bloom{transform:none}.rg-lite .rl-bloom,.rg-lite .rl-lay img,.rg-lite .rf-gold{filter:none!important}.rg-lite .rl-lay.a3{display:none}
+/* paper butterflies: two halves that beat */
+.rg-fly{position:absolute;width:calc(var(--fw,44)*1px);aspect-ratio:1;perspective:300px}
+.rg-fly b{position:absolute;inset:0;background:var(--r-butterfly) center/contain no-repeat;animation:rgFlapL .42s ease-in-out infinite alternate}
+.rg-fly b.l{clip-path:inset(0 50% 0 0)}.rg-fly b.r{clip-path:inset(0 0 0 50%);animation-name:rgFlapR}
+.rl-flies{position:absolute;inset:0;pointer-events:none;opacity:0}.rg-rise .rl-flies{opacity:1;transition:opacity .3s ease}
+.rl-flies .rg-fly{left:50%;top:44%;width:calc(var(--u)*58)}
+.rg-rise .f0{animation:rlFly0 5s ease-in-out both}.rg-rise .f1{animation:rlFly1 5.2s ease-in-out .15s both}.rg-rise .f2{animation:rlFly2 4.8s ease-in-out .3s both}.rg-rise .f3{animation:rlFly3 5.4s ease-in-out .1s both}.rg-rise .f4{animation:rlFly4 5s ease-in-out .4s both}
+/* the flowers that fill the screen and scatter */
+.rg-wipe u{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 40%,#fff);opacity:0}
+.rg-wipe i{position:absolute;width:var(--w);height:var(--w);margin:calc(var(--w)/-2);background:center/contain no-repeat;transform:rotate(calc(var(--r) - 160deg)) scale(0)}
+.rg-wipe1 .rg-wipe i{transform:rotate(var(--r)) scale(1);transition:transform .62s cubic-bezier(.3,1.25,.5,1) var(--in)}
+.rg-wipe1 .rg-wipe u{opacity:1;transition:opacity .35s ease .6s}
+.rg-wipe2 .rg-wipe u{opacity:0;transition:opacity .3s ease}
+.rg-wipe2 .rg-wipe i{transform:translate(var(--tx),var(--ty)) rotate(calc(var(--r) + 150deg)) scale(.75);transition:transform 1.05s cubic-bezier(.5,0,.75,.5) var(--out)}
+@keyframes rlTurn{to{transform:rotate(360deg)}}
+@keyframes rlSway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg) scale(1.01)}}
+@keyframes rlRose{0%,100%{transform:none}50%{transform:rotate(1.2deg) scale(1.015)}}
+@keyframes rlRoseR{0%,100%{transform:scaleX(-1)}50%{transform:scaleX(-1) rotate(1.2deg) scale(1.015)}}
+@keyframes rlFloat{0%,100%{transform:none}50%{transform:translateY(-1.2%)}}
+@keyframes rgFlapL{from{transform:rotateY(0)}to{transform:rotateY(68deg)}}
+@keyframes rgFlapR{from{transform:rotateY(0)}to{transform:rotateY(-68deg)}}
+@keyframes rlFly0{0%{transform:scale(0)}25%{transform:translate(-30vw,-10vh) rotate(-30deg)}60%{transform:translate(-36vw,-28vh) rotate(18deg)}100%{transform:translate(-16vw,-60vh) rotate(-10deg)}}
+@keyframes rlFly1{0%{transform:scale(0)}25%{transform:translate(28vw,-14vh) rotate(35deg)}60%{transform:translate(22vw,-32vh) rotate(-12deg)}100%{transform:translate(60vw,-50vh) rotate(40deg)}}
+@keyframes rlFly2{0%{transform:scale(0)}30%{transform:translate(-34vw,14vh) rotate(-60deg)}65%{transform:translate(-40vw,2vh) rotate(-10deg)}100%{transform:translate(-72vw,-22vh) rotate(-50deg)}}
+@keyframes rlFly3{0%{transform:scale(0)}30%{transform:translate(32vw,18vh) rotate(70deg)}65%{transform:translate(38vw,4vh) rotate(10deg)}100%{transform:translate(74vw,-10vh) rotate(60deg)}}
+@keyframes rlFly4{0%{transform:scale(0)}30%{transform:translate(4vw,-24vh) rotate(8deg)}65%{transform:translate(-8vw,-36vh) rotate(-24deg)}100%{transform:translate(20vw,-66vh) rotate(20deg)}}
+
+/* ---- the letter: white paper with a lace edge, a garland on top, flowers beside the titles */
+.layout-regal.rg-lace .inv-bg{background:radial-gradient(60% 50% at 50% 30%,#fff,transparent),var(--bg)}
+.layout-regal.rg-lace .inv-card{background:
+  radial-gradient(circle at 0 50%,transparent 7px,color-mix(in srgb,var(--accent) 70%,transparent) 7.4px 8.4px,transparent 9px) 6px 0/14px 18px repeat-y,
+  radial-gradient(circle at 100% 50%,transparent 7px,color-mix(in srgb,var(--accent) 70%,transparent) 7.4px 8.4px,transparent 9px) calc(100% - 6px) 0/14px 18px repeat-y,
+  linear-gradient(90deg,color-mix(in srgb,var(--accent) 65%,#fff) 0 1.5px,color-mix(in srgb,var(--bg) 42%,#fff) 1.5px 6px,transparent 6px calc(100% - 6px),color-mix(in srgb,var(--bg) 42%,#fff) calc(100% - 6px) calc(100% - 1.5px),color-mix(in srgb,var(--accent) 65%,#fff) calc(100% - 1.5px)),
+  radial-gradient(130% 760px at 50% 0,#fff,transparent),var(--paper)}
+.layout-regal.rg-lace .hero{padding-top:calc(min(100vw,440px)*.33)}
+.layout-regal.rg-lace .hero::before{content:"";display:block;position:absolute;left:-30px;right:-30px;top:-14px;aspect-ratio:var(--gr,2);height:auto;background:var(--r-garland) 50% 0/100% 100% no-repeat;opacity:1;transform-origin:50% 0;animation:rlSway 6s ease-in-out infinite;pointer-events:none}
+.layout-regal.rg-lace .hero::after{display:none}
+.rg-lace .rf>.rf-gold{filter:drop-shadow(0 6px 8px rgba(90,60,30,.24))}
+.rh-bloom,.ra-bl{position:absolute;aspect-ratio:1;background:center/contain no-repeat;pointer-events:none;transform:scale(0) rotate(-140deg);transition:transform .95s cubic-bezier(.25,1.6,.45,1);filter:drop-shadow(0 3px 4px rgba(90,50,20,.24))}
+.rh-bloom{width:calc(62px*var(--z));margin:calc(-31px*var(--z));transition-delay:calc(var(--i)*.12s)}
+:is(.rh-bloom,.ra-bl).up{transform:none}
+.ra-bl{width:42px;top:-2px;z-index:0}.ra-bl.l{left:-4px}.ra-bl.r{right:-4px}
+.ra-bl.k1{background-image:var(--r-bloom1)}.ra-bl.k2{background-image:var(--r-bloom4)}.ra-bl.k3{background-image:var(--r-bloom6)}.ra-bl.k0{background-image:var(--r-bloom8)}
+.layout-regal.rg-lace .deco-div:not(.div-pick):not(.div-none){width:min(236px,66%);margin:2px auto 12px}
+body.v-in.rg-lace .reveal.in .deco-div:not(.div-pick):not(.div-none){animation:rlOpen 1.2s cubic-bezier(.25,1.2,.45,1) .2s both}
+@keyframes rlOpen{from{transform:scale(.2,.6);opacity:0}to{transform:none;opacity:1}}
+.rg-lace .cd-grid>*{background:radial-gradient(circle at 50% 36%,#fff,color-mix(in srgb,var(--c,var(--bg)) 34%,#fff));border:1.5px solid var(--accent);border-radius:50%;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;outline:1.5px dashed color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:3px;box-shadow:0 5px 12px rgba(120,80,40,.18)}
+.rg-lace .cd-grid>* :is(b,strong,span,small,i){color:var(--primary);-webkit-text-fill-color:currentColor}
+.rg-lace .cd-grid>*:nth-child(1){--c:var(--m1)}.rg-lace .cd-grid>*:nth-child(2){--c:var(--m2)}.rg-lace .cd-grid>*:nth-child(3){--c:var(--m3)}.rg-lace .cd-grid>*:nth-child(4){--c:var(--m4)}
+.rg-lace{--m1:#f3a98a;--m2:#f0a9bd;--m3:#f0d27c;--m4:#b9a9e0}
+/* the gallery: paper cards with a wavy edge, each on its own colour */
+.rg-lace .g-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 12px}
+.rg-lace .g-grid .g-item{grid-column:auto;grid-row:auto;aspect-ratio:4/5;padding:8px;border:0;border-radius:26px 6px 26px 6px;overflow:hidden;background:linear-gradient(150deg,#fff,color-mix(in srgb,var(--c) 58%,#fff));box-shadow:0 5px 13px rgba(110,70,40,.2),inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 60%,#fff)}
+.rg-lace .g-grid .g-item:nth-child(even){border-radius:6px 26px 6px 26px}
+.rg-lace .g-grid .g-item:nth-child(4n+1){--c:var(--m1)}.rg-lace .g-grid .g-item:nth-child(4n+2){--c:var(--m4)}.rg-lace .g-grid .g-item:nth-child(4n+3){--c:var(--m3)}.rg-lace .g-grid .g-item:nth-child(4n){--c:var(--m2)}
+.rg-lace .g-grid .g-item:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:4/3}
+.rg-lace .g-grid .g-item img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border:0;border-radius:20px 3px 20px 3px}.rg-lace .g-grid .g-item:nth-child(even) img{border-radius:3px 20px 3px 20px}
+.rg-lace .ra-foot{width:min(50%,220px);aspect-ratio:var(--ra,1);background:var(--r-roses) 0 100%/contain no-repeat}
+.rg-lace .ra-foot.l{left:0}.rg-lace .ra-foot.r{right:0;transform:scaleX(-1)}
+.ra-air .rg-fly{width:38px;top:34%;left:0}.ra-air .e0{animation:rlCross 26s linear 5s infinite}.ra-air .e1{animation:rlCross2 31s linear 17s infinite}
+.ra-air .rg-fly{transform:translateX(-60px)}
+@keyframes rlCross{0%{transform:translate(-60px,10vh) rotate(60deg)}8%{transform:translate(24vw,-6vh) rotate(76deg)}16%{transform:translate(58vw,8vh) rotate(50deg)}25%,100%{transform:translate(112vw,-16vh) rotate(60deg)}}
+@keyframes rlCross2{0%{transform:translate(110vw,20vh) rotate(-60deg)}8%{transform:translate(70vw,4vh) rotate(-80deg)}16%{transform:translate(30vw,22vh) rotate(-50deg)}25%,100%{transform:translate(-70px,-6vh) rotate(-60deg)}}
+@media (min-width:700px) and (min-height:600px){.layout-regal.rg-lace .hero{padding-top:200px}.rh-bloom{width:calc(76px*var(--z));margin:calc(-38px*var(--z))}.ra-bl{width:54px}.ra-bl.l{left:26px}.ra-bl.r{right:26px}.rg-lace .g-grid{grid-template-columns:repeat(3,1fr)}}

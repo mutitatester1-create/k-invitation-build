@@ -1,0 +1,88 @@
+/* The three REAL-PHOTO AISLES (body.gd-ivory, .gd-blush, .gd-wisteria; loaded after tpl-garden.css): the White Garden Doors views
+   on doors that look like real photographs. Each look has its own door shape (only used when the opening video cannot play),
+   colours, and no candle glows (there are no candles in these pictures). Art: public/img/ivoryaisle/, blusharch/, wisterialake/. */
+.gd-ivory .gd-fl,.gd-blush .gd-fl,.gd-wisteria .gd-fl{display:none}
+.gd-ivory .gd-std-n,.gd-blush .gd-std-n,.gd-wisteria .gd-std-n{color:#fff}
+
+/* IVORY FLOWER AISLE, now a beach ceremony (owner, 2026-12-18: "like the wisteria lake, beach or garden, no need opening door"):
+   a white flower arch on the sand; the video walks through it down the aisle to the sea. With no video the view inside the
+   arch fades away while the picture walks in. */
+.gd-ivory{--gd-gold2:#f3e6c8}
+.gd-ivory .cover-garden,.gd-ivory .gd-stage{background:#e9e1d3}
+.gd-ivory .gd-door.l{clip-path:inset(33% 50% 25% 27%)}
+.gd-ivory .gd-door.r{clip-path:inset(33% 27% 25% 50%)}
+.gd-ivory .gd-wall{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,27% 33%,73% 33%,73% 75%,27% 75%,27% 33%)}
+.gd-ivory.novid .gd-door,.novid .gd-ivory .gd-door,.gd-ivory .novid .gd-door{animation:ivFade 2.4s ease .2s both!important}
+@keyframes ivFade{to{opacity:0}}
+.gd-ivory .gd-shade{clip-path:none;background:linear-gradient(transparent 22%,rgba(40,35,25,.28) 42%,rgba(40,35,25,.34) 70%,transparent 92%)}
+.gd-ivory .gd-std{border-color:rgba(243,230,200,.8);box-shadow:0 18px 44px rgba(60,50,35,.35)}
+.gd-ivory main>section{box-shadow:0 14px 34px rgba(110,95,70,.12)}
+.gd-ivory .gd-front{top:calc(50svh - var(--pw)*.36);height:calc(var(--pw)*.9)}
+/* the couple photos: the same light arches as Wisteria Lake, in white and sand */
+.gd-ivory .an-fr{aspect-ratio:3/4.1}
+.gd-ivory.layout-doors .an-fr::after{inset:-7px;background:none;border:1px solid rgba(176,150,105,.55);border-radius:999px 999px 20px 20px;filter:none}
+.gd-ivory.layout-doors .an-ph{left:0;top:0;width:100%;height:100%;border-radius:999px 999px 14px 14px;-webkit-mask:none;mask:none;border:2px solid #fff;box-sizing:border-box;box-shadow:0 10px 24px rgba(70,60,40,.18);background:linear-gradient(160deg,#f7f3ec,#e8e0d2)}
+.gd-ivory .an-fr::before{content:"";position:absolute;z-index:2;right:-16%;bottom:-8%;width:50%;aspect-ratio:1;background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-12@aca55ca03314387eec0eda2df47a4c4cc12c3461/img/ivoryaisle/roses.webp) center/contain no-repeat;transform:scale(-1,-1);pointer-events:none;filter:drop-shadow(0 3px 4px rgba(60,50,35,.2))}
+.gd-ivory .an-fr.f1::before,.gd-ivory .gd-std-f:first-child .an-fr::before{right:auto;left:-16%;transform:scaleY(-1)}
+.gd-ivory.layout-doors .an-amp{top:50%;font-size:1.7rem;color:#a8895a;text-shadow:0 0 6px #fff}
+.gd-ivory .gd-std .an-amp{color:#fff;text-shadow:0 1px 4px rgba(40,30,20,.6)}
+.gd-ivory .gd-std .an-pair,.gd-ivory.layout-doors .an-pair{gap:12%}
+.gd-ivory.layout-doors .an-pair>.an-fr{flex-basis:42%}
+.gd-ivory .gd-std .an-fr::after{border-color:rgba(255,255,255,.6)}
+
+/* PINK ROSE ARCHES: white doors behind a gold flower arch, 24.5% to 75% wide, 18.5% to 77% high */
+.gd-blush{--gd-gold2:#f6d9cf}
+.gd-blush .cover-garden,.gd-blush .gd-stage{background:#eedfd9}
+.gd-blush .gd-door.l{clip-path:inset(36% 50% 28.5% 33%);transform-origin:33% 50%}
+.gd-blush .gd-door.r{clip-path:inset(36% 33% 28.5% 50%);transform-origin:67% 50%}
+.gd-blush .gd-wall{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,33% 36%,67% 36%,67% 71.5%,33% 71.5%,33% 36%)}
+.gd-blush .gd-shade{clip-path:inset(36.2% 33.2% 28.7% 33.2%);background:rgba(60,30,30,.32)}
+.gd-blush .gd-std{border-color:rgba(246,217,207,.75);box-shadow:0 18px 44px rgba(80,40,40,.36)}
+.gd-blush main>section{box-shadow:0 14px 34px rgba(130,80,80,.12)}
+
+
+/* WISTERIA LAKE GARDEN: an old white garden gate with a rounded top, 25% to 74% wide, from 30.5% (top of the arch) to 73% */
+.gd-wisteria{--gd-gold2:#e6dcf3}
+.gd-wisteria .cover-garden,.gd-wisteria .gd-stage{background:#dfe3d8}
+.gd-wisteria .gd-door.l{transform-origin:25% 52%;clip-path:polygon(49.5% 30.5%,44% 30.8%,38% 31.6%,32% 32.8%,28% 34%,25% 35.4%,25% 73%,49.5% 73%)}
+.gd-wisteria .gd-door.r{transform-origin:74% 52%;clip-path:polygon(49.5% 30.5%,55% 30.8%,61% 31.6%,67% 32.8%,71% 34%,74% 35.4%,74% 73%,49.5% 73%)}
+.gd-wisteria .gd-wall{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,25% 35.4%,28% 34%,32% 32.8%,38% 31.6%,44% 30.8%,49.5% 30.5%,55% 30.8%,61% 31.6%,67% 32.8%,71% 34%,74% 35.4%,74% 73%,25% 73%,25% 35.4%)}
+.gd-wisteria .gd-shade{clip-path:polygon(25.4% 35.8%,28% 34.4%,32% 33.2%,38% 32%,44% 31.2%,49.5% 30.9%,55% 31.2%,61% 32%,67% 33.2%,71% 34.4%,73.6% 35.8%,73.6% 72.8%,25.4% 72.8%);background:rgba(30,30,40,.34)}
+.gd-wisteria .gd-std{border-color:rgba(230,220,243,.75);box-shadow:0 18px 44px rgba(40,35,60,.38)}
+.gd-wisteria main>section{box-shadow:0 14px 34px rgba(70,60,110,.12)}
+.gd-wisteria .gd-front{top:calc(50svh - var(--pw)*.36);height:calc(var(--pw)*.9)}
+
+/* WISTERIA LAKE couple photos (owner, 2026-12-18: "light and modern, not thick metal"): no frame picture - each photo is a
+   tall soft arch with a thin white line, a fine lilac outline a little outside it, and a small wisteria sprig at one corner */
+.gd-wisteria .an-fr{aspect-ratio:3/4.1}
+.gd-wisteria.layout-doors .an-fr::after{inset:-7px;background:none;border:1px solid rgba(140,120,185,.55);border-radius:999px 999px 20px 20px;filter:none}
+.gd-wisteria.layout-doors .an-ph{left:0;top:0;width:100%;height:100%;border-radius:999px 999px 14px 14px;-webkit-mask:none;mask:none;border:2px solid #fff;box-sizing:border-box;box-shadow:0 10px 24px rgba(60,50,90,.18);background:linear-gradient(160deg,#f4f1f8,#e2dcec)}
+.gd-wisteria .an-fr::before{content:"";position:absolute;z-index:2;right:-16%;bottom:-10%;width:52%;aspect-ratio:1;background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-5@bcbf1824276a6bc90d666070ea036bb8173a5ff3/img/wisterialake/roses.webp) center/contain no-repeat;transform:scaleX(-1);pointer-events:none;filter:drop-shadow(0 3px 4px rgba(50,40,70,.2))}
+.gd-wisteria .an-fr.f1::before,.gd-wisteria .gd-std-f:first-child .an-fr::before{right:auto;left:-16%;transform:none}
+.gd-wisteria.layout-doors .an-amp{top:50%;font-size:1.7rem;color:#8c78b9;text-shadow:0 0 6px #fff}
+.gd-wisteria .gd-std .an-amp{color:#fff;text-shadow:0 1px 4px rgba(40,30,70,.6)}
+.gd-wisteria .gd-std .an-pair{gap:9%}
+.gd-wisteria .gd-std .an-fr::after{border-color:rgba(255,255,255,.6)}
+.gd-wisteria.layout-doors .an-pair{gap:12%}
+.gd-wisteria.layout-doors .an-pair>.an-fr{flex-basis:42%}
+
+/* card corners (owner 2026-12-18): this look's flowers are drawn as a top-left corner, so they sit right on the card's corners -
+   the top one as drawn at the top-left, the bottom one turned round at the bottom-right - and grow out from there */
+.gd-ivory .gd-sprig.tl,.gd-ivory .gd-sprig.br{translate:0 0}
+.gd-ivory .gd-sprig.tl{left:-12px;top:-12px;scale:1 1;transform-origin:14% 14%}
+.gd-ivory .gd-sprig.br{right:-12px;bottom:-12px;left:auto;top:auto;scale:-1 -1;transform-origin:50% 50%}
+@media (min-width:700px) and (min-height:600px){.gd-ivory.layout-doors .reveal>.gd-sprig{width:160px}.gd-ivory .gd-sprig.tl{left:-20px;top:-20px}.gd-ivory .gd-sprig.br{right:-20px;bottom:-20px}}
+.gd-ivory .gd-std>.gd-sprig.tl{left:-14px;top:-14px}.gd-ivory .gd-std>.gd-sprig.br{right:-14px;bottom:-14px}
+@media (prefers-reduced-motion:no-preference){
+  .gd-ivory.layout-doors:not(.embed) .in>.gd-sprig.tl,.gd-ivory .inv:not(.embed) .std .gd-std>.gd-sprig.tl,.gd-ivory:not(.embed) .std .gd-std>.gd-sprig.tl{animation-name:gdCornerTL,gdWindA}
+  .gd-ivory.layout-doors:not(.embed) .in>.gd-sprig.br,.gd-ivory .inv:not(.embed) .std .gd-std>.gd-sprig.br,.gd-ivory:not(.embed) .std .gd-std>.gd-sprig.br{animation-name:gdCornerBR,gdWindB}
+}
+@keyframes gdCornerTL{from{scale:0 0;opacity:0}to{scale:1 1}}
+@keyframes gdCornerBR{from{scale:0 0;opacity:0}to{scale:-1 -1}}
+
+/* Pink Rose Arches (owner 2026-12-18: a bigger flower entrance, a clean shining floor with a red carpet): after the doors open the
+   entrance fades away and the view settles on the hall - a tunnel of pink and white flower arches over a red carpet on white marble */
+.gd-blush.novid .gd-wall,.novid .gd-blush .gd-wall,.gd-blush .novid .gd-wall{animation:satinWall 1.2s ease 3s both}
+.gd-blush.novid .gd-aisle,.novid .gd-blush .gd-aisle,.gd-blush .novid .gd-aisle{animation:blushNear 5s cubic-bezier(.3,.1,.3,1) both;transform-origin:50% 60%}
+@keyframes satinWall{to{opacity:0}}
+@keyframes blushNear{from{transform:scale(.68)}to{transform:scale(.62)}}

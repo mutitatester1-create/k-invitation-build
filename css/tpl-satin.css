@@ -1,0 +1,51 @@
+/* SATIN ROSE HALL (body.gd-satin, loaded after tpl-garden.css; owner's reference video 2026-12-18): a reception hall draped in
+   champagne-bronze satin with crystal chandeliers, a white satin floor, a deep red carpet with a gold border, and a low stage
+   full of red, white and blush rose balls and candles. The entrance is a pair of satin curtains between two rose columns.
+   Art: public/img/satinhall/ (Gemini, cut with tool/anim/flowcut.py). No opening video yet: the curtains slide apart in CSS. */
+.gd-satin{--gd-gold2:#f0d9a8}
+.gd-satin .cover-garden,.gd-satin .gd-stage{background:#3a2618}
+.gd-satin .gd-fl{display:none}
+/* the satin curtains, 25.5% to 74.5% wide and 29% to 70.5% high: they part and fade */
+.gd-satin .gd-door.l{clip-path:inset(29% 50% 29.5% 25.5%)}
+.gd-satin .gd-door.r{clip-path:inset(29% 25.5% 29.5% 50%)}
+.gd-satin .gd-wall{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,25.5% 29%,74.5% 29%,74.5% 70.5%,25.5% 70.5%,25.5% 29%)}
+.gd-satin.novid .gd-door.l,.novid .gd-satin .gd-door.l,.gd-satin .novid .gd-door.l{animation:satinL 2.6s cubic-bezier(.45,.05,.3,1) .1s both}
+.gd-satin.novid .gd-door.r,.novid .gd-satin .gd-door.r,.gd-satin .novid .gd-door.r{animation:satinR 2.6s cubic-bezier(.45,.05,.3,1) .1s both}
+@keyframes satinL{to{transform:translateX(-30%) scaleX(.5);opacity:0}}
+@keyframes satinR{to{transform:translateX(30%) scaleX(.5);opacity:0}}
+.gd-satin .gd-shade{clip-path:none;background:radial-gradient(ellipse 60% 42% at 50% 50%,rgba(40,20,10,.5),rgba(40,20,10,.16) 70%,transparent)}
+.gd-satin .gd-std{background:rgba(70,40,24,.66);border-color:rgba(240,217,168,.75);box-shadow:0 18px 44px rgba(30,15,8,.5)}
+.gd-satin main>section{border:1px solid rgba(200,165,110,.35);box-shadow:0 14px 34px rgba(90,50,30,.14)}
+/* card corners: the roses are drawn as a top-left corner */
+/* couple photos: light modern ovals - a thin white edge, one fine champagne-gold line outside it, a small rose sprig at a lower corner */
+.gd-satin .an-fr{aspect-ratio:3/4}
+.gd-satin.layout-doors .an-fr::after{inset:-8px;background:none;border:1px solid rgba(185,145,80,.75);border-radius:50%;filter:none}
+.gd-satin.layout-doors .an-ph{left:0;top:0;width:100%;height:100%;border-radius:50%;-webkit-mask:none;mask:none;border:2px solid #fff;box-sizing:border-box;box-shadow:0 10px 26px rgba(90,45,30,.2);background:linear-gradient(160deg,#f8f1ea,#eadccf)}
+.gd-satin .an-fr::before{content:"";position:absolute;z-index:2;right:-18%;bottom:-8%;width:50%;aspect-ratio:1;background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-9@37b4f0c5433cb1f56af6c83a3300987d53b40626/img/satinhall/roses.webp) center/contain no-repeat;transform:scale(-1,-1);pointer-events:none;filter:drop-shadow(0 3px 4px rgba(60,30,20,.2))}
+.gd-satin .an-fr.f1::before,.gd-satin .gd-std-f:first-child .an-fr::before{right:auto;left:-18%;transform:scaleY(-1)}
+.gd-satin.layout-doors .an-amp{top:50%;font-size:1.7rem;color:#a8823f;text-shadow:0 0 6px #fff}
+.gd-satin .gd-std .an-amp{color:#f0d9a8;text-shadow:0 1px 4px rgba(40,20,10,.6)}
+.gd-satin .gd-std .an-fr::after{border-color:rgba(240,217,168,.7)}
+.gd-satin .gd-std .an-pair{gap:9%}
+.gd-satin.layout-doors .an-pair{gap:12%}
+.gd-satin.layout-doors .an-pair>.an-fr{flex-basis:40%}
+/* the middle of the hall picture is the satin drape behind the stage, which looked like the curtains closing again: so the whole
+   entrance fades away after the curtains part, and the view settles on the full hall with the rose stage */
+.gd-satin.novid .gd-wall,.novid .gd-satin .gd-wall,.gd-satin .novid .gd-wall{animation:satinWall 1.2s ease 3s both}
+@keyframes satinWall{to{opacity:0}}
+.gd-satin.novid .gd-aisle,.novid .gd-satin .gd-aisle,.gd-satin .novid .gd-aisle{animation:satinNear 5s cubic-bezier(.3,.1,.3,1) both;transform-origin:50% 64%}
+@keyframes satinNear{from{transform:scale(.68)}to{transform:scale(.62)}}
+
+/* card corners (owner 2026-12-18): this look's flowers are drawn as a top-left corner, so they sit right on the card's corners -
+   the top one as drawn at the top-left, the bottom one turned round at the bottom-right - and grow out from there */
+.gd-satin .gd-sprig.tl,.gd-satin .gd-sprig.br{translate:0 0}
+.gd-satin .gd-sprig.tl{left:-12px;top:-12px;scale:1 1;transform-origin:14% 14%}
+.gd-satin .gd-sprig.br{right:-12px;bottom:-12px;left:auto;top:auto;scale:-1 -1;transform-origin:50% 50%}
+@media (min-width:700px) and (min-height:600px){.gd-satin.layout-doors .reveal>.gd-sprig{width:160px}.gd-satin .gd-sprig.tl{left:-20px;top:-20px}.gd-satin .gd-sprig.br{right:-20px;bottom:-20px}}
+.gd-satin .gd-std>.gd-sprig.tl{left:-14px;top:-14px}.gd-satin .gd-std>.gd-sprig.br{right:-14px;bottom:-14px}
+@media (prefers-reduced-motion:no-preference){
+  .gd-satin.layout-doors:not(.embed) .in>.gd-sprig.tl,.gd-satin .inv:not(.embed) .std .gd-std>.gd-sprig.tl,.gd-satin:not(.embed) .std .gd-std>.gd-sprig.tl{animation-name:gdCornerTL,gdWindA}
+  .gd-satin.layout-doors:not(.embed) .in>.gd-sprig.br,.gd-satin .inv:not(.embed) .std .gd-std>.gd-sprig.br,.gd-satin:not(.embed) .std .gd-std>.gd-sprig.br{animation-name:gdCornerBR,gdWindB}
+}
+@keyframes gdCornerTL{from{scale:0 0;opacity:0}to{scale:1 1}}
+@keyframes gdCornerBR{from{scale:0 0;opacity:0}to{scale:-1 -1}}

@@ -1,0 +1,47 @@
+/* Livelier scroll entrance for every template's letter except CINE (its own, cine-live.css) and the wish letters
+   (their own page). Loaded by page.ejs after the template's CSS. Each section rises and grows into place as it comes on
+   screen (.reveal.in from invite.js), then its parts follow one after another: the title, the divider drawing out from
+   the middle, the countdown boxes popping in, the programme rows sliding in, the big day number, the buttons.
+   Smooth on phones: only opacity and transforms, and the individual translate / scale / rotate properties, which add to
+   a template's own transform animations instead of replacing them (a template's own `animation` is never touched).
+   Off in the editor preview (.embed), with reduced motion, and on pages opened at a section (all .in at once). */
+@media (prefers-reduced-motion:no-preference){
+  body.inv:not(.embed) .inv-card>.reveal:not(.hero){--sl-e:cubic-bezier(.2,.8,.2,1)}
+
+  /* the section: up, a little bigger, from a little smaller */
+  body.inv:not(.embed):not(.motion3d) .inv-card>.reveal:not(.hero){scale:.93;translate:0 22px;
+    transition:opacity .6s var(--sl-e),transform .7s var(--sl-e),scale .95s var(--sl-e),translate .95s var(--sl-e)}
+  body.inv:not(.embed):not(.motion3d) .inv-card>.reveal.in:not(.hero){scale:none;translate:none}
+
+  /* parts waiting (before .in) */
+  body.inv:not(.embed) .inv-card>.reveal:not(.hero):not(.in) :is(.sec-title,.deco-div,.orn-divider,.orn-divider-kg,.orn-glyph,.cd-grid>*,.timeline>li,.dc-day,.dc-side,.v-actions>*,.addcal>*,.host-list>li,.pcol){opacity:0}
+  body.inv:not(.embed) .inv-card>.reveal:not(.hero):not(.in) .sec-title{scale:.86;translate:0 12px}
+  body.inv:not(.embed) .inv-card>.reveal:not(.hero):not(.in) :is(.deco-div,.orn-divider,.orn-divider-kg){scale:.12 1}
+  body.inv:not(.embed) .inv-card>.reveal:not(.hero):not(.in) .orn-glyph{scale:.3;rotate:-120deg}
+  body.inv:not(.embed) .inv-card>.reveal:not(.hero):not(.in) .cd-grid>*{scale:.6;translate:0 18px}
+  body.inv:not(.embed) .inv-card>.reveal:not(.hero):not(.in) .timeline>li{translate:-26px 0}
+  body.inv:not(.embed) .inv-card>.reveal:not(.hero):not(.in) .timeline>li:nth-child(even){translate:26px 0}
+  body.inv:not(.embed) .inv-card>.reveal:not(.hero):not(.in) .dc-day{scale:.4}
+  body.inv:not(.embed) .inv-card>.reveal:not(.hero):not(.in) .dc-side:first-child{translate:24px 0}
+  body.inv:not(.embed) .inv-card>.reveal:not(.hero):not(.in) .dc-side:last-child{translate:-24px 0}
+  body.inv:not(.embed) .inv-card>.reveal:not(.hero):not(.in) :is(.v-actions>*,.addcal>*,.host-list>li,.pcol){translate:0 16px}
+
+  /* coming in: each part on its own short delay (opacity + transform are listed too, so a direct child keeps the
+     base .reveal>* fade-up of invite.css) */
+  body.inv:not(.embed) .inv-card>.reveal.in:not(.hero) :is(.sec-title,.deco-div,.orn-divider,.orn-divider-kg,.orn-glyph,.cd-grid>*,.timeline>li,.dc-day,.dc-side,.v-actions>*,.addcal>*,.host-list>li,.pcol){
+    transition:opacity .6s var(--sl-e) var(--sl-d,0s),transform .6s var(--sl-e) var(--sl-d,0s),scale .8s var(--sl-e) var(--sl-d,0s),translate .8s var(--sl-e) var(--sl-d,0s),rotate 1s var(--sl-e) var(--sl-d,0s)}
+  body.inv:not(.embed) .inv-card>.reveal.in:not(.hero) .sec-title{--sl-d:.12s}
+  body.inv:not(.embed) .inv-card>.reveal.in:not(.hero) :is(.deco-div,.orn-divider,.orn-divider-kg){--sl-d:.28s;transition-duration:.6s,.6s,1.1s,.8s,1s}
+  body.inv:not(.embed) .inv-card>.reveal.in:not(.hero) .orn-glyph{--sl-d:.4s}
+  body.inv:not(.embed) .inv-card>.reveal.in:not(.hero) .dc-day{--sl-d:.3s;transition-timing-function:var(--sl-e),var(--sl-e),cubic-bezier(.3,1.45,.5,1),var(--sl-e),var(--sl-e)}
+  body.inv:not(.embed) .inv-card>.reveal.in:not(.hero) .dc-side{--sl-d:.45s}
+  body.inv:not(.embed) .inv-card>.reveal.in:not(.hero) .cd-grid>*{transition-timing-function:var(--sl-e),var(--sl-e),cubic-bezier(.3,1.4,.5,1),var(--sl-e),var(--sl-e)}
+  body.inv:not(.embed) .inv-card>.reveal.in:not(.hero) :is(.cd-grid,.timeline,.v-actions,.addcal,.host-list)>:nth-child(1){--sl-d:.3s}
+  body.inv:not(.embed) .inv-card>.reveal.in:not(.hero) :is(.cd-grid,.timeline,.v-actions,.addcal,.host-list)>:nth-child(2){--sl-d:.4s}
+  body.inv:not(.embed) .inv-card>.reveal.in:not(.hero) :is(.cd-grid,.timeline,.v-actions,.addcal,.host-list)>:nth-child(3){--sl-d:.5s}
+  body.inv:not(.embed) .inv-card>.reveal.in:not(.hero) :is(.cd-grid,.timeline,.v-actions,.addcal,.host-list)>:nth-child(4){--sl-d:.6s}
+  body.inv:not(.embed) .inv-card>.reveal.in:not(.hero) :is(.cd-grid,.timeline,.v-actions,.addcal,.host-list)>:nth-child(5){--sl-d:.7s}
+  body.inv:not(.embed) .inv-card>.reveal.in:not(.hero) :is(.cd-grid,.timeline,.v-actions,.addcal,.host-list)>:nth-child(n+6){--sl-d:.8s}
+  body.inv:not(.embed) .inv-card>.reveal.in:not(.hero) .pcol{--sl-d:.25s}
+  body.inv:not(.embed) .inv-card>.reveal.in:not(.hero) .pcol+.pcol{--sl-d:.4s}
+}

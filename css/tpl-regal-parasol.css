@@ -1,0 +1,108 @@
+/* REGAL "parasol" (parasol-garden): a pleated stage wall, gold parasols and carved kbach rising out of hydrangeas */
+.rg-parasol{--ftx:#fffbe4;--fsh:0 1px 2px rgba(10,30,4,.9),0 0 9px rgba(16,40,8,.75);--btn1:#d9a13c;--btn2:#9a6215}
+.cover-regal[data-look=parasol]{--fh:min(calc(var(--u)*346),calc(100svh - var(--u)*392));--fw:calc(var(--fh)*var(--or));--top:calc(env(safe-area-inset-top) + var(--u)*96);--ft:calc(var(--top) + var(--u)*50 + max(0px,(100svh - var(--u)*738)*.35))}
+.rp-wall{position:absolute;inset:0;background:var(--r-pleat) 50% 0/calc(var(--u)*300) 100%}
+.rp-light{position:absolute;inset:0;background:radial-gradient(85% 46% at 50% 42%,rgba(255,250,190,.42),rgba(255,250,190,0) 72%),linear-gradient(180deg,rgba(0,0,0,.28) 6%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 62%,rgba(0,0,0,.35));opacity:.75;transition:opacity 1s ease}
+.rg-lit .rp-light{opacity:1}
+/* the top: the tent's cloth, a gold beam and a fringe of carved curls */
+.rp-top{position:absolute;left:0;right:0;top:0;height:var(--top)}
+.rp-canopy{position:absolute;left:50%;top:0;height:calc(var(--top) + var(--u)*8);width:max(100%,calc(var(--u)*390));transform:translateX(-50%);background:var(--r-canopy) 50% 100%/100% 100%}
+.rp-beam{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*13);background:linear-gradient(180deg,#8d5a14,#f3cd74 14%,#d79f39 34%,#a76f1d 50%,#efc566 62%,#c88f2d 82%,#7f5010);box-shadow:0 calc(var(--u)*3) calc(var(--u)*7) rgba(10,24,4,.5)}
+.rp-fringe{position:absolute;left:0;right:0;top:calc(100% - var(--u)*2);height:calc(var(--u)*25);background:var(--r-curl) 50% 0/calc(var(--u)*21) 100% repeat-x;filter:drop-shadow(0 calc(var(--u)*3) calc(var(--u)*2) rgba(8,24,4,.5))}
+.rp-tre{position:absolute;bottom:calc(var(--u)*-19);width:calc(var(--u)*44);aspect-ratio:1;background:var(--r-trefoil) center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(8,24,4,.5))}
+.rp-tre.l{left:calc(var(--u)*-6)}.rp-tre.r{right:calc(var(--u)*-6)}.rp-tre.m{left:50%;margin-left:calc(var(--u)*-22)}
+.rp-chan{position:absolute;top:calc(env(safe-area-inset-top) - var(--u)*14);width:calc(var(--u)*84);transform-origin:50% 0;animation:rpSwing 6s ease-in-out infinite}
+.rp-chan.l{left:calc(50% - var(--u)*172)}.rp-chan.r{right:calc(50% - var(--u)*172);animation-delay:-2.6s}
+.rp-chan img{display:block;width:100%;filter:brightness(.8) contrast(1.15) saturate(1.1)}.rg-lit .rp-chan img{filter:contrast(1.12) saturate(1.15)}
+.rp-chan i{position:absolute;left:50%;top:50%;width:calc(var(--u)*230);height:calc(var(--u)*230);margin:calc(var(--u)*-115);border-radius:50%;background:radial-gradient(circle,rgba(255,244,190,.4),rgba(255,222,130,.16) 34%,rgba(255,210,110,0) 68%);opacity:.2;transition:opacity .6s ease}
+.rg-lit .rp-chan i{opacity:1;animation:rgGlow 3.4s ease-in-out .7s infinite}
+/* title and names in carved gold on the wall */
+.rg-parasol .rg-names{left:50%;top:calc(var(--top) + var(--u)*34);width:calc(var(--u)*346);margin-left:calc(var(--u)*-173);height:min(calc(100svh - var(--top) - var(--u)*330),calc(var(--u)*330));justify-content:space-evenly}
+.rg-parasol .rg-names .c-headline{font-size:calc(var(--u)*25);line-height:1.5}
+.cover.cover-regal[data-look=parasol] .c-names{font:400 calc(var(--u)*54)/1.5 var(--fk);color:var(--gold1);filter:drop-shadow(0 calc(var(--u)*1.2) 0 #7a4a0c) drop-shadow(0 calc(var(--u)*3) calc(var(--u)*3) rgba(8,24,2,.6))}
+.cover.cover-regal[data-look=parasol] .c-names>span{color:transparent;background:linear-gradient(180deg,#fff6cf 10%,#f0c55c 58%,#ffeeb4 92%);-webkit-background-clip:text;background-clip:text}
+.cover.cover-regal[data-look=parasol] .c-names.lg{font-size:calc(var(--u)*39)}.cover.cover-regal[data-look=parasol] .c-names.xl{font-size:calc(var(--u)*28)}
+.cover.cover-regal[data-look=parasol] .c-names .amp{font:400 .5em/1.7 var(--fk);color:#fff3c0}
+.rg-parasol .rg-names .c-headline .en{color:#fff3c0}
+.rg-go .rg-names{opacity:0;transform:translateY(-14px) scale(.97);transition:opacity .45s ease,transform .6s ease}
+/* parasols, fly-whisks, fans: planted in the flowers, --x from the middle, --h tall */
+.rp-pole{position:absolute;bottom:calc(var(--u)*78 + env(safe-area-inset-bottom));height:calc(var(--u)*var(--h));aspect-ratio:var(--ar);transform-origin:50% 100%;margin:0}
+.rp-pole.l{left:calc(50% - var(--u)*var(--x));transform:translateX(-50%) translateY(var(--dn,72%))}
+.rp-pole.r{left:calc(50% + var(--u)*var(--x));transform:translateX(-50%) translateY(var(--dn,72%))}
+.rp-pole b{display:block;width:100%;height:100%;background:var(--im) 50% 100%/100% 100% no-repeat;transform-origin:50% 100%;filter:drop-shadow(0 calc(var(--u)*4) calc(var(--u)*4) rgba(8,26,4,.42))}
+.rp-pole.r b{animation-delay:-2.1s}.rp-pole.r.whisk b,.rp-pole.l.fan b{--fx:-1}
+.rp-pole.p1{--x:140;--h:262}.rp-pole.p2{--x:176;--h:384}.rp-pole.p3{--x:172;--h:505}.rp-pole.whisk{--x:118;--h:566}.rp-pole.fan{--x:104;--h:236}
+.rp-pole.p1{--ar:var(--pr);--im:var(--r-parasol1)}.rp-pole.p2{--ar:var(--pr);--im:var(--r-parasol2)}.rp-pole.p3{--ar:var(--pr);--im:var(--r-parasol3)}
+.rp-pole.whisk{--ar:var(--wr);--im:var(--r-whisk)}.rp-pole.fan{--ar:var(--fr);--im:var(--r-fan)}
+.cover.cover-regal:not(.rg-rise) .rp-pole{opacity:0}
+.cover.cover-regal:not(.rg-go) :is(.rp-pole.p2,.rp-pole.p1){opacity:1;--dn:24%}
+.cover.cover-regal:not(.rg-go) :is(.rp-pole.p2,.rp-pole.p1) b{animation:rpWave 5s ease-in-out infinite}
+.rg-rise .rp-pole{opacity:1;--dn:0%;transition:transform 1.15s cubic-bezier(.25,1.35,.45,1) calc(var(--n)*.13s),opacity .15s linear calc(var(--n)*.13s)}
+.rg-rise .rp-pole b{animation:rpPlant 1.5s ease-out calc(var(--n)*.13s + .15s) both,rpWave 5s ease-in-out calc(var(--n)*.2s + 1.7s) infinite}
+/* carved kbach grows out of its curl */
+.rp-scroll{position:absolute;width:calc(var(--u)*176);aspect-ratio:1;top:calc(var(--ft) + var(--u)*38);background:var(--r-scroll) center/contain no-repeat;filter:drop-shadow(0 calc(var(--u)*4) calc(var(--u)*4) rgba(8,26,4,.45));transform-origin:88% 92%;transform:scale(.1) rotate(70deg);opacity:0}
+.rp-scroll.l{left:calc(50% - var(--u)*214)}.rp-scroll.r{right:calc(50% - var(--u)*214);transform:scale(-.1,.1) rotate(70deg);transform-origin:12% 92%;transform-origin:50% 92%}
+.rg-rise .rp-scroll{opacity:1;transition:transform 1.5s cubic-bezier(.25,1.15,.4,1) .35s,opacity .2s linear .35s}.rg-rise .rp-scroll.l{transform:none}.rg-rise .rp-scroll.r{transform:scaleX(-1)}
+/* the flame frame opens like a bud */
+.rp-frame{position:absolute;left:50%;top:var(--ft);height:var(--fh);width:var(--fw);margin-left:calc(var(--fw)/-2);opacity:0;transform:translateY(16%) scale(.18,.3);transform-origin:50% 100%}
+.rp-frame>.rf-gold{filter:drop-shadow(0 calc(var(--u)*7) calc(var(--u)*9) rgba(8,28,2,.5))}
+.rp-frame::before{content:"";position:absolute;inset:-26%;background:radial-gradient(circle,rgba(255,246,176,.75),rgba(255,232,130,.22) 42%,rgba(255,226,120,0) 66%);opacity:0}
+.rg-frame .rp-frame,.rg-calm .rp-frame{opacity:1;transform:none;transition:transform 1.2s cubic-bezier(.25,1.4,.42,1),opacity .25s linear}
+.rg-show .rp-frame::before{opacity:1;transition:opacity 1s ease;animation:rgGlow 3.6s ease-in-out 1s infinite}
+/* the flower beds */
+.rp-hedge{position:absolute;left:50%;bottom:calc(var(--u)*-10);width:max(100%,calc(var(--u)*420));height:calc(var(--u)*150);transform:translateX(-50%);background:var(--r-leaves) 50% 100%/calc(var(--u)*300) 100% repeat-x}
+.rp-hyd{position:absolute;bottom:calc(var(--u)*-26);width:calc(var(--u)*var(--w));aspect-ratio:var(--hr,1.15);background:var(--r-hydrangea) 50% 100%/100% 100% no-repeat;transform-origin:50% 100%;animation:rpBreathe 5.6s ease-in-out calc(var(--n)*-1.3s) infinite}
+.rp-hyd.a{--w:232}.rp-hyd.b{--w:196;bottom:calc(var(--u)*34);background-image:var(--r-hydrangea2)}
+.rp-hyd.a.l{left:calc(50% - var(--u)*262)}.rp-hyd.a.r{right:calc(50% - var(--u)*262)}
+.rp-hyd.b.l{left:calc(50% - var(--u)*166)}.rp-hyd.b.r{right:calc(50% - var(--u)*166)}
+.rg-rise .rp-hyd{animation:rpBloom 1.5s ease-out calc(var(--n)*.12s) both}
+.rg-parasol .rg-cap{top:calc(var(--ft) + var(--fh) + var(--u)*6)}
+/* the big parasol seen from above */
+.rp-big{position:absolute;left:50%;top:50%;width:var(--r);height:var(--r);margin:calc(var(--r)/-2);transform:scale(0) rotate(-220deg)}
+.rp-big b{position:absolute;inset:0;border-radius:50%;background:
+  radial-gradient(circle,#fff3c9 0 2.2%,#c58a29 2.3% 3.6%,transparent 3.8%),
+  repeating-conic-gradient(from 0deg,#f5d583 0 .8deg,#a8701f .8deg 1.4deg,transparent 1.4deg 28.6deg,#8c5a14 28.6deg 29.2deg,#f5d583 29.2deg 30deg),
+  repeating-radial-gradient(circle,transparent 0 11.6%,rgba(255,240,190,.8) 11.7% 12%,transparent 12.1% 13%),
+  radial-gradient(circle,rgba(255,255,255,.4),rgba(255,255,255,0) 34%,rgba(20,10,0,.26) 71%),
+  conic-gradient(var(--c1) 30deg,var(--c2) 0 60deg,var(--c3) 0 90deg,var(--c4) 0 120deg,var(--c1) 0 150deg,var(--c2) 0 180deg,var(--c3) 0 210deg,var(--c4) 0 240deg,var(--c1) 0 270deg,var(--c2) 0 300deg,var(--c3) 0 330deg,var(--c4) 0);box-shadow:0 0 0 calc(var(--u)*7) #d8a540,0 0 calc(var(--u)*40) rgba(0,0,0,.5)}
+.rg-parasol{--c1:#e9b948;--c2:#7c1f33;--c3:#f6efd6;--c4:#5e9327}.rg-parasol.rg-s1{--c1:#e9b948;--c2:#1f7f86;--c3:#fdeef4;--c4:#b8357c}.rg-parasol.rg-s2{--c1:#e9b948;--c2:#d9594c;--c3:#f3fafb;--c4:#1d7f9c}
+.rg-wipe1 .rp-big{transform:scale(1.02) rotate(0deg);transition:transform 1s cubic-bezier(.4,.1,.25,1)}
+.rg-wipe2 .rp-big{transform:translate(34%,-128%) scale(.5) rotate(260deg);transition:transform 1.35s cubic-bezier(.5,-.05,.7,.6)}
+/* reduced motion: only a fade */
+.rg-calm :is(.rp-pole,.rp-scroll,.rp-frame){transition:opacity .5s ease!important}
+.rg-calm .rp-pole b,.rg-calm .rp-hyd{animation:none!important}
+.rg-lite .rp-pole b,.rg-lite .rp-scroll,.rg-lite .rf-gold,.rg-lite .rp-fringe{filter:none!important}.rg-lite .rp-pole.p3{display:none}
+@keyframes rpSwing{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(1.8deg)}}
+@keyframes rpWave{0%,100%{transform:scaleX(var(--fx,1)) rotate(-1.3deg)}50%{transform:scaleX(var(--fx,1)) rotate(1.3deg)}}
+@keyframes rpPlant{0%{transform:scaleX(calc(var(--fx,1)*.35)) rotate(-9deg)}35%{transform:scaleX(calc(var(--fx,1)*1.08)) rotate(6deg)}60%{transform:scaleX(calc(var(--fx,1)*.97)) rotate(-3.5deg)}80%{transform:scaleX(var(--fx,1)) rotate(1.4deg)}100%{transform:scaleX(var(--fx,1)) rotate(-1.3deg)}}
+@keyframes rpBreathe{0%,100%{transform:none}50%{transform:scale(1.014,1.02)}}
+@keyframes rpBloom{0%{transform:none}30%{transform:scale(1.1,1.16)}55%{transform:scale(.98,.97)}78%{transform:scale(1.02,1.03)}100%{transform:none}}
+
+/* ---- the letter: a light page between slim gold lines on the pleated wall */
+.layout-regal.rg-parasol .inv-bg{background:linear-gradient(rgba(10,24,4,.1),rgba(10,24,4,.1)),var(--r-pleat) 50% 0/300px 100%}
+.layout-regal.rg-parasol .inv-card{background:linear-gradient(90deg,#c08a2c,#f0cd7c 2px,#b57d22 5px,transparent 5px 8px,rgba(192,138,44,.5) 8px 9px,transparent 9px calc(100% - 9px),rgba(192,138,44,.5) calc(100% - 9px) calc(100% - 8px),transparent calc(100% - 8px) calc(100% - 5px),#b57d22 calc(100% - 5px),#f0cd7c calc(100% - 2px),#c08a2c),radial-gradient(130% 760px at 50% 0,#fff,transparent),linear-gradient(90deg,color-mix(in srgb,var(--primary) 12%,transparent),transparent 34px calc(100% - 34px),color-mix(in srgb,var(--primary) 12%,transparent)),var(--paper)}
+.layout-regal.rg-parasol .hero{padding-top:96px}
+.layout-regal.rg-parasol .hero::before{content:"";display:block;position:absolute;z-index:1;left:-24px;right:-24px;top:0;height:44px;opacity:1;animation:none;background:linear-gradient(180deg,#8d5a14,#f3cd74 14%,#d79f39 34%,#a76f1d 50%,#efc566 62%,#c88f2d 82%,#7f5010) 0 100%/100% 12px no-repeat,linear-gradient(rgba(0,0,0,.2),transparent),var(--r-pleat) 50% 0/300px 100%;box-shadow:0 4px 10px rgba(20,40,8,.25)}
+.layout-regal.rg-parasol .hero::after{content:"";display:block;position:absolute;left:-24px;right:-24px;top:43px;height:26px;background:var(--r-curl) 50% 0/22px 100% repeat-x;opacity:1;animation:none;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(40,40,8,.25))}
+.rg-parasol .rf>.rf-gold{filter:drop-shadow(0 6px 8px rgba(50,50,10,.28))}
+.rh-par,.ra-par{position:absolute;aspect-ratio:var(--pr);background:var(--r-parasol1) center/100% 100% no-repeat;transform-origin:50% 100%;transform:translateY(30%) scale(.3,.55);opacity:0;pointer-events:none;transition:transform .9s cubic-bezier(.25,1.5,.45,1),opacity .3s ease}
+.rh-par.l{left:-30px;background-image:var(--r-parasol2)}.rh-par.r{right:-30px;background-image:var(--r-parasol3)}.rh-par{height:330px;bottom:-14px;z-index:-1}
+:is(.rh-par,.ra-par).up{opacity:1;transform:none}
+.ra-par{-webkit-mask:linear-gradient(#000 44%,transparent 74%);mask:linear-gradient(#000 44%,transparent 74%);height:124px;top:-30px;z-index:0}.ra-par.l{left:-12px}.ra-par.r{right:-12px}
+.ra-par.k1,.ra-par.k2{background-image:var(--r-parasol2)}.ra-par.k3,.ra-par.k0{background-image:var(--r-parasol3)}
+.layout-regal.rg-parasol .deco-div:not(.div-pick):not(.div-none){width:min(210px,60%);margin:2px auto 12px;filter:drop-shadow(0 2px 2px rgba(60,50,10,.2))}
+body.v-in.rg-parasol .reveal.in .deco-div:not(.div-pick):not(.div-none){animation:rpOpen 1.1s cubic-bezier(.25,1.3,.45,1) .2s both}
+@keyframes rpOpen{from{transform:scaleX(.1);opacity:0}to{transform:none;opacity:1}}
+.rg-parasol .cd-grid>*{background:linear-gradient(rgba(255,255,255,.08),rgba(0,0,0,.16)),var(--r-pleat) 50% 0/150px 100%;border:2px solid var(--gold2);border-radius:12px 12px 26px 26px;box-shadow:0 5px 11px rgba(30,50,10,.24)}
+.rg-parasol .cd-grid>* :is(b,strong,span,small,i){color:#fff8d6;-webkit-text-fill-color:currentColor;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+/* the gallery in lotus petals: a pointed top, two and then three in turn */
+.rg-parasol .g-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px 9px;grid-auto-flow:row}
+.rg-parasol .g-grid .g-item{grid-column:span 2;grid-row:auto;aspect-ratio:3/4;padding:3px;border:0;border-radius:50% 50% 14px 14px/38% 38% 14px 14px;overflow:hidden;background:linear-gradient(150deg,var(--gold1),var(--gold2) 35%,var(--gold3) 62%,var(--gold2));box-shadow:0 5px 12px rgba(40,50,10,.22)}
+.rg-parasol .g-grid .g-item:is(:nth-child(5n+1),:nth-child(5n+2)){grid-column:span 3}
+.rg-parasol .g-grid .g-item:is(:nth-child(5n+1),:nth-child(5n+3)):last-child{grid-column:1/-1;width:50%;justify-self:center}
+.rg-parasol .g-grid .g-item:nth-child(5n+3):nth-last-child(2){grid-column:2/span 2}
+.rg-parasol .g-grid .g-item img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:inherit;border:2px solid var(--paper);box-sizing:border-box}
+.rg-parasol .ra-foot{width:min(50%,230px);aspect-ratio:var(--hr,1.15);background:var(--r-hydrangea) 50% 100%/100% 100% no-repeat;bottom:-20px}
+.rg-parasol .ra-foot.r{background-image:var(--r-hydrangea2)}
+.rg-parasol .ra-foot.l{left:-30px}.rg-parasol .ra-foot.r{right:-30px;transform:scaleX(-1)}
+@media (min-width:700px) and (min-height:600px){.rh-par{height:380px}.rh-par.l{left:26px}.rh-par.r{right:26px}.ra-par{height:150px;top:-38px}.ra-par.l{left:14px}.ra-par.r{right:14px}}

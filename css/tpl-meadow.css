@@ -1,0 +1,170 @@
+/* SPRING MEADOW "spring-meadow" (layout "meadow", 2026-12-22; views/invite/meadow-head.ejs, meadow-cover.ejs, meadow-hero.ejs, public/js/meadow.js).
+   A Dutch spring field in watercolour: sky, a turning windmill, rows of flowers to the horizon, grass and stems in the wind, butterflies
+   and petals. The pictures and where the horizon is come in as variables from meadow-head.ejs. Only transforms and opacity move. */
+.layout-meadow{--md-out:cubic-bezier(.2,.8,.2,1);--md-leaf:#4f7f34;--md-sky1:#d4e6f1;--md-sky2:#f3f0e2;background:var(--bg)}
+.layout-meadow .inv-bg{background:var(--bg)}
+@media (min-width:700px){.layout-meadow .inv-bg{background:var(--md-scene) 50% calc(var(--md-hz)*100%)/cover no-repeat,var(--bg)}.layout-meadow .inv-bg::after{content:"";position:absolute;inset:0;background:rgba(250,250,240,.18)}}
+
+/* ================= one stem: a painted flower that sways from its foot ================= */
+.md-st{position:absolute;bottom:0;display:block;aspect-ratio:var(--ar);translate:-50% 0;transform-origin:50% 100%;rotate:var(--r,0deg);pointer-events:none;
+  animation:mdSway calc(5.2s + var(--i,0)*.23s) ease-in-out calc(var(--x,0)*.035s - 9s) infinite}
+.md-st>img{display:block;width:100%;height:100%;max-width:none}
+/* a gust that runs over the field from the left: a quick lean, a slow way back, a little after-sway */
+@keyframes mdSway{0%,100%{rotate:var(--r,0deg)}30%{rotate:calc(var(--r,0deg) + 5deg)}46%{rotate:calc(var(--r,0deg) + 2.4deg)}62%{rotate:calc(var(--r,0deg) + 3.4deg)}82%{rotate:calc(var(--r,0deg) - .8deg)}}
+.md-grass{position:absolute;left:-6%;right:-6%;bottom:-2px;display:block;background:var(--md-grass) 0 100%/auto 100% repeat-x;transform-origin:50% 100%;pointer-events:none;animation:mdGrass 5.6s ease-in-out -2s infinite}
+.md-grass.g2{background-position-x:43%;filter:brightness(1.06) saturate(1.05);animation-duration:4.9s;animation-delay:-3.4s;scale:1 .8}
+@keyframes mdGrass{0%,100%{transform:none}30%{transform:skewX(-7deg)}48%{transform:skewX(-3deg)}64%{transform:skewX(-4.5deg)}84%{transform:skewX(1.2deg)}}
+
+/* ================= the cover ================= */
+.cover.cover-meadow{display:block;padding:0;overflow:hidden;background:var(--md-sky1);color:var(--ink);perspective:none;container-type:size}
+.cover.cover-meadow::before,.cover.cover-meadow::after{display:none}
+.cover.cover-meadow img{display:block;max-width:none}
+/* the world: the picture at its own shape, covering the screen, the vanishing point kept where the picture has it */
+.md-world{--ww:max(100cqw,calc(100cqh*var(--md-ar)));--wh:calc(var(--ww)/var(--md-ar));position:absolute;width:var(--ww);height:var(--wh);left:calc(var(--md-vx)*(100cqw - var(--ww)));top:calc(var(--md-hz)*(100cqh - var(--wh)));overflow:hidden}
+.md-sky,.md-field,.md-field>i{position:absolute;inset:0;display:block;background:var(--md-scene) 0 0/100% 100% no-repeat}
+.md-sky{transform-origin:calc(var(--md-vx)*100%) calc(var(--md-hz)*100%)}
+.md-field{background:none;clip-path:inset(calc(var(--md-hz)*100% - 2px) 0 0 0)}
+.md-field>i{transform-origin:calc(var(--md-vx)*100%) calc(var(--md-hz)*100%);animation:mdNear 18s ease-in-out infinite alternate}
+@keyframes mdNear{to{transform:scale(1.06)}} /* the camera drifts toward the horizon all the time, a little */
+.md-clouds{position:absolute;left:0;right:0;top:0;height:calc(var(--md-hz)*100%);transform-origin:50% 100%}
+.md-cl{position:absolute;width:30%;height:auto;opacity:.92;animation:mdCloud 80s linear infinite}
+.md-cl.c1{top:9%;animation-delay:-20s}.md-cl.c2{top:24%;width:22%;animation-duration:110s;animation-delay:-75s;opacity:.8}.md-cl.c3{top:42%;width:26%;animation-duration:95s;animation-delay:-50s;opacity:.7}
+@keyframes mdCloud{from{transform:translateX(-110%)}to{transform:translateX(min(100cqw,100vw))}}
+.md-mill{--mh0:8.5%;--mx:23%;--mh:calc(var(--mh0)*var(--ms,1));position:absolute;height:var(--mh);aspect-ratio:var(--mill-ar,.72);left:calc(var(--md-vx)*100% + var(--mx) + var(--mo,0%));top:calc(var(--md-hz)*100% - var(--mh)*.93);transform-origin:50% 100%}
+@media (min-aspect-ratio:1/1){.md-mill{--mh0:12%;--mx:16%}}
+.md-tower{position:absolute;inset:0;width:100%;height:100%}
+.md-sails{position:absolute;width:118%;height:auto;aspect-ratio:1;translate:-50% -50%;animation:mdTurn 11s linear infinite;filter:drop-shadow(0 1px 1px rgba(40,30,20,.25))}
+@keyframes mdTurn{to{rotate:360deg}}
+/* in front: tall stems at both sides and grass along the bottom */
+.md-front{position:absolute;inset:0;pointer-events:none;transform-origin:50% 100%}
+.md-front .md-st{left:calc(var(--x)*1%);bottom:-1.5cqh;height:calc(var(--h)*100cqh)}
+.md-front .md-grass{height:15cqh}.md-front .md-grass.g2{height:12cqh}
+@media (min-aspect-ratio:1/1){.md-front .md-st{height:calc(var(--h)*82cqh)}.md-front .md-st:nth-child(3),.md-front .md-st:nth-child(6){left:calc(var(--x)*1% + (var(--x) - 50)*-.2%)}}
+/* in the air: petals carried by the wind, three butterflies */
+.md-air{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.md-pt{position:absolute;left:0;top:calc(var(--y)*1%);width:calc(min(5.4cqw,30px)*var(--s));height:auto;opacity:0;animation:mdPetal var(--d) linear calc(var(--i)*-1.9s) infinite}
+@keyframes mdPetal{0%{transform:translate(-10cqw,0) rotate(0);opacity:0}6%{opacity:.95}35%{transform:translate(30cqw,6cqh) rotate(160deg)}60%{transform:translate(62cqw,3cqh) rotate(300deg)}94%{opacity:.9}100%{transform:translate(110cqw,14cqh) rotate(520deg);opacity:0}}
+.md-fly{position:absolute;left:0;top:0;width:min(10cqw,58px);animation:mdFly1 26s ease-in-out infinite}
+.md-fly>i{display:block;animation:mdFlap .24s ease-in-out infinite alternate;transform-origin:50% 50%}
+.md-fly img{width:100%;height:auto}
+.md-fly.f2{width:min(8cqw,46px);animation-name:mdFly2;animation-duration:31s;animation-delay:-11s}.md-fly.f2>i{animation-duration:.2s}
+.md-fly.f3{width:min(7cqw,40px);animation-name:mdFly3;animation-duration:23s;animation-delay:-6s}.md-fly.f3>i{animation-duration:.27s}
+@keyframes mdFlap{from{transform:scaleX(1)}to{transform:scaleX(.22)}}
+@keyframes mdFly1{0%{transform:translate(-12cqw,64cqh) rotate(20deg)}18%{transform:translate(18cqw,52cqh) rotate(35deg)}30%{transform:translate(30cqw,58cqh) rotate(-10deg)}48%{transform:translate(52cqw,46cqh) rotate(40deg)}66%{transform:translate(70cqw,54cqh) rotate(15deg)}82%{transform:translate(86cqw,44cqh) rotate(30deg)}100%{transform:translate(112cqw,50cqh) rotate(20deg)}}
+@keyframes mdFly2{0%{transform:translate(110cqw,72cqh) rotate(-30deg)}22%{transform:translate(80cqw,62cqh) rotate(-50deg)}40%{transform:translate(64cqw,70cqh) rotate(-10deg)}58%{transform:translate(40cqw,60cqh) rotate(-40deg)}78%{transform:translate(18cqw,66cqh) rotate(-20deg)}100%{transform:translate(-14cqw,56cqh) rotate(-35deg)}}
+@keyframes mdFly3{0%{transform:translate(20cqw,104cqh) rotate(-10deg)}30%{transform:translate(28cqw,76cqh) rotate(20deg)}55%{transform:translate(14cqw,60cqh) rotate(-20deg)}75%{transform:translate(32cqw,48cqh) rotate(10deg)}100%{transform:translate(10cqw,-12cqh) rotate(-5deg)}}
+/* the words: in the sky, above the horizon */
+.md-words{position:absolute;z-index:3;left:0;right:0;top:0;height:calc(var(--md-hz)*100cqh + 7cqh);padding:calc(16px + env(safe-area-inset-top)) 18px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:calc(var(--k,1)*1px)}
+.cover.cover-meadow .c-headline,.cover.cover-meadow .c-headline *{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--ink)!important}
+.cover.cover-meadow .c-headline{margin:0 0 .25em;font-family:"Moulpali",var(--fb);font-weight:400;font-size:clamp(14px,calc(var(--ks,1)*min(4.8vw,2.5cqh)),34px);line-height:1.7;color:var(--ink);background:none;-webkit-text-fill-color:currentColor;filter:none;animation:none;text-shadow:0 0 10px var(--md-sky2),0 0 4px var(--md-sky2)}
+.cover.cover-meadow .c-headline .en{font-family:var(--fl)!important;font-weight:600;font-style:italic}
+.cover.cover-meadow .c-names{margin:0;font-family:var(--fh);font-weight:400;font-size:calc(var(--k,1)*min(13.5vw,7.4cqh));line-height:1.25;color:var(--primary)}
+.cover.cover-meadow .c-names>span{display:block;white-space:nowrap;padding:.06em 0}
+.cover.cover-meadow .c-names,.cover.cover-meadow .c-names *{background:none!important;-webkit-text-fill-color:currentColor!important;filter:none!important;animation:none!important;-webkit-text-stroke:0!important}
+.cover.cover-meadow .c-names>span{text-shadow:0 2px 0 rgba(255,255,248,.85),0 0 16px rgba(255,253,240,.95),0 0 4px rgba(255,253,240,.9)!important}
+.cover.cover-meadow .c-names .en{font-family:var(--fl);font-weight:600;font-size:.7em}.cover.cover-meadow .c-names .km+.en{display:block;font-size:.5em;line-height:1.2}
+.cover.cover-meadow .c-names .amp{display:block;margin:.05em 0;font:400 max(14px,.3em)/1.4 "Moulpali",var(--fb);color:var(--ink);text-shadow:0 0 8px var(--md-sky2)}
+.cover.cover-meadow .c-date{margin:.45em 0 0;font:600 clamp(12px,calc(var(--ks,1)*min(3.9vw,2.05cqh)),26px)/1.6 var(--fb);color:var(--ink);text-shadow:0 0 10px var(--md-sky2),0 0 4px var(--md-sky2)}
+.cover.cover-meadow .c-date>span{display:inline-block;margin:0 .25em}
+.cover.cover-meadow :is(.c-headline,.c-date) .km+.en{display:block;font-size:.8em}
+/* the guest's name on a linen ribbon with two little posies */
+.md-guest{position:absolute;z-index:4;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));--gw:min(92cqw,520px);width:var(--gw);aspect-ratio:var(--md-gar);--ca-tx:-50%;translate:-50% 0;background:var(--md-guest) 50% 50%/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;padding:0 calc(var(--md-gr)*var(--gw)) 0 calc(var(--md-gl)*var(--gw));filter:drop-shadow(0 4px 8px rgba(40,50,20,.25));transform-origin:50% 0;animation:mdRibbon 6s ease-in-out infinite}
+.md-guest>div{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;text-align:center;overflow:hidden}
+.md-guest small{font:500 max(11px,min(3.2cqw,15px))/1.5 var(--fb);color:var(--muted);margin:0;opacity:1;text-shadow:none}
+.md-guest small .km+.en{display:none}
+.md-guest strong{display:block;max-width:100%;font-family:var(--fk);font-weight:400;font-size:min(5cqw,24px);line-height:1.45;color:var(--primary);text-wrap:balance;overflow-wrap:normal;background:none!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;filter:none!important;animation:none!important}
+.md-guest.long strong{font-size:min(4.1cqw,20px)}.md-guest.xl strong{font-size:max(12px,min(3.4cqw,17px));line-height:1.4}
+@keyframes mdRibbon{0%,100%{rotate:-.6deg}50%{rotate:.7deg}}
+.cover.cover-meadow .btn-open{position:absolute;z-index:5;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));margin:0;--ca-tx:-50%;translate:-50% 0;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:.3em 1.6em;border:0;border-radius:999px;background:var(--btn);color:var(--btn-ink);font:700 clamp(16px,2.1cqh,22px)/1.6 var(--fb);white-space:nowrap;box-shadow:0 6px 18px rgba(30,50,20,.32),inset 0 0 0 2px rgba(255,255,255,.25);overflow:visible;animation:mdBtn 2.6s ease-in-out infinite}
+.cover.cover-meadow .btn-open .ic{width:1.1em;height:1.1em}
+.cover.cover-meadow .btn-open::before,.cover.cover-meadow .btn-open::after{display:none}
+@keyframes mdBtn{0%,100%{transform:none}50%{transform:translateY(-3px)}}
+.md-skip{position:absolute;z-index:9;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));display:none;align-items:center;gap:4px;min-height:42px;padding:0 16px;border:0;border-radius:999px;background:rgba(255,253,244,.92);color:var(--ink);font:700 15px var(--fb)}
+.md-skip .ic{width:14px;height:14px}.m-go .md-skip{display:inline-flex}.m-out .md-skip{display:none}
+/* tablets: a larger ribbon, name and button, not a phone-sized strip */
+@media (min-width:700px){.md-guest{--gw:min(66cqw,700px);bottom:calc(110px + env(safe-area-inset-bottom))}.md-guest small{font-size:18px}.md-guest strong{font-size:32px}.md-guest.long strong{font-size:27px}.md-guest.xl strong{font-size:23px}.cover.cover-meadow .btn-open{font-size:22px;min-height:60px;bottom:calc(30px + env(safe-area-inset-bottom))}}
+@media (min-aspect-ratio:1/1) and (min-width:700px){.md-words{height:calc(var(--md-hz)*100cqh + 4cqh)}.cover.cover-meadow .c-names{font-size:calc(var(--k,1)*min(8vw,8.5cqh))}.md-guest{--gw:min(52cqw,700px)}}
+
+/* ---- Open: m-go a gust over the field and the words go, m-glide the camera glides over the rows, then the letter rises out of the flowers ---- */
+.cover.cover-meadow.opening{opacity:1!important;visibility:visible!important;transform:none!important;transition:none}
+.m-go .md-words{opacity:0;transform:translateY(-5cqh) scale(.96);transition:opacity .8s ease,transform 1s var(--md-out)}
+.m-go :is(.md-guest,.btn-open){opacity:0;transition:opacity .45s ease,transform .6s ease;transform:translateY(24px);pointer-events:none}
+.m-go .md-front .md-st{animation:mdGust 1.6s cubic-bezier(.3,.6,.3,1) calc(var(--x)*.004s) forwards}
+.m-go .md-front .md-grass{animation:mdGustG 1.6s cubic-bezier(.3,.6,.3,1) forwards}
+@keyframes mdGust{0%{rotate:var(--r)}35%{rotate:calc(var(--r) + 15deg)}70%{rotate:calc(var(--r) + 8deg)}100%{rotate:calc(var(--r) + 11deg)}}
+@keyframes mdGustG{0%{transform:none}35%{transform:skewX(-18deg)}100%{transform:skewX(-11deg)}}
+.m-go .md-pt{animation-duration:calc(var(--d)*.4)}
+.md-burst{position:absolute;left:0;top:0;width:calc(26px*var(--s));height:auto;pointer-events:none;animation:mdBurst var(--t) cubic-bezier(.25,.6,.35,1) var(--w) forwards;opacity:0}
+@keyframes mdBurst{0%{transform:translate(var(--x0),var(--y0)) rotate(0);opacity:0}8%{opacity:1}100%{transform:translate(var(--x1),var(--y1)) rotate(var(--rot));opacity:0}}
+.m-glide .md-field>i{animation:none;transform:scale(3.6);transition:transform 3s cubic-bezier(.55,0,.2,1)}
+.m-glide .md-sky{transform:scale(1.14);transition:transform 3s cubic-bezier(.55,0,.2,1)}
+.m-glide .md-clouds{transform:translateY(-6%) scale(1.2);transition:transform 3s cubic-bezier(.55,0,.2,1)}
+.m-glide .md-mill{transform:translate(18%,6%) scale(1.9);transition:transform 3s cubic-bezier(.55,0,.2,1)}
+.m-glide .md-front{transform:translateY(42%) scale(1.7);opacity:0;transition:transform 1.9s cubic-bezier(.5,0,.7,1),opacity 1s ease .7s}
+.m-out{opacity:0!important;transition:opacity .7s ease!important}
+.m-calm .md-world,.m-calm .md-front{transition:none}
+/* the letter rises out of the field, over the cover */
+main.md-rise{position:relative;z-index:90;animation:mdRise 1.6s cubic-bezier(.2,.75,.22,1) both}
+@keyframes mdRise{from{transform:translateY(105vh)}to{transform:none}}
+main.md-rise .hero>*{animation:mdRiseIn 1.2s var(--md-out) both}
+main.md-rise .hero>:nth-child(n+3){animation-delay:.45s}
+@keyframes mdRiseIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+
+/* ================= the letter ================= */
+.layout-meadow main.inv-card{background:var(--paper);overflow:hidden}
+@media (min-width:700px){.layout-meadow main.inv-card{box-shadow:0 18px 60px rgba(30,50,20,.28);border-radius:14px}}
+.layout-meadow main .hero{position:relative;padding-top:6px;padding-bottom:26px}
+.layout-meadow main .hero>*{position:relative;z-index:1}
+.layout-meadow main .hero>.deco-head{display:none}
+.mh-sky{position:absolute!important;z-index:0!important;left:-22px;right:-22px;top:-28px;height:min(470px,80vw + 140px);background:linear-gradient(180deg,var(--md-sky1) 0%,#e7efef 42%,var(--md-sky2) 70%,rgba(255,253,246,0) 100%);pointer-events:none;overflow:hidden}
+.mh-cl{position:absolute;width:42%;height:auto;opacity:.85;animation:mdCloud 70s linear infinite}
+.mh-cl.c1{top:6%;animation-delay:-30s}.mh-cl.c2{top:30%;width:30%;animation-duration:95s;animation-delay:-70s;opacity:.7}
+.mh-sky{container-type:inline-size}
+.mh-mill{--mh:min(88px,17vw);position:absolute;right:5%;bottom:20%;height:var(--mh);aspect-ratio:var(--mill-ar,.72);opacity:.85}
+.mh-mill .md-sails{width:118%}
+.layout-meadow main .hero .headline{margin:18px 0 6px;font-family:"Moulpali",var(--fb);font-weight:400;font-size:1.3rem;line-height:1.8;color:var(--ink);background:none;-webkit-text-fill-color:currentColor;text-shadow:0 0 10px var(--md-sky2)}
+.layout-meadow main .hero .headline .en{font-family:var(--fl)!important;font-weight:600;font-style:italic;font-size:1.05em}
+/* the couple in the flower arch, standing in grass */
+.mh-stage{position:relative;width:min(100%,430px);margin:6px auto 8px;aspect-ratio:var(--far,.75)}
+.mh-ph{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:var(--h);overflow:hidden;border-radius:50% 50% 4px 4px/34% 34% 4px 4px;background:#e9efe2}
+.mh-ph>:is(img,video){width:100%;height:100%;object-fit:cover;display:block}
+.mh-ph.none{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#fffdf4,#e8f0dc)}
+.mh-mono{font-family:var(--fh);font-size:3rem;color:var(--primary)}
+.mh-arch{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(40,60,20,.18))}
+.mh-grass{position:absolute;inset:0;pointer-events:none}
+.mh-grass .md-st{left:calc(var(--x)*1%);bottom:-3%;height:calc(var(--hh)*100%)}
+.mh-grass .md-grass{left:-8%;right:-8%;height:16%;bottom:-4%}.mh-grass .md-grass.g2{height:12%}
+.layout-meadow main h1.names{font-family:var(--fh);color:var(--primary);font-weight:400;line-height:1.3;margin:12px 0 4px}
+.layout-meadow main h1.names,.layout-meadow main h1.names *{background:none!important;-webkit-text-fill-color:currentColor!important;filter:none!important;text-shadow:none!important}
+.layout-meadow main h1.names .amp{font-family:"Moulpali",var(--fb);color:var(--ink);font-size:.4em}
+.layout-meadow .date-badge{border-color:color-mix(in srgb,var(--md-leaf) 55%,transparent);border-radius:999px;border-width:1.5px;border-style:solid;padding:10px 26px;background:rgba(255,255,250,.7)}
+.layout-meadow .sec-title{font-family:var(--fh);color:var(--primary);font-size:1.45rem;line-height:1.6}
+/* groom and bride in willow ovals */
+.md-couple{display:flex;justify-content:center;gap:4%;flex-wrap:nowrap;text-align:center}
+.mc-p{flex:0 1 46%;display:flex;flex-direction:column;align-items:center}
+.mc-p small{margin-top:6px;color:var(--muted);font-size:.85rem}.mc-p b{font-family:var(--fh);font-weight:400;color:var(--primary);font-size:1.25rem;line-height:1.5}
+.mf{position:relative;width:100%;max-width:240px;aspect-ratio:var(--far,.75);animation:mdFrame 7s ease-in-out infinite}
+.mc-p:nth-child(2) .mf{animation-delay:-3.5s}
+@keyframes mdFrame{0%,100%{rotate:-.8deg}50%{rotate:.8deg}}
+.mf-ph{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:var(--h);border-radius:50%;overflow:hidden;background:#eef2e6}
+.mf.flip .mf-ph{left:calc(100% - var(--l) - var(--w))}
+.mf-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mf-fr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mf.flip .mf-fr{transform:scaleX(-1)}
+/* sections: a grass edge with stems at the foot of some, growing when the section comes in (meadow.js) */
+.layout-meadow main>section{position:relative}
+.layout-meadow main>section.md-has-edge{padding-bottom:96px}
+.md-edge{position:absolute;left:-22px;right:-22px;bottom:0;height:120px;pointer-events:none;opacity:1!important;transform:none!important}
+.md-edge .md-st{left:calc(var(--x)*1%);bottom:-6px;height:calc(var(--hh)*1px);scale:1 0;transition:scale 1.4s cubic-bezier(.3,1.3,.5,1) calc(var(--i)*.12s + .2s)}
+.reveal.in>.md-edge .md-st,.md-still .md-edge .md-st{scale:1}
+.md-edge .md-grass{height:40px}.md-edge .md-grass.g2{height:32px}
+/* drifting petals and a butterfly over the letter */
+.md-drift{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden;container-type:size}
+.md-drift .md-pt{width:calc(min(4cqw,24px)*var(--s))}
+.md-drift .md-fly{width:min(8cqw,44px)}
+@media (min-width:700px){.md-drift .md-pt{opacity:.85}}
+.embed .md-drift{display:none}
+/* lighter on slow phones, still on reduced motion */
+.md-lite .md-fly.f3,.md-lite .md-pt:nth-child(n+6),.md-lite .md-front .md-grass.g2{display:none}
+.md-lite .md-field>i{animation:none}
+@media (prefers-reduced-motion:reduce){.layout-meadow :is(.md-st,.md-grass,.md-cl,.mh-cl,.md-sails,.md-field>i,.md-guest,.mf,.btn-open){animation:none!important}.layout-meadow :is(.md-air,.md-drift){display:none}}

@@ -1,0 +1,323 @@
+/* "Blue Palace" only (body.gd-blue; loaded after tpl-garden.css, which gives the page its parts). The opening plays by itself over
+   the cover (.bp-intro, blue.js), the cover stands in the arched panel of its picture, the page has a carved frame and blue
+   flowers. Art: public/img/bluepalace/ (tool/anim/gen.mjs, set "bluepalace"). --u is 1% of the width of the panel. */
+.gd-blue{--bp-deep:color-mix(in srgb,var(--primary) 82%,#0b1d3a);--bp-soft:color-mix(in srgb,var(--accent) 22%,#fff);--bp-line:color-mix(in srgb,var(--accent) 48%,#fff);--gd-gold:var(--accent);--gd-gold2:#dcebfb;--gd-line:var(--bp-line);
+  --gd-pill:linear-gradient(135deg,color-mix(in srgb,var(--primary) 62%,#fff),var(--primary) 62%);
+  --bp-metal:linear-gradient(178deg,color-mix(in srgb,var(--primary) 70%,#fff) 26%,var(--primary) 42%,color-mix(in srgb,var(--primary) 78%,#04122b) 50%,color-mix(in srgb,var(--primary) 66%,#fff) 60%,var(--primary) 78%)}
+
+/* ---------- cover ---------- */
+.gd-blue .cover-garden{background:#eef3f9;--pw:max(100vw,56.25svh,min(122vw,68svh));--u:calc(var(--pw)*.0054)}
+.bp-wall{position:absolute;inset:0;overflow:hidden;background:#eef3f9}
+.bp-panel{background:var(--bp-panel) center/100% 100% no-repeat}
+.gd-blue .gd-front{top:calc(50svh - var(--pw)*.6);height:calc(var(--pw)*1.1);padding:0;justify-content:space-between;gap:calc(var(--u)*1.5)}
+.gd-blue .gd-front>*{animation:none}
+.gd-blue .cover .c-headline{width:100%;flex:none;font-family:var(--gd-ft);font-size:calc(var(--u)*9.4);line-height:1.8;color:var(--primary);text-shadow:none}
+html[lang=en] .gd-blue .cover .c-headline{font-size:calc(var(--u)*12.5);line-height:1.2}
+.gd-blue .cover .c-headline .en{color:var(--primary);font-size:.62em}
+.bp-shine{display:inline-block;padding:.35em .2em;margin:-.35em -.2em;color:transparent;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(105deg,transparent 44%,#fff 50%,transparent 56%),var(--bp-metal);background-size:300% 100%,100% 100%;background-position:120% 0,0 0;background-repeat:no-repeat}
+.bp-shine .en{-webkit-text-fill-color:var(--primary)}
+.gd-blue .gd-crest{flex:0 1 calc(var(--u)*66);min-height:calc(var(--u)*42);aspect-ratio:1}
+.gd-blue .gd-crest img{filter:drop-shadow(0 5px 8px rgba(40,80,130,.22))}
+.gd-blue .cover .c-mono{inset:22%}
+.gd-blue .cover .c-mono span,.gd-blue .gd-ring .monogram span{background-image:linear-gradient(120deg,var(--primary) 0%,color-mix(in srgb,var(--primary) 55%,#fff) 30%,var(--bp-deep) 45%,#e9f4ff 52%,var(--primary) 62%,var(--bp-deep) 100%)!important;background-size:260% 100%;filter:none}
+/* the two initials side by side in script letters */
+.gd-blue .cover .c-mono span.gd-st,.gd-blue .gd-ring .monogram span.gd-st{flex-direction:row;justify-content:center;font-family:'Great Vibes','Cormorant Garamond',cursive;font-size:40cqw!important;line-height:1.3;padding:.22em .3em .05em .1em}
+.gd-blue .gd-st b{font-weight:400}.gd-blue .gd-st i{font-size:.5em;margin:.12em .16em 0 .06em;align-self:center}
+.gd-blue .cover .cp-dear{flex:none;margin:0;font-size:calc(var(--u)*7.6);color:var(--primary);text-shadow:none}
+.layout-doors.gd-blue .cover .cp-dear .en,.layout-doors.gd-blue .cover .c-date .en{color:var(--ink);text-shadow:none}
+/* the guest's name between two fine lines with a small flower */
+.gd-blue .cover .c-guest{flex:none;margin:0;min-width:84%;max-width:min(calc(100vw - 32px),calc(var(--pw)*.9));border-radius:0!important;overflow:visible!important}
+.gd-blue .cover .c-guest strong{background:none!important;border:0;box-shadow:none;border-radius:0;padding:.42em .6em .3em!important;color:var(--bp-deep);-webkit-text-fill-color:var(--bp-deep);font-size:calc(var(--u)*7.2)}
+/* dark blue on the white wall, over the gold name of the other covers (invite.css), which could not be read here */
+body.inv.gd-blue:not(.gd-gold) .cover .c-guest strong{color:var(--bp-deep)!important;-webkit-text-fill-color:var(--bp-deep)!important;filter:none!important}
+/* the title in the plain Khmer title font, straight and one colour (owner 2026-12-21): the leaf letters on an arch broke up on this pale wall */
+body.inv.gd-blue:not(.gd-gold) .cover .bp-title{font-family:var(--fk)!important;font-size:calc(var(--u)*8.6)!important;margin:0!important;padding-bottom:0!important}
+body.inv.gd-blue:not(.gd-gold) .cover .bp-title .bp-shine{background:none;color:var(--bp-deep);-webkit-text-fill-color:var(--bp-deep)}
+/* invite.js (also the copy saved with a published page) cuts the title into letters on an arch: laid flat here */
+body.inv.gd-blue:not(.gd-gold) .cover .bp-title :is(.bp-shine,.km){font-size:inherit!important;white-space:normal!important}
+body.inv.gd-blue:not(.gd-gold) .cover .bp-title .g{display:inline;transform:none;padding:0;margin:0;background:none!important;filter:none!important;animation:none!important;color:inherit;-webkit-text-fill-color:inherit}
+body.inv.gd-blue:not(.gd-gold) .cover .bp-title .en{font-family:'Cormorant Garamond',serif}
+/* a long name goes on a second or third line, so it stays in the panel */
+.gd-blue .cover .c-guest{width:calc(var(--u)*88);max-width:none}
+.gd-blue .cover .c-guest strong{white-space:normal!important;overflow:visible!important;text-wrap:balance;line-height:1.75!important;font-size:calc(var(--u)*6.6)!important}
+.bp-gl{display:block;height:1px;background:linear-gradient(90deg,transparent,var(--accent) 22%,var(--accent) 78%,transparent);position:relative}
+.bp-gl::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-4px;rotate:45deg;background:#fff;border:1px solid var(--accent)}
+.bp-when{flex:none;width:100%;display:flex;flex-direction:column;align-items:center}
+.gd-blue .cover .c-date{color:var(--ink);text-shadow:none;font-size:calc(var(--u)*5.8)}
+.gd-blue .cover .c-date .ic{color:var(--primary);filter:none}
+.gd-blue .cover .gd-where{font-size:calc(var(--u)*5.1);max-width:92%}
+.gd-blue .cover .btn-open{background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 58%,#fff),var(--primary) 70%);border:1.5px solid #fff;outline:1px solid var(--accent);outline-offset:2px;box-shadow:0 10px 22px rgba(45,85,140,.35)}
+.gd-blue .gd-open i{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.7)}
+.bp-spark{position:absolute;width:calc(var(--u)*8);aspect-ratio:1;opacity:0;background:radial-gradient(circle,#fff 0 9%,rgba(190,220,255,.8) 17%,transparent 36%),linear-gradient(90deg,transparent,#fff 50%,transparent) center/100% 7% no-repeat,linear-gradient(transparent,#fff 50%,transparent) center/7% 100% no-repeat}
+.bp-spark.s1{left:4%;top:24%}.bp-spark.s2{right:2%;top:46%}.bp-spark.s3{left:24%;bottom:2%}
+/* a wash of light carries the guest into the page */
+.bp-light{position:absolute;z-index:6;left:50%;top:46%;width:40vmax;height:40vmax;margin:-20vmax;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff 30%,rgba(255,255,255,.9) 45%,transparent 70%);opacity:0;transform:scale(.1)}
+
+/* ---------- the opening ---------- */
+.bp-cover>.bp-intro{margin:0;width:auto;height:auto}
+.bp-intro{position:absolute;inset:0;z-index:8;display:none;overflow:hidden;background:#eef3f9}
+.cover.intro .bp-intro{display:block}
+.gd-blue .gd-wall{background-image:var(--bp-wall);clip-path:none}
+.gd-blue .gd-door.l{transform-origin:23.8% 56%;clip-path:polygon(50% 26.6%,46.6% 26.7%,43.2% 27%,40% 27.5%,36.9% 28.2%,34.1% 29.1%,31.5% 30.1%,29.2% 31.3%,27.3% 32.6%,25.8% 33.9%,24.7% 35.4%,24% 36.9%,23.8% 38.5%,23.8% 84.9%,50% 84.9%)}
+.gd-blue .gd-door.r{transform-origin:76.2% 56%;clip-path:polygon(50% 26.6%,53.4% 26.7%,56.8% 27%,60% 27.5%,63.1% 28.2%,65.9% 29.1%,68.5% 30.1%,70.8% 31.3%,72.7% 32.6%,74.2% 33.9%,75.3% 35.4%,76% 36.9%,76.2% 38.5%,76.2% 84.9%,50% 84.9%)}
+/* the picture pieces all stand ready under the closed doors, which fade away as the leaves start to move: nothing jumps */
+.gd-blue .bp-intro :is(.gd-aisle,.gd-door,.gd-wall){visibility:visible;will-change:transform}
+.gd-blue .novid .gd-shut{visibility:visible;opacity:0;transition:opacity .25s linear}
+.bp-names{position:absolute;z-index:4;left:50%;top:52%;width:min(92vw,calc(var(--pw)*.94),640px);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--primary);pointer-events:none;--w:min(92vw,calc(var(--pw)*.94),640px);--n:calc(var(--w)*.068*var(--nl,1));visibility:hidden}
+.names .bp-names{visibility:visible}
+.bp-names>*{position:relative}.bp-names p{margin:0}
+/* soft daylight behind, with slow turning rays */
+.bp-names .bp-halo{position:absolute;left:50%;top:50%;width:calc(var(--w)*1.5);aspect-ratio:1;margin:calc(var(--w)*-.75) 0 0 calc(var(--w)*-.75);border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.96) 35%,rgba(255,255,255,.72) 62%,transparent)}
+.bp-names .bp-halo::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(rgba(200,222,248,.26) 0 4deg,transparent 9deg 20deg);-webkit-mask:radial-gradient(closest-side,transparent 30%,#000 55%,transparent 96%);mask:radial-gradient(closest-side,transparent 30%,#000 55%,transparent 96%)}
+.bp-h{font-family:var(--gd-ft);font-size:calc(var(--w)*.071);line-height:1.9;white-space:nowrap}
+.bp-h span,.bp-n span{display:inline-block;padding:.35em .3em;margin:-.35em -.3em;color:transparent;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(105deg,transparent 44%,#fff 50%,transparent 56%),var(--bp-metal);background-size:300% 100%,100% 100%;background-position:120% 0,0 0;background-repeat:no-repeat}
+.bp-h .en{display:block;-webkit-text-fill-color:var(--primary);font-family:'Cormorant Garamond',serif;font-weight:700;font-size:.56em;letter-spacing:.14em;text-transform:uppercase;line-height:1.3}
+.bp-row{display:flex;justify-content:center;align-items:flex-end;gap:calc(var(--w)*.02);width:100%}
+.bp-who{flex:0 1 47%;min-width:0;display:flex;flex-direction:column;align-items:center}
+.two .bp-row{align-items:flex-start;margin-top:calc(var(--w)*.02)}
+.bp-ov{width:min(86%,24svh);filter:drop-shadow(0 10px 16px rgba(50,90,145,.28))}
+.one>.bp-ov{width:min(56%,32svh);margin:calc(var(--w)*.02) 0 calc(var(--w)*.03)}
+.bp-ov.ring{position:relative;width:min(48%,26svh);aspect-ratio:1;margin:calc(var(--w)*.02) 0 calc(var(--w)*.03)}.bp-ov.ring img{width:100%;height:100%;object-fit:contain}.bp-ov.ring .c-mono{inset:22%!important}
+.gd-blue .bp-ov .an-fr{width:100%;flex:none}
+/* a gleam crosses the glass of the portrait */
+.bp-gl2{position:absolute;left:var(--af-l);top:var(--af-t);width:var(--af-w);height:var(--af-h);border-radius:var(--af-r,50%);background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.65) 50%,transparent 58%) 130% 0/300% 100% no-repeat}
+.bp-n{font-family:var(--fk);font-size:var(--n);line-height:1.75;margin-top:calc(var(--w)*.015)!important;text-wrap:balance;filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 5px rgba(60,105,165,.28))}
+:is(.one,.none) .bp-n{--n:calc(var(--w)*.069*var(--nl,1))}
+html[lang=en] .bp-n,.bp-n .en{font-family:'Great Vibes',cursive;line-height:1.25}
+html[lang=en] .bp-n{font-size:calc(var(--n)*1.22)}.bp-n .en{display:block;font-size:1.18em;padding:0 .12em;-webkit-text-fill-color:var(--primary)}
+.bp-sw{width:min(78%,calc(var(--w)*.36));height:auto;margin-top:calc(var(--w)*.015);overflow:visible;fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round}.bp-sw circle{fill:var(--primary);stroke:none}
+.bp-amp{position:relative;flex:none;font:400 calc(var(--w)*.12)/1 'Great Vibes',cursive;color:var(--primary);filter:drop-shadow(0 1px 0 #fff)}
+.two .bp-amp{align-self:flex-start;margin:calc(min(var(--w)*.27,13svh)) calc(var(--w)*-.035) 0;z-index:2}
+:is(.one,.none) .bp-amp{align-self:center;font-size:calc(var(--w)*.1)}
+.bp-div{width:68%;margin:calc(var(--w)*.035) auto 0}
+.bp-day{font:700 calc(var(--w)*.048)/1.8 var(--fb);color:var(--bp-deep)}.bp-day .en{display:block;font-family:'Cormorant Garamond',serif;font-size:1.02em;line-height:1.3}
+.bp-names .bp-spark{width:calc(var(--w)*.09)}
+.bp-names .s1{left:5%;top:16%}.bp-names .s2{right:4%;top:24%}.bp-names .s3{left:46%;bottom:24%}.bp-names .s4{right:10%;top:auto;bottom:8%}
+.gd-blue .gd-skip{z-index:9}
+.cover.intro .gd-skip{opacity:1;visibility:visible}
+
+/* ---------- page ---------- */
+.gd-blue .inv-bg::after{background:linear-gradient(180deg,rgba(247,250,254,.62),rgba(247,250,254,.4) 45%,rgba(247,250,254,.66))}
+.gd-blue main>section{border-radius:26px;border:1px solid #fff;box-shadow:0 14px 34px rgba(50,90,145,.15);background:color-mix(in srgb,#fff 62%,color-mix(in srgb,var(--paper) 90%,var(--accent)))} /* one plain colour: a see-through gradient is slow to draw again on phones while the letter comes in */
+/* a fine blue line inside each card */
+.gd-blue main>section:not(.gallery){outline:1px solid var(--bp-line);outline-offset:-9px}
+.gd-blue main>section.gallery{background:none;border-color:transparent;box-shadow:none}
+.gd-blue main>section:not(.hero)::before{border-color:#fff;outline:1px solid var(--accent);box-shadow:0 5px 12px rgba(50,90,145,.3)}
+.gd-blue .sec-title{color:var(--primary)}
+.gd-blue .gd-fly{filter:drop-shadow(0 5px 4px rgba(40,70,120,.28))}
+.gd-blue .music-btn{border-color:var(--bp-line);color:var(--primary)}
+.gd-blue main>section>.sec-title::before,.gd-blue .datecal .dc-month::before,.gd-blue .thanks::after,.gd-blue .pr-card>.sec-title::before{background:var(--bp-soft);color:var(--primary)}
+/* silver and blue where the garden page has gold */
+.gd-blue .parents .pcol small,.gd-blue .tl-day{background:var(--bp-soft);border-color:var(--bp-line);color:var(--primary)}
+.gd-blue .datecal .dc-day{color:var(--primary);filter:drop-shadow(0 0 0 rgba(111,159,210,0))}
+.gd-blue .cd-grid small{color:var(--muted)}
+.gd-blue .gd-heart{color:var(--accent)}
+.gd-blue .hero .parents,.gd-blue .cd-grid>div,.gd-blue .tl-item::before,.gd-blue .wish{border-color:color-mix(in srgb,var(--bp-line) 60%,#fff);box-shadow:0 6px 16px rgba(50,90,145,.1)}
+.gd-blue .gd-names{background:linear-gradient(120deg,#fff,color-mix(in srgb,var(--bp-soft) 55%,#fff))}
+.gd-blue .an-ph{background:linear-gradient(160deg,#f3f8fd,#d9e6f3)}
+.gd-blue .tl-icon,.gd-blue .tl-dot{border-color:var(--accent)}
+.gd-blue .tl-time,.gd-blue .sec-nav .sn-pill{border-color:#fff!important}
+.gd-blue .btn:not(.ghost){border-color:#fff;outline:1px solid var(--accent)}
+.gd-blue .sec-nav .sn-pill{box-shadow:0 0 0 1px var(--accent),0 4px 10px rgba(45,85,140,.35)!important}
+.gd-blue .sec-nav,.gd-blue .music-btn{background:rgba(255,255,255,.96)!important;border-color:var(--bp-line)!important}
+.gd-blue a.gd-pill:active{background:var(--bp-soft)}
+.gd-blue .credit,.gd-blue .watermark{color:var(--muted)}
+/* the round section icons in white */
+.gd-blue main>section.datecal{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%225%22 width=%2218%22 height=%2216%22 rx=%222%22/%3E%3Cpath d=%22M3 10h18M8 3v4M16 3v4%22/%3E%3C/svg%3E");--gk:"SAVE THE DATE"}
+.gd-blue main>section.countdown{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M12 7v5l3 2%22/%3E%3C/svg%3E");--gk:"SAVE OUR DATE"}
+.gd-blue main>section.schedule{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M10 6h10M10 12h10M10 18h10%22/%3E%3Cpath d=%22m3.5 6 1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5%22/%3E%3Cpath d=%22M4 18h3%22/%3E%3C/svg%3E");--gk:"PROGRAMME"}
+.gd-blue main>section.venue{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z%22/%3E%3Ccircle cx=%2212%22 cy=%229.5%22 r=%222.5%22/%3E%3C/svg%3E");--gk:"VENUE"}
+.gd-blue main>section.gallery{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 8a2 2 0 0 1 2-2h2.5l1.5-2h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z%22/%3E%3Ccircle cx=%2212%22 cy=%2213%22 r=%223.5%22/%3E%3C/svg%3E");--gk:"OUR MOMENTS"}
+.gd-blue main>section.video{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%224%22 width=%2218%22 height=%2216%22 rx=%222%22/%3E%3Ccircle cx=%228.5%22 cy=%229.5%22 r=%221.5%22/%3E%3Cpath d=%22m21 16-5-5-9 9%22/%3E%3C/svg%3E");--gk:"OUR FILM"}
+.gd-blue main>section.rsvp{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%225%22 width=%2218%22 height=%2214%22 rx=%222%22/%3E%3Cpath d=%22m3 7 9 6 9-6%22/%3E%3C/svg%3E");--gk:"CONFIRM ATTENDANCE"}
+.gd-blue main>section.gifts{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%228%22 width=%2218%22 height=%224%22 rx=%221%22/%3E%3Cpath d=%22M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 8v13%22/%3E%3Cpath d=%22M12 8S10.5 3.5 8 4c-2 .4-1.5 4 4 4zM12 8s1.5-4.5 4-4c2 .4 1.5 4-4 4z%22/%3E%3C/svg%3E");--gk:"GIFT"}
+.gd-blue main>section.wishes{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z%22/%3E%3C/svg%3E");--gk:"WARM WISHES"}
+.gd-blue main>section.contacts{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2%22/%3E%3C/svg%3E");--gk:"CONTACT"}
+.gd-blue main>section.thanks{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.3 12 20 12 20z%22/%3E%3C/svg%3E");--gk:"WITH GRATITUDE"}
+.gd-blue main>section.procession{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%229%22 cy=%228%22 r=%223.5%22/%3E%3Cpath d=%22M2.5 20c0-3.5 2.9-5.8 6.5-5.8s6.5 2.3 6.5 5.8%22/%3E%3Cpath d=%22M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5c2.2.6 3.5 2.6 3.5 5.5%22/%3E%3C/svg%3E");--gk:"PROCESSION"}
+.gd-blue main>section.hosts{--gi:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%229%22 cy=%228%22 r=%223.5%22/%3E%3Cpath d=%22M2.5 20c0-3.5 2.9-5.8 6.5-5.8s6.5 2.3 6.5 5.8%22/%3E%3Cpath d=%22M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5c2.2.6 3.5 2.6 3.5 5.5%22/%3E%3C/svg%3E");--gk:"HOSTS"}
+/* the carved frame around the screen: corners, fine lines at the sides, flowers at the bottom, all behind the cards */
+.bp-frame{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s .2s}
+.opened .bp-frame,.inv:not(.has-cover) .bp-frame{opacity:1}
+/* flowers in the four corners of the screen, in front of the cards; the menu and the sound button stay above them */
+.bp-frame.top{z-index:44}
+.bp-frame .c{position:absolute;top:0;width:min(58vw,420px);aspect-ratio:1;background:var(--bp-corner) 0 0/contain no-repeat;filter:drop-shadow(0 4px 6px rgba(50,90,145,.25))}
+.bp-frame .c.l{left:0}.bp-frame .c.r{right:0;scale:-1 1}
+.bp-frame .e{position:absolute;top:0;bottom:0;width:5px;border:solid var(--bp-line);border-width:0 1px;background:rgba(255,255,255,.6)}
+.bp-frame .e.l{left:3px}.bp-frame .e.r{right:3px}
+.bp-frame .e::after{content:"";position:absolute;left:0;right:0;height:26%;top:-30%;background:linear-gradient(transparent,#fff,transparent)}
+.bp-frame .f{position:absolute;bottom:-8px;width:clamp(120px,35vw,300px);aspect-ratio:1;transform-origin:0 100%;filter:drop-shadow(0 4px 6px rgba(45,80,130,.25))}
+.bp-frame .f::before{content:"";position:absolute;inset:0;background:var(--bp-roses) 0 100%/contain no-repeat}
+.bp-frame .f.l{left:-10px}.bp-frame .f.r{right:-10px;transform-origin:100% 100%}.bp-frame .f.r::before{transform:scaleX(-1)}
+.bp-frame .f.up{bottom:auto;top:-8px;transform-origin:0 0}.bp-frame .f.up.r{transform-origin:100% 0}
+.bp-frame .f.up::before{transform:scaleY(-1)}.bp-frame .f.up.r::before{transform:scale(-1)}
+
+@media (prefers-reduced-motion:no-preference){
+  /* opening */
+  .cover.intro .gd-play.run .gd-pic{animation:bpNear 8s ease-out both}
+  @keyframes bpNear{from{scale:1}to{scale:1.06}}
+  .cover.intro .novid .gd-pic{animation:bpWalk 6.6s cubic-bezier(.45,0,.25,1) .5s both;transform-origin:50% 56%}
+  @keyframes bpWalk{to{transform:translate(-50%,-50%) scale(1.95)}}
+  .names .bp-halo{animation:bpBloom 1.6s ease-out both}
+  .names .bp-halo::after{animation:bpSpin 60s linear infinite}
+  @keyframes bpSpin{to{rotate:360deg}}
+  @keyframes bpBloom{from{opacity:0;transform:scale(.3)}}
+  .names .bp-h{animation:bpTitle 1.1s cubic-bezier(.2,1,.3,1) .25s backwards}
+  .names .bp-h span{animation:bpShine 4s ease-in-out 1.4s infinite}
+  /* the portraits swing in from both sides and hang gently; one photo or the initials turn in */
+  .names .bp-who .bp-ov{transform-origin:50% 0;animation:bpInL 1.4s cubic-bezier(.2,1.15,.35,1) .6s backwards,gdHang 4s ease-in-out 2s infinite alternate}
+  .names .bp-who.b .bp-ov{animation-name:bpInR,gdHangR;animation-delay:.85s,2.25s}
+  @keyframes bpInL{from{opacity:0;transform:translateX(-90%) rotate(-28deg) scale(.6)}}@keyframes bpInR{from{opacity:0;transform:translateX(90%) rotate(28deg) scale(.6)}}
+  .names .bp-names>.bp-ov{animation:bpTurn2 1.4s cubic-bezier(.25,1.25,.4,1) .55s backwards,gdFloat 4.6s ease-in-out 2s infinite}
+  @keyframes bpTurn2{from{opacity:0;transform:scale(.3) rotate(-40deg)}}
+  .names .bp-ov .an-ph img{animation:bpZoomIn 6s ease-out .6s both}
+  @keyframes bpZoomIn{from{scale:1.25}to{scale:1.02}}
+  .names .bp-gl2{animation:bpGleam 3.4s ease-in-out 1.9s infinite}.names .b .bp-gl2{animation-delay:2.4s}
+  @keyframes bpGleam{0%{background-position:130% 0}50%,100%{background-position:-30% 0}}
+  /* each name is written from left to right, its curl is drawn under it, then light keeps passing over the letters */
+  .names .bp-n{animation:bpWrite 1.3s cubic-bezier(.45,.1,.35,1) 1.5s backwards;-webkit-mask:linear-gradient(90deg,#000 44%,transparent 56%) 0 0/230% 100% no-repeat;mask:linear-gradient(90deg,#000 44%,transparent 56%) 0 0/230% 100% no-repeat;padding:0 .3em}
+  .names .b .bp-n{animation-delay:2.3s}
+  @keyframes bpWrite{from{-webkit-mask-position:100% 0;mask-position:100% 0}}
+  .names .bp-n span{animation:bpShine 3.6s ease-in-out 3s infinite}.names .b .bp-n span{animation-delay:3.6s}
+  .names .bp-sw path{stroke-dasharray:150;animation:bpDraw 1.1s ease-in-out 2.5s backwards}.names .b .bp-sw path{animation-delay:3.3s}
+  @keyframes bpDraw{from{stroke-dashoffset:150}}
+  .names .bp-sw circle{transform-origin:60px 3.5px;animation:bpBloom .5s cubic-bezier(.3,1.8,.5,1) 3.3s backwards}.names .b .bp-sw circle{animation-delay:4.1s}
+  .names .bp-amp{animation:bpAmp .9s cubic-bezier(.3,1.6,.5,1) 2s backwards,gdHeart 2.2s ease-in-out 3.2s infinite}
+  @keyframes bpAmp{from{opacity:0;transform:scale(0) rotate(-120deg)}}
+  .names .bp-div{animation:gdDraw 1.2s cubic-bezier(.5,0,.2,1) 3.4s backwards}
+  .names .bp-day{animation:gdLine .8s cubic-bezier(.22,1,.36,1) 3.9s backwards}
+  .names .bp-spark{animation:gdTwinkle 3s ease-in-out 1.8s infinite}.names .bp-spark.s2{animation-delay:2.5s}.names .bp-spark.s3{animation-delay:3.4s}.names .bp-spark.s4{animation-delay:4s}
+  .cover.leave .bp-intro{animation:bpLeave 1.2s ease both;pointer-events:none}
+  @keyframes bpLeave{to{opacity:0;transform:scale(1.12);filter:brightness(1.35)}}
+  /* cover: waits for the opening, then each part arrives in its own way */
+  .cover.intro:not(.ready) .gd-front{visibility:hidden}
+  .ready .bp-wall .gd-pic{animation:bpSettle 2.4s cubic-bezier(.2,.8,.3,1) backwards}
+  @keyframes bpSettle{from{scale:1.14}}
+  .ready .bp-title{animation:bpTitle 1.3s cubic-bezier(.2,1,.3,1) .35s backwards}
+  @keyframes bpTitle{from{opacity:0;transform:translateY(-30px) scale(.86)}}
+  .inv:not(.embed) .ready .bp-shine{animation:bpShine 4.6s ease-in-out 1.6s infinite}
+  @keyframes bpShine{0%{background-position:120% 0,0 0}45%,100%{background-position:-20% 0,0 0}}
+  .inv:not(.embed) .ready .gd-crest{animation:bpTurn 1.5s cubic-bezier(.25,1.25,.4,1) .55s backwards,gdFloat 5.2s ease-in-out 2.2s infinite}
+  @keyframes bpTurn{from{opacity:0;transform:scale(.3) rotate(-120deg)}}
+  .inv:not(.embed) .cover:not(.ready) .gd-crest{animation:none}
+  .inv:not(.embed) .ready .gd-crest img{animation:gdSway2 6s ease-in-out infinite alternate}
+  .inv:not(.embed) .ready .c-mono{animation:gdPop2 1s cubic-bezier(.3,1.5,.5,1) 1.3s backwards}
+  .ready .bp-spark{animation:gdTwinkle 4s ease-in-out 2s infinite}.ready .bp-spark.s2{animation-delay:3.3s}.ready .bp-spark.s3{animation-delay:4.4s}
+  .ready .cp-dear{animation:gdLine .9s cubic-bezier(.22,1,.36,1) 1.2s backwards}
+  .ready .bp-gl{animation:bpLine2 1.1s cubic-bezier(.5,0,.2,1) 1.4s backwards}
+  @keyframes bpLine2{from{transform:scaleX(0)}}
+  .inv:not(.embed) .ready .bp-gl::after{animation:bpGem 3s ease-in-out 2.6s infinite}
+  @keyframes bpGem{50%{scale:1.5;box-shadow:0 0 8px var(--accent)}}
+  .ready .c-guest strong{animation:bpGuest 1.1s cubic-bezier(.2,1,.3,1) 1.55s backwards!important}
+  @keyframes bpGuest{from{opacity:0;transform:scale(.8)}}
+  .ready .bp-when .c-date{animation:gdFromL .9s cubic-bezier(.22,1,.36,1) 1.75s backwards}.ready .bp-when .c-date+.c-date{animation:gdFromR .9s cubic-bezier(.22,1,.36,1) 1.9s backwards}
+  .ready .bp-when .ic{animation:gdHop 3.2s ease-in-out 3s infinite}
+  .inv:not(.embed) .cover.ready .btn-open{animation:gdPop2 1s cubic-bezier(.25,1.4,.45,1) 2.1s backwards,bpPulse 2.2s ease-in-out 3.2s infinite,gdCall 4.4s ease-in-out 3.8s infinite}
+  @keyframes bpPulse{50%{box-shadow:0 10px 22px rgba(45,85,140,.35),0 0 0 9px color-mix(in srgb,var(--accent) 26%,transparent)}}
+  /* open: the parts drift apart and the light comes through the panel */
+  .gd-blue .opening .gd-front{opacity:1;transform:none}
+  .gd-blue .opening .gd-front>*{animation:bpUp .8s cubic-bezier(.5,0,.8,.4) both!important}
+  .gd-blue .opening .gd-front>.gd-crest{animation:bpGrow 1s cubic-bezier(.4,0,.6,1) both!important}
+  .gd-blue .opening .gd-front>.gd-crest~*{animation-name:bpDown!important}
+  @keyframes bpUp{to{opacity:0;transform:translateY(-60px)}}@keyframes bpDown{to{opacity:0;transform:translateY(60px)}}
+  @keyframes bpGrow{to{opacity:0;transform:scale(2.3) rotate(40deg)}}
+  .opening .bp-wall .gd-pic{animation:bpThrough 1.5s cubic-bezier(.5,0,.8,.5) both}
+  @keyframes bpThrough{to{scale:1.35}}
+  .opening .bp-light{animation:bpLight 1.2s cubic-bezier(.5,0,.5,1) .1s both}
+  @keyframes bpLight{to{opacity:1;transform:scale(6)}}
+  /* page */
+  .opened .bp-frame .c.l{animation:bpCornL 1.4s cubic-bezier(.2,1,.3,1) .4s backwards}.opened .bp-frame .c.r{animation:bpCornR 1.4s cubic-bezier(.2,1,.3,1) .4s backwards}
+  @keyframes bpCornL{from{opacity:0;translate:-60px -60px}}@keyframes bpCornR{from{opacity:0;translate:60px -60px}}
+  .opened .bp-frame .e::after{animation:bpRun 6s ease-in-out infinite}.opened .bp-frame .e.r::after{animation-delay:1.4s}
+  @keyframes bpRun{to{top:110%}}
+  .opened .bp-frame .f{animation:bpRise 1.5s cubic-bezier(.2,1.1,.35,1) .6s backwards,bpWind 4.6s ease-in-out 2.1s infinite alternate}
+  .opened .bp-frame .f.r{animation-name:bpRise,bpWindR;animation-duration:1.5s,5.2s}.opened .bp-frame .f.up{animation-name:bpDrop,bpWindR;animation-delay:.9s,2.4s}.opened .bp-frame .f.up.r{animation-name:bpDrop,bpWind}
+  @keyframes bpRise{from{opacity:0;translate:0 70%}}@keyframes bpDrop{from{opacity:0;translate:0 -70%}}
+  @keyframes bpWind{from{rotate:-1.5deg}to{rotate:3.5deg}}@keyframes bpWindR{from{rotate:1.5deg}to{rotate:-3.5deg}}
+  .gd-blue:not(.embed) .reveal.in{animation:bpRim 4.4s ease-in-out 1.2s infinite}
+  @keyframes bpRim{50%{outline-color:var(--accent);box-shadow:0 14px 34px rgba(50,90,145,.15),inset 0 0 26px color-mix(in srgb,var(--accent) 20%,transparent)}}
+  .gd-blue:not(.embed) .datecal.in .dc-day{animation:gdPop 1.1s cubic-bezier(.3,1.5,.5,1) .35s backwards,bpGlow 3.2s ease-in-out 1.6s infinite}
+  @keyframes bpGlow{50%{scale:1.06;filter:drop-shadow(0 0 12px rgba(111,159,210,.75))}}
+  .inv.gd-blue:not(.embed) .cover .btn-open::after,.inv.gd-blue:not(.embed) .btn:not(.ghost)::after{background-image:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.6) 50%,transparent 60%)}
+  .inv.gd-blue .cover .c-guest::after{display:none}
+  .gd-blue:not(.embed) .gd-ring .monogram span{animation:gdGold 4.6s ease-in-out infinite}
+}
+.gd-blue .gd-ring .monogram span.gd-st{translate:0 .1em}
+/* wide screens: the picture stands whole in the middle over its own soft copy */
+@media (min-aspect-ratio:4/5){
+  .gd-blue .cover-garden{--pw:63svh}
+  .bp-names{--w:calc(var(--pw)*.84);width:var(--w);top:54%}
+  .bp-wall::before{content:"";position:absolute;inset:-40px;background:var(--bp-panel) center/cover no-repeat;filter:blur(30px)}
+}
+.embed .bp-intro,.embed .bp-light{display:none}
+
+/* =============== light on phones ===============
+   Android redraws moving shine on letters, masks and soft-shadow filters on every frame, and that made the opening and the page
+   stutter. Here only movements the graphics chip does by itself are left (moving, turning, growing, fading). Gold too. */
+.gd-blue :is(.bp-n,.bp-h,.bp-ov,.bp-amp,.gd-crest img,.gd-fly,.datecal .dc-day,.bp-frame .c,.bp-frame .f){filter:none}
+.gd-blue:not(.embed) .bp-intro .bp-names :is(.bp-h,.bp-n) span,.gd-blue:not(.embed) .cover .bp-shine{animation:none;background-position:-20% 0,0 0}
+.gd-blue .bp-gl2,.gd-blue .bp-frame .e::after{display:none}
+.gd-blue .bp-names .bp-halo::after{animation:none}
+/* the flowers round the screen and the butterflies each keep their own drawing layer, so one moving never redraws the other or the card */
+.gd-blue .bp-frame,.gd-blue .bp-frame .f,.gd-blue .bp-frame .c,.gd-blue .gd-flies{will-change:transform}
+.gd-blue:not(.embed) .gd-ring .monogram span,.gd-blue:not(.embed) .cover .c-mono span{animation:none!important;background-position:-30% 0}
+.inv.gd-blue:not(.embed) :is(.btn,.btn-open)::after{display:none}
+/* opening goes straight from the cover into the letter: no white screen in between */
+.gd-blue .cover-garden.opening{background:transparent}
+.gd-blue .bp-light{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .gd-blue:not(.gd-gold) .names .bp-n{-webkit-mask:none;mask:none;animation:gdLine .9s cubic-bezier(.22,1,.36,1) 1.5s backwards}
+  .gd-blue:not(.gd-gold) .names .b .bp-n{animation-delay:1.9s}
+  .gd-gold .names .bp-n{-webkit-mask:none;mask:none;animation:gdLine .9s cubic-bezier(.22,1,.36,1) 1.5s backwards}.gd-gold .names .b .bp-n{animation-delay:1.9s}
+  .gd-blue .names .bp-ov .an-ph img{animation:none}
+  .gd-blue .cover.leave .bp-intro{animation:bpLeave2 1.1s ease both}@keyframes bpLeave2{to{opacity:0;transform:scale(1.06)}}
+  .gd-blue .cover .bp-gl::after{animation:none!important}
+  .inv.gd-blue:not(.embed) .cover.ready .btn-open,.inv.gd-blue:not(.embed) .hold .gp-inv .btn-open{animation:gdPop2 1s cubic-bezier(.25,1.4,.45,1) .8s backwards}
+  .inv.gd-blue:not(.embed) .cover.ready .btn-open{animation-delay:2.1s}
+  .gd-blue .cover.opening .bp-wall{animation:bpLeave2 .9s ease-out both}.gd-blue .opening .bp-wall .gd-pic{animation:none}
+  .gd-blue .opening .gd-front>*,.gd-blue .opening .gd-front>.gd-crest,.gd-blue .opening .gd-front>.gd-crest~*{animation:none!important;transition:opacity .4s;opacity:0}
+  /* the page: each part comes in once */
+  .gd-blue.opened .bp-frame .f{animation:bpRise 1.5s cubic-bezier(.2,1.1,.35,1) .6s backwards}.gd-blue.opened .bp-frame .f.up,.gd-blue.opened .bp-frame .f.up.r{animation:bpDrop 1.5s cubic-bezier(.2,1.1,.35,1) .9s backwards}
+  .gd-blue:not(.embed) .reveal.in{animation:none}
+  .gd-blue.layout-doors:not(.embed) .reveal.in:not(.hero)::before{animation:gdIcon .9s cubic-bezier(.3,1.6,.5,1) .15s backwards}
+  .gd-blue.layout-doors:not(.embed) .reveal.in>.deco-div{animation:gdDraw 1.3s cubic-bezier(.5,0,.2,1) .3s backwards}
+  .gd-blue.layout-doors:not(.embed) .in>.gd-sprig.tl{animation:gdGrow 1.2s cubic-bezier(.25,1.35,.45,1) .25s backwards}
+  .gd-blue.layout-doors:not(.embed) .in>.gd-sprig.br{animation:gdGrowR 1.2s cubic-bezier(.25,1.35,.45,1) .45s backwards}
+  .gd-blue.layout-doors:not(.embed) .an-pair.seen .an-fr{animation:gdPairL 1.2s cubic-bezier(.2,1.1,.35,1) backwards}
+  .gd-blue.layout-doors:not(.embed) .an-pair.seen .an-fr~.an-fr{animation:gdPairR 1.2s cubic-bezier(.2,1.1,.35,1) backwards}
+  .gd-blue.layout-doors:not(.embed) .an-pair.seen .an-ph img,.gd-blue.layout-doors:not(.embed) .gd-names.seen .gd-ring .deco-frame{animation:none}
+  .gd-blue .schedule.in :is(.tl-icon,.tl-dot){animation:tlPop .7s cubic-bezier(.3,1.6,.5,1) var(--d) backwards!important}
+  /* a hopping icon, a beating heart or "&" made the phone draw the whole letter again on every frame */
+  .gd-blue.layout-doors:not(.embed) :is(.gd-heart svg,.hero .an-amp,.gd-pill .ic,.venue.in .v-name,.bp-when .ic,.gd-open .ic){animation:none}
+  .gd-blue.layout-doors:not(.embed) .datecal.in .dc-day{animation:gdPop 1.1s cubic-bezier(.3,1.5,.5,1) .35s backwards}
+  .gd-blue.layout-doors:not(.embed) :is(.hero.in>.headline,.thanks.in .t-names){animation:none!important;background-position:0 0!important}
+}
+
+/* ---------- Android: the opening on one drawing surface (blue.js sets .gl and .bp-run) ---------- */
+.bp-gl3{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.gl .gd-stage{background:#eef3f9}
+.gd-blue .bp-intro.gl .gd-pic>:not(.gd-shut){display:none}
+.gd-blue .bp-intro.gl.novid .gd-pic{display:none}
+.gd-blue.bp-run :is(main,.bp-frame,.inv-bg){visibility:hidden}
+/* nothing large grows as the names change into the cover: a picture that grows is drawn anew, and for a moment it was missing */
+.gd-blue.gd-lite .cover.leave .bp-intro{animation:bpLeave3 1.1s ease both}@keyframes bpLeave3{to{opacity:0}}
+.gd-blue.gd-lite .ready .bp-wall .gd-pic{animation:none}
+
+/* Palace covers' Open button, all but the red stage and the romdoul letter, which have their own (owner 2026-12-21: "make this smaller and animated"): about four fifths of the size; it breathes, a
+   light crosses it and the arrow moves. Only transforms move, and only while the cover shows, so phones stay smooth */
+.gd-blue.layout-doors:not(.gd-red):not(.gd-romdoul) .btn-open.gd-open{position:relative;overflow:hidden;gap:calc(var(--u)*2.2);min-height:36px;padding:calc(var(--u)*1.8) calc(var(--u)*2.2) calc(var(--u)*1.8) calc(var(--u)*5);font-size:calc(var(--u)*5.2)}
+/* the guest's box used to take its width from the button: keep the room it had, so a name stays on one line */
+.gd-blue:not(.gd-red):not(.gd-romdoul) .gp-inv{min-width:min(calc(var(--u)*102),100%)}
+.gd-blue.layout-doors:not(.gd-red):not(.gd-romdoul) .btn-open.gd-open:not(:has(i)){padding:calc(var(--u)*1.8) calc(var(--u)*5)}
+.gd-blue.layout-doors:not(.gd-red):not(.gd-romdoul) .btn-open.gd-open i{width:calc(var(--u)*9.5);height:calc(var(--u)*9.5)}
+.gd-blue.layout-doors:not(.gd-red):not(.gd-romdoul) .btn-open.gd-open i .ic{width:calc(var(--u)*4.5);height:calc(var(--u)*4.5)}
+@media (prefers-reduced-motion:no-preference){
+  .inv.gd-blue:not(.gd-red):not(.gd-romdoul):not(.embed) .cover.ready .btn-open.gd-open{animation:gdPop2 1s cubic-bezier(.25,1.4,.45,1) 2.1s backwards,bpCall 2.6s ease-in-out 3.2s infinite}
+  .inv.gd-blue:not(.gd-red):not(.gd-romdoul):not(.embed) .hold .gp-inv .btn-open.gd-open{animation:gdPop2 1s cubic-bezier(.25,1.4,.45,1) .8s backwards,bpCall 2.6s ease-in-out 1.9s infinite}
+  @keyframes bpCall{50%{scale:1.06}}
+  .inv.gd-blue:not(.gd-red):not(.gd-romdoul).layout-doors:not(.embed) .btn-open.gd-open::after{content:"";display:block;position:absolute;top:0;bottom:0;left:0;right:auto;width:38%;height:auto;border:0;border-radius:0;opacity:1;pointer-events:none;
+    background:linear-gradient(105deg,transparent,rgba(255,255,255,.6) 50%,transparent);transform:translateX(-110%);animation:bpGleam 3.2s ease-in-out 2.4s infinite}
+  @keyframes bpGleam{0%{transform:translateX(-110%)}45%,100%{transform:translateX(280%)}}
+  .inv.gd-blue:not(.gd-red):not(.gd-romdoul).layout-doors:not(.embed) .btn-open.gd-open i .ic{animation:bpArrow 1.3s ease-in-out infinite}
+  @keyframes bpArrow{0%,100%{transform:translateX(-1.5px)}50%{transform:translateX(2.5px)}}
+}

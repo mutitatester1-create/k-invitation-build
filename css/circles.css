@@ -1,0 +1,43 @@
+/* The initials circle and the groom's / bride's circles: the owner's own design shown whole (a PNG with no background: no
+   circle, no ring, no frame), or hidden (owner 2026-12-23). One place for every template: views/invite/page.ejs puts these on <body>
+     ph1-free ph2-free  that person's picture is a design     ph-hide    both people's circles are hidden (their names stay)
+     mono-hide          the initials circle is hidden         mono-bare  the initials' picture is a design with no frame
+     pv-own             the owner's preview: hidden parts stay, faint, so they can be tapped and shown again
+   data-phc: the same picture on a cover. */
+:is(.ph1-free [data-ph=photo1],.ph1-free [data-phc=photo1],.ph2-free [data-ph=photo2],.ph2-free [data-phc=photo2]){overflow:visible!important;-webkit-mask:none!important;mask:none!important;clip-path:none!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;outline:0!important}
+:is(.ph1-free [data-ph=photo1],.ph1-free [data-phc=photo1],.ph2-free [data-ph=photo2],.ph2-free [data-phc=photo2]):not(.pe-ph)::after,
+:is(.ph1-free [data-ph=photo1],.ph1-free [data-phc=photo1],.ph2-free [data-ph=photo2],.ph2-free [data-phc=photo2])::before{display:none!important}
+:is(.ph1-free [data-ph=photo1],.ph1-free [data-phc=photo1],.ph2-free [data-ph=photo2],.ph2-free [data-phc=photo2]) img{object-fit:contain!important;object-position:50% 50%!important;transform:none!important;border-radius:0!important;-webkit-mask:none!important;mask:none!important}
+:is(.ph1-free [data-ph=photo1],.ph2-free [data-ph=photo2]) .nb-clip{inset:0!important;width:100%!important;height:100%!important;overflow:visible!important;border-radius:0!important}
+:is(.ph1-free [data-ph=photo1],.ph2-free [data-ph=photo2])>:is(.nb-frame,.nb-ring){display:none!important}
+/* the frame around it: its picture, ring and shadow */
+:is(.ph1-free :has(>[data-ph=photo1]),.ph1-free :has(>[data-phc=photo1]),.ph2-free :has(>[data-ph=photo2]),.ph2-free :has(>[data-phc=photo2]))>:is(img,i):not(.wa-and,.mgc-tape),
+:is(.ph1-free .an-fr:has(>:is([data-ph=photo1],[data-phc=photo1])),.ph2-free .an-fr:has(>:is([data-ph=photo2],[data-phc=photo2])),.ph1-free .lf-fr:has(>[data-ph=photo1]),.ph2-free .lf-fr:has(>[data-ph=photo2]))::before,
+:is(.ph1-free .an-fr:has(>:is([data-ph=photo1],[data-phc=photo1])),.ph2-free .an-fr:has(>:is([data-ph=photo2],[data-phc=photo2])),.ph1-free .lf-fr:has(>[data-ph=photo1]),.ph2-free .lf-fr:has(>[data-ph=photo2]))::after{display:none!important}
+:is(.ph1-free .an-fr:has(>:is([data-ph=photo1],[data-phc=photo1])),.ph2-free .an-fr:has(>:is([data-ph=photo2],[data-phc=photo2]))){overflow:visible!important;outline:0!important;border:0!important;box-shadow:none!important}
+.ph1-free .rf-m:has(>[data-ph=photo1]),.ph2-free .rf-m:has(>[data-ph=photo2]){-webkit-mask:none!important;mask:none!important}
+.ph1-free .rf-m:has(>[data-ph=photo1])~.rf-gold,.ph2-free .rf-m:has(>[data-ph=photo2])~.rf-gold{display:none!important}
+
+.ph1-free .wv-ov.l img,.ph2-free .wv-ov.r img{object-fit:contain!important;object-position:50% 50%!important;transform:none!important} /* Rose Kbach Stage: the ovals are part of the gate */
+
+/* hidden: the whole frame with its picture; in templates where it is a big photo, the photo */
+.ph-hide:not(.pv-own) :is(.nb-oval[data-ph],.an-pair,.bp-ov:has([data-phc]),.an-fr:has(>:is([data-ph],[data-phc])),.p2c-fw,.lf-fr,.wa-oval,.wa-and,.cf-oval,.gl-of,.mf,.og-rg,.sb-oval,.rf-fw,.rf:has([data-ph]),.sn:has(>[data-ph]),.sw-fr:has(>[data-ph]),.vf:has(>[data-ph]),.td-rp,.td-rr,.mh-rp,.mh-rr,.fw-rp,.fw-rr,.rl-rp,.rl-rr,.mgc-sheet,.wv-oval,.pt-oval){display:none!important}
+.ph-hide.pv-own :is([data-ph],[data-phc]){opacity:.25!important}
+.inv.inv.inv.mono-hide:not(.pv-own) :is(.monogram,.c-mono,.hg-mono,.lt-mono,.cs-mono,.nk-crest,.mwh-mono,.mh-mono,.gd-crest,.og-mono,.cv-ini,.sw-ph.none b){display:none!important}
+.mono-hide.pv-own :is(.monogram,.c-mono,.hg-mono,.lt-mono,.cs-mono,.nk-crest,.mh-mono,.ch-door>span,.cv-ini){opacity:.3!important}
+.mono-hide:not(.pv-own) .ch-door>span{visibility:hidden} /* Chandelier Hall: the door opens on the photo, so only the letters go */
+
+/* the initials' design without the frame of templates that always draw one */
+.mono-bare .nk-crest>img,.mono-bare :is(.rf-mono,.vf-mono,.sn-mono,.sw-mono)>:is(img,i){display:none!important}
+.mono-bare .nk-crest .nk-ini{inset:0;width:100%;height:100%}
+.mono-bare .nk-crest .nk-ini img.mono-pic{width:100cqw!important;height:100cqh!important}
+.mono-bare :is(.rf-mono,.rf-mono .rf-m,.rf-mono .rf-ph,.vf-mono .vf-ph,.sn-mono .sn-ph,.sw-mono .sw-op){-webkit-mask:none!important;mask:none!important;background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+.mono-bare .mwh>.mwh-mono{background:none;box-shadow:none}
+.mono-bare .sw-heart .sw-ph.none{-webkit-mask:none;mask:none;background:none}
+.mono-bare .cv-ini{display:none!important} /* the cinema covers: the letters in the photo frame; the design has its own place under it */
+
+/* "No frame" for the initials: only the letters or the picture, no ring, medal or stone drawn by the template (owner 2026-12-24) */
+.inv.inv.inv.mono-nofr :is(.monogram,.c-mono,.lt-mono,.hg-mono,.mwh-mono,.lf-pic .monogram,.bp-ov.ring){background:none!important;border:0!important;box-shadow:none!important;outline:0;-webkit-mask:none!important;mask:none!important;overflow:visible!important}
+.inv.inv.inv.mono-nofr :is(.monogram,.c-mono,.lt-mono,.hg-mono,.mwh-mono,.gd-ring:has(>.monogram))::before,.inv.inv.inv.mono-nofr :is(.monogram,.c-mono,.lt-mono,.hg-mono,.mwh-mono,.gd-ring:has(>.monogram))::after{content:none!important;display:none!important}
+.mono-nofr .nk-crest>img,.mono-nofr :is(.rf-mono,.vf-mono,.sn-mono,.sw-mono)>:is(img,i){display:none!important}
+.mono-nofr :is(.rf-mono,.rf-mono .rf-m,.rf-mono .rf-ph,.vf-mono .vf-ph,.sn-mono .sn-ph,.sw-mono .sw-op,.sw-heart .sw-ph.none){-webkit-mask:none!important;mask:none!important;background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}

@@ -1,0 +1,445 @@
+/* CINE 3D templates only (body.layout-cine): a painted 3D backdrop, an opening film (the couple's big photo in an
+   ornate frame, a film strip of photos, the photos full screen, Save the Date) and a letter of glass cards that tilt into view.
+   views/invite/cine.ejs, public/js/cine.js. Nothing here applies to other templates. */
+body.layout-cine{background:var(--bg);--glass:color-mix(in srgb,var(--paper) 58%,transparent);--gold:var(--accent)}
+
+/* ---------- backdrop: depth layers, drift with tilt (--tx/--ty set by cine.js), slow dolly ---------- */
+.cine-stage{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--bg);perspective:900px}
+.cs-layer{position:absolute;inset:-2.5%;display:block;background:center/cover no-repeat;will-change:transform}
+.cs-far{transform:translate3d(calc(var(--tx,0) * -18px),calc(var(--ty,0) * -14px),0);animation:csDolly 26s ease-in-out infinite alternate}
+@keyframes csDolly{from{scale:1}to{scale:1.03}}
+/* wide screens: the portrait art would be blown up 2x to cover; a framed set shows each side at its own size instead */
+.cs-side{display:none;position:absolute;top:0;bottom:0;width:min(56.25vh,50%);background:center/cover no-repeat;
+  transform:translate3d(calc(var(--tx,0) * -10px),calc(var(--ty,0) * -8px),0)}
+.cs-l{left:0;-webkit-mask-image:linear-gradient(90deg,#000 42%,transparent 78%);mask-image:linear-gradient(90deg,#000 42%,transparent 78%)}
+.cs-r{right:0;-webkit-mask-image:linear-gradient(270deg,#000 42%,transparent 78%);mask-image:linear-gradient(270deg,#000 42%,transparent 78%)}
+@media (min-aspect-ratio:4/5){.cs-far.cs-framed{display:none}.cs-side{display:block}}
+.cs-glow{background:radial-gradient(60% 40% at 50% 38%,color-mix(in srgb,var(--accent) 38%,transparent),transparent 70%);mix-blend-mode:screen;opacity:.55;animation:csGlow 6s ease-in-out infinite;
+  transform:translate3d(calc(var(--tx,0) * 10px),calc(var(--ty,0) * 8px),0)}
+@keyframes csGlow{0%,100%{opacity:.35}50%{opacity:.7}}
+.cs-dust{position:absolute;inset:0;width:100%;height:100%}
+.cs-vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,transparent 45%,rgba(0,0,0,.55));transition:background 1.2s}
+body.cine-letter .cs-vig{background:radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,.18) 30%,rgba(0,0,0,.6))}
+body.cine-letter:not(.tpl-dark) .cs-vig{background:radial-gradient(120% 90% at 50% 45%,rgba(255,255,255,.35) 30%,rgba(255,255,255,.15))}
+
+/* ---------- cover: floats over the backdrop, glass card ---------- */
+.layout-cine .inv-bg,.layout-cine .paper-tex{display:none}
+.layout-cine .cover{background:transparent!important;z-index:30}
+.layout-cine .cover::before{display:none}
+.layout-cine .cover-card{background:linear-gradient(170deg,color-mix(in srgb,var(--paper) 85%,#fff),var(--paper) 40%,color-mix(in srgb,var(--paper) 90%,#000));border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);
+  box-shadow:var(--paper-edge),0 12px 26px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.3);border-radius:10px;animation:ccFloat 6s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes ccFloat{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-6px) rotateX(2deg)}}
+.layout-cine .cover.opening .cover-card{animation:ccAway .9s cubic-bezier(.6,0,.4,1) forwards}
+@keyframes ccAway{to{transform:perspective(900px) translateZ(380px);opacity:0;filter:blur(6px)}}
+
+/* ---------- the opening film ---------- */
+.cine-intro{position:fixed;inset:0;z-index:40;display:grid;place-items:center;perspective:1100px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cine-intro[hidden]{display:none}
+.cine-intro::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 45%,transparent 40%,rgba(0,0,0,.5))}
+.ci-scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,28px);padding:max(24px,env(safe-area-inset-top)) 20px 90px;
+  transform-style:preserve-3d;opacity:0;visibility:hidden;transition:opacity .9s ease,transform 1.2s cubic-bezier(.65,0,.35,1),filter .9s,visibility 0s 1.2s}
+.ci-scene.on{opacity:1;visibility:visible;transition:opacity .9s ease,transform 1.2s cubic-bezier(.65,0,.35,1),filter .9s,visibility 0s}
+.ci-scene.gone{opacity:0;transform:translateZ(520px);filter:blur(8px)}
+
+/* 1) the couple, big, in the ornate frame */
+.ci-rig{transform-style:preserve-3d;transform:rotateY(calc(var(--tx,0) * 9deg)) rotateX(calc(var(--ty,0) * -7deg));transition:transform .25s ease-out}
+.ci-frame{position:relative;width:min(72vw,calc(50vh * .75),400px);aspect-ratio:3/4;transform-style:preserve-3d;transform:translateZ(-900px) rotateY(-28deg);opacity:0}
+.ci-hero.on .ci-frame{animation:ciFly 2.2s cubic-bezier(.16,1,.3,1) .1s forwards}
+@keyframes ciFly{0%{transform:translateZ(-900px) rotateY(-28deg) rotateX(8deg);opacity:0}45%{opacity:1}100%{transform:translateZ(0) rotateY(0) rotateX(0);opacity:1}}
+/* the photo shows only through the frame's window (window.webp: the window shape, made by tool/cine/gen.mjs) */
+.ci-photo{position:absolute;inset:0;overflow:hidden;display:block;transform:translateZ(-30px);background:color-mix(in srgb,var(--paper) 60%,#000);
+  -webkit-mask:var(--win) center/100% 100% no-repeat;mask:var(--win) center/100% 100% no-repeat}
+.ci-photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.25);animation:ciKen 9s ease-out forwards}
+@keyframes ciKen{to{transform:scale(1.04)}}
+.ci-nophoto{background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--accent) 50%,#fff),var(--primary))}
+.ci-orn{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transform:translateZ(30px);filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+.ci-shine{position:absolute;inset:0;transform:translateZ(40px);background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);background-size:250% 100%;background-position:150% 0;
+  mix-blend-mode:overlay;pointer-events:none;
+  /* only on the frame and its photo window, never the see-through corners around it */
+  -webkit-mask:var(--orn) center/100% 100% no-repeat,var(--win) center/100% 100% no-repeat;mask:var(--orn) center/100% 100% no-repeat,var(--win) center/100% 100% no-repeat}
+.ci-hero.on .ci-shine{animation:ciShine 2.6s ease-in-out 1.6s forwards}
+@keyframes ciShine{to{background-position:-60% 0}}
+.ci-text{text-align:center;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.6);transform:translateZ(60px)}
+.ci-head{font-family:var(--fk);font-size:clamp(.9rem,3.6vw,1.1rem);letter-spacing:.04em;margin:0 0 6px;opacity:0}
+.ci-names{font-family:var(--fh);font-weight:400;font-size:clamp(1.9rem,9vw,3.4rem);line-height:1.15;margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.15em .4em}
+/* solid colour, no background-clip:text: iOS Safari drops clipped text that animates its opacity */
+.ci-names span{color:color-mix(in srgb,var(--gold) 70%,#fff6d8);text-shadow:0 2px 10px rgba(0,0,0,.55),0 0 24px color-mix(in srgb,var(--gold) 45%,transparent);opacity:0;transform:translateY(24px)}
+.ci-names .amp{font-style:normal;font-size:.55em;color:#fff;opacity:0}
+.ci-names .n-pre{display:block;font-size:.4em}
+.ci-date{font-family:var(--fb);font-size:clamp(.85rem,3.4vw,1.05rem);margin:8px 0 0;opacity:0;letter-spacing:.06em}
+.ci-hero.on .ci-head{animation:ciUp .9s ease 1.2s forwards}
+.ci-hero.on .ci-names span:first-child{animation:ciUp 1s cubic-bezier(.16,1,.3,1) 1.5s forwards}
+.ci-hero.on .ci-names .amp{animation:ciUp .8s ease 1.8s forwards}
+.ci-hero.on .ci-names span:last-child{animation:ciUp 1s cubic-bezier(.16,1,.3,1) 2s forwards}
+.ci-hero.on .ci-date{animation:ciUp .9s ease 2.4s forwards}
+@keyframes ciUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* 2) film strip: the photos on a strip of film with sprocket holes, running up the screen */
+.ci-film{padding:0;perspective:1200px;touch-action:none;cursor:grab}
+.ci-film:active{cursor:grabbing}
+.ci-strip{position:relative;height:120vh;width:min(76vw,calc(56vh * .62),400px);overflow:hidden;background:#141008;transform:rotate(-4deg) scale(.92) translateZ(0);
+  box-shadow:0 30px 80px rgba(0,0,0,.6);transition:transform 3s cubic-bezier(.45,0,.2,1);
+  /* a flat 2D turn on its own GPU layer (no 3D tilt): the fine sprocket holes stay crisp instead of shimmering */
+  will-change:transform;backface-visibility:hidden;outline:1px solid transparent;--fy:0px}
+.ci-film.on .ci-strip{transform:rotate(0) scale(1) translateZ(0)}
+/* zooming into one frame: the holes and the strip edges fade, the photo loses its film tint as it fills the screen */
+.ci-film.zooming .ci-strip::before,.ci-film.zooming .ci-strip::after{opacity:0;transition:opacity .6s}
+.ci-film.zooming{transition:none!important;overflow:hidden}
+.ci-scene.cut{transition:none!important}
+/* the photo growing to the whole screen (cine.js zoomIn); it stays underneath until the same photo has faded in over it */
+.ci-zoom{position:absolute;left:0;top:0;overflow:hidden;transform-origin:0 0;will-change:transform;z-index:3}
+.ci-zoom img{position:absolute;left:0;top:0;display:block;max-width:none;transform-origin:0 0;will-change:transform;filter:sepia(.3) saturate(1.05) contrast(.95) brightness(1.05)}
+.ci-film.zooming.gone{opacity:1;transform:none;filter:none;transition:visibility 0s 1.1s!important}
+.ci-sl-z,.ci-sl.ci-lead{transition:opacity 1.6s cubic-bezier(.45,0,.25,1)}
+.ci-sl-z img,.ci-sl.ci-lead img{animation:ciKenZ 4.2s ease-in-out forwards paused}
+.ci-sl-z.on img,.ci-sl.ci-lead.on img{animation-play-state:running}
+@keyframes ciKenZ{from{transform:scale(1)}to{transform:scale(1.07)}}
+/* the sprocket bands are as tall as the whole run (--rh, set by cine.js) and move with a transform, on their own layer,
+   in step with the photos: no repaint per frame (moving the background used to stutter and drift on phones) */
+.ci-strip::before,.ci-strip::after{content:"";position:absolute;top:0;height:var(--rh,100%);width:9%;z-index:2;
+  background:repeating-linear-gradient(180deg,transparent 0 9px,#f4ead2 9px 19px,transparent 19px 28px);background-size:46% 28px;background-repeat:repeat-y;background-position:center 0;opacity:.9;
+  transform:translate3d(0,var(--fy),0);will-change:transform;backface-visibility:hidden}
+.ci-strip::before{left:0}.ci-strip::after{right:0}
+.ci-reel{position:absolute;left:12%;right:12%;top:0;display:flex;flex-direction:column;gap:10px;will-change:transform}
+.ci-fr{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:2px}
+.ci-fr img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.3) saturate(1.05) contrast(.95) brightness(1.05)}
+
+/* 3) and 4) full-screen photos in a warm film tone, each with a slow zoom, crossfading */
+.ci-slides,.ci-save{padding:0;overflow:hidden}
+/* soft crossfade (owner 2026-12-21, picked from 8): a longer, gentle fade; the photo keeps zooming while it fades out (paused,
+   not reset, when it loses .on), so it no longer jumps back */
+.ci-sl{position:absolute;inset:0;display:block;overflow:hidden;opacity:0;transition:opacity 1.6s cubic-bezier(.45,0,.25,1)}
+.ci-sl.on{opacity:1}
+.ci-sl img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.16);filter:sepia(.32) saturate(1.08) contrast(.94) brightness(1.06)}
+.ci-sl img{animation:ciKen2 4.8s cubic-bezier(.3,.2,.4,1) forwards paused}
+.ci-sl.on img{animation-play-state:running}
+@keyframes ciKen2{from{transform:scale(1.16)}to{transform:scale(1.02)}}
+.ci-tone{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(110% 80% at 50% 45%,transparent 50%,rgba(40,22,5,.55)),linear-gradient(115deg,rgba(255,190,110,.22),transparent 45%,rgba(255,235,200,.12));mix-blend-mode:normal}
+.ci-tone::after{content:"";position:absolute;inset:-50%;background:linear-gradient(100deg,transparent 40%,rgba(255,220,160,.35) 50%,transparent 60%);animation:ciLeak 5s ease-in-out infinite}
+@keyframes ciLeak{from{transform:translateX(-40%)}to{transform:translateX(40%)}}
+/* 4) Save the Date: gold lettering on a soft light glow over the couple */
+.ci-std{position:relative;z-index:2;text-align:center;padding:28px 34px;opacity:0;transform:translateY(16px) scale(.96)}
+.ci-std::before{content:"";position:absolute;inset:-60% -45%;z-index:-1;background:radial-gradient(closest-side,rgba(255,250,238,.95),rgba(255,248,232,.8) 45%,rgba(255,248,232,.35) 72%,transparent)}
+/* the couple's photo softens toward cream behind the words, like light through film */
+.ci-save .ci-sl img{transition:filter 2s ease .4s}
+.ci-save.on .ci-sl img{filter:sepia(.4) saturate(.9) contrast(.85) brightness(1.18)}
+.ci-save.on .ci-std{animation:ciStd 1.6s cubic-bezier(.16,1,.3,1) .6s forwards}
+@keyframes ciStd{to{opacity:1;transform:none}}
+.ci-std-t{margin:0;font-family:'Cormorant Garamond','Playfair Display',Georgia,serif;font-size:clamp(2rem,10vw,3.4rem);letter-spacing:.08em;text-transform:uppercase;color:#8f6420;line-height:1.1;
+  text-shadow:0 1px 0 rgba(255,255,255,.6),0 0 22px rgba(255,236,190,.9)}
+.ci-std-t em{font-family:'Great Vibes','Pinyon Script',cursive;text-transform:none;font-style:normal;letter-spacing:0;font-size:.85em}
+.ci-std-l{display:block;height:1px;width:0;margin:10px auto;background:linear-gradient(90deg,transparent,#b8893a,transparent)}
+.ci-save.on .ci-std-l{animation:ciLine 1.2s ease 1.4s forwards}
+@keyframes ciLine{to{width:min(60vw,240px)}}
+.ci-std-d{margin:0;font-family:var(--fb);font-size:clamp(.85rem,3.6vw,1.05rem);letter-spacing:.14em;color:#7a5520;opacity:0}
+.ci-save.on .ci-std-d{animation:ciUp .9s ease 1.9s forwards}
+/* wide screens: the full-screen photos stay a phone-shaped column in the middle, the backdrop shows around them */
+@media (min-aspect-ratio:4/5){
+  .ci-slides,.ci-save,.ci-film.zooming{left:50%;right:auto;width:min(100vw,62vh);translate:-50% 0;box-shadow:0 0 80px rgba(0,0,0,.6)}
+}
+/* 5) the golden iris: a glowing gold ring opens from the middle of the last scene and the letter shows inside it,
+   pushing in a little like a camera (about 1 s). The hole is a mask on the film; the ring (.ci-iris, outside the film)
+   grows on the same keyframes so it always sits on the edge of the hole. */
+@property --ir{syntax:"<length>";inherits:true;initial-value:0px}
+.ci-bloom{display:none}
+.cine-intro.iris{pointer-events:none;-webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--ir),#000 calc(var(--ir) + 1px));mask:radial-gradient(circle at 50% 50%,transparent var(--ir),#000 calc(var(--ir) + 1px));animation:ciIris 1s linear forwards}
+@keyframes ciIris{0%{--ir:0px;animation-timing-function:cubic-bezier(.3,1.6,.6,1)}16%{--ir:14px;animation-timing-function:cubic-bezier(.7,0,.3,1)}100%{--ir:150vmax}}
+.ci-iris{position:fixed;left:50%;top:50%;z-index:41;pointer-events:none;width:0;height:0;translate:-50% -50%;border-radius:50%;border:2px solid #f6d98a;
+  box-shadow:0 0 22px 6px rgba(246,200,96,.75),inset 0 0 22px 6px rgba(246,200,96,.6),0 0 60px 18px rgba(255,236,180,.35);animation:ciRing 1s linear forwards}
+@keyframes ciRing{0%{width:0;height:0;opacity:0;animation-timing-function:cubic-bezier(.3,1.6,.6,1)}16%{width:28px;height:28px;opacity:1;animation-timing-function:cubic-bezier(.7,0,.3,1)}80%{opacity:1}100%{width:300vmax;height:300vmax;opacity:0}}
+body.cine-iris .inv-card,body.cine-iris .cine-stage{animation:ciPush 1.1s cubic-bezier(.2,.8,.2,1) both}
+/* no opacity fade on the letter (the cover's 1.2 s fade-in): anything fading turns the glass blur off until it ends, so
+   the cards showed the backdrop sharp, then blurred. The iris already reveals the letter. */
+body.layout-cine .inv-card{transition:none!important}
+body.cine-iris .inv-card{transform-origin:50% 45vh} /* the page is scrolled to the top: push in around the middle of the screen */
+@keyframes ciPush{from{scale:1.12}to{scale:1}}
+
+/* controls */
+.ci-bar{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:16px;z-index:2}
+.ci-dots{display:flex;gap:6px}
+.ci-dots i{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden;position:relative}
+.ci-dots i.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:0 50%;animation:ciProg var(--dur,5s) linear forwards}
+.ci-dots i.done::after{content:"";position:absolute;inset:0;background:#fff}
+@keyframes ciProg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ci-skip{font:600 .85rem var(--fb);color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer}
+
+/* ---------- the letter: glass cards over the backdrop, tilting into view ---------- */
+.layout-cine .inv-card{background:transparent!important;box-shadow:none!important;position:relative;z-index:1}
+/* each card is a sheet of thick paper (no frosted glass: the backdrop stays sharp around it); the stacked 1px shadows are its edge */
+.layout-cine{--pe1:color-mix(in srgb,var(--paper) 90%,#6b4a2a);--pe2:color-mix(in srgb,var(--paper) 82%,#6b4a2a);--pe3:color-mix(in srgb,var(--paper) 74%,#6b4a2a);
+  --paper-edge:0 2px 0 var(--pe2)}
+.layout-cine.tpl-dark{--pe1:color-mix(in srgb,var(--paper) 70%,#000);--pe2:color-mix(in srgb,var(--paper) 55%,#000);--pe3:color-mix(in srgb,var(--paper) 40%,#000)}
+.layout-cine .inv-card>section,.layout-cine .inv-card>.hero,.layout-cine .inv-card>footer{
+  /* clear glass over the backdrop (owner's choice from the ?glass debug bar, 2026-12-05: paper 0%, blur 4px, edge 14%) */
+  background:transparent;-webkit-backdrop-filter:blur(4px) saturate(108%);backdrop-filter:blur(4px) saturate(108%);
+  border:1px solid color-mix(in srgb,var(--accent) 14%,transparent);border-radius:8px;margin:20px 14px 26px;
+  box-shadow:var(--paper-edge),0 8px 18px rgba(60,40,20,.14),inset 0 1px 0 rgba(255,255,255,.7)}
+/* room between the text and the paper's edge (the base section rule has no side padding) */
+.layout-cine .inv-card>section{padding:30px 24px}
+.layout-cine.tpl-dark .inv-card>section,.layout-cine.tpl-dark .inv-card>.hero,.layout-cine.tpl-dark .inv-card>footer{
+  box-shadow:var(--paper-edge),0 10px 22px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+/* the glass cards are there at once (owner's choice, 2026-12-05: no waiting until a card is fully on screen);
+   only their contents rise in quickly once the card shows (ltRise below) */
+.layout-cine .reveal{opacity:1;transform:none;transform-origin:50% 100%;transition:none}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .layout-cine .reveal.in:not(.hero){animation:cineDepth linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+    @keyframes cineDepth{to{transform:perspective(1200px) rotateX(-10deg) translateZ(-80px) scale(.94);opacity:.4}}
+  }
+}
+.layout-cine .names .n,.layout-cine .c-names span{color:var(--accent)}
+.layout-cine .gallery .g-grid .g-item{border-radius:14px;overflow:hidden;transform:perspective(800px) rotateY(calc(var(--gy,0) * 1deg));transition:transform .4s}
+
+@media (prefers-reduced-motion:reduce){
+  .cs-far,.cs-glow,.layout-cine .cover-card{animation:none}
+  .ci-frame,.ci-hero.on .ci-frame{animation:none;opacity:1;transform:none}
+  .ci-text *,.ci-std,.ci-std *{animation:none!important;opacity:1!important;transform:none!important}
+  .layout-cine .reveal{transform:none}
+}
+
+/* while the film plays only the backdrop and the film show; the letter fades in when it ends */
+body.layout-cine>*:not(.cine-stage):not(.cine-intro):not(script):not(style):not(#cover){transition:opacity 1.2s ease .2s}
+/* the letter stays hidden (no fade-out) from page load until the opening film has ended, so the two never overlap */
+body.layout-cine:not(.cine-letter)>*:not(.cine-stage):not(.cine-intro):not(script):not(style):not(#cover):not(.preview-flag):not(.music-btn):not(.demo-bar){opacity:0!important;transition:none!important;pointer-events:none}
+
+/* ---------- the couple screen (redesigned): a calm, centred title block under the frame ---------- */
+.ci-hero{gap:clamp(10px,2.2vh,22px)}
+.ci-hero .ci-rig::after{content:"";position:absolute;left:50%;top:50%;width:150%;height:120%;translate:-50% -50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 34%,transparent),transparent);opacity:.7;filter:blur(10px)}
+.ci-hero .ci-rig{position:relative}
+.ci-text{max-width:min(92vw,520px)}
+.ci-head{display:flex;align-items:center;justify-content:center;gap:.8em;font-size:clamp(.82rem,3.3vw,1rem);letter-spacing:.06em;color:color-mix(in srgb,var(--accent) 55%,#fff)}
+.ci-head::before,.ci-head::after{content:"";height:1px;width:clamp(28px,9vw,56px);background:linear-gradient(90deg,transparent,currentColor)}
+.ci-head::after{background:linear-gradient(90deg,currentColor,transparent)}
+.ci-names{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:0;font-size:clamp(1.7rem,7.4vw,2.6rem);line-height:1.3}
+.ci-names span{text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.ci-names .amp{display:flex;align-items:center;gap:.6em;font-family:var(--fl);font-size:.62em;line-height:1;margin:.05em 0;color:color-mix(in srgb,var(--accent) 70%,#fff)}
+.ci-names .amp::before,.ci-names .amp::after{content:"";width:1.6em;height:1px;background:currentColor;opacity:.6}
+.ci-date{display:inline-block;margin-top:12px;padding:6px 18px;border-top:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-bottom:1px solid color-mix(in srgb,var(--accent) 55%,transparent);letter-spacing:.08em}
+
+/* light themes (watercolour florals): dark ink on the soft paper backdrop, no heavy shadows */
+.layout-cine:not(.tpl-dark) .cine-intro::before{background:radial-gradient(80% 60% at 50% 45%,transparent 45%,rgba(255,250,244,.55))}
+.layout-cine:not(.tpl-dark) .ci-text{color:var(--ink);text-shadow:none}
+.layout-cine:not(.tpl-dark) .ci-head{color:var(--muted)}
+.layout-cine:not(.tpl-dark) .ci-names span{color:var(--primary);text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.layout-cine:not(.tpl-dark) .ci-names .amp{color:var(--accent)}
+.layout-cine:not(.tpl-dark) .ci-hero .ci-rig::after{background:radial-gradient(closest-side,rgba(255,255,255,.85),transparent)}
+.layout-cine:not(.tpl-dark) .ci-dots i{background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.layout-cine:not(.tpl-dark) .ci-dots i.on::after,.layout-cine:not(.tpl-dark) .ci-dots i.done::after{background:var(--primary)}
+.layout-cine:not(.tpl-dark) .ci-skip{color:var(--ink);background:rgba(255,255,255,.6);border-color:color-mix(in srgb,var(--ink) 25%,transparent)}
+.layout-cine:not(.tpl-dark) .ci-strip{box-shadow:0 30px 70px rgba(90,60,40,.35)}
+
+/* the strip's progress follows the strip (it can be dragged), not a timer */
+.ci-dots i.manual::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:0 50%;animation:none;transform:scaleX(var(--p,0))}
+.layout-cine:not(.tpl-dark) .ci-dots i.manual::after{background:var(--primary)}
+
+/* ---------- the cover on the set's painted invitation card (card.webp, tool/cine/gen.mjs) ----------
+   border-image keeps the decorated corners at their shape however tall the text makes the card */
+body.cine-card .cover-card{background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;box-shadow:none;
+  border:clamp(58px,16vw,104px) solid transparent;border-image:var(--cine-card) 27% fill stretch;
+  width:min(90vw,470px);max-width:none;padding:4px 0 8px;
+  filter:drop-shadow(0 1.5px 0 var(--pe1)) drop-shadow(0 1.5px 0 var(--pe2)) drop-shadow(0 1.5px 0 var(--pe3)) drop-shadow(0 1px .5px rgba(0,0,0,.25)) drop-shadow(0 26px 44px rgba(0,0,0,.42))}
+body.cine-card:not(.tpl-dark) .cover-card{filter:drop-shadow(0 1.5px 0 var(--pe1)) drop-shadow(0 1.5px 0 var(--pe2)) drop-shadow(0 1.5px 0 var(--pe3)) drop-shadow(0 1px .5px rgba(90,60,30,.3)) drop-shadow(0 22px 40px rgba(110,70,40,.3))}
+body.cine-card .cover-card::before,body.cine-card .cover-card::after{display:none}
+body.cine-card .cover-card .c-orn{margin-top:-6px}
+/* the painted card fills the whole screen (no backdrop around it); its text stays in a centred column */
+body.cine-card .cover{padding:0;overflow:auto;align-items:stretch;justify-content:stretch}
+body.cine-card .cover-card{width:100%!important;max-width:none;min-height:100%;box-sizing:border-box;margin:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;border-width:clamp(64px,17vmin,150px);
+  animation:none;filter:none!important;transform:none}
+body.cine-card .cover-card>*{width:100%;max-width:440px}
+body.cine-card .cover.opening .cover-card{animation:ccAway .9s cubic-bezier(.6,0,.4,1) forwards}
+
+/* one progress segment per photo / clip: they shrink to fit beside the Skip button */
+.ci-dots{max-width:calc(100vw - 140px);flex-wrap:nowrap}
+.ci-dots i{flex:0 1 22px;min-width:5px}
+.ci-dots i[data-s=slides]{flex-basis:16px}
+/* the set's own film strip (tool/cine/gen.mjs film.webp): the painted edge band down both sides, its colour between */
+.ci-strip.has-film{background:var(--film-bg,#141008)}
+.ci-strip.has-film::before,.ci-strip.has-film::after{width:13%;opacity:1;background:var(--film) 0 0/100% auto repeat-y}
+.ci-strip.has-film::after{transform:translate3d(0,var(--fy),0) scaleX(-1)}
+.ci-strip.has-film .ci-reel{left:15%;right:15%}
+/* video clips among the slides: same film tone as the photos */
+.ci-vid video{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.22) saturate(1.05) contrast(.96) brightness(1.04)}
+
+/* the set's own name box (plaque.svg / plaque.webp, 9-slice) and divider */
+.layout-cine .gb-img.gb9.p2pl{min-width:min(420px,94%)!important;box-sizing:border-box;height:auto;min-height:84px;padding:0;display:flex;align-items:center;justify-content:center;background:none!important;margin:0 auto;max-width:100%}
+.layout-cine .gb-img.gb9.p2pl strong{padding:0 6px;white-space:nowrap;font-size:clamp(1.15rem,4.6vw,1.45rem);color:var(--primary);font-weight:400}
+.layout-cine.tpl-dark .gb-img.gb9.p2pl strong{color:var(--accent)}
+.layout-cine .c-div{width:min(300px,82%);margin:0 auto 12px}
+.layout-cine .deco-div{width:min(320px,80%)}
+.layout-cine.cine-card .cover-card .c-gplaque{margin-left:-46px;margin-right:-46px}
+
+/* ---------- the letter comes alive: each card's parts rise in one after another, then keep gently moving ----------
+   starts only when the card is in view (.reveal.in) and the film has ended (body.cine-letter); fill "backwards" so a
+   part's own transform comes back after its entrance */
+@media (prefers-reduced-motion:no-preference){
+  body.cine-letter .inv-card>.reveal.in>*{animation:ltRise .6s cubic-bezier(.2,.8,.2,1) backwards}
+  body.cine-letter .inv-card>.reveal.in>*:nth-child(1){animation-delay:0s}
+  body.cine-letter .inv-card>.reveal.in>*:nth-child(2){animation-delay:.06s}
+  body.cine-letter .inv-card>.reveal.in>*:nth-child(3){animation-delay:.12s}
+  body.cine-letter .inv-card>.reveal.in>*:nth-child(4){animation-delay:.18s}
+  body.cine-letter .inv-card>.reveal.in>*:nth-child(5){animation-delay:.24s}
+  body.cine-letter .inv-card>.reveal.in>*:nth-child(6){animation-delay:.3s}
+  body.cine-letter .inv-card>.reveal.in>*:nth-child(7){animation-delay:.36s}
+  body.cine-letter .inv-card>.reveal.in>*:nth-child(n+8){animation-delay:.42s}
+  @keyframes ltRise{from{opacity:0;transform:translateY(26px) scale(.96)}}
+
+  /* dividers open out from the middle, then sway a little */
+  body.cine-letter .reveal.in .deco-div{animation:ltDraw 1.3s cubic-bezier(.3,.7,.2,1) .35s backwards,ltSway 7s ease-in-out 1.8s infinite}
+  @keyframes ltDraw{from{clip-path:inset(0 50%);opacity:.2}to{clip-path:inset(0 0);opacity:1}}
+  @keyframes ltSway{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+  /* the couple's photo floats, and a soft light passes over it now and then */
+  .layout-cine .hero .photo-wrap{position:relative}
+  body.cine-letter .hero.in .photo-wrap{animation:ltRise .95s cubic-bezier(.2,.8,.2,1) .4s backwards,ltFloat 6s ease-in-out 1.4s infinite}
+  .layout-cine .hero .photo-wrap:has(.hero-photo)::after{content:"";position:absolute;inset:4px;border-radius:999px 999px 14px 14px;pointer-events:none;
+    background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.38) 48%,transparent 60%) 0 0/250% 100% no-repeat;background-position:160% 0;mix-blend-mode:soft-light}
+  body.cine-letter .hero.in .photo-wrap::after{animation:ltShine 5.5s ease-in-out 2s infinite}
+  @keyframes ltFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  @keyframes ltShine{0%{background-position:160% 0}45%,100%{background-position:-60% 0}}
+
+  /* names: each one drifts on its own beat, the "&" glows */
+  body.cine-letter .hero.in .names .n{display:inline-block;animation:ltFloat 5s ease-in-out 1.6s infinite}
+  body.cine-letter .hero.in .names .n:last-child{animation-delay:2.6s}
+  body.cine-letter .hero.in .names .amp{display:inline-block;animation:ltGlow 3.2s ease-in-out 1.6s infinite}
+  @keyframes ltGlow{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12) rotate(-4deg);opacity:1}}
+
+  /* the guest name box breathes */
+  body.cine-letter .reveal.in .gb-img.p2pl{animation:ltBreath 4.5s ease-in-out 1.8s infinite}
+  @keyframes ltBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+
+  /* schedule rows, gallery photos and countdown boxes come in one by one */
+  body.cine-letter .reveal.in :is(.g-grid .g-item,.count-row>*){animation:ltRise .55s cubic-bezier(.2,.8,.2,1) backwards}
+  body.cine-letter .reveal.in :is(.g-grid .g-item,.count-row>*):nth-child(2){animation-delay:.12s}
+  body.cine-letter .reveal.in :is(.g-grid .g-item,.count-row>*):nth-child(3){animation-delay:.19s}
+  body.cine-letter .reveal.in :is(.g-grid .g-item,.count-row>*):nth-child(4){animation-delay:.26s}
+  body.cine-letter .reveal.in :is(.g-grid .g-item,.count-row>*):nth-child(5){animation-delay:.33s}
+  body.cine-letter .reveal.in :is(.g-grid .g-item,.count-row>*):nth-child(n+6){animation-delay:.4s}
+  body.cine-letter .reveal.in :is(.g-grid .g-item,.count-row>*):nth-child(1){animation-delay:.05s}
+  /* the timeline dots pulse */
+}
+/* guest name on the plaque: always gold, a light sweeping across it (ncShine, invite.css), centred in the plaque's middle.
+   The padding (taken back by the negative margins) keeps the Khmer marks above and below inside the painted text. */
+.layout-cine .gb-img.gb9.p2pl strong,.layout-cine.tpl-dark .gb-img.gb9.p2pl strong{display:block;line-height:1.5;padding:.55em 10px .45em;margin:-.55em 0 -.45em;transform:translateY(.06em);
+  background:linear-gradient(100deg,#6e450b 0%,#a6761f 20%,#e2b247 34%,#b8862c 47%,#7a500d 62%,#d4a23e 78%,#86580f 100%);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(255,250,230,.7)) drop-shadow(0 1.5px 1.5px rgba(80,50,5,.3))}
+.layout-cine.tpl-dark .gb-img.gb9.p2pl strong{background-image:linear-gradient(100deg,#b8862e 0%,#e8c26a 20%,#fff1bf 34%,#e0b250 47%,#a8741c 62%,#f4d27c 78%,#b98a32 100%);
+  filter:drop-shadow(0 0 6px rgba(240,190,90,.35)) drop-shadow(0 1.5px 1px rgba(0,0,0,.45))}
+@media (prefers-reduced-motion:no-preference){.layout-cine .gb-img.gb9.p2pl strong{animation:gNameShine 5.5s ease-in-out 1.2s infinite}}
+
+/* ---------- the cover comes alive (all CINE sets): the couple's photo in the set's ornate frame, floating; the text
+   rises in line by line, the divider draws open, a soft light breathes over the card, light sweeps across the frame
+   and the name box, the open button glows, and fireflies / sparkles drift over it all (cine.js, canvas .cv-fx) ---------- */
+.layout-cine .cover-card{position:relative}
+.layout-cine .cover-inner{position:relative;z-index:2}
+.cv-glow{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.cv-glow::before,.cv-glow::after{content:"";position:absolute;width:90%;aspect-ratio:1;border-radius:50%;filter:blur(30px);opacity:.55;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 38%,transparent),transparent)}
+.cv-glow::before{left:-45%;top:38%;animation:cvDrift 14s ease-in-out infinite alternate}
+.cv-glow::after{right:-45%;bottom:-10%;animation:cvDrift 17s ease-in-out -6s infinite alternate-reverse}
+/* light sets: a white glow reads as a halo, so only a trace of it */
+body:not(.tpl-dark) .cv-glow{opacity:.3}
+@keyframes cvDrift{from{transform:translate(0,0) scale(.9)}to{transform:translate(18%,10%) scale(1.15)}}
+.cv-fx{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.layout-cine .cover.opening .cv-glow,.layout-cine .cover.opening .cv-fx{transition:opacity .6s;opacity:0}
+/* the frame picture sets the size: capped by width and by screen height (tall frames like Ballroom too) */
+.cv-frame{position:relative;width:fit-content;margin:0 auto 6px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.35));
+  animation:cvIn 1.4s cubic-bezier(.16,1,.3,1) .1s both,cvFloat 6s ease-in-out 1.5s infinite}
+.cv-fr{position:relative;z-index:1;display:block;width:auto;height:auto;max-width:min(58vw,250px);max-height:30vh}
+/* short phones (iPhone SE 375x667 and smaller): a smaller frame and the cover text a little smaller, so it all fits inside the border */
+@media (max-height:720px){.cv-fr{max-height:23vh}.layout-cine .cover .cover-inner{zoom:.9}}
+@media (max-height:600px){.cv-fr{max-height:20vh}.layout-cine .cover .cover-inner{zoom:.8}}
+.cv-ph{position:absolute;inset:0;overflow:hidden;-webkit-mask:var(--cv-win) center/100% 100% no-repeat;mask:var(--cv-win) center/100% 100% no-repeat}
+.cv-ph i{position:absolute;inset:0;background:center 22%/cover no-repeat;animation:cvKen 16s ease-in-out infinite alternate}
+.cv-shine{position:absolute;inset:0;z-index:2;pointer-events:none;-webkit-mask:var(--cv-fr) center/100% 100% no-repeat;mask:var(--cv-fr) center/100% 100% no-repeat;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.75) 48%,transparent 60%) 0 0/300% 100% no-repeat;background-position:120% 0;animation:cvShine 5.5s ease-in-out 2s infinite}
+@keyframes cvIn{from{opacity:0;transform:translateY(-18px) scale(.86)}}
+@keyframes cvFloat{50%{transform:translateY(-7px)}}
+@keyframes cvKen{from{transform:scale(1.04)}to{transform:scale(1.14) translateY(-2%)}}
+@keyframes cvShine{0%{background-position:120% 0}45%,100%{background-position:-60% 0}}
+/* the lines rise in one after another */
+.layout-cine .cover:not(.opening) .cover-inner>*{animation:cvUp 1s cubic-bezier(.16,1,.3,1) both}
+.layout-cine .cover-inner>:nth-child(2){animation-delay:.35s!important}.layout-cine .cover-inner>:nth-child(3){animation-delay:.5s!important}
+.layout-cine .cover-inner>:nth-child(4){animation-delay:.65s!important}.layout-cine .cover-inner>:nth-child(5){animation-delay:.8s!important}
+.layout-cine .cover-inner>:nth-child(6){animation-delay:.95s!important}.layout-cine .cover-inner>:nth-child(7){animation-delay:1.1s!important}
+.layout-cine .cover-inner>:nth-child(n+8){animation-delay:1.25s!important}
+.layout-cine .cover:not(.opening) .cover-inner>.cv-frame{animation:cvIn 1.4s cubic-bezier(.16,1,.3,1) .1s both,cvFloat 6s ease-in-out 1.5s infinite}
+@keyframes cvUp{from{opacity:0;transform:translateY(16px)}}
+/* the divider opens from the middle */
+.layout-cine .cover .c-div,.layout-cine .cover .deco-div{animation:cvOpen 1.6s cubic-bezier(.65,0,.35,1) .4s both!important}
+@keyframes cvOpen{from{clip-path:inset(0 50%);opacity:.3}to{clip-path:inset(0 0);opacity:1}}
+/* names glow softly */
+.layout-cine .cover .c-names span{animation:cvGlow 4s ease-in-out 1.6s infinite}
+@keyframes cvGlow{50%{text-shadow:0 0 18px color-mix(in srgb,var(--accent) 70%,transparent),0 0 2px color-mix(in srgb,var(--accent) 50%,transparent)}}
+/* a light sweep over the name box, a breathing glow round the open button */
+.layout-cine .cover .c-gplaque{position:relative;overflow:hidden}
+.layout-cine .cover .c-gplaque::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%) 150% 0/300% 100% no-repeat;animation:cvSweep 4.5s ease-in-out 2.4s infinite}
+/* the light moves inside the box (background position), never past its edges */
+@keyframes cvSweep{0%{background-position:150% 0}40%,100%{background-position:-50% 0}}
+.layout-cine .cover .btn-open{animation:cvPulse 2.6s ease-in-out 1.8s infinite}
+@keyframes cvPulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--btn) 22%,transparent),0 0 26px color-mix(in srgb,var(--btn) 60%,transparent)}}
+@media (prefers-reduced-motion:reduce){.cv-frame,.cv-ph i,.cv-shine,.cv-glow::before,.cv-glow::after,.layout-cine .cover .cover-inner>*,.layout-cine .cover .c-names span,.layout-cine .cover .btn-open,.layout-cine .cover .c-gplaque::after{animation:none!important}.cv-fx{display:none}}
+
+/* ---------- Android (body.cine-lite, set by cine.js): the same show, without what cheaper phones can't keep up with ----------
+   live blur behind the cards (the backdrop is blurred once instead: canvas .cs-soft), colour filters and masks on moving
+   photos, and sheens that repaint every frame. Moves and fades (transform, opacity) stay. */
+.cs-soft{display:none}
+.cine-lite .cs-far,.cine-lite .cs-glow{animation:none}
+.cine-lite.cine-soft.cine-letter .cs-soft{display:block;position:absolute;inset:-2.5%;width:105%;height:105%;object-fit:cover}
+.cine-lite.cine-soft.cine-letter :is(.cs-far,.cs-side){display:none}
+.cine-lite.cine-letter .cs-glow{mix-blend-mode:normal;opacity:.22}
+/* cover */
+.cine-lite .cv-frame{filter:none}
+.cine-lite .cv-fr{filter:drop-shadow(0 10px 22px rgba(0,0,0,.35))}
+.cine-lite .cv-shine{display:none}
+.cine-lite .cv-glow::before,.cine-lite .cv-glow::after{filter:none;animation:none}
+.cine-lite .cover .c-names span,.cine-lite .cover .btn-open{animation:none}
+.cine-lite .cover .c-gplaque::after{display:none}
+.cine-lite .cover.opening .cover-card,body.cine-lite.cine-card .cover.opening .cover-card{animation:ccAwayL .7s cubic-bezier(.6,0,.4,1) forwards}
+@keyframes ccAwayL{to{transform:scale(1.25);opacity:0}}
+/* film */
+.cine-lite .ci-scene.gone{filter:none}
+.cine-lite .ci-fr img,.cine-lite .ci-zoom img,.cine-lite .ci-sl img,.cine-lite .ci-vid video,.cine-lite .ci-save.on .ci-sl img{filter:none;transition:none}
+.cine-lite .ci-sl img{will-change:transform}
+.cine-lite .ci-tone::after{display:none}
+.cine-lite .ci-skip{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.5)}
+/* the golden iris: the film fades while the ring grows, instead of a mask redrawn over the whole screen */
+.cine-lite .cine-intro.iris{-webkit-mask:none;mask:none;animation:liteOut .75s ease .12s both}
+@keyframes liteOut{to{opacity:0}}
+.cine-lite .ci-iris{width:60px;height:60px;border-width:1.5px;box-shadow:none;animation:liteRing .95s cubic-bezier(.6,0,.4,1) both}
+@keyframes liteRing{0%{transform:scale(0);opacity:0}18%{transform:scale(.5);opacity:1}75%{opacity:1}100%{transform:scale(32);opacity:0}}
+body.cine-lite.cine-iris .cine-stage{animation:none}
+/* letter */
+.cine-lite .inv-card>section,.cine-lite .inv-card>.hero,.cine-lite .inv-card>footer{-webkit-backdrop-filter:none;backdrop-filter:none}
+.layout-cine.cine-lite .reveal.in:not(.hero){animation:none}
+.layout-cine.cine-lite .hero .photo-wrap:has(.hero-photo)::after{display:none}
+.layout-cine.cine-lite .gb-img.gb9.p2pl strong{animation:none;background-position:130% 50%,0 50%}
+/* Angkor Golden Dusk cover frame, lively (owner 2026-12-20; .cv-live, src/templates.js cineParts): a little lower on the card
+   (the temple on the card is gone), a gold glow breathing behind it, twinkles on its crown, finials and base, a gold sweep over
+   the frame, and a glass reflection with a gold light moving over the photo. transform / opacity only. */
+.cv-frame.cv-live{margin-top:clamp(8px,3svh,30px)}
+.cv-halo{position:absolute;inset:-16% -24%;z-index:-1;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(255,206,110,.42),rgba(255,190,90,.14) 55%,transparent);animation:cvHalo 4.5s ease-in-out infinite}
+@keyframes cvHalo{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.05)}}
+.cv-tw{position:absolute;left:var(--x);top:var(--y);z-index:3;width:22px;height:22px;margin:-11px;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,#fff 0,rgba(255,240,200,.95) 14%,rgba(255,214,120,.45) 32%,transparent 62%),linear-gradient(90deg,transparent 46%,rgba(255,248,220,.95) 50%,transparent 54%),linear-gradient(0deg,transparent 46%,rgba(255,248,220,.95) 50%,transparent 54%);
+  animation:cvTw 3.2s ease-in-out var(--w) infinite}
+@keyframes cvTw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:1;transform:scale(1.1) rotate(45deg)}60%{opacity:.8;transform:scale(.9) rotate(60deg)}}
+.cv-live .cv-shine{background-image:linear-gradient(115deg,transparent 35%,rgba(255,226,150,.9) 46%,rgba(255,255,255,.95) 49%,rgba(255,226,150,.9) 52%,transparent 62%);animation-duration:4.2s}
+.cv-live .cv-ph::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(165deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.08) 30%,transparent 31%,transparent 80%,rgba(255,200,110,.16) 100%)}
+.cv-live .cv-ph::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:50%;z-index:2;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,214,130,.42) 45%,rgba(255,250,225,.55) 50%,rgba(255,214,130,.42) 55%,transparent);transform:translateX(-130%) skewX(-14deg);animation:cvGold 6s ease-in-out 1.8s infinite}
+@keyframes cvGold{0%{transform:translateX(-130%) skewX(-14deg)}35%,100%{transform:translateX(260%) skewX(-14deg)}}
+.layout-cine .cover.opening .cv-tw,.layout-cine .cover.opening .cv-halo{opacity:0;animation:none}
+.cine-lite .cv-live .cv-ph::after{display:none}
+@media (prefers-reduced-motion:reduce){.cv-halo,.cv-tw,.cv-live .cv-ph::after{animation:none}.cv-tw{display:none}}
+
+/* ---------- the page and the name box in three parts (tool/cine/pages.py): the two ends keep their real shape, the plain middle
+   fills what is left, and they fade into each other, so nothing is stretched and no line shows at any zoom ---------- */
+body.layout-cine.cine-pg .cover-card{border-image:none!important;
+  background:var(--pg-t) 50% 0/100% auto no-repeat border-box,var(--pg-b) 50% 100%/100% auto no-repeat border-box,var(--pg-m) 0 0/100% 100% no-repeat border-box!important}
+body.layout-cine.cine-nm .gb-img.gb9.p2pl{border-image:none!important;border-color:transparent!important;
+  background:var(--nm-l) 0 0/var(--nl) 100% no-repeat border-box,var(--nm-r) 100% 0/var(--nr) 100% no-repeat border-box,
+    var(--nm-m) calc(var(--nl) - var(--nf)) 0/calc(100% - var(--nl) - var(--nr) + 2 * var(--nf)) 100% no-repeat border-box!important}
+body.layout-cine.cine-pg:not(.tpl-dark):not(.cine-lite) .cv-frame{filter:drop-shadow(0 5px 9px rgba(90,62,24,.2))}

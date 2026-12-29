@@ -1,0 +1,14 @@
+/* "Sunset Lakeside" only (body.gd-lake, loaded after tpl-garden.css): the White Garden Doors views on a white wooden gate by a
+   lake at sunset. Its own gate shape and warmer peach and rose-gold colours. Art: public/img/lakeside/. */
+.gd-lake{--gd-gold2:#f6d6bd}
+.gd-lake .cover-garden,.gd-lake .gd-stage{background:#e9d3c6}
+/* the gate: an arched top from 27% to 80% of the height, 20% to 80% of the width */
+.gd-lake .gd-door.l{transform-origin:20% 52%;clip-path:polygon(50% 27.2%,44% 27.4%,38% 28%,32% 29%,27% 30.2%,23% 31.4%,20% 32.6%,20% 80%,50% 80%)}
+.gd-lake .gd-door.r{transform-origin:80% 52%;clip-path:polygon(50% 27.2%,56% 27.4%,62% 28%,68% 29%,73% 30.2%,77% 31.4%,80% 32.6%,80% 80%,50% 80%)}
+.gd-lake .gd-wall{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,20% 32.6%,23% 31.4%,27% 30.2%,32% 29%,38% 28%,44% 27.4%,50% 27.2%,56% 27.4%,62% 28%,68% 29%,73% 30.2%,77% 31.4%,80% 32.6%,80% 80%,20% 80%,20% 32.6%)}
+.gd-lake .gd-shade{clip-path:polygon(20.4% 33%,23% 31.8%,27% 30.6%,32% 29.4%,38% 28.4%,44% 27.8%,50% 27.6%,56% 27.8%,62% 28.4%,68% 29.4%,73% 30.6%,77% 31.8%,79.6% 33%,79.6% 79.8%,20.4% 79.8%);background:rgba(40,22,18,.34)}
+.gd-lake .gd-std{border-color:rgba(246,214,189,.7);box-shadow:0 18px 44px rgba(70,35,25,.38)}
+.gd-lake .gd-std-n{color:#fbe3cf}
+.gd-lake main>section{box-shadow:0 14px 34px rgba(120,70,50,.13)}
+/* the words sit inside the gate, under the flower arch (the gate starts lower than the garden doors) */
+.gd-lake .gd-front{top:calc(50svh - var(--pw)*.4);height:calc(var(--pw)*.96)}

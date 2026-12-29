@@ -1,0 +1,155 @@
+/* WATERCOLOUR GARDEN "watercolour-garden" (layout "aqua", 2026-12-22; views/invite/aqua-*.ejs, public/js/aqua.js): a blank sheet of
+   watercolour paper that is painted into a rose garden with the couple, then stays alive; the letter's sections are wiped in with a brush
+   and painted flowers bloom at their corners. Only transforms, opacity, filters on small pieces and one mask per section move.
+   Pictures: public/img/aqua/ (tool/aqua/), -0 blush, -1 lilac, -2 dusty blue (the colour set, set in aqua-head.ejs). */
+.layout-aqua{--wa-e:cubic-bezier(.3,.7,.2,1);--sw:min(100vw,46svh,620px);--wa-ink:color-mix(in srgb,var(--ink) 88%,var(--primary));background:var(--bg)}
+.layout-aqua .inv-bg{background:var(--bg)}
+.layout-aqua .inv-bg::after,.cover-aqua::after{content:"";position:absolute;inset:0;background:var(--wa-paper) center/600px auto;mix-blend-mode:soft-light;opacity:.55;pointer-events:none}
+.layout-aqua main.inv-card{background:none!important;box-shadow:none;border:0;border-radius:0;margin-top:0;padding:0 18px 40px;overflow:hidden}
+.layout-aqua main>.paper-tex,.layout-aqua main .frame,.layout-aqua main :is(.orn-divider,.orn-divider-kg,.orn-glyph){display:none}
+
+/* ================= the cover: blank paper ================= */
+.cover.cover-aqua{display:block;padding:0;background:var(--bg);overflow:hidden;color:var(--ink);transition:none}.cover-aqua::before{display:none!important}
+.cover-aqua::after{z-index:0}
+.wa-front{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.6svh,30px);padding:calc(4svh + env(safe-area-inset-top)) 22px calc(4svh + env(safe-area-inset-bottom));text-align:center}
+.cover-aqua :is(.c-headline,.c-names,.c-date){margin:0;background:none;-webkit-text-fill-color:currentColor;text-shadow:none;filter:none;animation:none;opacity:1;transform:none}
+.cover-aqua .c-headline{color:var(--primary);font-family:var(--fk);font-size:clamp(.95rem,2.2svh,1.55rem);line-height:1.8;max-width:100%}
+.cover-aqua .c-headline :is(.g,.km,.en){background:none!important;-webkit-text-fill-color:currentColor!important;color:inherit;filter:none!important;animation:none!important;text-shadow:none!important}
+.cover-aqua .c-names{display:flex;flex-direction:column;align-items:center;gap:0;width:100%;color:var(--wa-ink);font-family:var(--fh);font-size:clamp(1.6rem,min(8.6vw,4.4svh),3.6rem);line-height:1.75;font-weight:400}
+.cover-aqua .c-names span{animation:none!important;text-shadow:none!important;filter:none!important}
+.cover-aqua .c-names>span{color:inherit;background:none;-webkit-text-fill-color:currentColor;word-break:keep-all;overflow-wrap:normal;max-width:100%}
+.cover-aqua .c-names .amp{font:400 .46em/1.5 var(--fk);color:var(--primary);-webkit-text-fill-color:currentColor;margin:0}
+html[lang=en] .cover-aqua .c-names .amp{font:400 .8em/1 var(--fl)}
+.cover-aqua .c-date{font-family:var(--fb);font-size:clamp(.82rem,1.8svh,1.2rem);line-height:1.7;color:var(--ink)}
+.wa-tm{white-space:nowrap}
+.wa-guest{max-width:100%}.cover-aqua .cp-dear{display:block;color:var(--muted);font-size:clamp(.78rem,1.7svh,1.1rem);line-height:1.6;margin:0 0 .15em;opacity:1;text-shadow:none!important;filter:none!important;background:none;-webkit-text-fill-color:currentColor}
+/* the guest's name on one slim brush stroke */
+.wa-band{box-sizing:border-box;min-width:min(66vw,360px);max-width:min(90vw,540px);margin:0 auto;padding:.42em 1.6em .5em;background:var(--wa-band) center/100% 100% no-repeat}
+.wa-band strong{display:block;font-family:var(--fk);font-weight:400;font-size:clamp(1rem,2.3svh,1.5rem);line-height:1.65;color:var(--wa-ink);text-wrap:balance}.wa-band.long strong{font-size:clamp(.86rem,1.9svh,1.22rem)}
+.cover-aqua .btn-open{position:relative;display:inline-flex;align-items:center;gap:.5em;margin:0;min-height:48px;padding:.45em 1.7em;border:0!important;border-radius:48% 52% 46% 54%/58% 44% 56% 42%;background:var(--btn)!important;color:var(--btn-ink);font-family:var(--fk);font-size:clamp(.94rem,2svh,1.25rem);box-shadow:0 2px 10px -3px color-mix(in srgb,var(--btn) 70%,transparent)!important;outline:0;animation:waBtn 3.2s ease-in-out infinite}
+.cover-aqua .btn-open .ic{width:1.1em;height:1.1em}
+.cover-aqua .btn-open::before,.cover-aqua .btn-open::after{display:none!important}
+@keyframes waBtn{0%,100%{transform:none;border-radius:48% 52% 46% 54%/58% 44% 56% 42%}50%{transform:translateY(-3px);border-radius:54% 46% 52% 48%/44% 58% 42% 56%}}
+/* drops of wet paint at the edges, softly spreading and drying */
+.wa-drops{position:absolute;inset:0;z-index:1;pointer-events:none}
+.wa-drops i{position:absolute;display:block;width:min(52vw,46svh,420px);aspect-ratio:1;background:center/contain no-repeat;opacity:.5;animation:waDrop 9s ease-in-out infinite alternate}
+.wa-drops .d1{left:-14%;top:-7%;background-image:var(--wa-blot-a)}.wa-drops .d2{right:-16%;top:16%;width:min(38vw,32svh,300px);background-image:var(--wa-blot-c);animation-delay:-3s}
+.wa-drops .d3{left:-12%;bottom:-6%;width:min(40vw,34svh,320px);background-image:var(--wa-blot-d);animation-delay:-5.5s}.wa-drops .d4{right:-13%;bottom:-9%;background-image:var(--wa-blot-b);animation-delay:-1.5s}
+@keyframes waDrop{from{transform:scale(.86) rotate(-4deg);opacity:.36}to{transform:scale(1.06) rotate(3deg);opacity:.58}}
+.wa-skip{position:absolute;z-index:9;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));display:none;align-items:center;gap:4px;min-height:40px;padding:0 15px;border:0;border-radius:20px;background:color-mix(in srgb,var(--paper) 85%,transparent);color:var(--ink);font:600 .86rem var(--fb);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.wa-skip .ic{width:14px;height:14px}.wa-go .wa-skip{display:inline-flex;animation:waIn .4s linear .9s both}
+/* Open: the words run and wash away like wet ink, the drops spread out and the sheet becomes the page under it */
+.cover-aqua.opening:not(.wa-gone){opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto}
+.wa-go .wa-front>*{animation:waRun .95s cubic-bezier(.5,0,.8,.6) calc(var(--i,0)*.07s) both}
+.wa-go .wa-front>:nth-child(2){--i:1}.wa-go .wa-front>:nth-child(3){--i:2}.wa-go .wa-front>:nth-child(4){--i:3}.wa-go .wa-front>:nth-child(5){--i:4}
+.wa-go .wa-drops i{animation:waSpread 1.3s ease-in both}
+.cover-aqua.wa-clear{background:transparent}.cover-aqua.wa-clear::after{opacity:0;transition:opacity .5s}
+.cover-aqua.wa-gone{opacity:0!important;pointer-events:none;transition:opacity .4s}
+@keyframes waRun{0%{opacity:1;filter:blur(0);transform:none}40%{opacity:.75;filter:blur(1.5px)}100%{opacity:0;filter:blur(7px);transform:translateY(16px) scaleY(1.12)}}
+@keyframes waSpread{to{transform:scale(1.7);opacity:0}}
+@keyframes waIn{from{opacity:0}to{opacity:1}}
+
+/* ================= the first page: the painting ================= */
+.layout-aqua .hero.reveal{opacity:1;transform:none;transition:none;min-height:0;padding:env(safe-area-inset-top) 0 8px;margin:0 -18px;background:none;text-align:center;overflow:visible}
+.layout-aqua .hero.reveal>*{opacity:1;transform:none;transition:none}
+.wa-cap{position:relative;z-index:3;padding:clamp(18px,4.2svh,46px) 22px 0}
+.layout-aqua .hero .headline{margin:0;color:var(--primary);background:none;-webkit-text-fill-color:currentColor;text-shadow:none;font-family:var(--fk);font-size:clamp(.95rem,2.2svh,1.5rem);line-height:1.8}
+.layout-aqua h1.names{display:flex;flex-direction:column;align-items:center;margin:.15em 0 0;color:var(--wa-ink);font-family:var(--fh);font-size:clamp(1.65rem,min(8.6vw,4.4svh),3.5rem);line-height:1.75;font-weight:400;text-shadow:none}
+.layout-aqua h1.names .n{background:none;-webkit-text-fill-color:currentColor;color:var(--wa-ink);filter:none!important;text-shadow:none!important;animation:none!important;overflow-wrap:normal;word-break:keep-all;max-width:100%}
+.layout-aqua h1.names .amp{font:400 .46em/1.5 var(--fk);color:var(--primary);-webkit-text-fill-color:currentColor;margin:0;background:none}
+html[lang=en] .layout-aqua h1.names .amp{font:400 .8em/1 var(--fl)}
+.wa-stage{position:relative;z-index:1;width:var(--sw);aspect-ratio:756/1344;margin:calc(var(--sw)*-.3) auto 0;pointer-events:none}
+.wa-stage>img,.wa-stage>canvas{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;margin:0}
+/* the wet edges: a soft copy of the painting under it that breathes, so the colour seems to keep bleeding out into the paper */
+.wa-wash{opacity:.7;transform:scale(1.04);animation:waBreath 7s ease-in-out infinite alternate}
+@keyframes waBreath{from{transform:scale(1.02);opacity:.5}to{transform:scale(1.075) translateY(-.6%);opacity:.9}}
+.wa-scene{z-index:1}
+.wa-cv{z-index:2}
+.wa-blooms{position:absolute;inset:0;z-index:3}
+/* a flower blooming in wet paint: a drop of colour spreads, the flower opens out of it and sharpens as the paint dries */
+.wa-b{position:absolute;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);transition:opacity 2.4s ease,filter 2.4s ease}
+.wa-b img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;max-width:none;margin:0}
+.wa-b .bl{inset:-45%;width:190%;height:190%;opacity:0;animation:waPool 3.4s ease-out both}
+.wa-b .fl{animation:waOpen 2.8s var(--wa-e) .25s both;rotate:var(--r,0deg)}
+.wa-b .fl.sway{animation:waOpen 2.8s var(--wa-e) .25s both,waSway 6s ease-in-out 3s infinite alternate}
+.wa-b.out{opacity:0;filter:blur(5px)}
+@keyframes waPool{0%{opacity:0;transform:scale(.2)}35%{opacity:.75}100%{opacity:.32;transform:scale(1)}}
+@keyframes waOpen{0%{opacity:0;transform:scale(.18) rotate(-28deg);filter:blur(7px) saturate(1.5)}45%{opacity:.9;filter:blur(2.5px) saturate(1.25)}100%{opacity:1;transform:none;filter:none}}
+@keyframes waSway{from{transform:rotate(-3deg) scale(1)}to{transform:rotate(3deg) scale(1.03)}}
+.wa-stage.rest :is(.wa-wash,.wa-b .fl){animation-play-state:paused}
+.layout-aqua .hero .date-badge{position:relative;z-index:3;display:block;margin:-2svh auto 0;padding:0 20px;border:0;background:none;box-shadow:none;color:var(--ink);font-size:clamp(.95rem,2.1svh,1.3rem);line-height:1.8}
+.layout-aqua .hero .date-badge span{display:block;color:inherit;font-size:1em}.layout-aqua .hero .date-badge .d-main{color:var(--primary);font-family:var(--fk)}.layout-aqua .hero .date-badge .d-lunar{color:var(--muted);font-size:.9em}
+/* the couple's clip or photo in a painted arch of roses: the picture fills the arch's empty middle, the arch lies over it */
+.layout-aqua .photo-wrap.wa-arch{position:relative;width:min(82vw,460px);max-width:none;height:auto;aspect-ratio:var(--ar);margin:26px auto 6px;padding:0;background:none;border:0;box-shadow:none;border-radius:0}
+.wa-hole{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:var(--h);overflow:hidden;border-radius:50% 50% 12px 12px/34% 34% 12px 12px;background:color-mix(in srgb,var(--primary) 10%,var(--paper))}
+.wa-arch .wa-hole{-webkit-mask:radial-gradient(closest-side,#000 82%,transparent 100%) center/104% 104%;mask:radial-gradient(closest-side,#000 82%,transparent 100%) center/104% 104%;border-radius:0}
+.layout-aqua .wa-hole .hero-photo,.wa-hole img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border:0;border-radius:0;box-shadow:none;margin:0;animation:none}
+.wa-fr{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;pointer-events:none}
+.layout-aqua .wa-mono .monogram{background:none;border:0;box-shadow:none;color:var(--primary)}
+/* the groom and the bride in two painted wreaths */
+.wa-pair{display:flex;align-items:center;justify-content:center;gap:2px;margin:14px auto 4px;width:min(96vw,600px)}
+.wa-oval{position:relative;flex:0 1 46%;aspect-ratio:var(--ar)}
+.wa-oval .wa-hole{border-radius:50%;-webkit-mask:radial-gradient(closest-side,#000 88%,transparent 100%);mask:radial-gradient(closest-side,#000 88%,transparent 100%)}
+.wa-oval.o2 .wa-fr{transform:scaleX(-1)}
+.wa-and{flex:0 0 auto;font:400 clamp(1.6rem,7vw,2.6rem)/1 var(--fl);color:var(--primary);font-style:normal}
+/* before Open nothing is painted yet; while painting (aqua.js, body.wa-paint) the words are written in after the brush */
+.has-cover:not(.wa-paint):not(.wa-done):not(.opened) .hero :is(.wa-cap,.wa-stage,.date-badge,.wa-arch,.wa-mono,.wa-pair){opacity:0!important}
+.wa-paint:not(.wa-done) :is(.wa-scene,.wa-wash){opacity:0;animation:none}
+.wa-paint:not(.wa-done) .wa-cap>*{animation:waInk 1.6s var(--wa-e) 2.6s both}.wa-paint:not(.wa-done) .wa-cap>:nth-child(2){animation-delay:3.1s}
+.wa-paint:not(.wa-done) .hero .date-badge{animation:waInk 1.4s var(--wa-e) 4s both}
+.wa-paint:not(.wa-done) .hero :is(.wa-arch,.wa-mono,.wa-pair){animation:waInk 1.4s var(--wa-e) 4.6s both}
+.wa-done .wa-wash{animation:waIn 1.6s ease both,waBreath 7s ease-in-out 1.6s infinite alternate}
+@keyframes waInk{0%{opacity:0;filter:blur(6px);transform:translateY(6px)}60%{opacity:1;filter:blur(1px)}100%{opacity:1;filter:none;transform:none}}
+
+/* ================= the letter ================= */
+.layout-aqua main>section.reveal:not(.hero){position:relative;isolation:isolate;margin:0;padding:56px 20px 48px;background:none;border:0;box-shadow:none;border-radius:0;opacity:0;transform:none;transition:none;text-align:center}
+.layout-aqua main>section.reveal:not(.hero)>*{opacity:1;transform:none;transition:none}
+/* a brush sweeps across and leaves the section behind it */
+.layout-aqua main>section.reveal.in:not(.hero){opacity:1;-webkit-mask:var(--wa-wipe) 100% 0/320% 100% no-repeat;mask:var(--wa-wipe) 100% 0/320% 100% no-repeat;animation:waWipe 1.35s cubic-bezier(.55,.1,.35,1) both}
+.layout-aqua main>section.reveal.in.wa-wiped:not(.hero){-webkit-mask:none;mask:none;animation:none}
+.layout-aqua main>section.reveal.wa-r.in:not(.hero):not(.wa-wiped){-webkit-mask-image:var(--wa-wipe-r);mask-image:var(--wa-wipe-r);animation-name:waWipeR}
+@keyframes waWipe{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes waWipeR{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}
+/* titles on a wash of colour */
+.layout-aqua .sec-title{position:relative;display:inline-block;margin:0 auto 20px;padding:.3em 1.5em .42em;color:var(--wa-ink);background:var(--wa-band) center/100% 100% no-repeat;-webkit-text-fill-color:currentColor;text-shadow:none;font-family:var(--fk);font-weight:400;font-size:1.3rem;line-height:1.75}
+.layout-aqua .sec-title::before,.layout-aqua .sec-title::after{display:none}
+.layout-aqua main section :is(p,li,small){color:var(--ink)}
+/* painted flowers that bloom at a section's corners when it comes in */
+.wa-cf{position:absolute;z-index:-1;width:min(30vw,170px);aspect-ratio:1;pointer-events:none;opacity:.94}
+.wa-cf img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;max-width:none;margin:0;opacity:0}
+.wa-cf.tl{left:-24px;top:-62px}.wa-cf.tr{right:-24px;top:-62px}.wa-cf.tr img.c{transform:scaleX(-1)}
+.wa-cf.br{right:-16px;bottom:-48px;width:min(19vw,105px)}.wa-cf.bl{left:-16px;bottom:-48px;width:min(19vw,105px)}
+.wa-cf.tl img.c{transform-origin:0 0}
+.layout-aqua section.in .wa-cf img.c{animation:waCorner 2.4s var(--wa-e) .7s both}
+.layout-aqua section.in .wa-cf.tr img.c{animation-name:waCornerR}
+.layout-aqua section.in .wa-cf img.f{animation:waOpen 2.6s var(--wa-e) 1.1s both}
+.layout-aqua section.in .wa-cf img.b{animation:waPool 3s ease-out .95s both}
+@keyframes waCorner{0%{opacity:0;transform:scale(.4);filter:blur(6px)}50%{opacity:.95;filter:blur(1.5px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes waCornerR{0%{opacity:0;transform:scaleX(-1) scale(.4) translate(-30%,-30%);filter:blur(6px)}50%{opacity:.95;filter:blur(1.5px)}100%{opacity:1;transform:scaleX(-1);filter:none}}
+.layout-aqua img.deco-div{display:block;width:min(80vw,440px);height:auto;margin:6px auto;opacity:.95}
+
+/* ================= drifting petals and a butterfly ================= */
+.wa-fx{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.wa-fx img{position:absolute;top:-8%;left:var(--x);width:var(--s);height:auto;max-width:none;opacity:0;animation:waFall var(--d) linear var(--w) infinite}
+@keyframes waFall{0%{opacity:0;transform:translate3d(0,0,0) rotate(0)}8%{opacity:.85}50%{transform:translate3d(9vw,56vh,0) rotate(170deg)}92%{opacity:.85}100%{opacity:0;transform:translate3d(-4vw,112vh,0) rotate(330deg)}}
+.wa-fx img.fly{top:60%;left:-12%;width:var(--s);animation:waFly 16s ease-in-out var(--w) infinite}
+@keyframes waFly{0%{opacity:0;transform:translate3d(0,0,0) rotate(8deg)}6%{opacity:.95}25%{transform:translate3d(35vw,-18vh,0) rotate(-6deg)}50%{transform:translate3d(70vw,-8vh,0) rotate(10deg)}62%{opacity:.95}70%,100%{opacity:0;transform:translate3d(122vw,-30vh,0) rotate(0)}}
+.wa-fx img.fly{animation-timing-function:ease-in-out}
+
+/* reduced motion, the recorder and weak phones: no brush, no wipes; everything simply shows */
+@media (prefers-reduced-motion:reduce){.layout-aqua main>section.reveal:not(.hero){opacity:1!important;-webkit-mask:none!important;mask:none!important;animation:none!important;transform:none!important}.layout-aqua main>section.reveal:not(.hero)>*{transform:none!important}.wa-cf img,.wa-b *{animation:none!important;opacity:1!important}.wa-wash,.wa-drops i,.cover-aqua .btn-open{animation:none!important}.wa-fx{display:none}}
+.embed.layout-aqua main>section.reveal:not(.hero){opacity:1;-webkit-mask:none;mask:none;animation:none}
+.wa-low .wa-fx{display:none}.wa-low .wa-wash{animation:none}
+/* tablets: a wider letter and everything in it about a third larger (zoom keeps the phone layout, only bigger) */
+@media (min-width:768px){
+  .layout-aqua{--sw:min(70vw,52svh,680px)}
+  .layout-aqua main.inv-card{max-width:860px;padding:0 30px 60px}.layout-aqua .hero.reveal{margin:0 -30px}
+  .layout-aqua main>section.reveal:not(.hero){zoom:1.32;padding:60px 28px 52px}
+  /* a map in a zoomed box is drawn too small by Chrome: the place section is not zoomed, only what is in it besides the map */
+  .layout-aqua main>section.reveal.venue:not(.hero){zoom:1;padding:80px 37px 69px}.layout-aqua main>section.venue>:not(:has(iframe)):not(.wa-cf){zoom:1.32}
+  .layout-aqua .photo-wrap.wa-arch{width:min(62vw,560px)}.wa-pair{width:min(80vw,700px)}
+  .layout-aqua .hero .date-badge{font-size:min(2.6vw,1.9svh)}
+  .wa-band{min-width:min(56vw,480px);max-width:min(80vw,680px)}.cover-aqua .btn-open{min-height:64px;font-size:1.5rem}.cover-aqua .cp-dear{font-size:1.3rem}
+  .cover-aqua .c-names,.layout-aqua h1.names{font-size:min(9.5vw,5.8svh)}.cover-aqua .c-headline,.layout-aqua .hero .headline{font-size:min(4vw,2.9svh)}
+  .cover-aqua .c-date{font-size:min(3vw,2.2svh)}.wa-band strong{font-size:min(3.6vw,2.7svh)}.wa-band.long strong{font-size:min(3vw,2.2svh)}.wa-drops i{width:min(46vw,40svh,560px)}
+}

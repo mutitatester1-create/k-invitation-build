@@ -1,0 +1,187 @@
+/* GOLDEN LOOM (layout + cover "loom"; views/invite/loom-cover.ejs, loom-hero.ejs, public/js/loom.js; 2026-12-21).
+   A light silk loom; Open weaves the cloth with the names in it, then its rows leave to both sides. Inside, one gold thread is
+   stitched down the page behind a needle, crossing over a woven band between the sections. Pictures: public/img/loom/ (generated,
+   tool/loom/); --lm-end (woven border), --lm-silk, --lm-band, --lm-patch come from page.ejs in the palette's silk colour.
+   Tablets: the root text size grows, so everything set in rem (text, buttons, gaps, thread) grows with it. */
+@media (min-width:768px) and (min-height:760px){html:has(body.layout-loom){font-size:21.5px}}
+.layout-loom{--e:cubic-bezier(.22,.8,.25,1);--gold:color-mix(in srgb,var(--accent) 88%,#6b4a14);font-size:1rem}
+.layout-loom .inv-bg{background:var(--lm-silk) 0 0/13rem 13rem var(--bg)}
+
+/* ================= the cover ================= */
+.cover-loom:where(.cover){--h0:6rem;padding:0;display:block;overflow:hidden;background:#f6f0e4;perspective:none;transition:none;touch-action:manipulation;color:var(--ink)}
+.cover-loom:where(.cover)::before{display:none}
+.cover-loom:where(.cover).opening{opacity:1;visibility:visible}
+.cover-loom canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.lm-bg,.lm-bg i{position:absolute;inset:0}
+.lm-warp{background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-10@5df860dca50ffd171b7c0e176c128f4f5a7a5ce6/img/loom/warp.webp) 0 0/100% 100% no-repeat}
+.lm-bg .lm-beam{bottom:auto;height:0;padding-top:min(38.24%,24vh);background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-7@226d2881129e3c11c8c6dc3facac1ad7f859b48f/img/loom/beam.webp) 0 0/100% 100% no-repeat}
+.lm-bg .lm-ray{left:-45%;right:auto;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:lmRay 7s ease-in-out infinite}
+@keyframes lmRay{0%,25%{transform:translateX(0)}85%,100%{transform:translateX(380%)}}
+
+/* title, names, date, guest, button: between the beam and the first finished rows */
+.lm-front{position:absolute;left:0;right:0;top:calc(min(20.5vw,13.2vh) + env(safe-area-inset-top)/2);bottom:calc(var(--h0) + 1.6rem);z-index:3;display:flex;align-items:center;justify-content:center;transition:opacity .4s ease,transform .5s var(--e)}
+.lm-fit{width:min(100%,27rem);padding:0 1.5rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:clamp(.3rem,1.5vh,1.1rem)}
+.lm-fit>*{margin:0!important}
+.cover-loom .c-headline{font-size:1.4rem;line-height:1.7;color:var(--primary)}
+.cover-loom .c-names{font-size:2.05rem;line-height:1.3;color:var(--primary);width:100%}
+.cover-loom .c-names .amp{font-family:var(--fb);font-weight:700;font-size:1rem;color:var(--gold);line-height:1.9}
+.cover-loom .c-names .amp+span{padding-top:.1em}
+.cover-loom .c-date{font-size:1.02rem;font-weight:700;color:var(--ink);line-height:1.7}
+.lm-tm{display:block;font-weight:400}
+.lm-guest{width:100%}
+.cover-loom .cp-dear{text-shadow:none;filter:none;display:block;font-size:.95rem;color:var(--ink);margin-bottom:.2rem}
+/* the guest's name on a strip of silk, sewn on with a running stitch above and below */
+.lm-label,.lm-hg strong{position:relative;display:inline-block;max-width:100%;padding:.72rem 1.7rem;background:var(--lm-silk) 50% 0/12rem;border-radius:.2rem;box-shadow:0 .45rem 1.1rem rgba(105,78,35,.16),0 .05rem .2rem rgba(105,78,35,.22)}
+.lm-label strong,.lm-hg strong{font-family:var(--fk);font-weight:400;font-size:1.16rem;line-height:1.75;color:var(--primary);overflow-wrap:anywhere;text-wrap:balance}
+.lm-label{min-width:12rem}
+.lm-label::before,.lm-label::after,.lm-hg strong::before,.lm-hg strong::after{content:"";position:absolute;left:.7rem;right:.7rem;height:.42rem;background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-13@152b72b79c4baf9683c1480404f29c95e872ba53/img/loom/stitch-h.webp) 50% 50%/1.38rem .42rem round}
+.lm-label::before,.lm-hg strong::before{top:.22rem}.lm-label::after,.lm-hg strong::after{bottom:.22rem}
+.layout-loom .lm-open{padding:.5rem 1.5rem .5rem .85rem;font-size:1.05rem;gap:.55rem;min-height:3rem;background:linear-gradient(180deg,color-mix(in srgb,var(--btn) 88%,#fff),var(--btn));box-shadow:0 .5rem 1.2rem color-mix(in srgb,var(--btn) 32%,transparent)}
+.lm-open img{width:1.42rem;height:auto;flex:none}
+.cover-loom.opening .lm-front{opacity:0;transform:translateY(-.8rem);pointer-events:none}
+
+/* the shuttle waits on the edge of the cloth */
+.lm-shuttle{position:absolute;left:0;top:0;z-index:4;width:min(8.6rem,36vw);height:auto;max-width:none;filter:drop-shadow(0 .3rem .35rem rgba(95,66,25,.28));will-change:transform;transform:translate3d(calc(50vw - 50%),-9rem,0);opacity:0}
+.cover-loom.lm-ready .lm-shuttle{opacity:1}
+
+/* the names in the cloth: come up with the woven edge (loom.js moves the two boxes against each other) */
+.lm-in{position:absolute;left:0;right:0;top:50%;z-index:5;overflow:hidden;transform:translateY(-50%);visibility:hidden;pointer-events:none}
+.lm-in2{padding:.6rem 1.4rem .8rem;text-align:center}
+.lm-in p{margin:0}
+.lm-ih{font-family:var(--fk);font-size:1.05rem;line-height:1.9;color:var(--gold)}
+.lm-ns{font-family:var(--fh);font-size:2.7rem;line-height:1.6;color:var(--primary);text-wrap:balance}
+.lm-ns>span{display:block}
+/* the letters are woven too: fine threads run through them */
+.lm-ns>span,.lm-ns>span *{background:repeating-linear-gradient(0deg,rgba(255,244,214,.26) 0 1px,transparent 1px 3px),linear-gradient(100deg,var(--primary),color-mix(in srgb,var(--primary) 62%,var(--accent)) 50%,var(--primary));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lm-ns>span:has(*){background:none;color:inherit}
+.lm-ns .en{font-family:var(--fl);font-size:.6em}
+.lm-ns .n-pre{display:block;font-size:.45em}
+.lm-ns i{display:block;font-family:var(--fb);font-style:normal;font-weight:700;font-size:1.1rem;line-height:1.7;color:var(--gold)}
+.lm-id{font-size:1.05rem;font-weight:700;margin-top:.4rem!important;color:var(--ink)}
+
+/* the finished cloth, cut in its rows of thread */
+.lm-rows{position:absolute;inset:0;z-index:2;visibility:hidden;overflow:hidden}
+.cover-loom .lm-rows canvas{height:auto;width:auto;will-change:transform}
+.cover-loom.lm-cloth .lm-rows{visibility:visible}
+.cover-loom.lm-cloth :is(.lm-bg,.lm-weave,.lm-live){display:none}
+.lm-live{z-index:3}
+.lm-sheen{position:absolute;left:-20%;right:-20%;top:0;height:46%;z-index:6;opacity:0;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(255,255,255,.5) 38%,rgba(255,250,232,.62) 50%,rgba(255,255,255,.3) 62%,transparent);transform:translateY(-110%) rotate(-7deg)}
+.cover-loom.lm-shine .lm-sheen{animation:lmSheen 1.5s cubic-bezier(.4,.1,.4,1) both}
+@keyframes lmSheen{0%{opacity:0;transform:translateY(-110%) rotate(-7deg)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateY(250%) rotate(-7deg)}}
+.cover-loom:where(.cover).lm-out{background:none;pointer-events:none}
+.lm-out .lm-in{opacity:0;transition:opacity .32s ease}
+.cover-loom.lm-out .lm-skip{display:none!important}
+.cover-loom:where(.cover).lm-gone{opacity:0;transition:opacity .6s ease}
+.lm-skip{position:absolute;right:.9rem;bottom:calc(.9rem + env(safe-area-inset-bottom));z-index:7;display:none;align-items:center;gap:.25rem;border:0;border-radius:99rem;padding:.45rem .95rem;font:700 .92rem/1.5 var(--fb);color:var(--primary);background:color-mix(in srgb,var(--paper) 88%,transparent);box-shadow:0 .2rem .8rem rgba(105,78,35,.2)}
+.lm-skip .en,.lm-open .en{display:none}
+.cover-loom.opening .lm-skip{display:inline-flex}
+/* no weaving (reduced motion, the story recorder, pictures not there yet): the finished cloth with the names, then the letter */
+.cover-loom.lm-calm .lm-in{visibility:visible;animation:lmFade .5s ease both}
+.cover-loom.lm-calm .lm-shuttle{display:none}
+@keyframes lmFade{from{opacity:0}}
+
+/* ================= the letter ================= */
+.layout-loom .inv-card{background:var(--lm-silk) 50% 0/14rem 14rem var(--paper);padding:0 0 calc(2.4rem + env(safe-area-inset-bottom));--ex:.95rem;--jh:6rem;border-radius:0}
+.layout-loom .inv-card::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--paper) 62%,transparent);pointer-events:none}
+.layout-loom .paper-tex{display:none}
+.layout-loom .inv-card>section{padding:1.5rem 2.3rem 1.3rem}
+.layout-loom .inv-card>section.schedule{padding-left:1.95rem;padding-right:1.95rem}
+.layout-loom .sec-title{font-size:1.4rem;line-height:1.7;margin:0;color:var(--primary)}
+.layout-loom .deco-div{width:min(12.5rem,64%);height:auto;margin:.1rem auto .9rem;filter:none}
+.layout-loom .deco-div.div-pick{max-height:4rem;object-fit:contain}
+.layout-loom .message .deco-div,.layout-loom .thanks .deco-div{margin-top:0}
+
+/* first page */
+.layout-loom .inv-card>section.hero{padding:0 0 1.2rem}
+.lm-end{display:block;width:100%;padding-top:41%;background:var(--lm-end) 0 0/100% 100% no-repeat}
+.layout-loom .headline{font-size:1.55rem;margin:.3rem 1.6rem 0;color:var(--primary)}
+.layout-loom .script-sub{margin:.1rem 1.6rem 0;font-family:var(--fl);font-style:italic;font-size:1.12rem;color:var(--muted)}
+.lm-photo{position:relative;width:100%!important;max-width:none;margin:1.1rem 0 1.2rem!important;display:grid;place-items:center}
+.lm-photo>:not(.lm-pband){position:relative;z-index:1}
+.lm-pband{position:absolute;left:0;right:0;top:50%;height:6.6rem;margin-top:-3.3rem;background:var(--lm-band) 50% 0/auto 100% repeat-x;filter:drop-shadow(0 .25rem .35rem rgba(105,78,35,.16))}
+/* the picture on a mat of plain silk, held by a running stitch all round */
+.lm-mat{width:min(66%,19rem);padding:.95rem;background:var(--lm-silk) 0 0/12rem,var(--paper);border-radius:.25rem;box-shadow:0 .9rem 2rem rgba(105,78,35,.22),0 .1rem .3rem rgba(105,78,35,.2)}
+.lm-mat::before,.lm-mat::after{content:"";position:absolute;pointer-events:none}
+.lm-mat::before{inset:.28rem .5rem;background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-13@152b72b79c4baf9683c1480404f29c95e872ba53/img/loom/stitch-h.webp) 0 0/1.38rem .42rem round no-repeat,url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-13@152b72b79c4baf9683c1480404f29c95e872ba53/img/loom/stitch-h.webp) 0 100%/1.38rem .42rem round no-repeat;background-repeat:round no-repeat}
+.lm-mat::after{inset:.5rem .28rem;background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-3@104eedde4fddb93dd23337e32dddc7ce5627b584/img/loom/stitch-v.webp) 0 0/.42rem 1.38rem no-repeat round,url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-3@104eedde4fddb93dd23337e32dddc7ce5627b584/img/loom/stitch-v.webp) 100% 0/.42rem 1.38rem no-repeat round;background-repeat:no-repeat round}
+.layout-loom .lm-mat .hero-photo{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:.12rem;border:0;outline:0;box-shadow:none}
+.layout-loom .lm-photo .hf,.layout-loom .lm-photo .hfa{width:min(66%,19rem)}
+.layout-loom .lm-photo .monogram{width:min(46%,12rem);background:var(--lm-silk) 50%/10rem;border:0;box-shadow:0 .8rem 1.8rem rgba(105,78,35,.2),inset 0 0 0 .1rem color-mix(in srgb,var(--accent) 60%,transparent)}
+.layout-loom .names{font-size:2.5rem;line-height:1.3;margin:0 1.4rem .5rem;color:var(--primary)}
+.layout-loom .names .en{font-size:.56em;line-height:1.35}
+.layout-loom .names .amp{font-family:var(--fb);font-weight:700;font-size:1.1rem;line-height:1.9;margin:0;color:var(--gold)}
+.layout-loom .names .amp+.n{padding-top:.1em}
+.layout-loom .date-badge{border:0;padding:.2rem 1.4rem;font-size:1.05rem;line-height:1.75}
+.lm-hg{padding:.6rem 1.6rem 0}
+.lm-hg small{display:block;font-size:.95rem;margin-bottom:.35rem;color:var(--muted)}
+.lm-hg strong{min-width:min(13rem,80%)}
+.lm-spool{width:2.5rem;height:auto;margin:1.5rem auto 0;filter:drop-shadow(0 .3rem .35rem rgba(105,78,35,.25))}
+
+/* woven band between two sections; the thread crosses over it */
+.lm-join{position:relative;height:var(--jh);overflow:hidden}
+.lm-bo,.lm-bi{position:absolute;inset:0;overflow:hidden;transition:transform 1.25s cubic-bezier(.45,.05,.2,1)}
+.lm-bi::before{content:"";position:absolute;left:0;right:0;top:50%;height:3rem;margin-top:-1.5rem;background:var(--lm-band) 50% 0/auto 100% repeat-x}
+.lm-join:not(.on) .lm-bo{transform:translate3d(-100%,0,0)}.lm-join:not(.on) .lm-bi{transform:translate3d(100%,0,0)}
+.lm-join.r:not(.on) .lm-bo{transform:translate3d(100%,0,0)}.lm-join.r:not(.on) .lm-bi{transform:translate3d(-100%,0,0)}
+.lm-join.last{height:12.5rem}
+.lm-join.last .lm-bo{display:none}
+.lm-tassel{position:absolute;left:50%;top:5.4rem;width:3rem;height:auto;margin-left:-1.5rem;transform-origin:50% 0;animation:lmSwing 3.6s ease-in-out infinite;filter:drop-shadow(0 .3rem .35rem rgba(105,78,35,.22))}
+@keyframes lmSwing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+
+/* the thread (loom.js): stitches down the edges, a cord across, each shown as far as the needle has come */
+.lm-rails{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.lm-seg{position:absolute;overflow:hidden}
+.lm-seg.off{visibility:hidden}
+.lm-seg>*{position:absolute;inset:0}
+.lm-seg.v>i{background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-3@104eedde4fddb93dd23337e32dddc7ce5627b584/img/loom/stitch-v.webp) 50% 0/.46rem 1.51rem repeat-y}
+.lm-seg>canvas{width:100%;height:100%}
+.lm-needle{position:absolute;left:0;top:0;width:.36rem;height:auto;max-width:none;margin:0;transform-origin:50% 0;filter:drop-shadow(0 .15rem .15rem rgba(95,66,25,.35));will-change:transform}
+
+/* parts of the sections in the same silk */
+.layout-loom .parents{padding-top:1.4rem!important;gap:.6rem}
+@media (max-width:389px){.layout-loom .datecal{font-size:.93em}}
+.layout-loom .pcol{position:relative;padding:.8rem .4rem 1.1rem;background:var(--lm-silk) 50% 0/11rem;border-radius:.2rem;box-shadow:0 .4rem 1rem rgba(105,78,35,.14),0 .05rem .2rem rgba(105,78,35,.2)} /* a sewn label each */
+.layout-loom .pcol::after{content:"";position:absolute;left:.6rem;right:.6rem;bottom:.3rem;height:.42rem;background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-13@152b72b79c4baf9683c1480404f29c95e872ba53/img/loom/stitch-h.webp) 50% 50%/1.38rem .42rem round}
+.layout-loom .pcol p{font-size:1rem;line-height:1.75}
+.layout-loom .message p{font-size:1.05rem;line-height:1.95;margin-top:.2rem;text-wrap:pretty}
+.layout-loom .cd-grid{gap:.55rem;max-width:25rem}
+.layout-loom .cd-grid div{position:relative;border:0;border-radius:.2rem;padding:.75rem .2rem 1.75rem;background:var(--lm-silk) 50% 0/9rem;box-shadow:0 .4rem 1rem rgba(105,78,35,.15),0 .05rem .2rem rgba(105,78,35,.2);overflow:hidden}
+.layout-loom .cd-grid div::after{content:"";position:absolute;left:0;right:0;bottom:.25rem;height:1.25rem;background:var(--lm-band) 50% 0/auto 100% repeat-x}
+.layout-loom .cd-grid b{font-size:1.75rem}
+.layout-loom .cd-grid small{font-size:.86rem;color:var(--ink)}
+.layout-loom .datecal .dc-day{color:var(--primary)}
+.layout-loom .timeline::before{width:.46rem;margin-left:-.16rem;border-radius:0;background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-3@104eedde4fddb93dd23337e32dddc7ce5627b584/img/loom/stitch-v.webp) 50% 0/.46rem 1.51rem repeat-y}
+.layout-loom .timeline{max-width:29rem;font-size:1rem}
+.layout-loom .tl-day{border:0;border-radius:.2rem;background:var(--lm-silk) 50% 0/9rem;font-size:1rem;box-shadow:0 .3rem .8rem rgba(105,78,35,.16),0 .05rem .2rem rgba(105,78,35,.2)}
+.layout-loom .tl-time,.layout-loom .tl-body{border:0;background:none;border-radius:0;font-size:1rem}
+.layout-loom .tl-time::after,.layout-loom .tl-body::before{display:none}
+.layout-loom .tl-icon,.layout-loom .tl-dot{border:0;border-radius:50%;background:var(--lm-silk) 50%/7rem;box-shadow:0 .2rem .6rem rgba(105,78,35,.22),0 0 0 .08rem color-mix(in srgb,var(--accent) 55%,transparent)}
+.layout-loom .tl-dot::before{inset:.1rem;background:var(--lm-patch) 50%/contain no-repeat;border-radius:0}
+.layout-loom .map{border:.45rem solid #fff;border-radius:.25rem;box-shadow:0 .5rem 1.4rem rgba(105,78,35,.18)}
+.layout-loom .btn{border-radius:99rem;font-size:1rem}
+.layout-loom .contact{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.layout-loom .field{background:rgba(255,255,255,.72)}
+
+@media (min-width:768px){
+  .layout-loom .inv-card{max-width:900px;margin:0 auto;--ex:1.6rem}
+  .layout-loom .inv-card>section:not(.hero){padding-left:5rem;padding-right:5rem}
+  .layout-loom :is(.rsvp-form,.wish-form,.wish-list){max-width:31rem}
+  .layout-loom .contacts>*{max-width:31rem;margin-left:auto;margin-right:auto}
+  .layout-loom .cd-grid{max-width:31rem;gap:.9rem}.layout-loom .cd-grid b{font-size:2.3rem}
+  .layout-loom .khqr-card{zoom:1.2}
+  .layout-loom .timeline{max-width:32rem;font-size:1.14rem;--tl-c:52px;--tl-g:12px}
+  .layout-loom .message p{font-size:1.18rem}
+  .lm-ns{font-size:4.2rem}.lm-ih{font-size:1.6rem}.lm-id{font-size:1.4rem}.lm-ns i{font-size:1.5rem}
+  .lm-shuttle{width:11.5rem}
+  .layout-loom .lm-end{position:relative;padding-top:0;height:12.4rem;background:none}
+  .lm-end::before,.lm-end::after{content:"";position:absolute;top:0;bottom:0;left:0;width:50%;background:var(--lm-end) 0 0/100% 100% no-repeat}
+  .lm-end::after{left:50%;transform:scaleX(-1)} /* turned over, so the two halves meet unseen */
+}
+/* embed (cards, the editor's phone preview) and reduced motion: everything there from the start */
+.embed .lm-join .lm-bo,.embed .lm-join .lm-bi{transform:none!important;transition:none}
+@media (prefers-reduced-motion:reduce){.lm-join .lm-bo,.lm-join .lm-bi{transform:none!important;transition:none}.lm-tassel,.lm-ray{animation:none!important}}
+.layout-loom .t-names{font-size:1.75rem;line-height:1.7;color:var(--primary)}
+.layout-loom .t-names i{font-family:var(--fb);font-style:normal;font-weight:700;font-size:.55em;color:var(--gold);margin:0 .4em}
+@media (max-height:700px){.cover-loom .lm-tm{display:none}.cover-loom .lm-label{padding:.6rem 1.2rem}}
+.cover-loom .cp-dear .en{color:var(--muted);letter-spacing:.06em}
+@media (min-width:768px){.lm-front{bottom:calc(var(--h0) + 2.9rem)}}

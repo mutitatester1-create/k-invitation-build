@@ -1,0 +1,192 @@
+/* ROMDOUL JOURNAL "romdoul-journal" (layout "romdoul", 2026-12-21; views/invite/romdoul-*.ejs, public/js/romdoul.js): a botanist's plate of
+   the romdoul under a sheet of tissue, then the letter as a field journal. Everything lies straight on one sheet of cotton paper; there
+   are no cards. Only transforms and opacity move. Pictures: public/img/romdoul/ (tool/romdoul/). */
+.layout-romdoul{--rj-pen:#77736c;--rj-sepia:#4a3322;--rj-stamp:#9a4a40;--rj-e:cubic-bezier(.3,.7,.2,1);--pw:min(90vw,41.5svh,660px);--ph:calc(var(--pw)*1.273 + 1svh);--rj-hand:"Fasthand",var(--fk);background:var(--bg)}
+.layout-romdoul .inv-bg{background:var(--bg) url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-6@b3a6c818706cccc804c24d0ba6138a07a40552c6/img/romdoul/paper.webp) center/cover;background-blend-mode:multiply}
+.layout-romdoul main.inv-card{background:none!important;box-shadow:none;border:0;border-radius:0;margin-top:0;padding:0 22px 40px;overflow:hidden}
+.layout-romdoul main>.paper-tex,.layout-romdoul main .frame,.layout-romdoul main :is(.orn-divider,.orn-divider-kg,.orn-glyph){display:none}
+
+/* ================= the plate ================= */
+.layout-romdoul .hero.reveal{opacity:1;transform:none;transition:none;min-height:0;padding:env(safe-area-inset-top) 0 10px;margin:0 -22px;background:none;text-align:center}
+.layout-romdoul .hero.reveal>*{opacity:1;transform:none;transition:none}
+.rj-plate{position:relative;width:var(--pw);aspect-ratio:776/988;margin:0 auto;top:1svh}
+.rj-plate img{position:absolute;display:block;max-width:none;margin:0}
+.rj-plate :is(.rj-ink,.rj-fl,.rj-fl i){position:absolute;inset:0;display:block}
+.rj-pen,.rj-ink{opacity:0}
+.rj-fl{animation:rjSway 7s ease-in-out infinite alternate}.rj-fl.fb{animation-duration:5.8s;animation-delay:-2.5s}.rj-fl.fc{animation-duration:6.4s;animation-delay:-4.6s}.rj-fl.fd{animation-duration:8s;animation-delay:-1.4s}
+.rj-plate.rest .rj-fl{animation-play-state:paused}
+@keyframes rjSway{from{transform:rotate(-.9deg)}to{transform:rotate(1deg)}}
+.rj-note{position:absolute;right:0;bottom:1.5%;width:38%;margin:0;text-align:center;color:var(--rj-pen);line-height:1.4}
+.rj-note b{display:block;font:400 clamp(.9rem,calc(var(--pw)*.052),1.7rem)/1.6 var(--rj-hand)}.rj-note span{display:block;white-space:nowrap;font:italic 500 clamp(.68rem,calc(var(--pw)*.036),1.15rem)/1.2 "Cormorant Garamond",serif}
+/* before the opening: the big flower is painted, the others are still pencil */
+.has-cover:not(.rj-draw):not(.rj-full):not(.opened) .rj-pen{opacity:.95}
+.has-cover:not(.rj-draw):not(.rj-full):not(.opened) .rj-fl:not(.fa){visibility:hidden}
+.has-cover:not(.rj-draw):not(.rj-full):not(.opened) :is(.rj-cap,.rj-note,.rj-tip,.rj-mono){opacity:0!important}
+/* the opening: pencil, ink, then the flowers one after another, petal by petal round their hearts */
+.rj-draw:not(.rj-full) .rj-pen{animation:rjOut 1.4s linear 1.6s both}
+.rj-draw:not(.rj-full) .rj-ink{animation:rjOut 1.4s linear 3.2s both;opacity:1}
+.rj-draw:not(.rj-full) .rj-ink img{animation:rjIn .7s ease-out calc(var(--i)*.26s) both}
+.rj-draw:not(.rj-full) .fa i:not(.p-c){animation:rjWake 1.7s cubic-bezier(.45,0,.2,1) calc(.35s + var(--n)*.16s) both}
+.rj-draw:not(.rj-full) :is(.fb,.fc,.fd) i{animation:rjPetal 1.7s var(--rj-e) calc(var(--b) + var(--n)*.2s) both}
+.rj-draw:not(.rj-full) :is(.fb,.fc,.fd) i.p-c{animation:rjCore 1.3s var(--rj-e) var(--b) both}
+.rj-draw:not(.rj-full) .fb{--b:1.35s}.rj-draw:not(.rj-full) .fc{--b:2.15s}.rj-draw:not(.rj-full) .fd{--b:2.9s}
+.rj-draw:not(.rj-full) .rj-note{animation:rjIn .9s linear 3.5s both}
+.rj-draw:not(.rj-full) :is(.rj-tip,.rj-mono){animation:rjUp 1s var(--rj-e) 4.2s both}
+.rj-draw:not(.rj-full) .rj-cap>*{animation:rjUp 1.1s var(--rj-e) 2.1s both}.rj-draw:not(.rj-full) .rj-cap>:nth-child(2){animation-delay:2.5s}.rj-draw:not(.rj-full) .rj-cap>:nth-child(3){animation-delay:3.1s}
+@keyframes rjIn{from{opacity:0}to{opacity:1}}@keyframes rjOut{from{opacity:.95}to{opacity:0}}
+@keyframes rjPetal{0%{opacity:0;transform:scale(.5) rotate(-12deg)}30%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes rjCore{0%{opacity:0;transform:scale(.82)}40%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes rjWake{0%{transform:none}38%{transform:scale(.8) rotate(-6deg)}100%{transform:none}}
+@keyframes rjUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* its caption */
+.rj-cap{position:relative;z-index:2;margin-top:2.4svh;padding:0 24px}
+.layout-romdoul .hero .headline{margin:0;color:var(--primary);background:none;-webkit-text-fill-color:currentColor;text-shadow:none;font-family:var(--fk);font-size:clamp(.95rem,2.1svh,1.5rem);line-height:1.8}
+.layout-romdoul h1.names{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .42em;margin:.1em 0 .15em;color:var(--rj-sepia);font-family:var(--fh);font-size:clamp(1.65rem,min(8.4vw,4.3svh),3.5rem);line-height:1.65;font-weight:400;text-shadow:none}
+.layout-romdoul h1.names .n{background:none;-webkit-text-fill-color:currentColor;color:var(--rj-sepia);filter:none!important;text-shadow:none!important;animation:none!important;overflow-wrap:normal;word-break:keep-all}
+.layout-romdoul h1.names .amp{font:400 .5em/1.6 var(--fk);color:var(--primary);-webkit-text-fill-color:currentColor;margin:0;background:none}
+.layout-romdoul .date-badge{display:block;margin:2px auto 0;padding:0;border:0;background:none;box-shadow:none;color:var(--ink);font-size:clamp(.92rem,2svh,1.3rem);line-height:1.75}
+.layout-romdoul .date-badge span{display:block;color:inherit;font-size:1em}.layout-romdoul .date-badge .d-lunar{color:var(--muted);font-size:.9em}
+
+/* a photo tipped in with four paper corners */
+.layout-romdoul .photo-wrap.rj-tip{position:relative;width:min(74vw,440px);max-width:none;height:auto;margin:34px auto 8px;padding:0;background:none;border:0;box-shadow:none}
+.rj-ph{position:relative;rotate:-1.1deg;box-shadow:0 1px 2px rgba(70,50,25,.25),0 5px 12px -4px rgba(70,50,25,.28)}
+.layout-romdoul .rj-ph .hero-photo{display:block;width:100%;height:auto;max-height:none;aspect-ratio:4/5;object-fit:cover;border:0;border-radius:0;box-shadow:none;margin:0;animation:none}
+.rj-co{position:absolute;width:15%;aspect-ratio:1;background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets@cc8c1001366192a3c95bfcae7fcecbdad1f947c2/img/romdoul/corner.webp) center/100% 100% no-repeat;filter:drop-shadow(0 1px 1px rgba(70,50,25,.28));z-index:2}
+.rj-co.a{left:-2.6%;top:-2%}.rj-co.b{right:-2.6%;top:-2%;transform:rotate(90deg)}.rj-co.c{right:-2.6%;bottom:-2%;transform:rotate(180deg)}.rj-co.d{left:-2.6%;bottom:-2%;transform:rotate(270deg)}
+.layout-romdoul .rj-mono .monogram{background:none;border:0;box-shadow:none;color:var(--rj-sepia)}
+
+/* ================= the tissue ================= */
+.cover.cover-romdoul{display:block;padding:0;background:none;overflow:hidden;perspective:1300px;perspective-origin:50% 35%;color:var(--ink)}.cover-romdoul::before{display:none!important}
+.rj-sheet{position:absolute;inset:0}.rj-tis{position:absolute;inset:0;background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-4@35b829588c4e82a5840c58305ef710aa0f2cfbf4/img/romdoul/tissue.webp) center/cover;opacity:.52}
+.rj-front{position:absolute;left:0;right:0;bottom:calc(1.6svh + env(safe-area-inset-bottom));min-height:calc(98.4svh - var(--ph) - .6svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:.4svh;padding:0 20px;text-align:center}
+.cover-romdoul :is(.c-headline,.c-names,.c-date){margin:0;background:none;-webkit-text-fill-color:currentColor;text-shadow:none;filter:none;animation:none;opacity:1;transform:none}
+.cover-romdoul .c-headline{color:var(--primary);font-family:var(--fk);font-size:clamp(.9rem,2.1svh,1.5rem);line-height:1.7;max-width:100%}
+.cover-romdoul .c-headline :is(.g,.km,.en){background:none!important;-webkit-text-fill-color:currentColor!important;color:inherit;filter:none!important;animation:none!important;text-shadow:none!important}
+.cover-romdoul .c-names{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .42em;width:100%;color:var(--rj-sepia);font-family:var(--fh);font-size:clamp(1.5rem,min(8.4vw,4.3svh),3.5rem);line-height:1.6;font-weight:400}
+.cover-romdoul .c-names span{animation:none!important;text-shadow:none!important;filter:none!important}
+.cover-romdoul .c-names>span{color:inherit;background:none;-webkit-text-fill-color:currentColor;word-break:keep-all;overflow-wrap:normal}
+.cover-romdoul .c-names .amp{font:400 .5em/1.6 var(--fk);color:var(--primary);-webkit-text-fill-color:currentColor;margin:0}
+.cover-romdoul .c-date{font-family:var(--fb);font-size:clamp(.8rem,1.75svh,1.2rem);line-height:1.65;color:var(--ink)}
+.rj-tm{white-space:nowrap}
+.rj-guest{max-width:100%}.cover-romdoul .cp-dear{display:block;color:var(--muted);font-size:clamp(.78rem,1.7svh,1.1rem);line-height:1.6;margin:0 0 .2em;opacity:1;text-shadow:none!important;filter:none!important;background:none;-webkit-text-fill-color:currentColor}
+.rj-label{box-sizing:border-box;min-width:min(62vw,340px);max-width:min(86vw,520px);margin:0 auto;padding:.1em .7em;rotate:-.8deg;border:16px solid transparent;border-image:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-12@aca55ca03314387eec0eda2df47a4c4cc12c3461/img/romdoul/label.webp) 40 fill/16px stretch;filter:drop-shadow(0 1px 1.5px rgba(70,50,25,.3))}
+.rj-label strong{display:block;font-family:var(--fk);font-weight:400;font-size:clamp(.98rem,2.3svh,1.5rem);line-height:1.6;color:var(--rj-sepia);text-wrap:balance}.rj-label.long strong{font-size:clamp(.84rem,1.85svh,1.2rem)}
+.cover-romdoul .btn-open{position:relative;margin:0;min-height:46px;padding:.4em 1.7em;border:0!important;border-radius:4px;background:var(--btn)!important;color:var(--btn-ink);font-family:var(--fk);font-size:clamp(.92rem,2svh,1.25rem);box-shadow:0 1px 2px rgba(60,40,15,.35)!important;outline:0;animation:rjBtn 3.4s ease-in-out infinite}
+.cover-romdoul .btn-open::before,.cover-romdoul .btn-open::after{display:none!important}
+@keyframes rjBtn{0%,100%{transform:none}50%{transform:translateY(-3px)}}
+.rj-skip{position:absolute;z-index:9;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));display:none;align-items:center;gap:4px;min-height:40px;padding:0 15px;border:0;border-radius:4px;background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--ink);font:600 .86rem var(--fb);box-shadow:0 1px 3px rgba(60,40,15,.25)}
+.rj-skip .ic{width:14px;height:14px}.rj-go .rj-skip{display:inline-flex;animation:rjIn .4s linear .8s both}.rj-gone .rj-skip{display:none}
+.cover-romdoul.opening:not(.rj-gone){opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto}
+.cover-romdoul.rj-gone{opacity:0!important;transition:opacity .4s;pointer-events:none}
+.rj-curlbox{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 0;transition:transform 1.25s cubic-bezier(.6,0,.9,.6) .72s}
+.rj-st{position:absolute;left:0;right:0;transform-style:preserve-3d;transform-origin:50% 0;transition:transform 1.05s cubic-bezier(.45,.05,.4,1) calc(var(--k)*.045s)}
+.rj-fc{position:absolute;inset:0 0 -.6px;overflow:hidden}.rj-fc .btn-open{animation:none}
+.rj-sh{position:absolute;inset:0;background:linear-gradient(rgba(120,104,78,.03),rgba(120,104,78,.09));opacity:0;transition:opacity .8s linear calc(var(--k)*.045s)}
+.rj-curl .rj-st{transform:rotateX(21deg)}.rj-curl .rj-sh{opacity:1}.rj-curl .rj-curlbox{transform:translate3d(6%,-128%,60px) rotateZ(-5deg)}
+.rj-curlbox .rj-front{transition:opacity .4s linear calc(var(--k)*.044s)}.rj-curl .rj-curlbox .rj-front{opacity:.07}
+.rj-lift .rj-sheet{transform:translate3d(4%,-112%,0) rotate(-4deg);transition:transform 1.3s cubic-bezier(.6,0,.8,.5)}
+.rj-fade .rj-sheet{opacity:0;transition:opacity .7s}
+
+/* ================= the journal ================= */
+.layout-romdoul main{counter-reset:rj}
+.layout-romdoul main>section.reveal:not(.hero){position:relative;margin:0;padding:30px 0 34px;background:none;border:0;box-shadow:none;border-radius:0;opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .9s var(--rj-e)}
+.layout-romdoul main>section.reveal.in:not(.hero){opacity:1;transform:none}
+.layout-romdoul main>section.reveal:not(.hero)>*{opacity:1;transform:none}
+/* title: a figure number in pencil, the title in sepia, one ruled line that is drawn across the page */
+.layout-romdoul .sec-title{counter-increment:rj;position:relative;margin:0 0 20px;padding:0 2px 7px;text-align:left;color:var(--rj-sepia);background:none;-webkit-text-fill-color:currentColor;text-shadow:none;font-family:var(--fk);font-weight:400;font-size:1.32rem;line-height:1.7}
+.layout-romdoul .sec-title::before{content:"រូបទី " counter(rj,khmer);position:static;display:block;width:auto;height:auto;margin:0;background:none;color:var(--rj-pen);-webkit-text-fill-color:currentColor;font:400 .92rem/1.6 var(--rj-hand)}
+html[lang=en] .layout-romdoul .sec-title::before{content:"Fig. " counter(rj);font:italic 500 1.05rem/1.4 "Cormorant Garamond",serif}
+.layout-romdoul .sec-title::after{content:"";position:absolute;left:0;right:0;bottom:0;top:auto;width:auto;height:1px;margin:0;background:var(--rj-sepia);opacity:.42;transform:scaleX(0);transform-origin:0 50%;transition:transform 1.3s var(--rj-e) .25s}
+.layout-romdoul .in .sec-title::after{transform:none}
+.layout-romdoul .deco-div{width:min(60%,240px);height:auto;margin:0 auto 12px}
+/* the parents: two specimen labels, not quite straight */
+.layout-romdoul .parents{display:flex;flex-direction:column;gap:14px}
+.layout-romdoul .parents .pcol{box-sizing:border-box;width:88%;padding:.35em .6em .5em;border:22px solid transparent;border-image:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-12@aca55ca03314387eec0eda2df47a4c4cc12c3461/img/romdoul/label.webp) 40 fill/22px stretch;background:none;border-radius:0;box-shadow:none;text-align:center;filter:drop-shadow(0 1px 2px rgba(70,50,25,.28))}
+.layout-romdoul .parents .pcol:nth-child(1){align-self:flex-start;rotate:-1.1deg}.layout-romdoul .parents .pcol:nth-child(2){align-self:flex-end;rotate:.8deg}
+.layout-romdoul .pcol small{display:block;color:var(--primary);font-size:.9rem;line-height:1.6;margin-bottom:.15em}.layout-romdoul .pcol p{margin:0;color:var(--rj-sepia);font-size:1.06rem;line-height:1.8;font-weight:400}
+.layout-romdoul .message p{margin:0 auto;max-width:30em;color:var(--ink);font-size:1.02rem;line-height:2.05;text-align:center;text-wrap:pretty}
+/* between the sections */
+.rj-between{position:relative;pointer-events:none}.rj-dr{position:relative;display:block}.rj-dr img,.rj-spec .sp{display:block;width:100%;height:auto}.rj-dr .w{position:absolute;inset:0;opacity:0}
+.rj-between.sprig{width:92%;margin:0 auto 6px -5%;rotate:-2deg}.rj-between.studies{width:100%;margin:6px auto 12px}
+.rj-between.pressed{margin:4px 0 8px}.rj-spec{position:relative;width:64%;max-width:330px;margin:0 6% 0 auto;rotate:16deg}
+.rj-spec .sp{filter:drop-shadow(0 1px 1px rgba(60,45,25,.35))}
+.rj-tape{position:absolute;width:21%;aspect-ratio:5/1;background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-14@3370cbde012f5644ba79ec478762a1f1d1cb699f/img/romdoul/tape.webp) center/100% 100% no-repeat;filter:drop-shadow(0 1px 1px rgba(60,45,25,.25));opacity:0;scale:1.25;transition:opacity .35s,scale .5s var(--rj-e)}
+.rj-tape.a{left:41%;top:32%;rotate:-14deg}.rj-tape.b{left:42%;top:62%;rotate:9deg;transition-delay:.25s}.rj-tape.c{left:44%;top:91%;rotate:-7deg;transition-delay:.5s}.on .rj-tape{opacity:1;scale:1}
+/* the date: a collector's stamp, pressed onto the page */
+.layout-romdoul .datecal{text-align:center}
+.layout-romdoul .datecal .dc-month,.layout-romdoul .datecal .dc-year{display:grid;place-items:center;box-sizing:border-box;height:46px;margin:0;padding:0;background:none;border:0;color:var(--rj-stamp);-webkit-text-fill-color:currentColor;font-family:var(--fk);font-size:1.06rem;line-height:1.5;letter-spacing:0}
+.layout-romdoul .datecal .dc-month{padding-top:7px}.layout-romdoul .datecal .dc-year{padding-bottom:9px}
+.layout-romdoul .datecal .dc-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 206px minmax(0,1fr);align-items:center;height:116px;gap:0;margin:0;max-width:none}
+.layout-romdoul .datecal .dc-row::before{content:"";position:absolute;left:50%;top:-47px;width:210px;height:210px;margin-left:-105px;background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-4@35b829588c4e82a5840c58305ef710aa0f2cfbf4/img/romdoul/stamp.webp) center/100% 100% no-repeat;rotate:-9deg;opacity:.86}
+.layout-romdoul .datecal .dc-side{border:0;padding:0 7px;margin:0;color:var(--ink);font-size:.94rem;line-height:1.6;background:none}
+.layout-romdoul .dc-day{position:relative;color:var(--rj-stamp);background:none;-webkit-text-fill-color:currentColor;text-shadow:none;font-family:var(--fk);font-weight:400;font-size:3.4rem;line-height:1.5;margin:0;padding:0}.layout-romdoul .datecal .dc-row .dc-day.two{font-size:2rem}
+.layout-romdoul .datecal:not(.in) :is(.dc-month,.dc-row,.dc-year){opacity:0}
+.layout-romdoul .datecal.in :is(.dc-month,.dc-year){animation:rjIn .5s ease-out .55s both}
+.layout-romdoul .datecal.in .dc-row{animation:rjPress .6s cubic-bezier(.5,0,.3,1) .4s both}
+@keyframes rjPress{0%{opacity:0;transform:scale(1.22) rotate(3deg)}55%{opacity:1;transform:scale(.985)}100%{opacity:1;transform:none}}
+.layout-romdoul .dc-lunar{margin:14px 0 0;color:var(--muted)}.layout-romdoul .addcal-t{margin-top:18px}
+/* the countdown: four numbers in ink over ruled lines */
+.layout-romdoul .cd-grid{max-width:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.layout-romdoul .cd-grid>div{border:0;border-radius:0;background:none;box-shadow:none;padding:0;text-align:center}
+.layout-romdoul .cd-grid b{display:block;padding:0 0 2px;border-bottom:1px solid color-mix(in srgb,var(--rj-sepia) 45%,transparent);color:var(--rj-sepia);background:none;-webkit-text-fill-color:currentColor;text-shadow:none;font:500 2.35rem/1.25 "Cormorant Garamond",serif;font-variant-numeric:lining-nums tabular-nums}
+.layout-romdoul .cd-grid small{display:block;margin-top:5px;color:var(--muted);font-size:.86rem}
+/* the programme: numbered figures along one stem */
+.layout-romdoul .timeline{counter-reset:it;max-width:none;margin:0;padding:0;list-style:none}.layout-romdoul .timeline::before{display:none}
+.layout-romdoul .timeline .tl-day{position:relative;display:block;width:auto;margin:0;padding:6px 0 10px;border:0;border-radius:0;background:none;box-shadow:none;color:var(--primary);font:400 1.04rem/1.7 var(--fk);text-align:center;animation:none}
+.layout-romdoul .timeline .tl-day:not(:first-child){padding-top:20px}
+.layout-romdoul .timeline .tl-item{counter-increment:it;position:relative;display:grid;grid-template-columns:3.3rem 92px minmax(0,1fr);gap:0;align-items:center;min-height:74px;width:auto;margin:0;padding:0;background:none;border:0;box-shadow:none}
+.layout-romdoul .timeline .tl-item::before{content:"";position:absolute;left:calc(3.3rem + 43px);top:0;bottom:-1px;width:6px;background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-11@49cd75f86a3412e98295113eb970d4c14c8dbae9/img/romdoul/stem.webp) center/100% 100% no-repeat}.layout-romdoul .timeline .tl-item:nth-child(even)::before{transform:scaleY(-1)}
+.layout-romdoul .timeline .tl-item::after,.layout-romdoul .tl-item :is(.tl-time,.tl-body)::after,.layout-romdoul .tl-item .tl-time::before{display:none!important}
+.layout-romdoul .tl-item :is(.tl-icon,.tl-dot){display:none}
+.layout-romdoul .tl-item .tl-time.tl-time{grid-column:1;grid-row:1;display:block;padding:0;margin:0;border:0!important;background:none;box-shadow:none;text-align:right;color:var(--primary);font-weight:700;font-size:1rem;line-height:1.5;animation:none}
+.layout-romdoul .tl-item .tl-body.tl-body{grid-column:3;grid-row:1;display:block;padding:9px 0 9px 4px;margin:0;border:0!important;border-radius:0;background:none;box-shadow:none;text-align:left;color:var(--ink);animation:none}
+.layout-romdoul .tl-item .tl-body::before{content:"រូប " counter(it,khmer);position:static;display:block;width:auto;height:auto;margin:0;background:none;color:var(--rj-pen);font:400 .82rem/1.45 var(--rj-hand);transform:none!important;animation:none!important}
+html[lang=en] .layout-romdoul .tl-item .tl-body::before{content:"fig. " counter(it);font:italic 500 .95rem/1.3 "Cormorant Garamond",serif}
+.layout-romdoul .tl-item .tl-body b{font-weight:400;font-size:1rem;line-height:1.65}
+.rj-leaf{position:absolute;left:calc(3.3rem + 47px);top:50%;width:40px;height:32px;margin-top:-29px;transform-origin:0 100%}.rj-leaf img{position:absolute;inset:0;width:100%;height:100%;max-width:none}.rj-leaf .w{opacity:0}
+.rj-leaf.l{transform:scaleX(-1) rotate(5deg)}.rj-leaf.r{transform:rotate(-5deg)}
+.rj-leaf.b{width:24px;height:45px;margin-top:-10px;transform-origin:0 0}.rj-leaf.b.l{transform:scaleX(-1) rotate(-30deg)}.rj-leaf.b.r{transform:rotate(-34deg)}
+.layout-romdoul .schedule:not(.in) .tl-item{opacity:0}.layout-romdoul .schedule.in .tl-item{animation:rjIn .8s ease-out calc(.15s + var(--i)*.09s) both}
+/* place, photos, forms */
+.layout-romdoul .venue{text-align:center}.layout-romdoul .v-name{color:var(--rj-sepia);font-family:var(--fk);font-size:1.2rem;line-height:1.7}.layout-romdoul .v-addr{color:var(--ink)}
+.layout-romdoul .venue :is(.map,.map-pic){border:7px solid #fffdf6;border-radius:0;box-shadow:0 1px 2px rgba(70,50,25,.3),0 5px 12px -5px rgba(70,50,25,.3)}
+.layout-romdoul .g-pola{gap:26px 20px;padding:10px 6px}.layout-romdoul .g-pola .g-item{padding:9px!important;border-radius:0;box-shadow:0 1px 2px rgba(70,50,25,.25),0 5px 12px -4px rgba(70,50,25,.28);--r:-1.2deg}
+.layout-romdoul .g-pola .g-item:nth-child(3n+2){--r:1.4deg}.layout-romdoul .g-pola .g-item:nth-child(3n){--r:.5deg}.layout-romdoul .g-pola .g-item img{filter:none;border-radius:0}
+.layout-romdoul .g-pola .gp-tape{inset:-5px;left:-5px;top:-5px;width:auto;height:auto;margin:0;transform:none;background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets@cc8c1001366192a3c95bfcae7fcecbdad1f947c2/img/romdoul/corner.webp) 0 0/19% auto no-repeat,url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-9@37b4f0c5433cb1f56af6c83a3300987d53b40626/img/romdoul/corner-b.webp) 100% 0/19% auto no-repeat,url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-4@35b829588c4e82a5840c58305ef710aa0f2cfbf4/img/romdoul/corner-c.webp) 100% 100%/19% auto no-repeat,url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-5@bcbf1824276a6bc90d666070ea036bb8173a5ff3/img/romdoul/corner-d.webp) 0 100%/19% auto no-repeat;box-shadow:none;border:0;opacity:1;filter:drop-shadow(0 1px 1px rgba(70,50,25,.25));pointer-events:none}
+.layout-romdoul .btn{border-radius:4px;box-shadow:none}
+.layout-romdoul :is(.field,.rsvp-form input,.rsvp-form textarea):not([type=radio]):not([type=hidden]){border:0;border-bottom:1px solid color-mix(in srgb,var(--rj-sepia) 50%,transparent);border-radius:0;background:color-mix(in srgb,var(--paper) 55%,transparent);box-shadow:none}
+.layout-romdoul .pills span{border-radius:4px}
+.layout-romdoul .wish{position:relative;margin:0 0 14px;padding:12px 16px;border:0;border-radius:1px;background:color-mix(in srgb,var(--paper) 70%,#fff);box-shadow:0 1px 2px rgba(70,50,25,.26);rotate:-.5deg}.layout-romdoul .wish:nth-child(even){rotate:.6deg}
+.layout-romdoul .wish b{color:var(--primary)}.layout-romdoul .contact{background:none;border:0;border-bottom:1px solid color-mix(in srgb,var(--rj-sepia) 28%,transparent);border-radius:0;box-shadow:none}
+.layout-romdoul .thanks{text-align:center}.layout-romdoul .t-names{color:var(--rj-sepia);background:none;-webkit-text-fill-color:currentColor;text-shadow:none;font-family:var(--fh)}.layout-romdoul .t-names i{font:400 .55em var(--fk);color:var(--primary);-webkit-text-fill-color:currentColor}
+
+/* tablets: everything larger */
+@media (min-width:768px){
+  .layout-romdoul{--pw:min(84vw,45svh,820px)}
+  .layout-romdoul main.inv-card{max-width:860px;padding:0 56px 70px;font-size:1.28rem}.layout-romdoul .hero.reveal{margin:0 -56px}
+  .layout-romdoul main>section.reveal:not(.hero){padding:46px 0 50px}
+  .layout-romdoul .sec-title{font-size:2rem;margin-bottom:30px}.layout-romdoul .sec-title::before{font-size:1.3rem}
+  .layout-romdoul .photo-wrap.rj-tip{width:min(62vw,560px);margin-top:50px}
+  .layout-romdoul .parents{gap:22px}.layout-romdoul .parents .pcol{width:70%;border-width:32px;border-image-width:32px}.layout-romdoul .pcol small{font-size:1.2rem}.layout-romdoul .pcol p{font-size:1.45rem}
+  .layout-romdoul .message p{font-size:1.4rem}
+  .layout-romdoul .datecal .dc-row{grid-template-columns:minmax(0,1fr) 350px minmax(0,1fr);height:200px}.layout-romdoul .datecal .dc-row::before{width:360px;height:360px;margin-left:-180px;top:-80px}.layout-romdoul .datecal :is(.dc-month,.dc-year){height:78px;font-size:1.7rem}.layout-romdoul .dc-day{font-size:6rem}.layout-romdoul .datecal .dc-row .dc-day.two{font-size:3.5rem}.layout-romdoul .datecal .dc-side{font-size:1.35rem}
+  .layout-romdoul .cd-grid{gap:28px}.layout-romdoul .cd-grid b{font-size:4rem}.layout-romdoul .cd-grid small{font-size:1.2rem}
+  .layout-romdoul .timeline .tl-item{grid-template-columns:7rem 150px minmax(0,1fr);min-height:112px}.layout-romdoul .timeline .tl-item::before{left:calc(7rem + 70px);width:10px}.rj-leaf{left:calc(7rem + 77px);width:66px;height:53px;margin-top:-46px}.rj-leaf.b{width:39px;height:74px;margin-top:-16px}
+  .layout-romdoul .timeline .tl-day{font-size:1.5rem}.layout-romdoul .tl-item .tl-time.tl-time{font-size:1.4rem}.layout-romdoul .tl-item .tl-body b{font-size:1.4rem}.layout-romdoul .tl-item .tl-body::before{font-size:1.1rem}
+  .layout-romdoul .v-name{font-size:1.7rem}.rj-spec{max-width:440px}
+  .layout-romdoul main :is(.rsvp-form,.rsvp-prev,.wish-list,.contact,.gift,.gifts>p,.venue>.btn,.thanks>.btn){zoom:1.35}.layout-romdoul main :is(.rsvp-form,.wish-list){max-width:none}.layout-romdoul :is(.dc-lunar,.addcal-t,.v-addr){font-size:1.3rem}.layout-romdoul .thanks p:not(.t-names){font-size:1.3rem}.layout-romdoul .t-names{font-size:2.6rem}.layout-romdoul .date-badge .d-time{font-size:1em}
+  .rj-label{border-width:24px;border-image-width:24px}.cover-romdoul .btn-open{min-height:64px;font-size:1.5rem}
+  .layout-romdoul h1.names,.cover-romdoul .c-names{font-size:min(8vw,5.4svh)}.cover-romdoul .c-headline,.layout-romdoul .hero .headline{font-size:min(3.6vw,2.6svh)}.cover-romdoul .c-date,.layout-romdoul .date-badge{font-size:min(2.6vw,1.9svh)}.cover-romdoul .cp-dear{font-size:1.25rem}.rj-label{max-width:680px}.rj-label strong{font-size:2rem}.rj-label.long strong{font-size:1.55rem}
+}
+.embed.layout-romdoul main>section.reveal{opacity:1!important;transform:none!important}
+.embed.layout-romdoul :is(.dc-month,.dc-row,.dc-year,.tl-item,.rj-tape){opacity:1!important;animation:none!important}.embed.layout-romdoul .sec-title::after{transform:none}
+@media (prefers-reduced-motion:reduce){.layout-romdoul *,.layout-romdoul *::before,.layout-romdoul *::after{animation:none!important}.layout-romdoul main>section.reveal:not(.hero),.layout-romdoul main :is(.dc-month,.dc-row,.dc-year,.tl-item){opacity:1!important;transform:none!important;transition:none!important}.layout-romdoul .sec-title::after{transform:none;transition:none}}
+
+/* no "Fig. 1 / រូបទី ១" labels over the titles and programme items (owner 2026-12-22) */
+.layout-romdoul .sec-title::before,html[lang=en] .layout-romdoul .sec-title::before,.layout-romdoul .tl-item .tl-body::before,html[lang=en] .layout-romdoul .tl-item .tl-body::before{content:none!important;display:none!important}
+
+/* the couple's clip tipped in like the top photo: paper corners, a slight tilt, no frame lines (owner 2026-12-22) */
+.layout-romdoul .vid-up{padding:0;border:0;border-radius:0;background:none;rotate:1deg;box-shadow:0 1px 2px rgba(70,50,25,.25),0 6px 14px -4px rgba(70,50,25,.3)}.layout-romdoul .vid-up video{border-radius:0}
+.layout-romdoul .vf-co{width:15%;max-width:64px;height:auto;aspect-ratio:1;border:0;border-radius:0;background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets@cc8c1001366192a3c95bfcae7fcecbdad1f947c2/img/romdoul/corner.webp) center/100% 100% no-repeat;filter:drop-shadow(0 1px 1px rgba(70,50,25,.28));z-index:2}
+.layout-romdoul .vf-co.a{left:-2.6%;top:-2%}.layout-romdoul .vf-co.b{right:-2.6%;top:-2%;left:auto;transform:rotate(90deg)}.layout-romdoul .vf-co.c{right:-2.6%;bottom:-2%;left:auto;top:auto;transform:rotate(180deg)}.layout-romdoul .vf-co.d{left:-2.6%;bottom:-2%;top:auto;transform:rotate(270deg)}

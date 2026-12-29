@@ -1,0 +1,12 @@
+/* AI upload form: views/dash/ai-new.ejs, views/admin/ai-fill-one.ejs */
+  .ai-admin-note { background: #fff6e0; border: 1px solid #f0d48a; border-radius: 10px; padding: 8px 12px; font-size: .9em; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .ai-drop { display: block; border: 2px dashed #c9b8a0; border-radius: 12px; padding: 22px; text-align: center; cursor: pointer; font-weight: 600; }
+  .ai-drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .ai-drop:focus-within { outline: 2px solid #8a5a2b; }
+  .ai-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin-top: 10px; }
+  .ai-thumbs img, .ai-thumbs .pdf { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 8px; background: #f3ede4; display: grid; place-items: center; font-weight: 700; }
+/* Admin > AI fill: what changed */
+.aif-row{padding:12px 0;border-bottom:1px solid var(--line)}.aif-row:last-child{border:0}.aif-row small{color:var(--muted);font-weight:600}
+.aif-old{color:var(--muted);text-decoration:line-through;overflow-wrap:anywhere;white-space:pre-line;font-size:.9rem}.aif-new{font-weight:600;overflow-wrap:anywhere;white-space:pre-line}
+.aif-new img{max-width:220px;width:100%;border-radius:6px;display:block;margin-top:6px}
+.aif-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.aif-acts form{margin:0}.aif-acts .wide{grid-column:1/-1}.aif-acts .btn{width:100%}

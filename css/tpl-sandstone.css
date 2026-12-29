@@ -1,0 +1,95 @@
+/* SANDSTONE ROMDOUL TERRACE inside (body.gd-sandstone, loaded after tpl-garden.css and tpl-hall.css; 2026-12-20): the page is
+   the sunset sky over the terrace, peach at the top and warm sand below, and every section is a carved ivory sandstone tablet:
+   a grainy stone face with an embossed edge, the carved kbach lintel laid across its top edge, the carved corner with romdoul
+   and a lotus bud on the top left and bottom right, and words cut into the stone (a light edge under dark letters). The
+   countdown sits in four carved stone rings, the couple photos in stone arches. Matcha green and lotus red only in small touches. */
+.gd-sandstone{--ss-stone:#efe3cf;--ss-stone2:#e2d1b6;--ss-edge:#b89a6a;--ss-deep:#6b4f36;--ss-ink:#3b2c1e;--ss-peach:#f2b48a;--ss-sun:#f7d7a8;--ss-green:#5b7340;--ss-red:#a8262e;
+  --ss-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .22 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* the sky: sunset peach at the top fading to warm sand, the terrace picture faint behind */
+.gd-sandstone .inv-bg{background:linear-gradient(180deg,#f6c49a 0,#f3d2ae 22%,#ecdcc2 48%,#d9c3a2 78%,#b99a74 100%)}
+.gd-sandstone .inv-bg::before{opacity:.26;filter:saturate(.8) sepia(.15);-webkit-mask:linear-gradient(#000,rgba(0,0,0,.45) 40%,rgba(0,0,0,.12));mask:linear-gradient(#000,rgba(0,0,0,.45) 40%,rgba(0,0,0,.12))}
+.gd-sandstone .inv-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 90% 30% at 50% 0,rgba(255,236,200,.55),transparent 70%),var(--ss-grain)}
+
+/* every section: a carved sandstone tablet */
+.gd-sandstone.layout-doors main>section{position:relative;margin:34px 0 64px;padding:64px 22px 48px;background:var(--ss-grain),linear-gradient(180deg,#f6ecdc,var(--ss-stone) 40%,var(--ss-stone2));border-radius:4px;box-shadow:0 1px 0 #fff8ea inset,0 -2px 0 rgba(107,79,54,.25) inset,0 0 0 1px rgba(184,154,106,.7),0 0 0 7px rgba(239,227,207,.55),0 0 0 8px rgba(184,154,106,.55),0 24px 40px rgba(80,52,28,.28)}
+/* the carved kbach lintel across the top edge */
+.gd-sandstone.layout-doors main>section:not(.gallery)::after{content:"";position:absolute;left:14%;right:14%;top:-20px;width:auto;height:44px;transform:none;translate:none;background:var(--km-divider) center/contain no-repeat;filter:drop-shadow(0 4px 4px rgba(80,52,28,.35));pointer-events:none}
+/* the section icon: a small round carved stone boss under the lintel */
+.gd-sandstone.layout-doors main>section:not(.hero)::before{position:relative;z-index:1;width:46px;height:46px;margin:-30px auto 22px;background:var(--gi) center/20px no-repeat,radial-gradient(circle at 35% 30%,#fbf3e4,var(--ss-stone2) 70%,#cdb592);border:1px solid var(--ss-edge);box-shadow:inset 0 2px 2px #fff8ea,inset 0 -2px 3px rgba(107,79,54,.3),0 3px 6px rgba(80,52,28,.25);filter:sepia(.25)}
+/* carved corners: the corner's long arms run into the lintel, so both sit on the top (the top-left one as drawn, the other
+   mirrored to the top right) and the tablet's head reads as one carved gable */
+.gd-sandstone.layout-doors .reveal>.gd-sprig{width:104px}
+.gd-sandstone .gd-sprig.tl{left:-8px;top:-8px}
+.gd-sandstone .reveal>.gd-sprig.br{right:-8px;top:-8px;bottom:auto;left:auto;scale:-1 1;transform-origin:50% 50%}
+@media (prefers-reduced-motion:no-preference){
+  .gd-sandstone.layout-doors:not(.embed) .in>.gd-sprig.br{animation-name:ssCornerTR,gdWindB}
+}
+@keyframes ssCornerTR{from{scale:0 0;opacity:0}to{scale:-1 1}}
+/* words cut into the stone */
+.gd-sandstone.layout-doors main>section .sec-title{color:var(--ss-deep);text-shadow:0 1px 0 #fff8ea,0 -1px 0 rgba(80,52,28,.25)}
+.gd-sandstone.layout-doors main>section>.sec-title::before,.gd-sandstone.layout-doors .datecal .dc-month::before,.gd-sandstone.layout-doors .thanks::after{border:none;background:none;color:var(--ss-green);padding:0;letter-spacing:.3em;font-size:.64rem}
+.gd-sandstone.layout-doors main>section>img.deco-div{display:none}
+
+/* the opening tablet: a soft sunset glow at its head */
+.gd-sandstone.layout-doors main>section.hero{padding-top:46px;background:var(--ss-grain),radial-gradient(ellipse 80% 120px at 50% 0,rgba(242,180,138,.35),transparent),linear-gradient(180deg,#f6ecdc,var(--ss-stone) 40%,var(--ss-stone2))}
+/* the title: bronze letters cut into the stone (the letters are a clipped gradient, so the carved edge is a drop shadow,
+   never a text-shadow, which would show through the clear letters) */
+.gd-sandstone.layout-doors .hero>.headline{color:var(--ss-deep);background-image:linear-gradient(105deg,#5a3a1c 0,#8a6030 30%,#c79a52 48%,#8a6030 64%,#5a3a1c 100%);background-size:100% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 1px 0 #fffaf0) drop-shadow(0 -1px 0 rgba(80,52,28,.35));margin-bottom:6px}
+/* a small carved lotus line under the title */
+.gd-sandstone.layout-doors .hero>.headline::after{content:"";display:block;width:min(240px,60%);height:22px;margin:10px auto 0;background:var(--km-divider) center/contain no-repeat;-webkit-text-fill-color:initial}
+/* the parents: a sunken stone panel with a double carved edge, brown name labels and a stone boss with the heart between */
+.gd-sandstone.layout-doors .hero .parents{margin:18px -2px 22px;padding:20px 10px 16px;border-radius:6px;border:1px solid rgba(184,154,106,.75);background:var(--ss-grain),linear-gradient(180deg,#e9dcc4,#f3eadb 40%,#efe3cf);box-shadow:inset 0 2px 6px rgba(107,79,54,.22),inset 0 -1px 0 #fff8ea,0 0 0 4px rgba(246,236,220,.9),0 0 0 5px rgba(184,154,106,.55)}
+.gd-sandstone.layout-doors .parents .pcol small{border:none;background:linear-gradient(180deg,#8a6a4a,var(--ss-deep));color:#fff6e6;box-shadow:0 2px 4px rgba(80,52,28,.25),inset 0 1px 0 rgba(255,240,210,.35)}
+.gd-sandstone.layout-doors .parents .pcol p{color:var(--ss-ink)}
+.gd-sandstone .gd-heart{width:34px;color:var(--ss-red)}
+.gd-sandstone .gd-heart::before{background:linear-gradient(transparent,rgba(184,154,106,.8) 20%,rgba(184,154,106,.8) 80%,transparent)}
+.gd-sandstone .gd-heart svg{width:30px;height:30px;padding:7px;box-sizing:border-box;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbf3e4,var(--ss-stone2) 70%,#cdb592);border:1px solid var(--ss-edge);box-shadow:inset 0 1px 1px #fff8ea,0 2px 4px rgba(80,52,28,.25)}
+
+/* the photos on the open sky, deep brown titles */
+.gd-sandstone.layout-doors main>section.gallery{padding:0;background:none;border-radius:0;box-shadow:none}
+.gd-sandstone.layout-doors main>section.gallery::before{margin:0 auto 12px}
+
+/* the countdown: each number inside a carved stone ring */
+.gd-sandstone.layout-doors .cd-grid{display:grid;grid-template-columns:repeat(4,minmax(0,80px));justify-content:center;gap:8px;padding:0 2px}
+.gd-sandstone.layout-doors .countdown .cd-grid>div{min-width:0;aspect-ratio:1/1.03;padding:0;display:grid;place-content:center;border-radius:50%;background:var(--km-crest) center/contain no-repeat,radial-gradient(circle,#fbf3e4 0 52%,transparent 53%);border:none;box-shadow:none}
+.gd-sandstone.layout-doors .cd-grid b{color:var(--ss-deep);font-size:1.45rem;line-height:1;text-shadow:0 1px 0 #fff8ea}
+.gd-sandstone.layout-doors .cd-grid small{color:var(--ss-red);font-size:.6rem}
+
+/* buttons: warm stone with a carved edge */
+.gd-sandstone.layout-doors main .btn,.gd-sandstone.layout-doors main button[type=submit]{background:linear-gradient(180deg,#9a7a56,var(--ss-deep));border:1px solid var(--ss-edge);color:#fff6e6}
+
+/* couple photos in round-topped stone arches */
+.gd-sandstone.layout-doors .an-ph{border-radius:999px 999px 6px 6px}
+.gd-sandstone.layout-doors .an-fr::after{border-radius:999px 999px 10px 10px;border-color:var(--ss-edge)}
+
+/* the end: a darker sandstone tablet at dusk with light words */
+.gd-sandstone.layout-doors main>section.thanks{background:var(--ss-grain),linear-gradient(180deg,#9c7c58,#7a5c40 55%,#5e452f)}
+.gd-sandstone.layout-doors main>section.thanks,.gd-sandstone.layout-doors main>section.thanks *{color:#fff3e0}
+.gd-sandstone.layout-doors main>section.thanks .sec-title,.gd-sandstone.layout-doors main>section.thanks .t-names{color:var(--ss-sun);text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.gd-sandstone.layout-doors main>section.thanks::after{color:var(--ss-sun)}
+
+@media (min-width:600px){
+  .gd-sandstone.layout-doors main>section{padding:80px 56px 66px}
+  .gd-sandstone.layout-doors main>section:not(.gallery)::after{height:60px;top:-28px}
+  .gd-sandstone.layout-doors main>section:not(.hero)::before{width:58px;height:58px;margin:-34px auto 30px}
+  .gd-sandstone.layout-doors .cd-grid{grid-template-columns:repeat(4,116px);gap:16px}
+  .gd-sandstone.layout-doors .cd-grid b{font-size:2rem}
+  .gd-sandstone.layout-doors .reveal>.gd-sprig{width:150px}
+}
+
+/* the cover: a soft ivory stone disc inside the carved ring so the initials read over the curtains */
+.gd-sandstone .gd-crest .c-mono{border-radius:50%;background:radial-gradient(circle,rgba(251,243,228,.94) 0,rgba(239,227,207,.9) 60%,rgba(239,227,207,0) 72%)}
+.gd-sandstone.layout-doors .cover .c-mono span,.gd-sandstone.inv:not(.embed) .cover .c-mono span{background-image:linear-gradient(135deg,#6b4a22,#a9772f 45%,#7a5424 70%,#5a3a18);background-size:100% 100%;animation:none;filter:drop-shadow(0 1px 0 #fff8ea)}
+/* Khmer page: the ring between the two names says ជាគូ ("វិសាល ជាគូ សុភា"); the cover crest keeps the initials with ជាគូ between */
+html[lang=km] .gd-sandstone .gd-st i{font-size:0;line-height:0}
+html[lang=km] .gd-sandstone .gd-st i::after{content:"ជាគូ";display:block;font-size:max(13px,7.5cqw);line-height:1.5;padding:.1em 0 .05em}
+html[lang=km] .gd-sandstone .gd-ring .gd-st b{display:none}
+html[lang=km] .gd-sandstone .gd-ring .gd-st i::after{font-family:'Moul',serif;font-size:29cqw;font-weight:400;line-height:1;padding:0}
+html[lang=km] .gd-sandstone .gd-ring .gd-st{transform:translateY(var(--jk-y,10cqw));padding:8cqw 6cqw 14cqw;margin:-8cqw -6cqw -14cqw}
+html[lang=km] .gd-sandstone .gd-ring .gd-st{background-image:linear-gradient(135deg,#5a3a1c,#9a6c30 50%,#5a3a1c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.gd-sandstone .gd-ring{--jk-y:13cqw}
+/* cover names: each name takes its own width (a long Khmer name spilled over ជាគូ), ជាគូ sits between them with even space each side */
+.gd-sandstone .gd-sl-names{gap:0}
+.gd-sandstone .gd-sl-names span{flex:0 1 auto}
+.gd-sandstone .gd-sl-names i{margin:0 .7em;position:relative;top:.05em}

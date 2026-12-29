@@ -1,0 +1,265 @@
+/* FLOWER GATES (layout + cover "fgate"; views/invite/fgate-cover.ejs, fgate-hero.ejs, public/js/fgate.js; 2026-12-26): five designs after the
+   owner's photos of real Khmer wedding gates, one layout, five openings (see fgate.js). Pictures: public/img/fg<design>/ (drawn in Gemini,
+   cut by tool/fgate/cut.py): stage-k (the gate; doorway and ovals are holes), aisle-k (the hall behind the doorway), paper-k (a panel in its
+   moulding), damask-k (its plain middle, repeats), plaque-k, divider-k, petals-k, spray-k, oval, gold-mask, curtain-k. k = the colour 0-2.
+   page.ejs writes the variables from fit.json: the holes --d* (door) --a* --b* (ovals), --cr (how much of each side may go), --gate-top,
+   --ox --oy (middle of the doorway), --ga --gy (the first page's crop), --sl --sr (the moulding), and the design's words: --fg-ink ... */
+@media (min-width:768px) and (min-height:760px){html:has(body.layout-fgate){font-size:21.5px}}
+.layout-fgate{--e:cubic-bezier(.22,.8,.25,1);--gold:#a8752a;--gilt:linear-gradient(100deg,#8d5f1c,#c9973f 28%,#f3d891 46%,#b07c2c 62%,#8a5b1a);font-size:1rem}
+.layout-fgate .inv-bg{background:linear-gradient(color-mix(in srgb,var(--bg) 55%,transparent) 0 0),var(--fg-damask) 50% 0/30rem auto repeat var(--bg)}
+
+/* ===== the stage (cover and first page) ===== */
+.fg-scene{position:absolute;aspect-ratio:9/16}
+.fg-stage{position:absolute;inset:0;width:100%;height:100%;max-width:none;z-index:2;pointer-events:none}
+.fg-hole{position:absolute;z-index:1;overflow:hidden;background:#2a1410}
+.fg-door{left:var(--dl);right:var(--dr);top:var(--dt);bottom:var(--db)}
+.fg-ov{border-radius:50%;margin:-.15%}
+.fg-ov.l{left:var(--al);right:var(--ar);top:var(--at);bottom:var(--ab)}.fg-ov.r{left:var(--bl);right:var(--br);top:var(--bt);bottom:var(--bb)}
+.fg-hole :is(img,video){position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 25%;display:block;border:0;border-radius:0;box-shadow:none;margin:0;aspect-ratio:auto}
+.fg-aisle{position:absolute;inset:0;background:var(--fg-aisle) 50% 42%/cover no-repeat}
+.fg-ov:empty{background:var(--fg-aisle) 50% 40%/cover}
+/* a shine that runs over the gold carving only */
+.fg-gold{position:absolute;inset:0;z-index:5;pointer-events:none;-webkit-mask:var(--fg-mask) 0 0/100% 100%;mask:var(--fg-mask) 0 0/100% 100%;background:linear-gradient(104deg,transparent 38%,rgba(255,236,186,.95) 48%,#fff8e6 50%,rgba(255,236,186,.95) 52%,transparent 62%) 160% 0/300% 100% no-repeat;mix-blend-mode:screen;opacity:0}
+/* warm light from the open doorway over the carpet */
+.fg-spill{position:absolute;left:10%;right:10%;top:40%;bottom:0;z-index:5;pointer-events:none;background:radial-gradient(42% 40% at 50% 48%,rgba(255,226,160,.62),rgba(255,206,130,.2) 55%,transparent 75%);mix-blend-mode:screen;opacity:0;transition:opacity 1.6s ease}
+@keyframes fgShine{0%{opacity:0;background-position:160% 0}12%{opacity:1}75%{opacity:1}100%{opacity:0;background-position:-60% 0}}
+
+.fg-wing{display:none}
+
+/* ===== the cover ===== */
+.cover-fgate:where(.cover){padding:0;display:block;overflow:hidden;background:var(--fg-sky);perspective:none;transition:none;touch-action:manipulation;color:#3c1d14}
+.cover-fgate:where(.cover)::before{display:none}
+.cover-fgate:where(.cover).opening{opacity:1;visibility:visible}
+.fg-back{position:absolute;inset:-2.5rem;background:var(--fg-stage) 50% 100%/cover no-repeat;filter:blur(18px) saturate(1.05) brightness(1.02)}
+/* phones: the picture fills the width (a tall phone may cut --cr of each side); wider screens: as high as the screen, its edges melt */
+.cover-fgate .fg-scene{--sw:max(100vw,min(calc(100vw / (1 - 2 * var(--cr))),56.25vh));--sw:max(100vw,min(calc(100vw / (1 - 2 * var(--cr))),56.25dvh));left:50%;bottom:var(--lift,0px);width:var(--sw);transform:translateX(-50%);transform-origin:var(--ox) var(--oy)}
+@media (min-width:601px){.cover-fgate .fg-scene{--sw:min(100vw,56.25vh);--sw:min(100vw,56.25dvh)}
+  /* the wall goes on at both sides: the same picture mirrored, edge to edge, the lit hall in its openings */
+  .fg-wing{display:block;position:absolute;top:0;bottom:0;width:100%;z-index:2;transform:scaleX(-1)}
+  .fg-wing::after{content:"";position:absolute;inset:0;background:var(--fg-stage) 0 0/100% 100% no-repeat;-webkit-mask:linear-gradient(180deg,transparent,#000 14%);mask:linear-gradient(180deg,transparent,#000 14%)}
+  .fg-back{background:linear-gradient(var(--fg-sky) 55%,var(--fg-deep) 80%);filter:none}
+  .fg-wing.l{right:calc(100% - 1px)}.fg-wing.r{left:calc(100% - 1px)}
+  .fg-wing::before{content:"";position:absolute;left:3%;right:3%;top:var(--dt);bottom:var(--db);background:var(--fg-aisle) 50% 45%/auto 130%}
+}
+.cover-fgate .fg-scene::before{content:"";position:absolute;left:-60vw;right:-60vw;top:-100vh;bottom:86%;background:linear-gradient(0deg,transparent,color-mix(in srgb,var(--fg-sky) 62%,transparent) 30%)}
+.cover-fgate .fg-stage{-webkit-mask:linear-gradient(180deg,transparent,#000 14%);mask:linear-gradient(180deg,transparent,#000 14%)}
+.cover-fgate .fg-door :is(img,video){transition:opacity 1.3s ease}
+.cover-fgate .fg-aisle{filter:brightness(.55);transition:filter 1.8s ease}
+.fg-gild .fg-gold{animation:fgShine 1.9s ease-in-out both}
+.fg-door-on .fg-door :is(img,video){opacity:0}
+.fg-door-on .fg-aisle{filter:brightness(1.12)}
+.fg-door-on .fg-spill{opacity:1}
+/* through the gate: the stage grows round the doorway until the aisle fills the screen */
+.fg-push .fg-scene{transform:translateX(-50%) scale(var(--zk,6));transition:transform 2.7s cubic-bezier(.5,.02,.7,.6)}
+.fg-push .fg-back{opacity:0;transition:opacity 1.4s ease .6s}
+
+/* the title in the sky above the gate; fgate.js lifts the gate up to it (--lift), so the couple stay clear of the words below */
+.fg-front{position:absolute;left:0;right:0;top:calc(1rem + env(safe-area-inset-top));z-index:5;display:flex;justify-content:center;transition:opacity .7s ease,transform 1s var(--e)}
+.fg-front::before{content:"";position:absolute;left:50%;top:-1.8rem;bottom:-1.4rem;width:min(120%,34rem);transform:translateX(-50%);z-index:-1;background:radial-gradient(50% 50%,rgba(var(--fg-halo),.72) 35%,rgba(var(--fg-halo),.34) 66%,transparent)}
+.cover-fgate .c-headline{margin:0!important;font-size:clamp(1.35rem,7vw,2.1rem);line-height:1.6;width:min(100%,calc(100vw - 7.4rem));text-align:center;color:var(--fg-ink)}
+.cover-fgate .c-headline :is(*){filter:none!important;background:none!important;color:var(--fg-ink)!important;-webkit-text-fill-color:var(--fg-ink)!important;animation:none!important;text-shadow:0 1px 0 rgba(var(--fg-halo),.7)}
+.opening .fg-front{opacity:0;transform:translateY(-1.2rem);pointer-events:none}
+/* the lower part melts into the design's own deep colour: the names, the date and the guest's name stand together on it (owner, 2026-12-26) */
+.cover-fgate{--fg-deep:color-mix(in srgb,var(--btn) 46%,#120608)}
+.fg-shade{position:absolute;left:0;right:0;bottom:0;height:var(--sh,55%);z-index:4;pointer-events:none;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--fg-deep) 50%,transparent) 17%,color-mix(in srgb,var(--fg-deep) 84%,transparent) 34%,var(--fg-deep) 58%);transition:opacity 1.1s ease}
+.opening .fg-shade{opacity:0;transition:opacity .8s ease .4s}
+/* under the lifted picture, below the names (dark there; the picture comes down before the names have gone, fgate.js) */
+.cover-fgate .fg-scene::after,.fg-many .fg-gt::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:60%;background:var(--fg-stage) 50% 100%/100% auto no-repeat;transform:scaleY(-1)}
+.fg-words{--z:var(--fz,1rem);font-size:var(--z);width:100%;box-sizing:border-box;text-align:center}
+.cover-fgate .c-names{margin:0!important;font-size:1.95em;line-height:1.35;width:100%}
+.cover-fgate .c-names>span,.cover-fgate .c-names>span *{background:linear-gradient(100deg,#d9ab55,#f6dfa0 28%,#fff6d8 46%,#e8c274 62%,#d9ab55) 0 0/220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fgGilt 6s ease-in-out infinite alternate;filter:drop-shadow(0 1px 1px rgba(20,6,4,.55))}
+.cover-fgate .c-names>span:has(*){background:none;animation:none}
+.cover-fgate .c-names .en{line-height:1.35}
+.cover-fgate .c-names .amp{font-family:var(--fb);font-weight:700;font-size:max(.46em,.8rem);line-height:1.4;color:#fff1d6;display:block;font-style:normal;text-shadow:0 1px .3rem rgba(20,6,4,.7)}
+.fg-row .c-names{display:flex;align-items:center;justify-content:center;gap:.5em}.fg-words:not(.fg-wrap) .c-names>span{white-space:nowrap}
+.cover-fgate .c-date{margin:0!important;font-size:max(.95em,.9rem);font-weight:700;line-height:1.6;color:#fff1d6;text-shadow:0 1px .3rem rgba(20,6,4,.7)}
+.cover-fgate .c-date .en,.fg-plaque .cp-dear .en{color:inherit!important;opacity:1}
+@keyframes fgGilt{to{background-position:100% 0}}
+
+/* the guest's name on the gold plaque: the carved ends keep their shape, the red middle grows for a long name (fgate.js makes
+   the name as big as fits on two lines, 1.4rem down to 0.8rem) */
+.fg-foot{position:absolute;left:0;right:0;bottom:calc(1.1rem + env(safe-area-inset-bottom));z-index:5;padding:0 1rem;display:flex;flex-direction:column;align-items:center;gap:.45rem;text-align:center;transition:opacity .45s ease,transform .6s var(--e)}
+.fg-plaque .cp-dear{display:block;color:var(--fg-pt);opacity:.92;font-size:.8rem;line-height:1.4;margin-top:.15rem;filter:none;text-shadow:var(--fg-ps)}
+.fg-plaque{--pw:min(21rem,90vw);width:var(--pw);min-height:calc(var(--pw)*.375);padding-bottom:calc(var(--pw)*.062);box-sizing:border-box;display:grid;place-content:center;justify-items:center;text-align:center;border:solid transparent;border-width:calc(var(--pw)*.129) calc(var(--pw)*.22) calc(var(--pw)*.075);border-image:var(--fg-plaque) 38% 22% 22% fill/calc(var(--pw)*.129) calc(var(--pw)*.22) calc(var(--pw)*.075) stretch;filter:drop-shadow(0 .35rem .5rem rgba(40,8,6,.4))}
+.fg-plaque strong{display:block;margin:0 calc(var(--pw)*-.09);font-family:var(--fk);font-weight:400;font-size:var(--gf,1.06rem);line-height:1.5;color:var(--fg-pt);text-shadow:var(--fg-ps);overflow-wrap:anywhere;text-wrap:balance}
+.layout-fgate .fg-open{min-height:3rem;padding:.5rem 1.9rem;font-size:1.04rem;border-radius:99rem;color:#fff8ea;background:linear-gradient(180deg,color-mix(in srgb,var(--btn) 78%,#fff),var(--btn));box-shadow:0 0 0 .1rem #e0b866,0 .5rem 1.3rem rgba(30,5,5,.45)}
+.fg-open .en,.fg-skip .en{display:none}
+.opening .fg-foot{opacity:0;transform:translateY(1rem);pointer-events:none}
+.fg-skip{position:absolute;right:.9rem;bottom:calc(.9rem + env(safe-area-inset-bottom));z-index:9;display:none;align-items:center;gap:.25rem;border:0;border-radius:99rem;padding:.45rem .95rem;font:700 .92rem/1.5 var(--fb);color:var(--primary);background:rgba(255,248,240,.9)}
+.cover-fgate.opening .fg-skip{display:inline-flex}
+
+/* the light of the hall comes over the screen as the guest steps through the gate */
+.fg-light{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(60% 50% at 50% 46%,rgba(255,240,206,.9),rgba(255,222,160,.4) 55%,transparent 85%);mix-blend-mode:screen}
+.fg-push .fg-light{animation:fgLight 2.7s ease-in both}
+.fg-warm .fg-light{opacity:.4;transition:opacity 1.2s ease}
+@keyframes fgLight{0%{opacity:0}35%{opacity:.35}80%{opacity:.5}100%{opacity:1}}
+.fg-pet{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
+.cover-fgate:where(.cover).fg-gone{opacity:0;transition:opacity .7s ease}
+
+/* ----- the five openings (everything they add is in .fg-play) ----- */
+.fg-play{position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none}
+/* portraits: the two frames off the walls */
+.fg-card{position:absolute;aspect-ratio:1/1.2756;will-change:transform}
+.fg-cph{position:absolute;inset:11.5% 14.5%;border-radius:50%;overflow:hidden;background:#2a1410}.fg-cph img{width:100%;height:100%;object-fit:cover;display:block}
+.fg-cfr{position:absolute;inset:0;background:var(--fg-oval) 50%/100% 100% no-repeat;filter:drop-shadow(0 .8rem 1.1rem rgba(40,14,8,.4))}
+/* bloom: the wreath */
+.fg-wreath{position:absolute;width:0;height:0}.fg-bud{position:absolute;aspect-ratio:1;background:var(--fg-spray) 50%/contain no-repeat;opacity:0;filter:drop-shadow(0 .25rem .3rem rgba(60,20,50,.28))}
+/* flower: the gold four-petal flower round the picture of the hall */
+.fg-iris{position:absolute;inset:0}.fg-ir{position:absolute;overflow:hidden;transform:scale(0);will-change:transform}
+.fg-ir.r0{background:linear-gradient(120deg,#7d5216,#e9c677 30%,#fff1c4 45%,#b98a35 60%,#7d5216)}.fg-ir.r1{background:linear-gradient(60deg,#5b3410,#8d5f1c 40%,#6d4314 60%,#4a2a0c)}.fg-ir.r2{background:linear-gradient(300deg,#8d5f1c,#f3d891 40%,#c9973f 60%,#8d5f1c)}.fg-ir.r3{background:#3a1c10}
+.fg-iin{position:absolute;background:var(--fg-aisle) 50% 50%/cover no-repeat}
+/* gates: one gate behind the other */
+.fg-far{position:absolute;inset:0;background:var(--fg-aisle) 50% 45%/cover no-repeat}.fg-gt{position:absolute;will-change:transform}.fg-gt .fg-door{background:none}.fg-gt .fg-stage{-webkit-mask:linear-gradient(180deg,transparent,#000 14%);mask:linear-gradient(180deg,transparent,#000 14%)}.fg-gt::before{content:"";position:absolute;left:-60vw;right:-60vw;top:-100vh;bottom:84%;background:var(--fg-sky)}.fg-many .fg-scene{visibility:hidden}
+.fg-many .fg-back{opacity:0;transition:opacity 1.5s ease 1s}
+/* curtain: two silk halves */
+.fg-cur{position:absolute;top:-1%;bottom:-1%;width:52%;background:var(--fg-curtain) 50% 100%/cover no-repeat;transform-origin:0 50%;will-change:transform;box-shadow:0 0 1.6rem rgba(20,24,40,.4)}.fg-cur.l{left:0}.fg-cur.r{left:100%}
+.fg-line{position:absolute;top:0;bottom:0;left:50%;width:.4rem;margin-left:-.2rem;background:linear-gradient(90deg,transparent,#fff6d8 35% 65%,transparent);box-shadow:0 0 2rem .5rem rgba(255,228,160,.7);opacity:0}
+.fg-in .fg-scene{visibility:hidden}.fg-in .fg-back{inset:0;background:var(--fg-aisle) 50% 45%/cover no-repeat;filter:none;animation:fgNear 3.4s ease-out both}
+@keyframes fgNear{from{transform:scale(1)}to{transform:scale(1.14)}}
+/* the crest with the couple's initials: on the gate (cover), as the seal on the silk (opening) and over the title (first page) */
+.fg-mono.c-mono{position:absolute;z-index:3;left:var(--ml);right:var(--mr);top:var(--mt);bottom:var(--mb);width:auto;aspect-ratio:auto;margin:0;display:grid;place-items:center;container-type:size;pointer-events:none}
+.fg-mono.c-mono span{font-family:var(--fk);font-weight:400;font-size:58cqh;line-height:1;white-space:nowrap;letter-spacing:-.02em;color:#8a5a14;text-shadow:0 -.02em 0 rgba(84,48,6,.75),0 .035em 0 rgba(255,246,206,.95)}
+.fg-mono.c-mono span.w2{font-size:min(50cqh,34cqw)}.fg-mono.c-mono span.w3{font-size:min(40cqh,22cqw)}
+.fg-silk{position:absolute;top:-1%;height:103%;width:51.5%;background:var(--fg-silk) 0 100%/auto 100% no-repeat;transform-origin:0 0;will-change:transform}.fg-silk.l{left:0}.fg-silk.r{right:0;transform-origin:50% 0}
+.fg-seal{position:absolute;filter:drop-shadow(0 .9rem 1.1rem rgba(10,30,4,.5));will-change:transform}
+.fg-sealimg{position:absolute;inset:0;background:var(--fg-crest) 50%/contain no-repeat}
+.fg-seal .fg-sealt.c-mono{left:24%;right:24%;top:var(--st,30%);bottom:var(--sb,26%)}
+.fg-seal::after{content:"";position:absolute;inset:0;z-index:4;-webkit-mask:var(--fg-crest) 50%/contain no-repeat;mask:var(--fg-crest) 50%/contain no-repeat;background:linear-gradient(104deg,transparent 40%,rgba(255,250,226,.95) 50%,transparent 60%) 160% 0/300% 100% no-repeat;opacity:0}
+.fg-lit.fg-seal::after{animation:fgShine 1.5s ease-in-out both}
+.fg-rays{position:absolute;left:50%;width:150vmax;height:150vmax;margin:-75vmax;border-radius:50%;opacity:0;background:repeating-conic-gradient(rgba(255,232,160,.5) 0 5deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 46%);mask:radial-gradient(circle,#000 8%,transparent 46%)}
+/* swags: rows of scalloped silk and the chandelier in front of them */
+.fg-swag{position:absolute;background:var(--fg-swag) 0 0/100% 100% no-repeat;will-change:transform}
+.fg-lamp{position:absolute;aspect-ratio:1;z-index:40;will-change:transform}
+.fg-lampimg,.fg-lampon{position:absolute;inset:0;background:var(--fg-lamp) 50%/contain no-repeat}.fg-lampimg{filter:brightness(.55) saturate(.7)}
+.fg-lampon{opacity:0;transition:opacity 1s ease}.fg-lit .fg-lampon{opacity:1}
+.fg-glow{position:absolute;inset:-55%;background:radial-gradient(50% 50%,rgba(255,226,160,.75),rgba(255,206,120,.26) 45%,transparent);transition:opacity 1.2s ease}.fg-lit .fg-glow{opacity:1!important}
+.fg-star{position:absolute;width:1.5rem;aspect-ratio:1;margin:-.75rem;opacity:0;background:radial-gradient(50% 6%,#fff,transparent),radial-gradient(6% 50%,#fff,transparent),radial-gradient(22% 22%,rgba(255,246,214,.9),transparent)}
+.fg-lit .fg-star{animation:fgStar 1.3s ease-in-out infinite}
+@keyframes fgStar{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(var(--k,1)) rotate(28deg)}}
+
+/* ===== the letter ===== */
+.layout-fgate .fg-crest.c-mono{position:relative;width:8.6rem;aspect-ratio:1;margin:0 auto .3rem;filter:drop-shadow(0 .35rem .5rem rgba(40,30,6,.3))}
+.fg-crest .fg-mono.c-mono{left:24%;right:24%;top:var(--st,30%);bottom:var(--sb,26%)}
+.layout-fgate .inv-card{background:none;padding:0 0 calc(2.4rem + env(safe-area-inset-bottom));border-radius:0;box-shadow:none;overflow:hidden}
+.layout-fgate .paper-tex{display:none}
+/* every section is a damask panel in its gold moulding */
+.layout-fgate .inv-card>section:not(.hero){position:relative;margin:.9rem .7rem;padding:3.6rem 2.4rem 3.3rem;border:.01px solid transparent;border-image:var(--fg-paper) var(--sl)/calc(var(--sr) * 1rem) stretch;background:var(--fg-damask) 50% 0/100% auto repeat-y;box-shadow:0 .5rem 1.4rem rgba(70,20,20,.14)}
+.layout-fgate .inv-card>section:is(.schedule,.gallery,#s-gallery,#s-gifts,#s-schedule):not(.hero){padding-left:1.9rem;padding-right:1.9rem}
+.layout-fgate .sec-title{font-size:1.4rem;line-height:1.7;margin:0;color:var(--primary)}
+.layout-fgate .deco-div{width:min(14rem,80%);height:auto;margin:.2rem auto .9rem;filter:none}
+.layout-fgate .deco-div.div-pick{max-height:4rem;object-fit:contain}
+
+/* first page: the title, the hall inside from side to side with the couple in the gold oval, the names (owner, 2026-12-26: inside, not the gate again) */
+.layout-fgate .inv-card>section.hero{position:relative;padding:1.6rem 0 2rem;background:none}
+.layout-fgate .headline{font-size:min(1.45rem,5.2vw);margin:.2rem 4rem 0;color:var(--primary)}
+.fg-hall{position:relative;width:100%;aspect-ratio:1/1.42;margin:.2rem 0 .3rem;background:var(--fg-aisle) 50% 12%/cover no-repeat;-webkit-mask:linear-gradient(180deg,transparent,#000 9%,#000 84%,transparent);mask:linear-gradient(180deg,transparent,#000 9%,#000 84%,transparent)}
+.layout-fgate .inv-card>section.hero:has(>.fg-full){padding-top:0}
+/* the hall fills the whole first screen, with the title, the oval, the names and the date in it (owner, 2026-12-26) */
+.fg-full{--hs:rgba(8,14,26,.5);position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;box-sizing:border-box;min-height:100svh;padding:calc(3.5rem + env(safe-area-inset-top)) 0 6.4rem;overflow:hidden;--fade:linear-gradient(180deg,#000 88%,transparent)}
+.fg-full::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,var(--hs),transparent 26%),var(--fg-aisle) 50% 0/cover no-repeat;-webkit-mask:var(--fade);mask:var(--fade)}
+.fg-full:has(.fg-crest){padding-top:.9rem}.layout-fgate .fg-full:has(.fg-crest) .fg-big{width:min(56vw,27svh,25rem)}
+.fg-full .fg-hall{background:none;-webkit-mask:none;mask:none;margin:.5rem 0 0;overflow:visible;aspect-ratio:auto;height:auto;flex:none}
+.fg-full .fg-hall.bare{display:none}
+.layout-fgate .fg-full .fg-big{position:relative;left:auto;top:auto;transform:none;margin:0 auto;height:auto;width:min(60vw,31svh,25rem)}
+.fg-full:has(.fg-hall.bare){justify-content:center;padding-top:5rem}
+.layout-fgate .fg-full .fg-crest.c-mono{width:min(6.2rem,12svh);margin-bottom:.1rem;flex:none}
+/* a soft shade behind the words: the picture stays bright, the gold stays readable on any hall */
+.fg-full :is(.headline,.names,.date-badge){position:relative}
+.fg-full::after{content:"";position:absolute;z-index:-1;left:-6%;right:-6%;top:44%;bottom:3%;background:radial-gradient(50% 50%,rgba(8,14,26,.6),rgba(8,14,26,.4) 52%,transparent);pointer-events:none}
+.fg-full:has(.fg-hall.bare)::after{top:20%;bottom:20%}
+/* gold leaf letters: light runs over them, a dark edge under them; each line rises out of a glow */
+.layout-fgate .fg-full .headline{width:100%;box-sizing:border-box;margin:0;padding:0 1rem;font-size:min(2.05rem,6.8vw);line-height:1.6;text-wrap:balance;color:#ffeab8;text-shadow:none;filter:drop-shadow(0 1px 0 rgba(74,42,4,.9)) drop-shadow(0 2px 5px rgba(6,10,20,.75))}
+.layout-fgate .fg-full .headline .en{opacity:1}
+.layout-fgate .fg-full .names{margin:.5rem 1rem .1rem;font-size:min(2.75rem,10.6vw);line-height:1.45;filter:drop-shadow(0 1.5px 0 rgba(74,42,4,.95)) drop-shadow(0 3px 7px rgba(6,10,20,.8))}
+.layout-fgate .fg-full :is(.headline:not(:has(*)),.headline *,.names .n,.names .n *){background:linear-gradient(105deg,#e9bd62,#ffe9ae 18%,#f1c871 34%,#fffbe9 47%,#fffbe9 51%,#f3cd7a 62%,#ffe7a8 80%,#e5b65a) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;animation:fgLeaf 5.5s ease-in-out infinite alternate}
+.layout-fgate .fg-full .names .n:has(*){background:none}
+.layout-fgate .fg-full .names .amp{color:#fff3d2;font-size:1.1rem;line-height:1.5}
+.layout-fgate .fg-full .date-badge{color:#fff6e0;text-shadow:0 1px 2px rgba(6,10,20,.95),0 0 .8rem rgba(6,10,20,.8)}
+.layout-fgate .fg-full .date-badge :is(span,.en){color:inherit!important;opacity:1}
+@keyframes fgLeaf{from{background-position:0 0}to{background-position:100% 0}}
+@keyframes fgRise{from{opacity:0;transform:translateY(1.3rem) scale(.9);filter:blur(7px) brightness(1.9)}60%{filter:blur(0) brightness(1.5)}to{opacity:1;transform:none;filter:none}}
+.fg-full :is(.names>span,.date-badge){animation:fgRise 1.5s cubic-bezier(.2,.75,.25,1) .25s both}
+.layout-fgate .fg-full .names>.n{animation:fgRise 1.5s cubic-bezier(.2,.75,.25,1) .25s both,fgLeaf 5.5s ease-in-out infinite alternate}
+.layout-fgate .fg-full .names>.amp~.n{animation-delay:.75s,0s}.fg-full .names>.amp{animation-delay:.5s}.fg-full .date-badge{animation-delay:1.1s}
+.fg-big{position:absolute;left:50%;top:21%;width:min(61%,25rem);aspect-ratio:1/1.2756;transform:translateX(-50%)}
+.fg-big::before{content:"";position:absolute;inset:-12% -16%;background:radial-gradient(50% 50%,rgba(255,226,160,.6),transparent)}
+.layout-fgate .fg-big .hero-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 25%;display:block;border:0;border-radius:0;box-shadow:none;margin:0;aspect-ratio:auto}
+.layout-fgate .names{font-size:2.3rem;line-height:1.35;margin:0 1.4rem .4rem}
+.layout-fgate .names .n,.layout-fgate .names .n *{background:linear-gradient(100deg,#85561a,#ad7a2b 28%,#c4933c 46%,#a06d24 62%,#7d5018) 0 0/220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fgGilt 7s ease-in-out infinite alternate}
+.layout-fgate .names .n:has(*){background:none;color:inherit}
+.layout-fgate .names .en{font-size:.56em;line-height:1.35}
+.layout-fgate .names .amp{font-family:var(--fb);font-weight:700;font-size:1.05rem;line-height:1.9;margin:0;color:var(--primary)}
+.layout-fgate .date-badge{border:0;padding:.2rem 1.4rem;font-size:1.05rem;line-height:1.75;background:none}
+.fg-hg{padding:.6rem 1rem 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.35rem}
+.fg-hg .fg-plaque{padding-bottom:0;padding-top:calc(var(--pw)*.018)} /* the name alone: in the middle of the panel */
+.fg-hg small{font-size:.95rem;color:var(--muted)}
+
+/* the groom and the bride in carved gold ovals */
+.layout-fgate .inv-card>section.fg-couple{display:flex;justify-content:center;align-items:flex-start;gap:.2rem;padding-left:1.5rem;padding-right:1.5rem}
+.fg-cp{width:min(42%,13rem);display:flex;flex-direction:column;align-items:center;text-align:center;gap:.15rem}
+.fg-oval{position:relative;width:100%;aspect-ratio:1/1.2756}
+.fg-oph{position:absolute;inset:11.5% 14.5%;border-radius:50%;overflow:hidden;background:var(--fg-aisle) 50% 40%/cover}
+.fg-oph img{width:100%;height:100%;object-fit:cover;display:block}
+.fg-ofr{position:absolute;inset:0;width:100%;height:100%;max-width:none;filter:drop-shadow(0 .4rem .6rem rgba(60,20,10,.3))}
+.fg-cp small{font-size:.9rem;color:var(--muted);margin-top:.4rem}
+.fg-cp b{font-family:var(--fk);font-weight:400;font-size:1.15rem;line-height:1.55;color:var(--primary)}
+.fg-spray{width:3.4rem;height:auto;align-self:center;margin:0 -.6rem;flex:none}
+
+/* on the top moulding of every panel a small spray of roses opens to both sides, a gold leaf of light behind it */
+.fg-join{position:relative;z-index:2;height:0;pointer-events:none}
+.fg-join i{--dl:0s;position:absolute;left:50%;top:-1.05rem;width:3.5rem;aspect-ratio:220/232;margin-left:-1.75rem;background:var(--fg-spray) 50%/contain no-repeat;transform-origin:50% 88%;transform:rotate(var(--r)) scale(.3);opacity:0;transition:transform 1.2s var(--e) var(--dl,0s),opacity .5s ease var(--dl,0s);filter:drop-shadow(0 .2rem .25rem rgba(60,10,10,.3))}
+.fg-join i:nth-child(1){--r:-78deg;--dl:.25s}.fg-join i:nth-child(2){--r:78deg;--dl:.25s}.fg-join i:nth-child(3){--r:-36deg;--dl:.12s}.fg-join i:nth-child(4){--r:36deg;--dl:.12s}.fg-join i:nth-child(5){--r:0deg}
+.fg-join.in i{transform:rotate(var(--r));opacity:1}
+.fg-fall{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+
+.layout-fgate .parents{gap:.4rem}
+.layout-fgate .pcol p{font-size:1rem;line-height:1.75}
+.layout-fgate .message p{font-size:1.05rem;line-height:1.95;text-wrap:pretty}
+.layout-fgate .cd-grid{gap:.45rem;max-width:25rem}
+.layout-fgate .cd-grid div,.layout-fgate .tl-day{border:0;border-radius:.5rem;color:#fff6e2;background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 84%,#fff),var(--primary));box-shadow:inset 0 0 0 .08rem #d9b26a,0 .35rem .9rem rgba(70,20,12,.25)}
+.layout-fgate .cd-grid div{padding:.7rem .1rem .55rem}
+.layout-fgate .cd-grid b{font-size:1.6rem;color:#fbe4b0}
+.layout-fgate .cd-grid small{font-size:.84rem;color:#fff3dc}
+.layout-fgate .tl-day,.layout-fgate .tl-day *{color:#fff6e2}
+.layout-fgate .timeline{max-width:29rem;font-size:1rem}
+.layout-fgate .tl-time,.layout-fgate .tl-body{border:0;background:none;font-size:1rem}
+.layout-fgate .tl-time::after,.layout-fgate .tl-body::before{display:none}
+.layout-fgate .tl-icon,.layout-fgate .tl-dot{border:0;background:#fff8f2;box-shadow:0 .2rem .6rem rgba(70,20,12,.22),0 0 0 .09rem #c79a4a}
+.layout-fgate .map{border:.4rem solid #fff8f2;border-radius:.4rem;box-shadow:0 .5rem 1.4rem rgba(70,20,12,.2)}
+.layout-fgate .btn{border-radius:99rem;font-size:1rem}
+.layout-fgate .field{background:rgba(255,255,255,.78)}
+.layout-fgate .t-names{font-size:1.7rem;line-height:1.7;color:var(--primary)}
+.layout-fgate .t-names i{font-family:var(--fb);font-style:normal;font-weight:700;font-size:.55em;color:var(--gold);margin:0 .4em}
+
+@media (min-width:768px){
+  /* tablets and computers: the letter as on a phone, all of it larger (--z), so the frames are filled and the words are easy to read (owner, 2026-12-26) */
+  .layout-fgate{--z:1.36}
+  .layout-fgate .inv-card{max-width:46rem;margin:0 auto;overflow:visible}
+  .layout-fgate .inv-card>section:not(.hero),.fg-join,.layout-fgate .hero>.fg-hg,.layout-fgate .fg-full>:is(.names,.date-badge){zoom:var(--z)}
+  .layout-fgate .inv-card>section:not(.hero){margin:1.05rem .6rem;padding:4rem 3rem 3.7rem;border-image-width:calc(var(--sr) * 1.12rem)}
+  /* the hall goes on to both edges of the screen: mirrored copies at its sides, so the picture stays sharp */
+  .fg-hall{width:100vw;margin-left:calc(50% - 50vw);aspect-ratio:auto;height:min(96vw,88vh);--hw:min(100vw,46rem);overflow:hidden;background-size:var(--hw) auto;background-position:50% 34%}
+  .fg-hall::before,.fg-hall::after{content:"";position:absolute;top:0;bottom:0;width:var(--hw);background:var(--fg-aisle) 50% 34%/var(--hw) auto no-repeat;transform:scaleX(-1)}
+  .fg-hall::before{right:calc(50% + var(--hw)/2 - 1px)}.fg-hall::after{left:calc(50% + var(--hw)/2 - 1px)}
+  .fg-big{top:14%;width:auto;height:74%}
+  .fg-full{width:100vw;margin-left:calc(50% - 50vw);--hw:max(46rem,56.25svh);padding-bottom:7rem}
+  .fg-full::before{background:linear-gradient(180deg,var(--hs),transparent 26%),var(--fg-aisle) 50% 0/var(--hw) auto no-repeat}
+  .fg-full .fg-hall{width:100%;margin-left:0}.fg-full .fg-hall::before,.fg-full .fg-hall::after{display:none}
+  .fg-full>.fg-side{position:absolute;z-index:-2;top:0;bottom:0;width:var(--hw);background:var(--fg-aisle) 50% 0/var(--hw) auto no-repeat;transform:scaleX(-1);-webkit-mask:var(--fade);mask:var(--fade)}
+  .fg-side.l{right:calc(50% + var(--hw)/2 - 1px)}.fg-side.r{left:calc(50% + var(--hw)/2 - 1px)}
+  .layout-fgate .fg-full .fg-crest.c-mono{width:8.6rem}
+  .layout-fgate .fg-full .fg-big,.layout-fgate .fg-full:has(.fg-crest) .fg-big{width:min(28svh,27rem)}
+  .layout-fgate .fg-full .headline{font-size:min(3.3rem,6.4vw)}
+  .fg-full .names{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 1.3rem} /* side by side, so the first screen holds them */
+}
+@media (min-width:1000px) and (min-height:1000px){.layout-fgate{--z:1.62}.layout-fgate .inv-card{max-width:55rem}} /* a large tablet */
+@media (max-height:700px){.layout-fgate .fg-full .fg-big{width:min(48vw,24svh)}.layout-fgate .fg-full .names{font-size:min(2.3rem,9.4vw);line-height:1.35}.fg-full{padding-bottom:5.4rem}}
+@media (min-width:768px) and (max-height:940px){.layout-fgate .fg-full .fg-big{width:min(24svh,20rem)}.layout-fgate .fg-full .headline{font-size:2.5rem}.layout-fgate .fg-full{padding-top:1.4rem;padding-bottom:5.6rem}.layout-fgate .fg-full>:is(.names,.date-badge){zoom:1.1}}
+@media (max-height:700px){.fg-front{top:calc(.6rem + env(safe-area-inset-top))}.fg-foot{gap:.2rem;bottom:calc(.6rem + env(safe-area-inset-bottom))}.fg-plaque{--pw:min(18rem,84vw)}.cover-fgate .c-headline{line-height:1.4}.cover-fgate .c-date{line-height:1.45}.layout-fgate .fg-open{min-height:2.6rem}}
+/* computers and tablets on their side: a lower plaque, so the couple stay in view */
+@media (min-width:768px) and (max-height:940px){.fg-plaque{--pw:17rem}.fg-foot{bottom:.7rem;gap:.3rem}.layout-fgate .fg-open{min-height:2.5rem;padding:.3rem 1.7rem;font-size:.95rem}.cover-fgate .c-headline{font-size:1.65rem;line-height:1.45}.fg-front{top:.4rem}}
+@media (prefers-reduced-motion:reduce){.cover-fgate .c-names>span,.layout-fgate .names .n,.fg-full *{animation:none!important}.fg-join i{transition:none}}
+.embed .fg-gold,.embed .names .n,.embed .fg-full *{animation:none!important}
+.layout-fgate .inv-card>section.reveal:not(.hero){opacity:1!important;transform:none!important;translate:none!important;scale:none!important;filter:none!important}
+.layout-fgate .inv-card>section.reveal:not(.hero)>*{transition:opacity .7s ease}
+.layout-fgate .inv-card>section.reveal:not(.hero):not(.in)>*{opacity:0}

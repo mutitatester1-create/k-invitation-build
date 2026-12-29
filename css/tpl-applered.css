@@ -1,0 +1,97 @@
+/* APPLE RED KBACH DOORS inside (body.gd-applered, loaded after tpl-garden.css and tpl-hall.css; 2026-12-20): the page is apple-red
+   lacquer stencilled with small gold kbach flowers, and every section is a Khmer lacquer box: a red lacquer rim with a gold line,
+   a cream panel inside it, carved gold kbach corners (top left and bottom right) and the red and gold lacquer seal on its top
+   edge. Romdoul and matcha only in small touches; the countdown is four red octagon lacquer tiles. */
+.gd-applered{--ar-red:#b3121c;--ar-deep:#5a070c;--ar-cream:#fffaf1;--ar-gold:#c9a24a;--ar-gold2:#efd38e;--ar-green:#5b7340;--ar-ink:#3a1a16
+  ;--ar-dot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='%23e2bd62' fill-opacity='.16'%3E%3Cpath d='M22 6c3 4 3 8 0 12-3-4-3-8 0-12zM22 38c-3-4-3-8 0-12 3 4 3 8 0 12zM6 22c4-3 8-3 12 0-4 3-8 3-12 0zM38 22c-4 3-8 3-12 0 4-3 8-3 12 0z'/%3E%3Ccircle cx='22' cy='22' r='2.2'/%3E%3Ccircle cx='0' cy='0' r='1.6'/%3E%3Ccircle cx='44' cy='0' r='1.6'/%3E%3Ccircle cx='0' cy='44' r='1.6'/%3E%3Ccircle cx='44' cy='44' r='1.6'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* the room: red lacquer with a gold kbach stencil, lit from the top, the hall picture faint behind */
+.gd-applered .inv-bg{background:var(--ar-dot) center top/44px 44px,radial-gradient(ellipse 120% 55% at 50% 0,#d42a30 0,var(--ar-red) 34%,#86090f 70%,var(--ar-deep) 100%)}
+.gd-applered .inv-bg::before{opacity:.16;filter:saturate(.8);-webkit-mask:linear-gradient(#000,rgba(0,0,0,.4) 45%,transparent);mask:linear-gradient(#000,rgba(0,0,0,.4) 45%,transparent)}
+.gd-applered .inv-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 18%,transparent 82%,rgba(0,0,0,.28)),radial-gradient(ellipse 70% 40% at 50% 100%,rgba(0,0,0,.35),transparent)}
+
+/* every section: a lacquer box - red rim, a fine gold line in it, the cream panel with a second gold line just inside */
+.gd-applered.layout-doors main>section{position:relative;margin:0 0 62px;padding:62px 24px 34px;background:var(--ar-cream);border:11px solid var(--ar-red);border-radius:4px;outline:1.5px solid var(--ar-gold2);outline-offset:-6px;box-shadow:0 0 0 1.5px var(--ar-gold),0 20px 44px rgba(30,0,4,.5),inset 0 0 0 4px var(--ar-cream),inset 0 0 0 5px rgba(201,162,74,.8),inset 0 0 40px rgba(201,162,74,.12)}
+/* the seal on the top edge stands for the section icon */
+.gd-applered.layout-doors main>section:not(.hero):not(.gallery)::after{content:"";position:absolute;left:50%;top:-52px;width:84px;height:84px;transform:translateX(-50%);background:var(--km-crest) center/contain no-repeat;filter:drop-shadow(0 6px 8px rgba(40,0,6,.45));pointer-events:none}
+.gd-applered.layout-doors main>section:not(.hero):not(.gallery)::before{display:none}
+/* carved gold corners: top left as drawn, bottom right turned round */
+.gd-applered.layout-doors .reveal>.gd-sprig{width:96px}
+.gd-applered .gd-sprig.tl{left:-16px;top:-16px}
+.gd-applered .gd-sprig.br{right:-16px;bottom:-16px}
+/* titles: red with a small gold label above them */
+.gd-applered.layout-doors main>section .sec-title{color:var(--ar-red)}
+.gd-applered.layout-doors main>section>.sec-title::before,.gd-applered.layout-doors .datecal .dc-month::before,.gd-applered.layout-doors .thanks::after{border:none;background:none;color:#9a7426;padding:0;letter-spacing:.32em;font-size:.64rem}
+.gd-applered.layout-doors main>section>img.deco-div{width:min(78%,300px)}
+
+/* the opening part: a deeper cream with a gold glow at the top */
+.gd-applered.layout-doors main>section.hero{padding-top:30px;background:radial-gradient(ellipse 80% 120px at 50% 0,rgba(239,211,142,.35),transparent),var(--ar-cream)}
+.gd-applered.layout-doors .hero .headline{color:var(--ar-red)}
+.gd-applered.layout-doors .hero .parents{background:transparent;border:none;border-top:1px solid rgba(201,162,74,.5);border-bottom:1px solid rgba(201,162,74,.5);border-radius:0;box-shadow:none}
+
+/* the photos sit on the lacquer with gold titles; the section icon shows as a small seal */
+.gd-applered.layout-doors main>section.gallery{padding:0;background:none;border:none;outline:none;border-radius:0;box-shadow:none}
+.gd-applered.layout-doors main>section.gallery::before{width:64px;height:64px;margin:0 auto 10px;background:var(--km-crest) center/contain no-repeat;border:none;box-shadow:none;border-radius:50%;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.gd-applered.layout-doors main>section.gallery .sec-title,.gd-applered.layout-doors main>section.gallery>.sec-title::before{color:var(--ar-gold2);text-shadow:0 2px 10px rgba(0,0,0,.5)}
+
+/* the countdown: four red octagon lacquer tiles with gold numbers */
+.gd-applered.layout-doors .cd-grid{display:grid;grid-template-columns:repeat(4,minmax(0,78px));justify-content:center;gap:10px;padding:0 4px}
+.gd-applered.layout-doors .countdown .cd-grid>div{min-width:0;aspect-ratio:1;padding:0;display:grid;place-content:center;border:none;border-radius:0;clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%);background:radial-gradient(circle at 50% 30%,#e0434a,var(--ar-red) 55%,#7e0a10);box-shadow:none}
+.gd-applered.layout-doors .countdown .cd-grid>div *{color:inherit}
+.gd-applered.layout-doors .cd-grid b{color:var(--ar-gold2);font-size:1.55rem;line-height:1}
+.gd-applered.layout-doors .cd-grid small{color:#fff3dc;font-size:.68rem}
+
+/* buttons: red lacquer with a gold edge */
+.gd-applered.layout-doors main .btn,.gd-applered.layout-doors main button[type=submit]{background:linear-gradient(180deg,#d02a32,var(--ar-red));border:1px solid var(--ar-gold);color:#fff6e4}
+
+/* couple photos in tall lacquer panels: a red rim and a gold line, straight sides, softly cut corners */
+.gd-applered.layout-doors .an-ph{border-radius:8px;border:4px solid var(--ar-red);box-shadow:0 0 0 1.5px var(--ar-gold2),0 10px 24px rgba(40,0,6,.3)}
+.gd-applered.layout-doors .an-fr::after{border-radius:12px;border-color:var(--ar-gold)}
+
+/* the end: thanks in a red lacquer box with gold words */
+.gd-applered.layout-doors main>section.thanks{background:var(--ar-dot) center/44px,radial-gradient(ellipse at 50% 0,#c81e26,var(--ar-red) 50%,#80090f);border-color:#7e0a10;box-shadow:0 0 0 1.5px var(--ar-gold),0 20px 44px rgba(30,0,4,.5),inset 0 0 0 4px var(--ar-red),inset 0 0 0 5px var(--ar-gold2)}
+.gd-applered.layout-doors main>section.thanks,.gd-applered.layout-doors main>section.thanks *{color:#fff3dc}
+.gd-applered.layout-doors main>section.thanks .sec-title,.gd-applered.layout-doors main>section.thanks .t-names,.gd-applered.layout-doors main>section.thanks::after{color:var(--ar-gold2)}
+
+/* the cover: the initials sit on a plain red lacquer disc in the middle of the seal, so the carved lotus does not show through them */
+.gd-applered .gd-crest .c-mono{border-radius:50%;background:radial-gradient(circle,#b3121c 0,#a40f18 62%,rgba(164,15,24,0) 72%)}
+
+@media (min-width:600px){
+  .gd-applered.layout-doors .cd-grid{grid-template-columns:repeat(4,112px);gap:18px}
+  .gd-applered.layout-doors .cd-grid b{font-size:2.1rem}
+  .gd-applered.layout-doors main>section{padding:80px 56px 48px;border-width:14px}
+  .gd-applered.layout-doors main>section:not(.hero):not(.gallery)::after{width:112px;height:112px;top:-70px}
+  .gd-applered.layout-doors .reveal>.gd-sprig{width:140px}
+}
+/* the initials over the seal in the names box: cream letters on a plain red disc that hides the carved lotus behind them */
+.gd-applered .monogram.in-frame{isolation:isolate}.gd-applered .monogram.in-frame .gd-st{color:#fff4dc}
+.gd-applered .gd-ring:has(>.monogram.in-frame)::after{content:"";display:block!important;position:absolute;z-index:2;left:50%;top:50%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#d0222b,#a50f18 70%);box-shadow:0 0 0 2px #e8c878,0 0 0 4px #a50f18;pointer-events:none}
+.gd-applered .monogram.in-frame .gd-st b,.gd-applered .monogram.in-frame .gd-st i{color:#fff4dc;-webkit-text-fill-color:#fff4dc;background:none;text-shadow:0 1px 3px rgba(60,0,0,.7)}
+.gd-applered .gd-ring>.monogram.in-frame{z-index:3}
+
+/* the heart between the parents: a small cream disc with a gold edge (the base CSS gives it a white square) */
+.gd-applered .gd-heart{width:30px;color:#a50f18}
+.gd-applered .gd-heart svg{width:26px;height:26px;padding:5px;box-sizing:border-box;border-radius:50%;background:#fff8ec;border:1px solid #c9a24a}
+/* Save The Date card (owner 2026-12-20): no gold corners around the photos; each photo shines like glass instead: a soft
+   reflection over its upper part and a light sweeping across it now and then (transform / opacity only) */
+.gd-applered .gd-std .gd-sprig,.gd-applered .gd-std .an-fr::before{display:none}
+.gd-applered .gd-std .an-ph{overflow:hidden;isolation:isolate}
+.gd-applered .gd-std .an-ph::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.14) 34%,rgba(255,255,255,0) 35%,rgba(255,255,255,0) 78%,rgba(255,235,200,.12) 100%)}
+.gd-applered .gd-std .an-ph::after{content:"";position:absolute;top:-15%;bottom:-15%;left:0;width:55%;z-index:3;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,246,222,.62) 50%,rgba(255,255,255,0));transform:translateX(-130%) skewX(-14deg);animation:arSweep 5s ease-in-out 1.4s infinite}
+.gd-applered .gd-std .gd-std-f~.gd-std-f .an-ph::after{animation-delay:1.75s}
+@keyframes arSweep{0%{transform:translateX(-130%) skewX(-14deg)}32%,100%{transform:translateX(260%) skewX(-14deg)}}
+@media (prefers-reduced-motion:reduce){.gd-applered .gd-std .an-ph::after{animation:none;display:none}}
+/* Khmer page: the ring between the two names says ជាគូ ("វិសាល ជាគូ សុភា"); the cover crest keeps the initials with ជាគូ between */
+html[lang=km] .gd-applered .gd-st i{font-size:0;line-height:0}
+html[lang=km] .gd-applered .gd-st i::after{content:"ជាគូ";display:block;font-size:max(13px,7.5cqw);line-height:1.5;padding:.1em 0 .05em}
+html[lang=km] .gd-applered .gd-ring .gd-st b{display:none}
+html[lang=km] .gd-applered .gd-ring .gd-st i::after{font-family:'Moul',serif;font-size:29cqw;font-weight:400;line-height:1;padding:0}
+html[lang=km] .gd-applered .gd-ring .gd-st{transform:translateY(var(--jk-y,10cqw));padding:8cqw 6cqw 14cqw;margin:-8cqw -6cqw -14cqw}
+html[lang=km] .gd-applered .gd-ring .gd-st{background:none;-webkit-text-fill-color:#fff4dc;color:#fff4dc}
+.gd-applered .gd-ring{--jk-y:14cqw}
+/* cover names: each name takes its own width (a long Khmer name spilled over ជាគូ), ជាគូ sits between them with even space each side */
+.gd-applered .gd-sl-names{gap:0}
+.gd-applered .gd-sl-names span{flex:0 1 auto}
+.gd-applered .gd-sl-names i{margin:0 .7em;position:relative;top:.05em}

@@ -1,0 +1,117 @@
+/* Owner preview: the initials editor (views/invite/page.ejs monoEdit), compact, phone first. Loaded only when it opens. */
+.pe-mono2{height:min(50vh,50dvh)}
+.pe-mono2[open]{display:block}
+.pe-mono2::backdrop{background:transparent}
+@media (min-width:1000px){.pe-mono2{height:min(78vh,640px)}}
+.pe-mono2 form{display:flex;flex-direction:column;max-height:inherit;margin:0}
+.m2-top{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 6px;flex:none}
+.m2-top h3{margin:0;font-size:1.05rem}
+.m2-x{width:32px;height:32px;border-radius:50%;border:0;background:#f2ebe3;color:#2b2420;font-size:22px;line-height:1;cursor:pointer}
+/* only the middle scrolls; the title and the buttons stay */
+.m2-body{flex:1 1 auto;min-height:0;overflow:auto;padding:2px 14px 10px;overscroll-behavior:contain}
+.m2-prev{display:flex;justify-content:center;padding:6px;border-radius:14px;background:#f6efe6;margin-bottom:8px}
+.m2-stage{position:relative;width:132px;height:132px;display:flex;align-items:center;justify-content:center}
+.m2-stage>.m2-fimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:2;pointer-events:none}
+.m2-stage>.m2-fimg[hidden]{display:none}
+.m2-mpic{position:absolute;inset:0;z-index:1;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.m2-mpic[hidden]{display:none}
+.m2-mpic img{width:100%;height:100%;object-fit:cover}
+.m2-txt{position:relative;z-index:3;color:var(--primary,#8a5a1c);line-height:1.4;white-space:nowrap;max-width:100%;overflow:hidden}
+.m2-txt[hidden]{display:none}
+.m2-stage img.m2-pic.mono-pic{position:relative!important;z-index:1;width:var(--pw,70px)!important;height:var(--pw,70px)!important;margin:0;object-fit:cover}
+.m2-stage img.m2-pic.mono-pic.mp-arch{height:calc(var(--pw,70px) * 1.25)!important}
+.m2-stage img.m2-pic[hidden]{display:none!important}
+/* letters, with the font button inside the box on the right */
+.m2-tx{position:relative;display:flex}
+.m2-tx input{flex:1;font:inherit;font-size:17px;padding:9px 92px 9px 12px;border:1px solid #d9cfc4;border-radius:12px;background:#fff;color:#2b2420;min-width:0;box-sizing:border-box;width:100%}
+.m2-tx input:focus{outline:none;border-color:#b8862e;box-shadow:0 0 0 3px rgba(184,134,46,.2)}
+.m2-fb{position:absolute;right:5px;top:50%;transform:translateY(-50%);height:32px;padding:0 10px;border-radius:9px;border:1px solid #e0d4c4;background:#faf5ee;color:#5c4a3a;font:600 13px/1 system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;gap:4px}
+.m2-fb[hidden]{display:none}
+.m2-fb span{font-size:16px}
+.m2-fb[aria-expanded="true"]{border-color:#b8862e;background:#fffaf0}
+.m2-fonts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:6px;max-height:190px;overflow:auto;padding:2px}
+.m2-fonts[hidden]{display:none}
+.m2-font{height:44px;min-width:0;border:1.5px solid #e6ddd2;border-radius:10px;background:#fff;color:#2b2420;font-size:1.15rem;line-height:1;cursor:pointer;overflow:hidden;white-space:nowrap;padding:0 4px}
+.m2-font.on{border-color:#b8862e;background:#fffaf0;box-shadow:0 0 0 2px rgba(184,134,46,.3)}
+/* picture: upload / remove, and hide the circle, on one line */
+.m2-img{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px}
+.m2-img button{font:inherit;font-size:.82rem;padding:6px 11px;border-radius:999px;border:1px solid #d9cfc4;background:#fff;color:#2b2420;cursor:pointer}
+.m2-img .m2-rm[hidden]{display:none}
+.m2-hd{display:flex;align-items:center;gap:5px;font-size:.76rem;color:#6b5d52;margin-left:auto;cursor:pointer}
+.m2-hd input{width:16px;height:16px;accent-color:#b8862e;margin:0}
+.m2-size{display:flex;align-items:center;gap:10px;margin:4px 0;font-size:.8rem;color:#6b5d52}
+.m2-size input{flex:1;accent-color:#b8862e}.m2-size b{min-width:3em;text-align:right;color:#2b2420}
+.m2-l4{margin:6px 0 4px;font-size:.8rem;font-weight:700;color:#6b5d52}
+/* the picture's shapes sit with the frames */
+.m2-shapes{display:flex;gap:5px;margin-bottom:5px}
+.m2-shapes[hidden]{display:none}
+.m2-shape{flex:1;height:38px;border:1.5px solid #e6ddd2;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.m2-shape i.mono-pic{display:block;width:22px;height:22px;background:linear-gradient(135deg,#c9a45a,#8f6a2a);box-shadow:none;margin:0}
+.m2-shape i.mono-pic.mp-arch{height:26px;width:20px}
+.m2-shape.on{border-color:#b8862e;background:#fffaf0;box-shadow:0 0 0 2px rgba(184,134,46,.3)}
+.m2-frames{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.m2-frame{position:relative;aspect-ratio:1;min-width:0;border:1.5px solid #e6ddd2;border-radius:10px;background:#fff;padding:3px;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.m2-frame img{width:100%;height:100%;object-fit:contain}
+.m2-frame i{font-style:normal;font-size:20px;color:#b9ab9b}
+.m2-frame.m2-tpl::after{content:"";position:absolute;top:4px;left:4px;width:6px;height:6px;border-radius:50%;background:#d39b26}
+.m2-frame.on{border-color:#b8862e;background:#fffaf0;box-shadow:0 0 0 2px rgba(184,134,46,.3)}
+.m2-btns{flex:none;display:flex;gap:8px;padding:8px 14px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #efe6dc;background:#fffdf9}
+.m2-btns button{flex:1;font:inherit;font-size:.95rem;padding:10px 16px;border-radius:999px;border:1px solid #d9cfc4;background:#fff;color:#2b2420;cursor:pointer}
+.m2-btns .m2-s{background:#2b2420;color:#fff;border-color:#2b2420}
+@media (min-width:600px){.m2-frames{grid-template-columns:repeat(6,minmax(0,1fr))}.m2-stage{width:160px;height:160px}}
+/* the picture's shapes (the invitation's own rules only apply inside the page, not in this dialog) */
+:is(.m2-shape i,.m2-stage img).mono-pic{border-radius:50%}
+:is(.m2-shape i,.m2-stage img).mono-pic.mp-rounded{border-radius:22%}
+:is(.m2-shape i,.m2-stage img).mono-pic.mp-square{border-radius:4px}
+:is(.m2-shape i,.m2-stage img).mono-pic.mp-arch{border-radius:50% 50% 6% 6% / 42% 42% 6% 6%}
+:is(.m2-shape i,.m2-stage img).mono-pic.mp-heart{border-radius:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.6 10.3 20C4.2 14.5 0 10.8 0 6.3 0 2.7 2.8 0 6.4 0c2 0 4 .9 5.6 2.5C13.6.9 15.6 0 17.6 0 21.2 0 24 2.7 24 6.3c0 4.5-4.2 8.2-10.3 13.7z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.6 10.3 20C4.2 14.5 0 10.8 0 6.3 0 2.7 2.8 0 6.4 0c2 0 4 .9 5.6 2.5C13.6.9 15.6 0 17.6 0 21.2 0 24 2.7 24 6.3c0 4.5-4.2 8.2-10.3 13.7z'/%3E%3C/svg%3E") center/contain no-repeat}
+.m2-stage{width:118px;height:118px}
+@media (min-width:600px){.m2-stage{width:150px;height:150px}}
+/* tapping the preview must not select its letters */
+.m2-prev{-webkit-user-select:none;user-select:none}
+.m2-tx[hidden]{display:none}
+/* moving, zooming and turning the photo in a frame's drawn opening */
+.m2-adj{display:grid;gap:6px;margin:8px 0 2px}
+.m2-adj[hidden]{display:none}
+.m2-ah{font-size:12px;color:#8a7d6b;text-align:center}
+.m2-ab{display:flex;gap:8px;justify-content:center}
+.m2-ab button{font:inherit;font-size:13px;padding:6px 14px;border-radius:999px;border:1px solid #e2d8c8;background:#fff;color:#3b2f22;cursor:pointer}
+.m2-adj label{display:flex;align-items:center;gap:10px;font-size:13px;color:#5b4d3c}
+.m2-adj label span{width:52px;flex:none}
+.m2-adj input[type=range]{flex:1;accent-color:#b8862b}
+.m2-stage{touch-action:none}
+.m2-prev:has(.m2-mpic:not([hidden])) .m2-stage{width:190px;height:190px}
+/* ready-made ជាគូ emblems */
+.m2-emt{font-size:13px;color:#6b5d4b;margin:10px 0 6px}.m2-emt[hidden]{display:none}
+.m2-embs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.m2-emb{aspect-ratio:1;padding:5px;border:1px solid #e8dccb;border-radius:12px;background:#5d6b2c;cursor:pointer}
+.m2-emb:nth-child(n+5){background:#f6ece2}.m2-emb img{width:100%;height:100%;object-fit:contain;display:block}
+.m2-emb.on{border-color:#b8862e;box-shadow:0 0 0 3px rgba(184,134,46,.45)}
+.m2-stage img.m2-pic.mono-pic.mp-free{border-radius:0;object-fit:contain;box-shadow:none}
+@media (min-width:600px){.m2-embs{grid-template-columns:repeat(8,minmax(0,1fr))}}
+/* "whole picture": a dashed tile, no shape */
+.m2-shape i.mono-pic.mp-free{width:26px;height:24px;border-radius:3px;background:repeating-conic-gradient(#d9cfc2 0 25%,#fff 0 50%) 0 0/8px 8px;outline:1.5px dashed #b8862e;outline-offset:1px}
+
+.m2-crop[hidden],.m2-size[hidden],.m2-l4[hidden],.m2-frames[hidden]{display:none!important}
+.m2-prev{overflow:hidden;min-height:170px;align-items:center}
+.is-hid .m2-prev{opacity:.35}
+.is-hid :is(.m2-size,.m2-box,.m2-l4,.m2-shapes,.m2-frames,.m2-adj,.m2-emt,.m2-embs){display:none!important}
+.m2-seg{margin:8px 0}
+
+/* simpler (owner 2026-12-29): preview left, picture buttons right, then letters, frames; size, turn and place are folded away */
+.m2-row{display:grid;grid-template-columns:minmax(0,1fr) 124px;gap:10px;align-items:center;margin-bottom:8px}
+.m2-row .m2-prev{margin:0}
+.m2-row .m2-img{flex-direction:column;align-items:stretch;margin:0;gap:7px}
+.m2-row .m2-img button{border-radius:12px;padding:9px 8px;font-size:.86rem}
+.m2-row .m2-rm{color:#b3261e}
+.m2-crop[hidden],.m2-rm[hidden],.m2-embs[hidden]{display:none!important}
+.m2-more{margin:8px 0 2px;font-size:.86rem;color:#5b4d3c}.m2-more summary{cursor:pointer;padding:4px 0}
+.is-hid .m2-more{display:none}
+.m2-frames{max-height:236px;overflow:auto;padding:4px;border-radius:12px;background:#faf5ee}
+/* half a screen: the choice shows on the invitation, so the little picture here is only for placing a photo in a frame (owner 2026-12-29) */
+.pe-mono2[hidden],.m2-prev[hidden]{display:none!important}
+.m2-row{grid-template-columns:minmax(0,1fr)}.m2-row:has(.m2-prev:not([hidden])){grid-template-columns:minmax(0,1fr) 124px}
+.m2-row:has(.m2-prev[hidden]) .m2-img{flex-direction:row}.m2-row:has(.m2-prev[hidden]) .m2-img button{padding:7px 12px;border-radius:999px}
+.m2-prev:has(.m2-mpic:not([hidden])) .m2-stage{width:150px;height:150px}.m2-prev{min-height:0}
+.m2-frames{max-height:none;overflow:visible}.m2-fonts{max-height:132px}
+.m2-body{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
