@@ -85,7 +85,7 @@
   for (i = 0; i < nFly; i++) {
     var b = document.createElement("i"), bs = rnd(30, 40) * zoom;
     b.className = "cl-fly"; b.innerHTML = "<b class=l></b><b class=r></b>";
-    b.style.cssText = "--fly:url(" + S.fly + ");--s:" + bs.toFixed(0) + "px;--f:" + rnd(.18, .28).toFixed(2) + "s";
+    b.style.cssText = "--fly:url(" + new URL(S.fly, location.href).href + ");--s:" + bs.toFixed(0) + "px;--f:" + rnd(.18, .28).toFixed(2) + "s";
     var side = i % 2;
     flies.push({ el: b, s: bs, x: side ? W + 40 : -40, y: rnd(.15, .7) * H, vx: 0, vy: 0, a: 0, tx: rnd(.15, .85) * W, ty: rnd(.1, .8) * H, rest: 0, wait: i * 1.6 + .8, sp: rnd(45, 75) * zoom, wob: rnd(0, 6) });
   }

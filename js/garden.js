@@ -225,7 +225,7 @@ void main(){
   if (box) {
     box.className = "gd-flies"; box.setAttribute("aria-hidden", "true"); document.body.appendChild(box);
     for (let i = 0; i < (W < 600 ? 2 : 4); i++) {
-      const el = document.createElement("i"); el.className = "gd-fly"; el.style.setProperty("--fly", `url("${cv.dataset.fly}")`); el.style.setProperty("--s", (W < 600 ? 30 : 42) - i * 4 + "px"); el.innerHTML = "<b></b><b></b>"; box.appendChild(el);
+      const el = document.createElement("i"); el.className = "gd-fly"; el.style.setProperty("--fly", `url("${new URL(cv.dataset.fly, location.href).href}")`); el.style.setProperty("--s", (W < 600 ? 30 : 42) - i * 4 + "px"); el.innerHTML = "<b></b><b></b>"; box.appendChild(el);
       flies.push({ el, x: i % 2 ? W + 40 : -40, y: H * (.2 + R() * .4), vx: 0, vy: 0, a: 0, until: 0, seat: null, right: !!(i % 2) });
     }
   }
