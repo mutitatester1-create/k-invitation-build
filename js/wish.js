@@ -6,7 +6,7 @@
   function over() { return [].some.call(body.children, function (e) { return e.offsetTop + e.offsetHeight > body.clientHeight + 1 || e.offsetTop < -1; }); }
   // a name or heading that is only a little too long for one line is written smaller instead of broken in two
   function line(e) {
-    e.style.removeProperty("--n"); e.style.whiteSpace = "nowrap"; e.style.display = "inline-block";
+    e.style.removeProperty("--n"); e.style.whiteSpace = /\n/.test(e.textContent.trim()) ? "pre" : "nowrap"; e.style.display = "inline-block"; // the owner's own line breaks (Enter) stay
     var own = function () { var c = getComputedStyle(e); return parseFloat(c.paddingLeft) + parseFloat(c.paddingRight); }; // room for the marks, not words
     var z = parseFloat(getComputedStyle(e).zoom) || 1; // the owner's own size (wish-edit.js): scrollWidth is before it
     for (var n = 1; n > .68 && (e.scrollWidth - own()) * z > e.parentNode.clientWidth - parseFloat(getComputedStyle(e.parentNode).paddingLeft) * 2 + 1; n -= .04) e.style.setProperty("--n", (n - .04).toFixed(2));

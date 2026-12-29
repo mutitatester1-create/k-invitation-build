@@ -1,0 +1,79 @@
+/* PREMIUM CEREMONY PAPERS (src/bon.js HD; owner 2026-12-30): on top of tpl-notice.css. Embossed ivory or silk paper, a foil or metal frame, the guest's
+   name in a printed name plate, gold ornament. --fs --fw --fp: slice, width and reach of the frame (src/bon-frames.json). */
+.nt-hd{--pad:calc(var(--W)*(var(--fp) + .055))}
+.nt-hd main.inv-card,.nt-hd .nt-card,.nt-hd .cover{background:var(--tex) 0 0/200px,var(--paper)!important;background-blend-mode:soft-light!important}
+.nt-hd main.inv-card{padding:calc(var(--pad) + var(--W)*.02) var(--pad) calc(var(--pad) + var(--W)*.05);box-shadow:0 0 44px rgba(0,0,0,.3)}
+.nt-hd main.inv-card::before,.nt-hd .nt-card::before{inset:calc(var(--W)*.012);border-width:calc(var(--W)*var(--fw));border-image:var(--nt-frame) var(--fs) round;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.28))}
+.nt-hd main.inv-card>section{padding:calc(9px*var(--k)) 0}
+.nt-hd .cover .nt-card{padding:calc(var(--pad) + var(--W)*.015) var(--pad)}
+/* a computer screen or a tablet on its side: everything a little smaller, so that the open button stands above the bottom border */
+@container (min-aspect-ratio:69/100){.nt-hd .cover .nt-card{--W:min(100cqw,60cqh);--u:clamp(12.5px,min(4.5cqw,2.2cqh),32px)}}
+@container (min-aspect-ratio:4/5){.nt-hd .cover .nt-card{--W:min(100cqw,55cqh);--u:clamp(12.5px,min(4.5cqw,2cqh),30px)}}
+
+.nt-hd .nt-top{gap:calc(var(--W)*.015)}.nt-hd .nt-sym{filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.nt-hd .nt-sym,.nt-hd .nt-card .nt-sym{height:calc(var(--W)*.36);max-width:calc(var(--W)*.42)}
+.nl-one .nt-sym,.nl-one .nt-card .nt-sym{height:calc(var(--W)*.42)}.nl-one .nt-robe .nt-sym,.nl-one .nt-h-lotus .nt-sym{height:calc(var(--W)*.36)}
+.nt-orn{display:block;width:calc(var(--W)*.5);height:auto;margin:calc(var(--W)*.005) auto calc(var(--W)*.012)}.nt-card .nt-orn{width:calc(var(--W)*.52)}
+
+/* the title: pressed foil on dark silk, deep ink on light paper */
+.nt-hd :is(.headline,.c-headline){text-shadow:0 1px 0 rgba(255,255,255,.55)}.nt-hd.tpl-dark :is(.headline,.c-headline,.names,.c-names){text-shadow:0 1px 2px rgba(0,0,0,.45)}
+
+/* the guest's name plate: its pointed ends keep their shape, only the middle grows */
+.nt-hd :is(.c-guest,.nt-guest){--ph:calc(var(--W)*.165);display:block;align-self:stretch;margin-left:0;margin-right:0;padding:0;border:0;background:none}
+.nt-hd .nt-guest{margin-top:10px}
+.nt-hd :is(.c-guest,.nt-guest) small{display:block;margin:0 0 calc(var(--W)*.012);color:var(--ink);font-weight:600}
+.nt-hd .nt-plate{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:min(100%,calc(var(--W)*.8));height:var(--ph);margin:0 auto;padding:0 calc(var(--ph)*.72);border:0 solid transparent;border-image:var(--plate) 0 130 fill/0 calc(var(--ph)*.93);--sm:linear-gradient(#f7f2e6,#f7f2e6) no-repeat;background:var(--sm) calc(var(--ph)*.93 - 3px) 50%/6px 66%,var(--sm) calc(100% - var(--ph)*.93 + 3px) 50%/6px 66%;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))}
+.nt-hd .nt-plate strong{display:block;max-width:100%;margin:0!important;font-family:var(--fh);font-weight:400;font-size:calc(var(--W)*.046);line-height:1.6;text-align:center;text-wrap:balance;color:#7a4a06}
+.nt-hd .nt-plate strong.g-l{font-size:calc(var(--W)*.034)}.nt-hd .nt-plate strong.g-xl{font-size:calc(var(--W)*.027);line-height:1.55}
+
+/* rows of foil leaves above and below (look "band") */
+.nl-band .cover-inner::before,.nl-band .cover-inner::after{content:"";flex:none;align-self:stretch;height:calc(var(--W)*.088);background:var(--row) 50% 0/auto 100% repeat-x;margin:0 calc(var(--W)*-.036);filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.nl-band .cover-inner::before{transform:scaleY(-1);margin-top:calc(var(--W)*-.036)!important}.nl-band .cover-inner::after{margin-top:auto!important;margin-bottom:calc(var(--W)*-.036)!important}
+.nl-band .nt-card .cover-inner>:last-child{margin-bottom:0}
+
+/* metal buttons, lines and boxes */
+.nt-hd{--mt:linear-gradient(180deg,#f7e3a1 0%,#d9ac4c 45%,#b98426 55%,#e3bd62 100%);--mi:#2d1b04}.nt-hd.nm-silver{--mt:linear-gradient(180deg,#fff 0%,#ccd3d9 45%,#a3adb6 55%,#dfe4e8 100%);--mi:#17202b}
+
+.nt-hd main .sec-title{border-bottom:0;background:none!important;color:var(--primary)!important;-webkit-text-fill-color:currentColor!important;filter:none;margin-bottom:calc(var(--W)*.015)}
+.nt-hd main .sec-title::before{display:none}.nt-hd main .sec-title::after{content:"";display:block;position:static;width:calc(var(--W)*.34);height:calc(var(--W)*.048);margin:0 auto;transform:none;opacity:1;border:0;background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-6@59fc32256f0b80f98ecfa7ae81dee5256b67f7ab/img/bon/hd/orn-gold.webp?v=1) 50%/contain no-repeat}.nt-hd.nm-silver main .sec-title::after{background-image:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-12@cadb66ecdf7d75c35c1c222edcc02c9ea6ef17c7/img/bon/hd/orn-silver.webp?v=1)}
+.nt-hd .nt-own{padding:calc(var(--W)*.016);border:0;background:var(--mt);box-shadow:0 5px 16px rgba(0,0,0,.28)}.nt-hd .nt-own .nt-ph{border:2px solid var(--paper)}
+.nt-hd .g-grid .g-item{padding:4px;border:0;background:var(--mt);box-shadow:0 3px 9px rgba(0,0,0,.24)}
+
+/* the open button (owner 2026-12-30: drawn, not a picture): a plaque in gold or silver lines with lotus petals (the SVG in notice.ejs). The lines draw
+   themselves, the petals open, the colour and the words come; then a light runs along the edge and a ring goes out from it. A tap anywhere opens (invite.js) */
+.nt-hd{--b1:#b3202c;--b2:#6d0913;--g1:#fff1bf;--g2:#e2b455;--g3:#a9741d}.nb-navy{--b1:#234a94!important;--b2:#0c2150!important}.nb-emerald{--b1:#15744f!important;--b2:#063a27!important}.nb-plum{--b1:#8a2a63!important;--b2:#470f31!important}
+.nt-hd.nm-silver{--g1:#fff;--g2:#ccd5de;--g3:#8593a1}
+.nt-hd .nt-card .btn-open{position:relative;display:flex;align-items:center;justify-content:center;width:min(100%,calc(var(--W)*.8));aspect-ratio:360/78;height:auto;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;isolation:isolate;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .18s}
+.nt-hd .cover{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nt-hd .btn-open:active{scale:.965}.nt-hd .btn-open:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.nb-svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;overflow:visible;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.nb-f{fill:url(#nbV);filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}.nb-l{stroke:url(#nbG);stroke-width:2.6}.nb-i{stroke:url(#nbG);stroke-width:1}
+.nb-p path{fill:url(#nbG);stroke:var(--b2);stroke-width:.6}.nb-p circle{fill:var(--g1)}.nb-p{transform-box:view-box}.nb-pl{transform-origin:66px 39px}.nb-pt{transform-origin:180px 8px}
+.nb-run{stroke:#fff;stroke-width:2.8;stroke-dasharray:.07 .43;opacity:0;filter:drop-shadow(0 0 3px var(--g1))}.nb-ring{stroke:var(--g2);stroke-width:1.6;opacity:0;transform-box:view-box;transform-origin:180px 39px}
+.nb-t{position:relative;font-family:var(--fk);font-weight:400;font-size:calc(var(--W)*.0375);line-height:2;white-space:nowrap;color:#ffe9ae;background:linear-gradient(180deg,#fffbe6 18%,#ffe39a 52%,#f0bf5a 82%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.nm-silver .nb-t{color:#fff;background-image:linear-gradient(180deg,#fff 30%,#e4ebf2 60%,#c3ced9 85%)}
+html[lang=en] .nb-t{font-family:var(--fb);font-weight:700;font-size:calc(var(--W)*.042)}
+@keyframes nbDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes nbIn{from{opacity:0}}@keyframes nbBloom{from{opacity:0;transform:scale(0)}60%{opacity:1;transform:scale(1.14)}}
+@keyframes nbRun{0%{opacity:0;stroke-dashoffset:.5}8%,60%{opacity:.95}72%,100%{opacity:0;stroke-dashoffset:-.5}}@keyframes nbRing{0%{opacity:.85;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.13,1.5)}}
+@keyframes nbCall{0%,100%{scale:1}50%{scale:1.03}}
+
+/* the cover comes together: the picture from above, the ornament opening from its middle, then the words, the name plate and
+   the button; after that a soft light breathes behind the picture. Nothing moves in small previews or for people who ask for less motion */
+@keyframes ntDown{from{opacity:0;translate:0 calc(var(--W)*-.05);scale:.92}}@keyframes ntUp{from{opacity:0;translate:0 calc(var(--W)*.035)}}
+@keyframes ntOpen{from{opacity:0;clip-path:inset(-20% 50%)}to{clip-path:inset(-20% 0)}}
+@keyframes ntHalo{50%{opacity:.95;scale:1.1}}@keyframes ntFloat{50%{translate:0 calc(var(--W)*-.008)}}
+.nt-hd .nt-top{position:relative;isolation:isolate}
+.nt-hd .nt-card .nt-top::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:calc(var(--W)*.62);aspect-ratio:1;margin:calc(var(--W)*-.31) 0 0 calc(var(--W)*-.31);border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,120,.42),rgba(255,206,100,.14) 55%,transparent);opacity:.55;pointer-events:none}.nt-hd.nm-silver .nt-card .nt-top::before{background:radial-gradient(closest-side,rgba(206,226,255,.42),rgba(190,214,250,.14) 55%,transparent)}
+@media (prefers-reduced-motion:no-preference){
+  .nt-hd:not(.embed) .nt-card .nt-sym{animation:ntDown 1.1s cubic-bezier(.2,.8,.3,1) .1s backwards,ntFloat 5s ease-in-out 1.8s infinite}
+  .nt-hd:not(.embed) .nt-card .c-headline{animation:ntUp .9s ease-out .6s backwards}.nt-hd:not(.embed) .nt-card .nt-orn{animation:ntOpen 1.1s ease-in-out .95s backwards}
+  .nt-hd:not(.embed) .nt-card :is(.c-lead,.c-names){animation:ntUp .8s ease-out 1.15s backwards}.nt-hd:not(.embed) .nt-card .c-date{animation:ntUp .8s ease-out 1.35s backwards}
+  .nt-hd:not(.embed) .nt-card .c-guest{animation:ntUp .8s ease-out 1.55s backwards}
+  .nt-hd:not(.embed) .nt-card .btn-open{animation:nbCall 2.8s ease-in-out 3.6s infinite}
+  .nt-hd:not(.embed) :is(.nb-l,.nb-i){stroke-dasharray:1;animation:nbDraw 1.2s ease-in-out 1.6s backwards}.nt-hd:not(.embed) .nb-i{animation-delay:1.85s}
+  .nt-hd:not(.embed) .nb-f{animation:nbIn .8s ease-out 2.2s backwards}.nt-hd:not(.embed) .nb-t{animation:nbIn .7s ease-out 2.5s backwards}
+  .nt-hd:not(.embed) .nb-p{animation:nbBloom .8s ease-out 2.4s backwards}.nt-hd:not(.embed) .nb-pt{animation-delay:2.7s}
+  .nt-hd:not(.embed) .nb-run{animation:nbRun 3.6s linear 3.4s infinite}.nt-hd:not(.embed) .nb-ring{animation:nbRing 2.8s ease-out 3.6s infinite}
+  .nt-hd:not(.embed) .nt-card .nt-top::before{animation:ntHalo 4.5s ease-in-out infinite}
+}
+.nt-hd .nt-card .btn-open:is(::before,::after){display:none}.nt-hd.embed .nt-card .btn-open{animation:none}

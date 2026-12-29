@@ -20,7 +20,7 @@
   function widest(n) { var g = document.createRange(); g.selectNodeContents(n); return g.getBoundingClientRect().width / (n.getBoundingClientRect().width / n.offsetWidth || 1); }
   // names on one line, or on two when that keeps them clearly larger
   function names(box, ns, width) {
-    function run(two) { box.classList.toggle("two", two); clear(ns); shrink(box, "--k", function () { return box.scrollHeight <= box.clientHeight + 1 && ns.every(function (n) { return widest(n) <= width(); }); }, .2); return Number(box.style.getPropertyValue("--k")); }
+    function run(two) { box.classList.toggle("two", two); clear(ns); shrink(box, "--k", function () { return box.scrollHeight <= box.clientHeight + 1 && ns.every(function (n) { return widest(n) <= width() + 1; }); }, .2); return Number(box.style.getPropertyValue("--k")); }
     function best() { var one = run(false), two = one < .8 ? run(true) : 0; return two < one * 1.12 ? run(false) : two; }
     // still small: the other lines give way (.tight: a little smaller, and the second language of the title and date, which the letter repeats)
     box.classList.remove("tight"); if (best() < .5) { box.classList.add("tight"); best(); }

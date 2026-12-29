@@ -15,10 +15,8 @@
   }
   function offer(f) { ready = f; label.textContent = f ? T.save : was; main.classList.toggle("ghost", !f); if (f) main.focus(); }
   function fail(t) { say(""); offer(null); (window.appAlert || alert)(t); }
-  async function picture(shape) {
-    say(T.pic, null);
-    try { var b = await window.wishPng(box.dataset.page, shape), name = box.dataset.name + (shape === "portrait" ? "" : "-" + shape) + ".png"; say(""); window.wishDown(b, name); } catch (e) { console.error(e); fail(T.ePic); }
-  }
+  // the picture is shown before it is saved; the other sizes are one tap away there
+  function picture(shape) { var all = ["portrait", "story", "post"]; if (box.querySelector('[data-m="wide"]')) all.unshift("wide"); window.wishPreview({ url: box.dataset.page, name: box.dataset.name, shapes: all, start: shape, back: main, share: document.querySelector("[data-wish-share]") }); }
   async function silent() {
     var t0 = 0; say(T.vid, .01);
     try {

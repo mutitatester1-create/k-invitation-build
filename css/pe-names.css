@@ -32,3 +32,6 @@
 .nm2-t span{white-space:nowrap}.nm2-t[data-f=""]{font-size:.74rem;color:#6b5d52}
 .nm2-t.nw::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:#d39b26}
 .nm2-t.on{border-color:#b8862e;background:#fffaf0;box-shadow:0 0 0 2px rgba(184,134,46,.3)}
+/* ready words to tap (the guest line) and a note under them */
+.nm2-picks{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}.nm2-picks button{font:600 14px/1.5 Battambang,system-ui,sans-serif;min-height:38px;padding:4px 14px;border:1.5px solid #e6ddd2;border-radius:999px;background:#fff;color:#2b2420;cursor:pointer}.nm2-picks .on{border-color:#b8862e;background:#fffaf0;box-shadow:0 0 0 2px rgba(184,134,46,.3)}
+.nm2-note{margin:2px 0 6px;font-size:.8rem;line-height:1.6;color:#6b5d52}

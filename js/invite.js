@@ -184,8 +184,8 @@
   const jump = /^#(s-[a-z]+|rsvp)$/.test(location.hash) && new URLSearchParams(location.search).has("preview") ? document.querySelector(location.hash) : null;
   if (cover && !jump) {
     $("#openBtn").addEventListener("click", openCover);
-    // art-kit letters: a tap anywhere on the cover works like tapping the seal (same opening animation)
-    if (body.classList.contains("layout-artkit")) cover.addEventListener("click", (e) => { if (!e.target.closest("a,button,input,select,textarea,label,#musicBtn")) $("#openBtn").click(); });
+    // art-kit letters and ceremony papers: a tap anywhere on the cover works like tapping the seal (same opening animation)
+    if (body.matches(".layout-artkit,.layout-notice")) cover.addEventListener("click", (e) => { if (!e.target.closest("a,button,input,select,textarea,label,#musicBtn")) $("#openBtn").click(); });
     const env = cover.querySelector(".sl-env"); if (env) env.addEventListener("click", openCover); // whole envelope opens it
     // a swipe up anywhere on the cover works like the open button (same opening, through the button's own click)
     let sx = 0, sy = 0, st = 0;
@@ -219,7 +219,7 @@
     // an English name all in capitals can't be read in a script font: the clear serif (.nm-serif), unless the owner chose a font
     document.querySelectorAll(".nm-caps:not(.nm-serif)").forEach((e) => { if (/^"?(Great Vibes|Alex Brush|Allura|Parisienne|Pinyon|Italianno|Imperial Script|Petit Formal|Dancing)|cursive/.test(getComputedStyle(e).fontFamily)) e.classList.add("nm-serif"); });
     for (const sel of NAMES) {
-      const els = [...document.querySelectorAll(sel)].filter((e) => e.offsetWidth && !e.closest(".fg-words")), groups = {};
+      const els = [...document.querySelectorAll(sel)].filter((e) => e.offsetWidth && !e.closest(".fg-words,.medal")), groups = {};
       for (const e of els) {
         const two = [...e.querySelectorAll(".km,.en")].filter((x) => !x.closest(LAB)); // the two languages each have their own size
         for (const x of two.length ? two : [e]) (groups[x.classList.contains("en") ? "en" : x === e ? "one" : "km"] ||= []).push([x, e]);
@@ -233,6 +233,9 @@
         if (line && bad()) for (const [x] of g) x.style.whiteSpace = ""; // really long: may break after all
       }
     }
+    // door letters: names still small beside the ring get the ring above them, and half the card each
+    const gd = $(".gd-names:not(.one):not(.long)");
+    if (gd && gd.offsetWidth && [...gd.querySelectorAll(".n")].some((n) => { const t = [...n.children].filter((c) => c.matches(".km,.en")); return (t.length ? t : [n]).some((x) => parseFloat(getComputedStyle(x).fontSize) < 17 || tooLong(x, n)); })) { gd.classList.add("long"); keepNames(); }
   }
   // a word on two lines, or text outside the box it belongs to
   function tooLong(x, e) {
@@ -258,11 +261,18 @@
   if (opening) new MutationObserver(() => requestAnimationFrame(keepNames)).observe(opening, { attributes: true, attributeFilter: ["class"] });
 
   // ---- names in the round medallions: shrink until they fit inside the circle ----
-  const fitMedals = () => document.querySelectorAll('.medal .n').forEach((n) => {
-    const box = n.parentElement, max = box.clientWidth * 0.72;
-    let fs = parseFloat(getComputedStyle(n).fontSize), k = 0;
-    while (n.scrollWidth > max && fs > 10 && k++ < 30) { fs -= 1; n.style.fontSize = fs + 'px'; }
-  });
+  // a long one goes on two lines (between its words only) when that keeps it clearly larger; both names get the same size
+  const fitMedals = () => {
+    const all = [...document.querySelectorAll('.medal .n')].filter((n) => n.parentElement.clientWidth);
+    const size = all.map((n) => {
+      if (!n.querySelector('.w')) { const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), l = []; while (w.nextNode()) if (/\S\s+\S/.test(w.currentNode.data)) l.push(w.currentNode); for (const t of l) t.replaceWith(...t.data.split(/(\s+)/).map((x) => { if (!x.trim()) return x; const s = document.createElement('span'); s.className = 'w'; s.textContent = x; return s; })); }
+      const box = n.parentElement, max = box.clientWidth * 0.76, tall = box.clientHeight * 0.6, words = [...n.querySelectorAll('.w')];
+      n.style.fontSize = ''; const base = parseFloat(getComputedStyle(n).fontSize);
+      const run = (two) => { n.classList.toggle('two', two); n.style.maxWidth = two ? max + 'px' : ''; let fs = base; do n.style.fontSize = fs + 'px'; while ((n.scrollWidth > max + 1 || n.offsetHeight > tall || (two && words.some((w) => w.offsetWidth > max))) && (fs -= 1) > 9); return fs; };
+      const one = run(false); if (one >= 17 || !words.length) return one; const two = run(true); return two > one * 1.12 ? two : run(false);
+    });
+    const least = Math.min(...size); all.forEach((n) => { n.style.fontSize = least + 'px'; });
+  };
   // initials inside a decoration frame: shrink until they sit inside the opening
   // initials inside a decoration frame: as large as the frame's opening allows (--mono-fit = share of the
   // box width they may use), never spilling over the frame and never tiny

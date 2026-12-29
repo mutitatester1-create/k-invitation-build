@@ -70,7 +70,8 @@
 .layout-glass h1.names{margin:.05em 0;font-family:var(--fh);font-weight:400;font-size:calc(var(--k,1)*4.4em);line-height:1.5;color:var(--primary);display:block}
 .layout-glass :is(h1.names,.c-names) .en,html[lang=en] .layout-glass :is(h1.names .n,.c-names>span){font-weight:600}
 .layout-glass h1.names .n{display:block;padding:0;line-height:1.55;white-space:nowrap;background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--primary);text-shadow:0 1px 0 rgba(255,255,255,.8);filter:none!important;animation:none!important}
-.layout-glass h1.names .amp{display:block;margin:-.1em 0;font:600 max(12px,calc(var(--H)*.0155))/1.4 var(--fb);color:var(--ink);background:none;-webkit-text-fill-color:currentColor}
+.layout-glass h1.names .n .km{font-size:1em}.layout-glass h1.names .n .km+.en{display:block;font-size:.6em;line-height:1.35}
+.layout-glass h1.names .amp{display:block;margin:.1em 0 .45em;font:600 max(12px,calc(var(--H)*.0155))/1.4 var(--fb);color:var(--ink);background:none;-webkit-text-fill-color:currentColor}
 html[lang=en] .layout-glass h1.names .amp{font-family:var(--fl);font-size:max(15px,calc(var(--H)*.02));font-style:italic}
 .layout-glass .hero .date-badge{display:block;margin:.4em 0 0;padding:0;border:0;background:none;box-shadow:none;font:600 max(12px,1.8em)/1.55 var(--fb);color:var(--ink);text-align:center;max-width:92%}
 .layout-glass .date-badge>span{display:block;color:var(--ink);opacity:1}.layout-glass .date-badge .d-lunar{font-size:.88em;font-weight:500;color:var(--muted,var(--ink));opacity:1}

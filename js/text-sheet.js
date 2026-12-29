@@ -1,7 +1,7 @@
 // Owner preview: one small sheet at the bottom for any text (the names, the title): the words, ready-made effects and colours, size and
 // font. Everything shows on the invitation itself at once, above the sheet; × or Cancel puts it back (owner 2026-12-29).
 //   TextSheet({ title, t, rows: [{ lang, big, fields: [{ k, label, max }] }], v: { field: text }, st: { fkm, fen, size, c, sh }, kmFonts, enFonts, newFonts,
-//     el, live(values, st), undo(), save(values, st) -> Promise })
+//     words: true (only the words: no effects, size or font), picks: [{ show, v }] (ready words to tap), note, el, live(values, st), undo(), save(values, st) -> Promise })
 (function () {
   "use strict";
   var KH = /[\u1780-\u17FF]/, LAT = /[A-Za-z]/;
@@ -19,6 +19,7 @@
     var st = Object.assign({}, o.st), dlg = document.createElement("dialog"), TL = window.TextLook, h = function (s) { var d = document.createElement("i"); d.textContent = s; return d.innerHTML; }; dlg.className = "pe-nm2";
     dlg.innerHTML = '<div class="nm2-top"><h3></h3><button type="button" class="nm2-c"></button><button type="button" class="nm2-s"></button></div><div class="nm2-body">' +
       o.rows.map(function (r) { return '<div class="nm2-row" data-lg="' + r.lang + '">' + r.fields.map(function (f) { return '<label class="nm2-f"><span>' + h(f.label) + '</span><input name="' + f.k + '" maxlength="' + (f.max || 120) + '" autocomplete="off" autocapitalize="words"></label>'; }).join("") + "</div>"; }).join("") +
+      (o.picks ? '<div class="nm2-picks">' + o.picks.map(function (p, i) { return '<button type="button" data-i="' + i + '">' + h(p.show) + "</button>"; }).join("") + "</div>" : "") + (o.note ? '<p class="nm2-note">' + h(o.note) + "</p>" : "") +
       '<div class="nm2-looks" role="listbox"></div><div class="nm2-cols" role="listbox"></div>' +
       '<label class="nm2-size"><span></span><input type="range" min="60" max="160" step="5"><b></b></label>' +
       '<div class="nm2-sec nm2-sk"><div class="nm2-fonts nm2-fk"></div></div><div class="nm2-sec nm2-se"><div class="nm2-fonts nm2-fe"></div></div></div>';
@@ -26,6 +27,7 @@
     var $ = function (s) { return dlg.querySelector(s); }, zr = $(".nm2-size input"), filled = {};
     $("h3").textContent = o.title; $(".nm2-size span").textContent = o.t.size; $(".nm2-c").textContent = o.t.cancel; $(".nm2-s").textContent = o.t.save; zr.value = st.size;
     dlg.querySelectorAll(".nm2-f input").forEach(function (i) { i.value = o.v[i.name] || ""; });
+    if (o.words) dlg.querySelectorAll(".nm2-looks,.nm2-cols,.nm2-size,.nm2-sec").forEach(function (x) { x.hidden = true; });
     // effects, then plain colours; the first of each row is the design's own
     var word = function (v) { return KH.test(v) ? "អក្ស" : "Aa"; }, all0 = Object.keys(o.v).map(function (k) { return o.v[k]; }).join(" ");
     $(".nm2-looks").innerHTML = '<button type="button" data-c="" title="' + h(o.t.dflt) + '" aria-label="' + h(o.t.dflt) + '"><i class="own">⊘</i></button>' + TL.EFFECTS.map(function (e) { var m = TL.METAL[e[0]];
@@ -39,6 +41,7 @@
         if (!f) t.innerHTML = "<span>" + h(o.t.dflt) + "</span>"; else if (!window.FontPick || !FontPick.paint(t, f)) { t.innerHTML = "<span>" + fall + "</span>"; t.style.fontFamily = "'" + f + "'"; } b.appendChild(t); });
     };
     function show() {
+      if (o.words) { var w = vals(); dlg.querySelectorAll(".nm2-picks button").forEach(function (b) { var p = o.picks[b.dataset.i].v; b.classList.toggle("on", Object.keys(w).every(function (k) { return w[k] === p[k]; })); }); return o.live(w, st); }
       var v = vals(), all = Object.keys(v).map(function (k) { return v[k]; }).join(" "), kh = KH.test(all) || !LAT.test(all), en = LAT.test(all); st.size = Number(zr.value);
       $(".nm2-size b").textContent = zr.value + "%"; $(".nm2-sk").hidden = !kh; $(".nm2-se").hidden = !en; if (kh) tiles(".nm2-fk", o.kmFonts, "សុខា"); if (en) tiles(".nm2-fe", o.enFonts, "Sokha");
       dlg.querySelectorAll(".nm2-looks button,.nm2-cols button").forEach(function (b) { b.classList.toggle("on", (b.dataset.c || "") === (st.c || "") && (!st.c || (b.dataset.sh || "none") === (st.sh || "none"))); });
@@ -48,7 +51,8 @@
     var done = function () { window.removeEventListener("resize", again); if (window.visualViewport) visualViewport.removeEventListener("resize", again); unspot(o.el); if (dlg.open) dlg.close(); dlg.remove(); }, cancel = function () { o.undo(); done(); }, again = function () { spot(dlg, o.el); };
     dlg.addEventListener("input", show);
     dlg.addEventListener("click", function (e) {
-      if (e.target === dlg) return cancel(); var c = e.target.closest(".nm2-looks button,.nm2-cols button"), f = e.target.closest(".nm2-t");
+      if (e.target === dlg) return cancel(); var c = e.target.closest(".nm2-looks button,.nm2-cols button"), f = e.target.closest(".nm2-t"), k = e.target.closest(".nm2-picks button");
+      if (k) { dlg.querySelectorAll(".nm2-f input").forEach(function (i) { i.value = o.picks[k.dataset.i].v[i.name] || i.value; }); return show(); }
       if (c) { st.c = c.dataset.c || ""; st.sh = c.dataset.sh || ""; show(); } else if (f) { st[f.closest(".nm2-fk") ? "fkm" : "fen"] = f.dataset.f; show(); }
     });
     dlg.addEventListener("cancel", function (e) { e.preventDefault(); cancel(); }); $(".nm2-c").onclick = cancel;

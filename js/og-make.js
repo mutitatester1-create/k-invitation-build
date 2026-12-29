@@ -8,7 +8,7 @@
   if (!window.fetch || !document.fonts) return;
   // Admin > Templates > Link pictures draws samples and redoes pictures with the same code: window.__ogDraw(data) gives a JPEG blob
   window.__ogDraw = draw;
-  var base = "/dashboard/events/" + id;
+  var base = (me && me.getAttribute("data-base")) || "/dashboard/events/" + id; // data-base: a letter made without an account (/wish)
 
   function later(fn) { (window.requestIdleCallback || function (f) { setTimeout(f, 1200); })(fn, { timeout: 4000 }); }
   // the mark after the invitation's links (src/og.js mark): Telegram then sees a new address and shows the current picture. Only on this
@@ -46,7 +46,7 @@
         var l = document.createElement("link"); l.rel = "stylesheet"; l.href = d.fontsHref; l.onload = l.onerror = ok; document.head.appendChild(l);
       });
     }
-    var text = [d.headline, d.name1, d.name2, d.amp, d.date, d.time, d.venue, d.invite, d.mono, d.kicker, "&"].join(" ");
+    var text = [d.headline, d.name1, d.name2, d.amp, d.date, d.time, d.venue, d.invite, d.mono, d.kicker, "&"].concat(d.wish ? [d.wish.sub, d.wish.pos, d.wish.deal, d.wish.lead, d.wish.from] : []).join(" ");
     return ready.then(function () {
       return Promise.all([d.fonts.heading, d.fonts.body, d.fonts.latin, "Cormorant Garamond"].map(function (f) {
         return document.fonts.load('400 40px "' + f + '"', text).catch(function () { return null; });
@@ -66,12 +66,13 @@
     if (A.nophoto) d.photo = "";
     d.A = { head: pc(A.head), name: pc(A.name), info: pc(A.info), y: A.y || 0, corner: pc(A.corner), florals: pc(A.florals), pw: pc(A.pw, 42), zoom: pc(A.zoom), right: A.side === "right", nomono: !!A.nomono };
     var pos = d.photoPos || [50, 22]; d.pos = [A.px === undefined ? pos[0] : A.px, A.py === undefined ? pos[1] : A.py];
-    return Promise.all([loadFonts(d), loadImg(d.layout === "letter" ? "" : d.photo), loadImg(d.grain), loadImg(deco.corner), loadImg(deco.florals), loadImg(deco.frame)]).then(function (r) {
+    return Promise.all([loadFonts(d), loadImg(d.layout === "letter" ? "" : d.photo), loadImg(d.grain), loadImg(d.wish ? "/img/wish/wc/corner_017.webp" : deco.corner), loadImg(d.wish ? d.wish.bg : deco.florals), loadImg(d.wish ? d.wish.frame.src : deco.frame), loadImg(d.wish && !d.photo ? d.wish.art : "")]).then(function (r) {
       d0.missing = [r[0] ? "" : "font", d.photo && d.layout !== "letter" && !r[1] ? "photo" : ""].filter(Boolean);
       var c = document.createElement("canvas"); c.width = d.w; c.height = d.h;
       var x = c.getContext("2d");
-      var art = { photo: r[1], grain: r[2], corner: r[3], florals: r[4], frame: r[5] };
-      (d.layout === "letter" ? drawLetter : drawCard)(x, d, art);
+      var art = { photo: r[1], grain: r[2], corner: r[3], florals: r[4], frame: r[5], art: r[6] };
+      if (d.wish && !r[5]) d0.missing.push("photo"); // the gold frame did not arrive
+      (d.wish ? drawWish : d.layout === "letter" ? drawLetter : drawCard)(x, d, art);
       // under 280 KB: Messenger on a phone and WhatsApp may leave out a heavier picture
       return [0.88, 0.8, 0.72, 0.62, 0.5].reduce(function (p, q) { return p.then(function (b) { return b && b.size <= 280000 ? b : new Promise(function (ok) { c.toBlob(ok, "image/jpeg", q); }); }); }, Promise.resolve(null));
     });
@@ -208,6 +209,60 @@
     text(x, d.venue, "400 #px " + fam(d.fonts.body, "sans-serif"), 20 * d.A.info, 12, "rgba(90,60,40,.8)", cx, ey + 196, ew - 140);
     x.font = "400 14px " + fam(d.fonts.body, "sans-serif"); x.fillStyle = d.dark ? "rgba(255,255,255,.6)" : "rgba(0,0,0,.45)";
     x.textAlign = "right"; x.fillText(d.site, W - 26, d.h - 22);
+  }
+
+  // ---------------------------------------------------------------- a wish letter: its background, the photo in its frame, the greeting beside it
+  // the opening of the frame, as the letter's CSS has it: polygon(x% y%, ...) or border-radius in percent
+  function opening(x, r, bx, by, bw, bh) {
+    x.beginPath();
+    if (/^polygon/.test(r)) return r.slice(8, -1).split(",").forEach(function (pt, i) { var v = pt.trim().split(/\s+/).map(parseFloat); x[i ? "lineTo" : "moveTo"](bx + bw * v[0] / 100, by + bh * v[1] / 100); });
+    var side = String(r).split("/").map(function (s) { var v = s.trim().split(/\s+/).map(function (n) { return (parseFloat(n) || 0) / 100; }); return [v[0], v[1] === undefined ? v[0] : v[1], v[2] === undefined ? v[0] : v[2], v[3] === undefined ? (v[1] === undefined ? v[0] : v[1]) : v[3]]; });
+    var h = side[0].map(function (v) { return v * bw; }), k = (side[1] || side[0]).map(function (v) { return v * bh; }), P = Math.PI;
+    x.moveTo(bx + h[0], by); x.lineTo(bx + bw - h[1], by); x.ellipse(bx + bw - h[1], by + k[1], h[1], k[1], 0, -P / 2, 0); x.lineTo(bx + bw, by + bh - k[2]); x.ellipse(bx + bw - h[2], by + bh - k[2], h[2], k[2], 0, 0, P / 2);
+    x.lineTo(bx + h[3], by + bh); x.ellipse(bx + h[3], by + bh - k[3], h[3], k[3], 0, P / 2, P); x.lineTo(bx, by + k[0]); x.ellipse(bx + h[0], by + k[0], h[0], k[0], 0, P, P * 1.5);
+  }
+  // a long name goes on two lines, broken at the space nearest its middle, rather than very small
+  function twoLines(t, font, size, maxW) {
+    var m = ink(t, font), sp = []; if (!m || m.w * size <= maxW * 1.35) return [t];
+    for (var i = 1; i < t.length - 1; i++) if (t[i] === " ") sp.push(i); if (!sp.length) return [t];
+    var c = sp.sort(function (a, b) { return Math.abs(a - t.length / 2) - Math.abs(b - t.length / 2); })[0]; return [t.slice(0, c), t.slice(c + 1)];
+  }
+  function drawWish(x, d, art) {
+    var W = d.w, H = d.h, P = d.pal, A = d.A, w = d.wish, b = w.back.length ? w.back : [P.bg, P.bg], g;
+    // the background: the letter's own picture, or its colours
+    if (art.florals) { var s = Math.max(W / art.florals.width, H / art.florals.height), sw = W / s, sh = H / s; x.drawImage(art.florals, (art.florals.width - sw) / 2, (art.florals.height - sh) / 2, sw, sh, 0, 0, W, H); if (!w.light) { x.fillStyle = "rgba(0,0,0,.28)"; x.fillRect(0, 0, W, H); } else { x.fillStyle = "rgba(255,255,255,.45)"; x.fillRect(0, 0, W, H); } }
+    else { g = x.createRadialGradient(W * .3, H * .42, 20, W * .3, H * .42, W * .82); g.addColorStop(0, b[0]); g.addColorStop(.5, b[1] || b[0]); g.addColorStop(1, b[2] || b[1] || b[0]); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+    var gold = w.light ? P.primary : "#e9b84e";
+    x.strokeStyle = w.light ? "#c99a4e" : "#e0ae4a"; x.lineWidth = 2.5; x.strokeRect(20, 20, W - 40, H - 40); x.lineWidth = 1; x.globalAlpha = .7; x.strokeRect(28, 28, W - 56, H - 56); x.globalAlpha = 1;
+    if (art.corner && A.corner) [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(function (k) { var z = 128 * A.corner; x.save(); x.translate(k[0] > 0 ? 12 : W - 12, k[1] > 0 ? 12 : H - 12); x.scale(k[0], k[1]); x.drawImage(art.corner, 0, 0, z, z * art.corner.height / art.corner.width); x.restore(); });
+    // the photo in the letter's own frame
+    var f = w.frame, box = 1190 * A.pw * .9, fh = Math.min(H - 92, box / f.ratio), fw = fh * f.ratio, left = A.right ? W - 60 - box : 60, fx = left + (box - fw) / 2, fy = (H - fh) / 2, ph = art.photo || art.art;
+    var gx = fx + fw / 2, gy = fy + fh / 2; g = x.createRadialGradient(gx, gy, 20, gx, gy, fh * .72); g.addColorStop(0, "rgba(255,236,170,.6)"); g.addColorStop(.55, "rgba(255,220,130,.2)"); g.addColorStop(1, "rgba(255,220,130,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    var hx = fx + fw * f.hole[0] / 100, hy = fy + fh * f.hole[1] / 100, hw = fw * f.hole[2] / 100, hh = fh * f.hole[3] / 100;
+    x.save(); opening(x, f.r, hx, hy, hw, hh); x.clip(); x.fillStyle = "rgba(255,255,255,.35)"; x.fillRect(hx, hy, hw, hh);
+    if (ph) {
+      if (art.photo) { var q = Math.max(hw / ph.width, hh / ph.height) * A.zoom, pw = hw / q, pp = hh / q; x.drawImage(ph, (ph.width - pw) * d.pos[0] / 100, (ph.height - pp) * d.pos[1] / 100, pw, pp, hx, hy, hw, hh); }
+      else { var z = Math.min(hw * .82 / ph.width, hh * .82 / ph.height); x.drawImage(ph, hx + (hw - ph.width * z) / 2, hy + (hh - ph.height * z) / 2, ph.width * z, ph.height * z); }
+    }
+    x.restore();
+    if (art.frame) { x.save(); x.shadowColor = "rgba(0,0,0,.4)"; x.shadowBlur = 14; x.shadowOffsetY = 6; x.drawImage(art.frame, fx, fy, fw, fh); x.restore(); }
+    // the words
+    var x0 = A.right ? 70 : left + box + 26, x1 = A.right ? left - 26 : W - 66, cx = (x0 + x1) / 2, maxW = x1 - x0, km = d.lang === "km", hf = "400 #px " + fam(km ? d.fonts.heading : d.fonts.latin), bf = "400 #px " + fam(km ? d.fonts.body : d.fonts.latin, "sans-serif"), rows = [];
+    if (!km) { hf = hf.replace("400", "700"); bf = bf.replace("400", "600"); }
+    x.textAlign = "center"; x.textBaseline = "middle";
+    function shine(y, h) { if (w.light) return P.primary; var q = x.createLinearGradient(0, y - h * .5, 0, y + h * .5); q.addColorStop(0, "#fff3c9"); q.addColorStop(.5, "#ffd978"); q.addColorStop(1, "#e3a83a"); return q; }
+    function row(h, f2) { rows.push({ h: h, f: f2 }); }
+    function big(t, size) { var l = twoLines(t, hf, size, maxW); if (l.length > 1) size *= .82; l.forEach(function (one) { row(size * 1.62, function (y) { x.save(); if (!w.light) { x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 8; x.shadowOffsetY = 3; } text(x, one, hf, size, 22, shine(y, size), cx, y, maxW); x.restore(); }); }); }
+    if (d.headline) big(d.headline, 72 * A.head);
+    if (w.sub) row(46 * A.head, function (y) { text(x, w.sub, hf, 32 * A.head, 16, gold, cx, y, maxW); });
+    if (w.deal) row(56 * A.info, function (y) { text(x, w.deal, hf, 42 * A.info, 18, gold, cx, y, maxW); });
+    row(40, function (y) { x.strokeStyle = x.fillStyle = gold; x.lineWidth = 1.5; x.beginPath(); x.moveTo(cx - 130, y); x.lineTo(cx - 16, y); x.moveTo(cx + 16, y); x.lineTo(cx + 130, y); x.stroke(); x.beginPath(); x.moveTo(cx, y - 8); x.lineTo(cx + 8, y); x.lineTo(cx, y + 8); x.lineTo(cx - 8, y); x.closePath(); x.fill(); });
+    if (d.name1) big(d.name1, 60 * A.name);
+    if (w.pos) row(42 * A.info, function (y) { text(x, w.pos, bf, 31 * A.info, 15, P.ink, cx, y, maxW); });
+    if (w.from) { row(18, function () {}); if (w.lead) row(38 * A.info, function (y) { text(x, w.lead, bf, 26 * A.info, 14, P.ink, cx, y, maxW); }); row(56 * A.info, function (y) { text(x, w.from, hf, 40 * A.info, 18, gold, cx, y, maxW); }); }
+    var total = rows.reduce(function (a, r) { return a + r.h; }, 0), room = H - 120, k = Math.min(1, room / total), y = (H - 14 - total * k) / 2 + A.y;
+    x.save(); x.translate(cx, 0); x.scale(k, 1); x.scale(1, k); x.translate(-cx, 0); y /= k; rows.forEach(function (r) { r.f(y + r.h / 2); y += r.h; }); x.restore();
+    x.font = "400 16px " + fam(d.fonts.body, "sans-serif"); x.fillStyle = P.ink; x.globalAlpha = .75; x.fillText("k-invitation.com", cx, H - 48); x.globalAlpha = 1;
   }
 
   // ---------------------------------------------------------------- other templates: their card with their own pictures

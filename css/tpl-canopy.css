@@ -84,7 +84,8 @@
 .layout-canopy :is(h1.names,.c-names) .en,html[lang=en] .layout-canopy :is(h1.names .n,.c-names>span){font-weight:600}
 .layout-canopy main .cn-words.tight .headline .km+.en,.cn-words.tight .date-badge .km+.en,.cn-words.tight:has(.names .km+.en) .d-lunar{display:none!important}.layout-canopy .hero .tight .date-badge{font-size:max(12px,1.55em)}.layout-canopy .hero .tight .headline{line-height:1.4;margin:0}
 .layout-canopy h1.names .n{display:block;padding:0;line-height:1.55;white-space:nowrap;background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--primary);text-shadow:0 1px 0 #fff;filter:none!important;animation:none!important}
-.layout-canopy h1.names .amp{display:block;margin:-.1em 0;font:600 max(12px,calc(var(--H)*.0155))/1.4 var(--fb);color:var(--ink);background:none;-webkit-text-fill-color:currentColor}
+.layout-canopy h1.names .n .km{font-size:1em}.layout-canopy h1.names .n .km+.en{display:block;font-size:.6em;line-height:1.35}
+.layout-canopy h1.names .amp{display:block;margin:.1em 0 .45em;font:600 max(12px,calc(var(--H)*.0155))/1.4 var(--fb);color:var(--ink);background:none;-webkit-text-fill-color:currentColor}
 html[lang=en] .layout-canopy h1.names .amp{font-family:var(--fl);font-size:max(15px,calc(var(--H)*.02));font-style:italic}
 .layout-canopy .hero .date-badge{display:block;margin:.4em 0 0;padding:0;border:0;background:none;box-shadow:none;font:600 max(12px,1.85em)/1.55 var(--fb);color:var(--ink);text-align:center;max-width:78%}
 .layout-canopy .date-badge>span{display:block;color:var(--ink);opacity:1}.layout-canopy .date-badge .d-lunar{font-size:.9em;font-weight:500;color:var(--ink);opacity:1}

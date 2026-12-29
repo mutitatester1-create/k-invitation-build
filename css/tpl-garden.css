@@ -179,7 +179,7 @@ html[lang=en] .layout-doors .cover .c-guest strong{font-size:calc(var(--u)*7);li
 .layout-doors .hero>.photo-wrap .hero-photo:is(:only-child,:first-child:has(+.pe-hero-pen)){border-radius:20px;border:4px solid #fff;box-shadow:0 10px 26px rgba(90,75,45,.2)}
 /* names on both sides of the initials ring */
 .gd-names{position:relative;margin:0 -4px 16px;padding:16px 8px;border-radius:18px;border:1px solid var(--gd-line);background:linear-gradient(120deg,#fff,#fdf8f2 60%,#faf3ea)}
-.layout-doors .hero .gd-names .names{display:grid;grid-template-columns:1fr 1fr;column-gap:104px;align-items:center;min-height:118px;margin:0;font-family:var(--fk);font-weight:400;font-size:clamp(1rem,4.7vw,1.4rem);line-height:1.75;color:var(--primary);background:none;-webkit-text-fill-color:currentColor;text-shadow:none;filter:none}
+.layout-doors .hero .gd-names .names{display:grid;grid-template-columns:1fr 1fr;column-gap:104px;align-items:center;min-height:118px;margin:0;font-family:var(--fk);font-weight:400;font-size:clamp(1.3rem,6.6vw,1.95rem);line-height:1.6;color:var(--primary);background:none;-webkit-text-fill-color:currentColor;text-shadow:none;filter:none}
 .layout-doors .gd-names .names .n{display:block;min-width:0;color:inherit;background:none;-webkit-text-fill-color:currentColor;text-shadow:none;overflow-wrap:anywhere;text-wrap:balance}
 .layout-doors .gd-names .names .en{display:block;font-family:'Great Vibes',var(--fl);font-size:1.02em;line-height:1.35}
 .layout-doors .gd-names .gd-lab{display:table;margin:0 auto 7px;padding:3px 12px;border-radius:999px;background:var(--gd-pill);color:#fff;font:600 .74rem/1.7 var(--fb)!important;white-space:nowrap}
@@ -189,6 +189,7 @@ html[lang=en] .layout-doors .cover .c-guest strong{font-size:calc(var(--u)*7);li
 .layout-doors .gd-ring .deco-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;margin:0;max-width:none;filter:drop-shadow(0 3px 6px rgba(90,70,40,.18))}
 .layout-doors .gd-ring .monogram{position:absolute;inset:20% 22%;width:auto;height:auto;margin:0;border:0;background:none;box-shadow:none;display:grid;place-items:center;--mono-fit:1}
 .layout-doors .gd-ring .monogram::before,.layout-doors .gd-ring .monogram::after{display:none}
+.layout-doors .gd-names.long .names.names{column-gap:14px;min-height:0;padding-top:142px;align-items:start}.gd-names.long .gd-ring.gd-ring{top:14px;margin-top:0}/* long names: the ring above, so each name has half the card (invite.js) */
 .gd-names.one .names{display:block!important;min-height:0!important;padding-top:142px}
 .gd-names.one .gd-ring{top:16px;margin-top:0}
 .layout-doors .gd-pill{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;gap:9px;width:auto;max-width:none;margin:0 0 10px;padding:9px 16px;border:1px solid var(--gd-line);border-radius:24px;background:#fff;color:var(--primary);font-family:var(--fb);font-size:.92rem;line-height:1.6;font-weight:500;text-wrap:balance;box-shadow:none}
@@ -263,8 +264,8 @@ html[lang=en] .layout-doors .cover .c-guest strong{font-size:calc(var(--u)*7);li
   .layout-doors main>section>.sec-title::before,.layout-doors .datecal .dc-month::before,.layout-doors .thanks::after{font-size:.88rem;padding:6px 20px}
   .layout-doors .hero .message p{font-size:1.3rem}.layout-doors .parents .pcol p{font-size:1.28rem}.layout-doors .parents .pcol small{font-size:.98rem;padding:5px 16px}.layout-doors .hero .parents{padding:26px 20px 22px}
   .layout-doors .an-pair{width:min(100%,600px)}.layout-doors .an-amp{font-size:3rem}
-  .gd-names{padding:26px 16px}.layout-doors .hero .gd-names .names{font-size:1.95rem;column-gap:176px;min-height:210px}.layout-doors .gd-names .gd-lab{font-size:1rem!important;padding:5px 18px}
-  .layout-doors .gd-ring{width:172px;height:215px;margin:-107px 0 0 -86px}.gd-names.one .names{padding-top:232px}
+  .gd-names{padding:26px 16px}.layout-doors .hero .gd-names .names{font-size:2.4rem;column-gap:176px;min-height:210px}.layout-doors .gd-names .gd-lab{font-size:1rem!important;padding:5px 18px}
+  .layout-doors .gd-ring{width:172px;height:215px;margin:-107px 0 0 -86px}.gd-names.one .names,.gd-names.long .names.names{padding-top:232px}
   .layout-doors .gd-pill{font-size:1.22rem;padding:14px 22px;border-radius:30px}.layout-doors .gd-pill .ic{width:22px;height:22px}
   .layout-doors .date-badge.gd-pill{font-size:1.22rem}
   .layout-doors .datecal .dc-month,.layout-doors .datecal .dc-year{font-size:1.6rem}.layout-doors .datecal .dc-day{font-size:5.4rem}.layout-doors .datecal .dc-side{font-size:1.2rem}.layout-doors .datecal .dc-lunar{font-size:1.15rem}.layout-doors .addcal-t{font-size:1.05rem}.layout-doors .thanks .t-msg{font-size:1.22rem}.layout-doors .thanks .t-names{font-size:2rem}

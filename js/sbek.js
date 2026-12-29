@@ -18,7 +18,7 @@
   function widest(n) { var g = document.createRange(); g.selectNodeContents(n); return g.getBoundingClientRect().width / (n.getBoundingClientRect().width / n.offsetWidth || 1); }
   // names on one line each, or on two when that keeps them clearly larger; fit() also says the box itself still fits
   function names(box, ns, width, fit) {
-    function run(two) { box.classList.toggle("two", two); clear(ns); return shrink(box, "--k", function () { return (!fit || fit()) && ns.every(function (n) { return widest(n) <= width(); }); }, .2); }
+    function run(two) { box.classList.toggle("two", two); clear(ns); return shrink(box, "--k", function () { return (!fit || fit()) && ns.every(function (n) { return widest(n) <= width() + 1; }); }, .2); }
     var one = run(false), two = one < .8 ? run(true) : 0; return two < one * 1.12 ? run(false) : two;
   }
 

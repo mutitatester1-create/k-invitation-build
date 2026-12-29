@@ -15,7 +15,7 @@
   // this page as a fresh page of its own, without its buttons, music and counters; still = the finished letter, rec = on the virtual clock
   function copy(still) {
     var h = document.documentElement.cloneNode(true);
-    h.querySelectorAll("script:not([src*='/wish.js']),noscript,iframe,audio,.wl-mu,.wl-ed,.wl-sv,.wl-sheet,.wl-pens,.wl-edt,.wl-zoom,.wl-add-b,.k-rm").forEach(function (e) { e.remove(); });
+    h.querySelectorAll("script:not([src*='/wish.js']),noscript,iframe,audio,.wl-mu,.wl-ed,.wl-sv,.wl-sheet,.wl-pens,.wl-edt,.wl-zoom,.wl-add-b,.k-rm,.wpv,.wsh").forEach(function (e) { e.remove(); });
     h.querySelector("#wl").style.removeProperty("transform");
     if (still) h.querySelector("body").classList.add("still");
     else { var j = document.createElement("script"); j.setAttribute("src", "/js/rec-clock.js?v=3"); h.querySelector("head").prepend(j); }
@@ -201,6 +201,36 @@
 
   window.wishGive = give; window.wishDown = down; // the dashboard's Download button (wish-save.js)
 
+  // ---- the preview: the finished picture is shown first, in the shape chosen on top, then saved. Also on the letter's page in the dashboard.
+  // o: url (null = this page), name (of the file), shapes, start, back (the button to return to), video (address of the video choices), share (the letter's Share button)
+  var PCSS = ".wpv{border:0;padding:0;margin:auto auto 0;width:min(460px,100%);max-width:none;max-height:96dvh;overflow:auto;border-radius:20px 20px 0 0;background:#fff;color:#1d1d22;font:400 15px/1.6 'Kantumruy Pro',Battambang,system-ui,sans-serif;text-align:center}@media(min-width:600px){.wpv{margin:auto;border-radius:20px}}.wpv::backdrop{background:rgba(0,0,0,.6)}.wpv *{box-sizing:border-box}.wpv .in{padding:14px 16px calc(16px + env(safe-area-inset-bottom))}.wpv h2{margin:0 44px 12px;font:600 17px/1.6 inherit;font-family:inherit;color:inherit}.wpv .x{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;color:#666;cursor:pointer}"
+    + ".wpv .tb{display:flex;gap:6px;margin:0 0 12px}.wpv .tb button{flex:1 1 0;min-width:0;min-height:48px;padding:4px;border:1px solid #dcdce2;border-radius:12px;background:#fff;color:#55555e;font:600 14px/1.35 inherit;font-family:inherit;cursor:pointer}.wpv .tb small{display:block;font-weight:400;font-size:12px}.wpv .tb [aria-pressed=true]{border-color:#1877f2;background:#eaf2fe;color:#0b57c2}"
+    + ".wpv .pv{display:grid;place-items:center;height:min(54dvh,540px);border-radius:14px;background:#eeeef2;padding:10px;overflow:hidden}.wpv .pv img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.25);min-height:0}.wpv .pv p{margin:0;color:#55555e}.wpv .pv p.er{color:#b3261e}.wpv .sp{display:block;width:34px;height:34px;margin:0 auto 10px;border-radius:50%;border:3px solid #cfcfd8;border-top-color:#1877f2;animation:wpv .9s linear infinite}@keyframes wpv{to{transform:rotate(360deg)}}"
+    + ".wpv .go,.wpv .sh{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:12px;border:0;border-radius:14px;background:#1877f2;color:#fff;font:600 16px/1.4 inherit;font-family:inherit;text-decoration:none;cursor:pointer}.wpv .go:disabled{opacity:.5}.wpv .sh{margin-top:8px;background:#eeeef2;color:#1d1d22}.wpv :focus-visible{outline:3px solid #1877f2;outline-offset:2px}";
+  window.wishPreview = function (o) {
+    var km = document.documentElement.lang !== "en", L = function (k, e) { return km ? k : e; }, d = document.createElement("dialog"), made = {}, urls = [], cur = null, open = true, line = Promise.resolve();
+    var NAMES = { wide: [L("ផ្តេក", "Wide"), "16:9"], portrait: [L("ធម្មតា", "Normal"), "2:3"], story: ["Story", "9:16"], post: [L("ផុស", "Post"), "4:5"] };
+    if (!document.getElementById("wpvCss")) { var st = document.createElement("style"); st.id = "wpvCss"; st.textContent = PCSS; document.head.append(st); }
+    d.className = "wpv"; d.setAttribute("aria-label", L("មើលរូបភាពមុនរក្សាទុក", "See the picture before saving"));
+    d.innerHTML = '<div class="in"><h2>' + L("រូបភាពនឹងចេញដូចនេះ", "Your picture will look like this") + '</h2><button type="button" class="x" data-x aria-label="' + L("បិទ", "Close") + '">\u00d7</button><div class="tb">' + o.shapes.map(function (k) { return '<button type="button" data-m="' + k + '" aria-pressed="false">' + NAMES[k][0] + "<small>" + NAMES[k][1] + "</small></button>"; }).join("")
+      + '</div><div class="pv" role="status"></div><button type="button" class="go" data-go disabled>' + L("រក្សាទុករូបភាព", "Save the picture") + "</button>" + (o.share ? '<button type="button" class="sh" data-s>' + L("ចែករំលែកតំណពេញ", "Share the full link") + "</button>" : "") + (o.video ? '<a class="sh" target="_top" href="' + o.video + '">' + L("ទាញយកវីដេអូ", "Download a video") + "</a>" : "") + "</div>";
+    var pv = d.querySelector(".pv"), go = d.querySelector("[data-go]");
+    // one at a time; a picture already made is shown at once
+    function pic(k) { if (!made[k]) { made[k] = line.then(function () { if (!open) throw 0; return window.wishPng(o.url, k); }).then(function (b) { if (!b) throw new Error("no picture"); var u = URL.createObjectURL(b); urls.push(u); return { b: b, u: u }; }); line = made[k].catch(function () { delete made[k]; }); } return made[k]; }
+    function show(k) {
+      cur = k; go.disabled = true; d.querySelectorAll("[data-m]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.m === k ? "true" : "false"); });
+      pv.innerHTML = '<p><i class="sp"></i>' + L("កំពុងធ្វើរូបភាព...", "Making the picture...") + "</p>";
+      pic(k).then(function (r) { if (!open || cur !== k) return; var im = new Image(); im.alt = L("រូបភាពដែលនឹងរក្សាទុក", "The picture that will be saved"); im.src = r.u; pv.replaceChildren(im); go.disabled = false; go.onclick = function () { window.wishGive(r.b, o.name + (k === "portrait" ? "" : "-" + k) + ".png"); }; },
+        function (e) { if (!open || cur !== k) return; console.error(e); pv.innerHTML = '<p class="er">' + L("មិនអាចធ្វើរូបភាពបានទេ។ ចុចទំហំខាងលើ ដើម្បីសាកម្តងទៀត។", "Could not make the picture. Press a size above to try again.") + "</p>"; });
+    }
+    d.addEventListener("click", function (e) {
+      e.stopPropagation(); if (e.target === d || e.target.closest("[data-x]")) return d.close(); var b = e.target.closest("[data-m]"); if (b) return show(b.dataset.m);
+      if (e.target.closest("[data-s]")) { d.close(); o.share.click(); }
+    });
+    d.addEventListener("close", function () { open = false; d.remove(); setTimeout(function () { urls.forEach(function (u) { URL.revokeObjectURL(u); }); }, 60000); if (o.back) o.back.focus(); });
+    document.body.append(d); if (d.showModal) d.showModal(); else d.setAttribute("open", ""); show(o.start || o.shapes[0]);
+  };
+
   // ---- the letter's own page: Save button, then picture or video ----
   var sv = document.querySelector(".wl-sv"); if (!sv) return;
   var shr = document.querySelector(".wl-shr"); if (new URLSearchParams(location.search).get("embed") === "1") { sv.hidden = true; if (shr) shr.hidden = true; return; }
@@ -211,30 +241,18 @@
     sheet.innerHTML = '<div class="wl-box"><button type="button" class="wl-x" data-x aria-label="' + L("បិទ", "Close") + '">×</button>' + html + "</div>"; var f = sheet.querySelector("[data-m],[data-go],[data-x]"); if (f) f.focus();
   }
   var ic = function (k) { var t = document.getElementById("wlIc"); return t ? (t.content.querySelector('[data-k="' + k + '"]') || {}).innerHTML || "" : ""; };
-  var PIC = [["portrait", L("រូបភាព", "Picture"), L("បញ្ឈរធម្មតា", "Normal portrait")], ["story", L("រូបភាព 9:16", "Picture 9:16"), L("Story, ពេញអេក្រង់ទូរស័ព្ទ", "Story, full phone screen")], ["post", L("រូបភាព 4:5", "Picture 4:5"), L("ផុស Facebook, Instagram", "Facebook, Instagram post")]];
-  if (document.body.classList.contains("has-doc")) PIC.unshift(["wide", L("រូបភាពផ្តេក", "Wide picture"), L("សារខាងឆ្វេង លិខិតខាងស្តាំ", "The wish on the left, the letter on the right")]); // a letter beside the wish
+  var PIC = ["portrait", "story", "post"]; if (document.body.classList.contains("has-doc")) PIC.unshift("wide"); // a letter beside the wish
   // the owner connects Telegram once before downloading; then the choices open by themselves
   var poll = 0;
   function tg() {
     show("<h3>" + L("ភ្ជាប់ Telegram ដើម្បីទាញយក", "Connect Telegram to download") + '</h3><p role="status">' + L("ចុចប៊ូតុង រួចចុច «Start» ក្នុង Telegram។", 'Press the button, then "Start" in Telegram.') + '</p><a class="wl-go" data-go style="text-decoration:none" target="_blank" rel="noopener" href="/dashboard/telegram/connect">' + ic("send") + " " + L("ភ្ជាប់ Telegram", "Connect Telegram") + "</a>");
     clearInterval(poll); poll = setInterval(function () { if (!sheet) return clearInterval(poll); fetch("/dashboard/telegram/status", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) { if (!j.connected || !sv.dataset.tg) return; clearInterval(poll); delete sv.dataset.tg; if (sheet) ask(); }).catch(function () {}); }, 2500);
   }
-  function ask(err) {
+  // the pictures themselves, big, before anything is saved (owner 2026-12-29)
+  function ask() {
     if (sv.dataset.tg) return tg();
-    show("<h3>" + L("ទាញយកសារជូនពរ", "Download this wish") + "</h3>" + (err ? '<p class="wl-er">' + err + "</p>" : "") +
-      PIC.map(function (x) { return '<button type="button" class="wl-op" data-m="' + x[0] + '">' + ic("image") + "<span><b>" + x[1] + "</b><small>" + x[2] + "</small></span></button>"; }).join("") +
-      // the owner: videos are on the letter's page in the dashboard
-      (sv.dataset.video ? '<a class="wl-op" target="_top" href="' + sv.dataset.video + '">' + ic("video") + "<span><b>" + L("វីដេអូ", "Video") + "</b><small>" + L("មានសំឡេង ឬគ្មានសំឡេង", "With or without sound") + "</small></span></a>" : ""));
-  }
-  async function make(m) {
-    var me = ++run;
-    show("<h3>" + L("កំពុងធ្វើរូបភាព...", "Making the picture...") + '</h3><div class="wl-bar any"><i></i></div>');
-    try {
-      var blob = await window.wishPng(null, m); if (me !== run || !blob) return;
-      var name = "k-invitation-" + (sv.dataset.name || "wish") + (m === "portrait" ? "" : "-" + m) + ".png", u = URL.createObjectURL(blob);
-      show("<h3>" + L("រួចរាល់", "Ready") + '</h3><img src="' + u + '" alt=""><button type="button" class="wl-go" data-go>' + ic("download") + " " + L("រក្សាទុក / ចែករំលែក", "Save / share") + "</button>");
-      sheet.querySelector("[data-go]").onclick = function () { give(blob, name); };
-    } catch (e) { console.error(e); if (me === run) ask(L("មិនអាចធ្វើរូបភាពបានទេ។ សូមព្យាយាមម្តងទៀត។", "Could not make the picture. Please try again.")); }
+    if (sheet) { sheet.remove(); sheet = null; }
+    window.wishPreview({ url: null, name: "k-invitation-" + (sv.dataset.name || "wish"), shapes: PIC, back: sv, video: sv.dataset.video, share: shr });
   }
   sv.addEventListener("click", function (e) { e.stopPropagation(); ask(); });
   addEventListener("keydown", function (e) { if (e.key === "Escape" && sheet) shut(); });

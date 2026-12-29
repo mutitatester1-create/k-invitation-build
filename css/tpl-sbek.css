@@ -130,7 +130,8 @@ html[lang=en] .cover.cover-sbek .c-headline{font-family:var(--fl);font-weight:70
 .layout-sbek h1.names .n{display:block;padding:0;line-height:1.55;white-space:nowrap;background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--primary);text-shadow:0 0 22px color-mix(in srgb,var(--g2) 45%,transparent);filter:none!important;animation:none!important}
 .layout-sbek :is(h1.names,.c-names) .en,html[lang=en] .layout-sbek :is(h1.names .n,.c-names>span){font-weight:600}
 .layout-sbek h1.names .n .km+.en{display:block;font-size:.58em;line-height:1.45}
-.layout-sbek h1.names .amp{display:block;margin:-.1em 0;font:700 max(13px,.3em)/1.4 var(--fb);color:var(--ink);background:none;-webkit-text-fill-color:currentColor}
+.layout-sbek h1.names .n .km{font-size:1em}.layout-sbek h1.names .n .km+.en{display:block;font-size:.6em;line-height:1.35}
+.layout-sbek h1.names .amp{display:block;margin:.1em 0 .45em;font:700 max(13px,.3em)/1.4 var(--fb);color:var(--ink);background:none;-webkit-text-fill-color:currentColor}
 html[lang=en] .layout-sbek h1.names .n .km+.en{display:block;font-size:.58em;line-height:1.45}
 .layout-sbek h1.names .amp{font-family:var(--fl);font-size:max(16px,.36em);font-style:italic}
 .layout-sbek .hero .date-badge{display:block;margin:.5em 0 0;padding:0;border:0;background:none;box-shadow:none;font:600 clamp(15px,4.2vw,22px)/1.6 var(--fb);color:var(--ink);text-align:center;max-width:92%}

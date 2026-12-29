@@ -24,8 +24,9 @@
   document.addEventListener("DOMContentLoaded", function () {
     var layer = document.createElement("div"), bars = {}, hid = (H.hide || []).slice(), P = find(); layer.className = "hp-layer"; document.body.appendChild(layer);
     // the cover: a pencil beside the title and the names (kept off the words themselves: many covers bend or gild them)
-    var cov = document.getElementById("cover"), pens = []; if (cov) [["title", ".c-headline,.cl-title,.bp-h,.tb-head,.mg-type"], ["names", ".c-names,.cs-names"]].forEach(function (a) {
-      var el = [].slice.call(cov.querySelectorAll(a[1])).filter(function (x) { return x.getClientRects().length; })[0]; if (!el) return; var b = document.createElement("button"); b.type = "button"; b.className = "hp-cpen"; b.title = E.t[a[0]]; b.setAttribute("aria-label", b.title); b.innerHTML = E.ic.pen; b._edit = function () { window.PE_EDIT[a[0]](el); }; cov.appendChild(b); pens.push([b, el]);
+    var cov = document.getElementById("cover"), pens = []; if (cov) [["title", ".c-headline,.cl-title,.bp-h,.tb-head,.mg-type"], ["names", ".c-names,.cs-names"], ["guest", ""]].forEach(function (a) {
+      // the guest line stands in a differently named box in every design: it is found by its words
+      var el = a[1] ? [].slice.call(cov.querySelectorAll(a[1])).filter(function (x) { return x.getClientRects().length; })[0] : E.guest && [].slice.call(cov.querySelectorAll("strong,b,span,p,div")).filter(function (x) { return x.getClientRects().length && x.textContent.trim() === E.guest; }).pop(); if (!el) return; var b = document.createElement("button"); b.type = "button"; b.className = "hp-cpen"; b.title = E.t[a[0]]; b.setAttribute("aria-label", b.title); b.innerHTML = E.ic.pen; b._edit = function () { window.PE_EDIT[a[0]](el); }; cov.appendChild(b); pens.push([b, el]);
     });
     function coverPens() { pens.forEach(function (p) {
       var r = p[1].getBoundingClientRect(), C = cov.getBoundingClientRect(), g = document.createRange(), q, k = C.width / (cov.offsetWidth || 1) || 1, o = +getComputedStyle(p[1]).opacity; g.selectNodeContents(p[1]); q = g.getBoundingClientRect(); if (q.width && q.width < r.width) r = { right: q.right, top: r.top, height: r.height, width: q.width };
@@ -44,7 +45,7 @@
       add("hp-up", E.t.up, '<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>', function () { go(-1); });
       add("hp-down", E.t.down, '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>', function () { go(1); });
       var photo = p.k === "photo" && !p.el.querySelector(".hero-photo,video"), mono = p.k === "photo" && (p.el.matches(".pe-mono") ? p.el : p.el.querySelector(".pe-mono"));
-      if (p.k !== "guest") add("hp-edit", E.t.edit, E.ic.pen, function () { if (p.k === "title") window.PE_EDIT.title(p.el); else if (p.k === "names") window.PE_EDIT.names(p.el.querySelector(".pe-names") || p.el); else if (p.k === "date") top.location.href = E.dateUrl; else if (photo && mono) window.PE_EDIT.mono(mono); else window.PE_EDIT.hero(photo ? null : p.el); });
+      if (p.k !== "guest" || E.guest) add("hp-edit", E.t.edit, E.ic.pen, function () { if (p.k === "guest") window.PE_EDIT.guest(p.el); else if (p.k === "title") window.PE_EDIT.title(p.el); else if (p.k === "names") window.PE_EDIT.names(p.el.querySelector(".pe-names") || p.el); else if (p.k === "date") top.location.href = E.dateUrl; else if (photo && mono) window.PE_EDIT.mono(mono); else window.PE_EDIT.hero(photo ? null : p.el); });
       if (photo && mono && !p.el.matches(".nk-crest,.nk-rect")) add("hp-add", E.t.add, E.ic.camera + "<span>" + E.t.add + "</span>", function () { window.PE_EDIT.hero(null); });
       if (E.noPhoto && p.k === "names" && !P.some(function (x) { return x.k === "photo"; }) && !document.querySelector(".pe-hero-add")) add("hp-add", E.t.add, E.ic.camera + "<span>" + E.t.add + "</span>", function () { window.PE_EDIT.hero(null); });
       if (p.k !== "names") { var hb = add("hp-hide", "", "", function () { var off = hid.indexOf(p.k) < 0; if (off) hid.push(p.k); else hid.splice(hid.indexOf(p.k), 1); draw(); post({ hide: p.k, off: off }); });

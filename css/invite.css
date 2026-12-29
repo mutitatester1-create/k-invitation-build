@@ -103,6 +103,8 @@ section{position:relative;z-index:1;text-align:center;padding:26px 0}
   font:500 10.5px/1.6 system-ui,-apple-system,"Noto Sans Khmer","Khmer Sangam MN",sans-serif!important;letter-spacing:0;color:#222!important;background:none!important;-webkit-text-fill-color:#222!important;text-shadow:none!important;filter:none!important}
 .map .map-label.map-label.map-label::after{content:"";position:absolute;left:50%;top:auto;bottom:-4px;width:8px;height:8px;border:0;background:#fff!important;transform:translateX(-50%) rotate(45deg)}
 @media (min-width:700px){.map .map-label.map-label.map-label{max-width:340px;padding:4px 12px}.map .map-label.map-label.map-label>span{font-size:14px!important}}
+/*names in rings and wreaths, larger (owner 2026-12-29); invite.js makes a long one fit*/
+.inv .names.names.medals,.inv .oval-wrap .names.names{font-size:1.6rem}@media (min-width:768px){.inv .names.names.medals,.inv .oval-wrap .names.names{font-size:1.85rem}}
 /*end map-label*/
 .v-actions{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .mapqr{width:180px;margin:14px auto 0;padding:10px;background:#fff;border-radius:6px}
@@ -507,7 +509,7 @@ body.inv{--damask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 
 /* ---------- template parts: script subtitle, name medallions, info icons, guest box, month grid ---------- */
 .script-sub{font-family:'Great Vibes','Parisienne',cursive;color:var(--primary);font-size:1.9rem;line-height:1.1;margin:-4px 0 14px}
-.names.medals{display:flex;align-items:center;justify-content:center;gap:4px;font-size:1.25rem}
+.names.medals{display:flex;align-items:center;justify-content:center;gap:4px}
 .medal{position:relative;width:min(150px,40vw);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px}
 .medal .wreath{position:absolute;inset:0;width:100%;height:100%;color:var(--accent)}
 .medal small{position:relative;display:block;font-family:var(--fb);font-size:.62rem;color:var(--muted);margin-bottom:2px}
@@ -597,7 +599,6 @@ body.inv{--damask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 .side-leaves span{top:150px;width:min(66px,16%)}
 .side-leaves .l{left:2px}.side-leaves .r{right:2px}
 .oval-wrap{width:min(205px,60%)}
-.oval-wrap .names{font-size:1.05rem}
 
 /* save the date: Google Calendar + .ics */
 .addcal-t{margin:18px 0 8px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -782,7 +783,7 @@ body.opened .deco-frame.pop{animation:popUp 1.6s cubic-bezier(.2,.9,.25,1.15) .3
 @media (prefers-reduced-motion:reduce){.names .n,.medal .n,.c-names span{animation:none!important}}
 
 /* names inside the round medallions: never wider than the circle (shrunk to fit by invite.js) */
-.medal .n{max-width:none;white-space:nowrap}
+.medal .n{max-width:none;white-space:nowrap}.medal .n.two{white-space:normal;line-height:1.35}.medal .n.two .en{font-size:.58em}.medal .n .w{display:inline-block;white-space:nowrap}
 
 /* curtain in the letter's own background colour, so the opening matches the page */
 .cover{--curtain:var(--bg)}
