@@ -1482,7 +1482,7 @@ body.opened .pr-sticker{opacity:1;pointer-events:auto;animation:prPop .6s .9s bo
   @keyframes tlDraw{from{transform:scaleY(0)}}
   @keyframes tlPop{from{opacity:0;transform:scale(.3) rotate(-25deg)}}
   @keyframes tlFromL{from{opacity:0;transform:translateX(-22px)}}
-  @keyframes tlFromR{from{opacity:0;transform:translateX(26px)}}
+  @keyframes tlFromR{from{opacity:0;transform:translate(6px,10px)}} /* not further: it made the page wider than the phone (owner 2026-12-29) */
   @keyframes tlRing{0%,70%,100%{box-shadow:0 0 0 4px color-mix(in srgb,var(--paper) 70%,transparent),0 4px 12px rgba(0,0,0,.18),0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}
     85%{box-shadow:0 0 0 4px color-mix(in srgb,var(--paper) 70%,transparent),0 4px 12px rgba(0,0,0,.18),0 0 0 9px color-mix(in srgb,var(--accent) 0%,transparent)}}
   .tl-body{transition:transform .3s,background .3s}
