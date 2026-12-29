@@ -9,6 +9,7 @@
     title: ["#s-home .headline", ".nk-title", ".cover .c-headline", ".cover .cl-title", ".cover .bp-h", ".cover .tb-head", ".cover .mg-type"],
     names: ["#s-home .names .n", ".nk-names .nk-n", ".nk-script .nk-n", ".nb-couple .nb-n", ".cover .c-names>span", ".cover .cs-n"],
   };
+  var ARC = SEL.title.map(function (x) { return [".tg-arc", ".gd-arc.on"].map(function (c) { return ".inv.inv.inv " + x + c + ",.inv.inv.inv " + x + c + " .km:not(.g)"; }).join(","); }).join(",");
   function clean(v) {
     var o = {}; if (!v || typeof v !== "object") return o;
     if (Object.prototype.hasOwnProperty.call(W.COLORS, v.c)) o.c = v.c; if (o.c && Object.prototype.hasOwnProperty.call(W.SHADOWS, v.sh)) o.sh = v.sh; return o;
@@ -22,6 +23,8 @@
     // letters bent one by one (.arc-c) and marks set by hand carry the colour themselves: every letter gets the effect
     if (m) r = all + "{" + fx + "background:" + m[0] + "!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;filter:none!important}";
     else r = all + "{" + fx + "background:none!important;color:" + W.COLORS[v.c] + "!important;-webkit-text-fill-color:" + W.COLORS[v.c] + "!important;filter:none!important;text-shadow:" + (v.sh && v.sh !== "outline" ? W.SHADOWS[v.sh] : "none") + "!important}";
+    // a title bent on an arch has a box for each letter: the gold goes on the letters only. On the title too, Chrome painted all of it once more in a heap at the left end
+    if (m && k === "title") r += ARC + "{background:none!important}";
     r += s.map(function (x) { return x + " small"; }).join(",") + "{-webkit-text-fill-color:currentcolor!important}"; // the little label over a name keeps its own colour
     if (v.sh === "outline") r += all + "{-webkit-text-stroke:1.4px #4a2f0c!important;paint-order:stroke fill}";
     if (m && v.sh && v.sh !== "none") r += s.join(",") + "{filter:drop-shadow(" + (v.sh === "glow" ? "0 0 4px rgba(255,255,255,.9)" : v.sh === "strong" ? "0 2px 3px rgba(0,0,0,.6)" : "0 1px 2px rgba(0,0,0,.4)") + ")!important}";
@@ -34,6 +37,6 @@
     if (z !== 100) r += s.join(",") + "{zoom:" + (z / 100).toFixed(2) + "}.inv.inv.inv .nb-title{scale:" + (z / 100).toFixed(2) + "}";
     return r;
   }
-  var api = { clean: clean, css: css, titleCss: titleCss, stops: stops, COLORS: COLORS, EFFECTS: EFFECTS, METAL: W.METAL, HEX: W.COLORS, SEL: SEL };
+  var api = { clean: clean, css: css, titleCss: titleCss, stops: stops, COLORS: COLORS, EFFECTS: EFFECTS, ARC: ARC, METAL: W.METAL, HEX: W.COLORS, SEL: SEL };
   if (typeof module === "object" && module.exports) module.exports = api; else root.TextLook = api;
 })(this);
