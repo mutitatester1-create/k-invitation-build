@@ -228,3 +228,20 @@
   .layout-anim .reveal img:not(.deco-div){transition:transform 1s cubic-bezier(.34,1.3,.64,1),opacity .8s}
 }
 .layout-anim.an-navy .an-curtains .an-light{background:radial-gradient(ellipse 34% 46% at 50% 46%,rgba(240,205,120,.45),rgba(214,169,76,.18) 55%,rgba(214,169,76,0))}
+
+/* more air between the lines (owner 2026-12-29: "too dense vertically"): the opening block, the schedule and the thanks were packed */
+.layout-anim .hero .headline{margin-bottom:22px}
+.layout-anim .hero .script-sub{margin-bottom:26px}
+.layout-anim .hero .photo-wrap{margin-bottom:38px}
+.layout-anim .hero .names{margin-bottom:26px}
+.layout-anim .hero .date-badge{padding-top:20px;padding-bottom:20px}
+.layout-anim .hero .date-badge>span+span{margin-top:7px}
+.layout-anim .hero .guestbox{margin-top:36px}
+.layout-anim .hero .gb-label{margin-bottom:16px}
+.layout-anim .inv-card section .deco-div:not(.deco-head){margin-top:8px;margin-bottom:24px}
+.layout-anim .message p,.layout-anim .t-msg{line-height:1.95}
+.layout-anim .timeline .tl-day{margin-bottom:20px}
+.layout-anim .timeline .tl-day:first-child{margin-top:4px}
+.layout-anim .timeline .tl-item{padding-top:9px;padding-bottom:9px}
+.layout-anim .t-names{margin:26px 0 28px}
+.layout-anim .t-names .en{margin-top:8px}

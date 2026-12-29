@@ -979,7 +979,7 @@ body.opened .deco-frame.pop{animation:popUp 1.6s cubic-bezier(.2,.9,.25,1.15) .3
 .c-mono-ic .ic{width:2.2rem;height:2.2rem}
 .tpl-scenic .c-mono span:has(.c-mono-ic){background:none;-webkit-text-fill-color:initial;color:var(--accent);animation:none}
 /* "ក្រុមគ្រួសារ" small on its own line, the name bigger under it; names wrap in balanced lines */
-.n-pre{display:block;font-size:.52em;line-height:1.5;opacity:.85;letter-spacing:.02em;margin-bottom:.05em}
+.n-pre{display:block;font-size:.52em;line-height:1.5;letter-spacing:.02em;margin-bottom:.05em}
 .names span,.c-names span{text-wrap:balance}
 
 /* ===== Printed-card foil templates (parts.foilfx): patterned paper, gold glints, a slow light sweep ===== */

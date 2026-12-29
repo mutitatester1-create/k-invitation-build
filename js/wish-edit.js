@@ -7,6 +7,13 @@
   var el = function (p) { return document.querySelector('[data-p="' + p + '"]'); }, L = function (a, b) { return en ? b : a; };
   var make = function (t, c, html) { var e = document.createElement(t); if (c) e.className = c; if (html != null) e.innerHTML = html; return e; };
   var esc = function (s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }).replace(/(ឯក)(ឧត្[តដ]ម)/g, "$1⁠$2"); };
+  // the New Year title as a picture: the same markup as src/wishletters.js hnyHtml
+  var ttl = W.title ? W.title.cur : "", isNy = function (k) { return !!W.title && /^\s*សួស្[តដ]ីឆ្នាំថ្មី/.test(k || ""); };
+  function drawTitle(id) {
+    if (id === ttl) return; ttl = id; var t = W.title.list.filter(function (x) { return x.id === id; })[0], n = document.querySelector(".wl-num.hny"); if (!t || !n) return;
+    n.classList.remove("on"); n.style.setProperty("--nr", t.r); n.innerHTML = '<img style="--i:0;animation:none" src="' + t.src + '" alt="សួស្ដីឆ្នាំថ្មី">' + (t.n ? '<i class="wl-live" data-n="' + t.n + '" style="left:0;top:0;width:100%;height:100%;--f:' + t.n + '"><img src="' + t.strip + '" alt=""></i>' : '<i class="wl-sh" style="animation-delay:.4s;-webkit-mask-image:url(' + t.src + ");mask-image:url(" + t.src + ')"></i>');
+    var f = n.querySelector(".wl-live img"); if (f) f.decode().then(function () { n.classList.add("on"); }, function () {});
+  }
   // the words and fonts of one part, on the letter
   function show(p, v) {
     var e = el(p), k = v.km, n = v.en, f = [v.fen, v.fkm]; if (!e) return;
@@ -15,7 +22,8 @@
     e.hidden = !e.textContent; if (W.mode !== "en") f.push(v.def); f = f.filter(Boolean);
     if (v.fkm || v.fen) e.style.setProperty("font-family", f.map(function (x) { return "'" + x + "'"; }).join(",") + ",'" + W.latin + "','" + W.base[p] + "',serif", "important"); else e.style.removeProperty("font-family");
     // the moving words សួស្ដីឆ្នាំថ្មី (a New Year design) stay while the heading begins with them, the rest is written under them
-    var art = p === "headline" && W.hny && /^\s*សួស្[តដ]ីឆ្នាំថ្មី/.test(k), num = document.querySelector(".wl-num.hny"), rest = document.querySelector(".wl-rest");
+    if (p === "headline" && W.title && v.title) drawTitle(v.title);
+    var art = p === "headline" && W.hny && !(W.title && ttl === "text") && /^\s*សួស្[តដ]ីឆ្នាំថ្មី/.test(k), num = document.querySelector(".wl-num.hny"), rest = document.querySelector(".wl-rest");
     if (p === "headline" && num) { document.body.classList.toggle("art", art); num.hidden = rest.hidden = !art; k = String(k || "").replace(/^\s*សួស្[តដ]ីឆ្នាំថ្មី\s*/, ""); rest.innerHTML = W.mode === "both" ? (k ? "<span>" + esc(k) + "</span>" : "") + (n ? '<span class="en">' + esc(n) + "</span>" : "") : esc(k); k = v.km; }
     if (p === "headline") e.classList.toggle("sh", (W.mode === "en" ? n || k : k || n).length < 20);
     looks[p] = v.look || {}; paint(); // its size, place, alignment, spacing, colour and shadow
@@ -92,10 +100,10 @@
     var last = [], h = document.querySelector(".wl-hole").getBoundingClientRect(), hx = h.left + h.width * .98, hy = h.top + h.height * .94;
     if (dp) { var q = dc.firstElementChild.getBoundingClientRect(); dp.style.left = q.right - 6 + "px"; dp.style.top = q.bottom - 6 + "px"; last.push([q.right - 6, q.bottom - 6]); }
     ph.style.left = hx + "px"; ph.style.top = hy + "px"; ph.hidden = !h.width; last.push([hx, hy]);
-    W.parts.map(function (x) { var e = el(x.id), r = document.createRange(), b = null; if (e && !e.hidden && +getComputedStyle(e).opacity > .9) { r.selectNodeContents(e); b = r.getBoundingClientRect(); } return { id: x.id, b: b }; })
+    W.parts.map(function (x) { var e = el(x.id), tn = x.id === "headline" && document.body.classList.contains("art") ? document.querySelector(".wl-num.hny") : null; if (tn) return { id: x.id, b: tn.getBoundingClientRect(), pic: 1 }; var r = document.createRange(), b = null; if (e && !e.hidden && +getComputedStyle(e).opacity > .9) { r.selectNodeContents(e); b = r.getBoundingClientRect(); } return { id: x.id, b: b }; })
       .sort(function (a, b) { return (a.b ? a.b.top : 0) - (b.b ? b.b.top : 0); }).forEach(function (o) {
         var n = pens[o.id]; n.hidden = !o.b || !o.b.width; if (n.hidden) return; n.style.display = "";
-        var y = o.b.top + (o.id === "text" || o.id === "thank" ? 12 : o.b.height / 2), R = Math.min(innerWidth - 16, o.b.right + 15), l = Math.max(16, o.b.left - 15);
+        var y = o.b.top + (o.id === "text" || o.id === "thank" ? 12 : o.b.height / 2), R = Math.min(innerWidth - 16, o.b.right + (o.pic ? 6 : 15)), l = Math.max(16, o.b.left - 15);
         var free = function (x) { return last.every(function (q) { return Math.hypot(q[0] - x, q[1] - y) > 28; }); }, x = free(R) || !free(l) ? R : l;
         while (!free(x) && y < innerHeight - 20) y += 4;
         last.push([x, y]); n.style.left = x + "px"; n.style.top = y + "px";
@@ -117,7 +125,7 @@
   }
   function open(p) {
     close();
-    var x = W.parts.filter(function (q) { return q.id === p; })[0], v = Object.assign({ def: "" }, x.v), was = Object.assign({}, v), changed = function () { show(p, v); spot(); };
+    var x = W.parts.filter(function (q) { return q.id === p; })[0], v = Object.assign({ def: "" }, x.v, p === "headline" && W.title ? { title: ttl } : {}), was = Object.assign({}, v), changed = function () { show(p, v); if (tp) tp(); spot(); }, tp = null;
     v.look = JSON.parse(JSON.stringify(x.v.look || {})); was.look = JSON.parse(JSON.stringify(x.v.look || {}));
     done = function () { show(p, was); };
     sheet = make("div", "wl-edt"); sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-label", x.name);
@@ -128,22 +136,33 @@
     // the texts that are empty now have no pencil on the letter: they are added from here
     var none = W.parts.filter(function (q) { return q.id !== p && !(q.v.km || q.v.en) && !/^add[a-c]$/.test(q.id); }), row = make("div", "wl-prt");
     if (none.length) { none.forEach(function (q) { row.append(btn("+ " + esc(q.name), q.name, function () { open(q.id); })); }); sheet.append(make("label", "", L("បន្ថែម", "Add")), row); }
+    // the New Year title: written, or one of the pictures (owner 2026-12-29: a pencil to change its style)
+    if (p === "headline" && W.title) {
+      var tl = make("label", "", L("រចនាបថចំណងជើង", "Title style")), tb = make("div", "wl-ttl");
+      [{ id: "text", name: L("អក្សរធម្មតា", "Plain text") }].concat(W.title.list).forEach(function (t) {
+        var b = btn(t.s ? '<img src="' + t.s + '" alt="">' : L("អក្សរធម្មតា", "Plain text"), t.name, function () { v.title = t.id; changed(); }); b.dataset.t = t.id; tb.append(b);
+      });
+      tp = function () { var ny = isNy(v.km), pic = ny && v.title !== "text", e = pic ? document.querySelector(".wl-num.hny") : el(p); tl.hidden = tb.hidden = !ny; sheet.classList.toggle("wl-pict", pic);
+        tb.querySelectorAll("button").forEach(function (b) { var on = b.dataset.t === v.title; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+        document.querySelectorAll(".wl-on").forEach(function (o) { if (o !== e) o.classList.remove("wl-on"); }); e.classList.add("wl-on"); };
+      pT.append(tl, tb); setTimeout(function () { var o = tb.querySelector(".on"); if (o) tb.scrollLeft = o.offsetLeft - 60; }, 0);
+    }
     [["km", "ខ្មែរ", W.fkm, "សុខសាន្ត"], ["en", "English", W.fen, "Sok San"]].forEach(function (l) {
       if (W.mode !== "both" && W.mode !== l[0]) return;
       var a = make("label", "", W.mode === "both" ? l[1] : L("អត្ថបទ", "Text")), t = make("textarea"); t.value = v[l[0]] || ""; t.maxLength = x.max; t.lang = l[0];
       var rows = function () { t.rows = Math.max(x.max > 400 ? 3 : 1, Math.min(6, t.value.split("\n").length)); }; rows(); // Enter starts a new line on the letter too
       t.oninput = function () { v[l[0]] = t.value; rows(); changed(); }; a.append(t); pT.append(a);
-      var h = make("label", "", L("ពុម្ពអក្សរ", "Font") + (W.mode === "both" ? " · " + l[1] : "")); pT.append(h, fonts(l[2], v["f" + l[0]] || "", l[3], function (f) { v["f" + l[0]] = f; changed(); if (document.fonts) document.fonts.load("20px '" + f + "'", l[3]).then(window.wlFit, function () {}); }));
+      var h = make("label", "wl-fl", L("ពុម្ពអក្សរ", "Font") + (W.mode === "both" ? " · " + l[1] : "")); pT.append(h, fonts(l[2], v["f" + l[0]] || "", l[3], function (f) { v["f" + l[0]] = f; changed(); if (document.fonts) document.fonts.load("20px '" + f + "'", l[3]).then(window.wlFit, function () {}); }));
     });
     var er = make("p", "wl-er"); er.hidden = true; var s = make("button", "wl-go", L("រក្សាទុក", "Save")); s.type = "button"; sheet.append(er, s);
     s.onclick = function () {
       s.disabled = true; er.hidden = true;
-      fetch(W.url, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ part: p, km: v.km, en: v.en, fkm: v.fkm, fen: v.fen, look: v.look }) })
+      fetch(W.url, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ part: p, km: v.km, en: v.en, fkm: v.fkm, fen: v.fen, look: v.look, title: v.title }) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ""); x.v = v; looks[p] = v.look; close(true); if (window.__ogCheck) window.__ogCheck(); }); })
         .catch(function (e) { er.textContent = (e && e.message && !/fetch|network|load failed/i.test(e.message) && e.message) || L("រក្សាទុកមិនបាន។ សូមព្យាយាមម្តងទៀត។", "Could not save. Please try again."); er.hidden = false; s.disabled = false; });
     };
     document.body.append(sheet); document.querySelectorAll(".wl-sv,.wl-ed,.wl-mu,.wl-add-b").forEach(function (e) { e.style.visibility = "hidden"; });
-    var e = el(p); e.classList.add("wl-on"); spot();
+    var e = el(p); e.classList.add("wl-on"); if (tp) tp(); spot();
   }
   // what is being changed stands just above the sheet (owner 2026-12-28: not at the top with an empty gap under it), and the letter moves up only when
   // the sheet would cover it; one taller than that room starts at the top of the screen. With the

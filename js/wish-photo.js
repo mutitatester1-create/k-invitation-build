@@ -55,7 +55,7 @@ window.wishPhoto = function (o) {
   del.onclick = function () { v.blob = null; v.photo = ""; v.remove = true; change(); };
 
   // ---- one finger moves the photo, two fingers or the wheel zoom it, arrow keys move it too
-  var P = {}, two = 0, z0 = 1;
+  var P = {}, two = 0, z0 = 1, og = 0;
   function move(dx, dy) {
     var s = Math.max(hole.offsetWidth / pic.naturalWidth, hole.offsetHeight / pic.naturalHeight) * v.zoom, mx = pic.naturalWidth * s - hole.offsetWidth, my = pic.naturalHeight * s - hole.offsetHeight;
     if (mx > 1) v.x = +lim(v.x - dx / mx * 100, 0, 100).toFixed(2); if (my > 1) v.y = +lim(v.y - dy / my * 100, 0, 100).toFixed(2); change();
@@ -79,7 +79,8 @@ window.wishPhoto = function (o) {
     busy = fetch(C.url, { method: "POST", credentials: "same-origin", headers: { Accept: "application/json", "X-Requested-With": "fetch" }, body: d }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw Object.assign(new Error(), { text: j.error }); return j; }); })
       .then(function (j) { if (v.blob === b) { v.blob = null; v.remove = false; if (b) C.photo = j.photo; } return true; }, function (e) { dirty = true; say(e.text || L("រក្សាទុកមិនបាន។ សូមព្យាយាមម្តងទៀត។", "Could not save. Please try again.")); return false; });
     var ok = await busy; busy = null; if (o.onState) o.onState(ok ? "saved" : "error");
-    if (ok) { var p = b ? C.photo : v.photo; Object.assign(C, { x: v.x, y: v.y, zoom: v.zoom, frame: v.frame, size: v.size, photo: p }); was = Object.assign({}, v, { photo: p }); }
+    if (ok) { var p = b ? C.photo : v.photo; Object.assign(C, { x: v.x, y: v.y, zoom: v.zoom, frame: v.frame, size: v.size, photo: p }); was = Object.assign({}, v, { photo: p });
+      clearTimeout(og); og = setTimeout(function () { if (window.__ogCheck) window.__ogCheck(); }, 900); } // the link's picture shows the new photo before the link is sent (og-make.js)
     return ok;
   }
   // the editor closes; keep = false puts back what was saved last

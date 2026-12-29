@@ -25,7 +25,13 @@
   if (id) links(me.getAttribute("data-mark"));
   window.__ogCheck = check; // after an edit on the letter's own page (wish-edit.js)
   if (id) later(check);
+  // one at a time: a change saved while a picture is being drawn is drawn after it, so an older one never arrives last
+  var going = null, again = false;
   function check() {
+    if (going) { again = true; return going; }
+    return (going = once().then(function next() { if (again) { again = false; return once().then(next); } going = null; }));
+  }
+  function once() {
     return fetch(base + "/og-data", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.need) return;
       var key = "og-made-" + id + "-" + j.data.stamp, tries = 0;
@@ -48,7 +54,7 @@
     }
     var text = [d.headline, d.name1, d.name2, d.amp, d.date, d.time, d.venue, d.invite, d.mono, d.kicker, "&"].concat(d.wish ? [d.wish.sub, d.wish.pos, d.wish.deal, d.wish.lead, d.wish.from] : []).join(" ");
     return ready.then(function () {
-      return Promise.all([d.fonts.heading, d.fonts.body, d.fonts.latin, "Cormorant Garamond"].map(function (f) {
+      return Promise.all([d.fonts.heading, d.fonts.body, d.fonts.latin, "Cormorant Garamond"].concat(d.wish ? ["Moulpali"] : []).map(function (f) {
         return document.fonts.load('400 40px "' + f + '"', text).catch(function () { return null; });
       })).then(function (r) { return !!(r[0] && r[0].length && r[1]); }); // false: the invitation's own letters did not load
     });
@@ -66,11 +72,11 @@
     if (A.nophoto) d.photo = "";
     d.A = { head: pc(A.head), name: pc(A.name), info: pc(A.info), y: A.y || 0, corner: pc(A.corner), florals: pc(A.florals), pw: pc(A.pw, 42), zoom: pc(A.zoom), right: A.side === "right", nomono: !!A.nomono };
     var pos = d.photoPos || [50, 22]; d.pos = [A.px === undefined ? pos[0] : A.px, A.py === undefined ? pos[1] : A.py];
-    return Promise.all([loadFonts(d), loadImg(d.layout === "letter" ? "" : d.photo), loadImg(d.grain), loadImg(d.wish ? "/img/wish/wc/corner_017.webp" : deco.corner), loadImg(d.wish ? d.wish.bg : deco.florals), loadImg(d.wish ? d.wish.frame.src : deco.frame), loadImg(d.wish && !d.photo ? d.wish.art : "")]).then(function (r) {
+    return Promise.all([loadFonts(d), loadImg(d.layout === "letter" ? "" : d.photo), loadImg(d.grain), loadImg(d.wish ? "/img/wish/wc/corner_017.webp" : deco.corner), loadImg(d.wish ? d.wish.bg : deco.florals), loadImg(d.wish ? d.wish.frame.src : deco.frame), loadImg(d.wish && !d.photo ? d.wish.art : "")].concat(d.wish ? [d.wish.light ? "/img/wish/kny/pat-brown.svg" : "/img/wish/kny/pat-gold.svg", "/img/wish/wc/decor_308.webp", d.wish.ny ? "/img/wish/kny/fw-gold.webp" : "", "/img/icon.svg"].map(loadImg) : [])).then(function (r) {
       d0.missing = [r[0] ? "" : "font", d.photo && d.layout !== "letter" && !r[1] ? "photo" : ""].filter(Boolean);
       var c = document.createElement("canvas"); c.width = d.w; c.height = d.h;
       var x = c.getContext("2d");
-      var art = { photo: r[1], grain: r[2], corner: r[3], florals: r[4], frame: r[5], art: r[6] };
+      var art = { photo: r[1], grain: r[2], corner: r[3], florals: r[4], frame: r[5], art: r[6], pat: r[7], div: r[8], fw: r[9], logo: r[10] };
       if (d.wish && !r[5]) d0.missing.push("photo"); // the gold frame did not arrive
       (d.wish ? drawWish : d.layout === "letter" ? drawLetter : drawCard)(x, d, art);
       // under 280 KB: Messenger on a phone and WhatsApp may leave out a heavier picture
@@ -84,6 +90,8 @@
   // Where the letters really are: some phones (browsers inside apps) say Khmer text is 0 wide, so centred text started at the
   // middle and long lines ran out of the card. The text is drawn on a spare canvas and its painted pixels are measured.
   var spare = null;
+  // a name typed អុឹង keeps its sign below the letter: these fonts draw it there for ៊, the others for ៉ (src/kmfix.js)
+  function own(t, font) { return /Khmer OS|Kdam Thmor Pro|Kantumruy Pro|Noto (Serif|Sans) Khmer/.test(font) ? String(t).replace(/\u17a2\u17c9(?=[\u17b7-\u17ba\u17be])/g, "\u17a2\u17ca") : t; }
   function ink(t, font, spacing) {
     var S = 40, W = 2600, H = 130;
     try {
@@ -98,16 +106,17 @@
     return null;
   }
   // one centred line, as large as fits; spacing: space between letters, as a part of the letter size
-  function text(x, t, font, size, min, color, cx, y, maxW, spacing) {
+  function text(x, t, font, size, min, color, cx, y, maxW, spacing, paint) { // paint(x, t, left, y, size): draws the line itself (3D gold)
+    t = own(t, font);
     if (!t) return;
     var m = ink(t, font, spacing);
     x.save(); x.fillStyle = color;
     if (m) {
       size = Math.min(size, maxW / m.w); x.font = font.replace("#", size.toFixed(1)); if (spacing && "letterSpacing" in x) x.letterSpacing = spacing * size + "px";
-      x.textAlign = "left"; x.fillText(t, cx - (m.l + m.w / 2) * size, y);
+      x.textAlign = "left"; if (paint) paint(x, t, cx - (m.l + m.w / 2) * size, y, size, m.w * size); else x.fillText(t, cx - (m.l + m.w / 2) * size, y);
     } else {
       do { x.font = font.replace("#", size); size -= 2; } while (x.measureText(t).width > maxW && size > min);
-      x.textAlign = "center"; x.fillText(t, cx, y);
+      x.textAlign = "center"; if (paint) paint(x, t, cx, y, size, Math.min(maxW, x.measureText(t).width)); else x.fillText(t, cx, y);
     }
     x.restore();
   }
@@ -227,42 +236,71 @@
     for (var i = 1; i < t.length - 1; i++) if (t[i] === " ") sp.push(i); if (!sp.length) return [t];
     var c = sp.sort(function (a, b) { return Math.abs(a - t.length / 2) - Math.abs(b - t.length / 2); })[0]; return [t.slice(0, c), t.slice(c + 1)];
   }
+  // thick gold letters: their depth, a lit rim, a shining face and a glow (owner 2026-12-29: the title was "just simple flat text")
+  function gold3d(light, depth) {
+    return function (x, t, lx, y, size, w) {
+      var n = Math.max(2, Math.round(size * depth)), i, f, L = lx - (x.textAlign === "center" ? w / 2 : 0); x.lineJoin = "round";
+      x.save(); x.shadowColor = light ? "rgba(120,70,0,.4)" : "rgba(255,196,84,.6)"; x.shadowBlur = size * (light ? .16 : .5); x.shadowOffsetY = light ? size * .1 : 0; x.fillStyle = "#6d3d08"; x.fillText(t, lx, y + n); x.restore();
+      for (i = n; i > 0; i--) { x.fillStyle = i > n * .6 ? "#5c3205" : i > n * .25 ? "#8a5410" : "#b9781c"; x.fillText(t, lx, y + i); }
+      x.strokeStyle = light ? "#ffe9ae" : "#fff6d6"; x.lineWidth = Math.max(1.4, size * .035); x.strokeText(t, lx, y - .6);
+      f = x.createLinearGradient(L, y - size * .55, L + w, y + size * .55); var N = Math.max(1, Math.round(w / size / 1.6));
+      (light ? [[0, "#e9b850"], [.3, "#b0741a"], [.5, "#f4d183"], [.62, "#95580e"], [.85, "#7d4a0a"], [1, "#e9b850"]] : [[0, "#fff8dc"], [.28, "#ffd766"], [.46, "#e09a26"], [.56, "#fff0b8"], [.72, "#f0b440"], [.88, "#c98422"], [1, "#fff8dc"]]).forEach(function (c) { for (i = 0; i < N; i++) f.addColorStop((i + c[0] * .999) / N, c[1]); });
+      x.fillStyle = f; x.fillText(t, lx, y);
+    };
+  }
+  // a four-pointed star of light
+  function glint(x, cx, cy, r) {
+    x.save(); x.translate(cx, cy); var g = x.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(.25, "rgba(255,240,190,.4)"); g.addColorStop(1, "rgba(255,230,150,0)"); x.fillStyle = g; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill();
+    x.fillStyle = "rgba(255,255,255,.95)"; x.beginPath(); for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4, q = i % 2 ? r * .1 : r * (i % 4 ? .72 : 1.15); x.lineTo(Math.cos(a) * q, Math.sin(a) * q); } x.closePath(); x.fill(); x.restore();
+  }
   function drawWish(x, d, art) {
     var W = d.w, H = d.h, P = d.pal, A = d.A, w = d.wish, b = w.back.length ? w.back : [P.bg, P.bg], g;
     // the background: the letter's own picture, or its colours
     if (art.florals) { var s = Math.max(W / art.florals.width, H / art.florals.height), sw = W / s, sh = H / s; x.drawImage(art.florals, (art.florals.width - sw) / 2, (art.florals.height - sh) / 2, sw, sh, 0, 0, W, H); if (!w.light) { x.fillStyle = "rgba(0,0,0,.28)"; x.fillRect(0, 0, W, H); } else { x.fillStyle = "rgba(255,255,255,.45)"; x.fillRect(0, 0, W, H); } }
     else { g = x.createRadialGradient(W * .3, H * .42, 20, W * .3, H * .42, W * .82); g.addColorStop(0, b[0]); g.addColorStop(.5, b[1] || b[0]); g.addColorStop(1, b[2] || b[1] || b[0]); x.fillStyle = g; x.fillRect(0, 0, W, H); }
     var gold = w.light ? P.primary : "#e9b84e";
+    if (art.pat) { x.save(); x.globalAlpha = w.light ? .09 : .07; for (var ty = 0; ty < H; ty += 96) for (var tx = 0; tx < W; tx += 96) x.drawImage(art.pat, tx, ty, 96, 96); x.restore(); }
+    // rays of light from behind the title, and gold dust
+    var bare = !art.photo && !art.art, rx = bare ? W / 2 : A.right ? W * .29 : W * .71, ry = H * .26; // no photo: no empty frame, the words in the middle (as the letter itself)
+    x.save(); g = x.createRadialGradient(rx, ry, 0, rx, ry, 560); g.addColorStop(0, w.light ? "rgba(255,255,255,.9)" : "rgba(255,210,110,.26)"); g.addColorStop(1, "rgba(255,220,130,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = w.light ? .4 : .22;
+    for (var ra = 0; ra < 24; ra++) { var a0 = ra * Math.PI / 12 + .06; x.beginPath(); x.moveTo(rx, ry); x.lineTo(rx + Math.cos(a0) * 900, ry + Math.sin(a0) * 900); x.lineTo(rx + Math.cos(a0 + .11) * 900, ry + Math.sin(a0 + .11) * 900); x.closePath(); x.fill(); } x.restore();
+    if (art.fw && !w.light) { x.save(); x.globalAlpha = .5; x.globalCompositeOperation = "lighter"; [[-250, -70, 250], [170, -60, 210]].forEach(function (q) { x.drawImage(art.fw, rx + q[0] - 40, ry + q[1] - 60, q[2], q[2] * art.fw.height / art.fw.width); }); x.restore(); }
+    x.save(); x.fillStyle = w.light ? "#c99a4e" : "#ffe3a0"; for (var du = 0; du < 70; du++) { var u = Math.sin(du * 91.7) * 43758.5, v2 = Math.sin(du * 47.3) * 24634.6; u -= Math.floor(u); v2 -= Math.floor(v2); x.globalAlpha = .15 + .5 * ((du * 7) % 10) / 10; x.beginPath(); x.arc(u * W, v2 * H, .8 + (du % 4) * .55, 0, 7); x.fill(); } x.restore();
     x.strokeStyle = w.light ? "#c99a4e" : "#e0ae4a"; x.lineWidth = 2.5; x.strokeRect(20, 20, W - 40, H - 40); x.lineWidth = 1; x.globalAlpha = .7; x.strokeRect(28, 28, W - 56, H - 56); x.globalAlpha = 1;
     if (art.corner && A.corner) [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(function (k) { var z = 128 * A.corner; x.save(); x.translate(k[0] > 0 ? 12 : W - 12, k[1] > 0 ? 12 : H - 12); x.scale(k[0], k[1]); x.drawImage(art.corner, 0, 0, z, z * art.corner.height / art.corner.width); x.restore(); });
     // the photo in the letter's own frame
-    var f = w.frame, box = 1190 * A.pw * .9, fh = Math.min(H - 92, box / f.ratio), fw = fh * f.ratio, left = A.right ? W - 60 - box : 60, fx = left + (box - fw) / 2, fy = (H - fh) / 2, ph = art.photo || art.art;
+    var f = w.frame, box = 1190 * A.pw * .9, fh = Math.min(H - 84, box * 1.03 / f.ratio), fw = fh * f.ratio, left = A.right ? W - 60 - box : 60, fx = left + (box - fw) / 2, fy = (H - fh) / 2, ph = art.photo || art.art;
+    if (!bare) {
     var gx = fx + fw / 2, gy = fy + fh / 2; g = x.createRadialGradient(gx, gy, 20, gx, gy, fh * .72); g.addColorStop(0, "rgba(255,236,170,.6)"); g.addColorStop(.55, "rgba(255,220,130,.2)"); g.addColorStop(1, "rgba(255,220,130,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
     var hx = fx + fw * f.hole[0] / 100, hy = fy + fh * f.hole[1] / 100, hw = fw * f.hole[2] / 100, hh = fh * f.hole[3] / 100;
     x.save(); opening(x, f.r, hx, hy, hw, hh); x.clip(); x.fillStyle = "rgba(255,255,255,.35)"; x.fillRect(hx, hy, hw, hh);
     if (ph) {
-      if (art.photo) { var q = Math.max(hw / ph.width, hh / ph.height) * A.zoom, pw = hw / q, pp = hh / q; x.drawImage(ph, (ph.width - pw) * d.pos[0] / 100, (ph.height - pp) * d.pos[1] / 100, pw, pp, hx, hy, hw, hh); }
+      if (art.photo) { var q = Math.max(hw / ph.width, hh / ph.height) * A.zoom * (w.zoom || 1), pw = hw / q, pp = hh / q; x.drawImage(ph, (ph.width - pw) * d.pos[0] / 100, (ph.height - pp) * d.pos[1] / 100, pw, pp, hx, hy, hw, hh); }
       else { var z = Math.min(hw * .82 / ph.width, hh * .82 / ph.height); x.drawImage(ph, hx + (hw - ph.width * z) / 2, hy + (hh - ph.height * z) / 2, ph.width * z, ph.height * z); }
     }
     x.restore();
-    if (art.frame) { x.save(); x.shadowColor = "rgba(0,0,0,.4)"; x.shadowBlur = 14; x.shadowOffsetY = 6; x.drawImage(art.frame, fx, fy, fw, fh); x.restore(); }
+    if (art.frame) { x.save(); x.shadowColor = "rgba(0,0,0,.4)"; x.shadowBlur = 14; x.shadowOffsetY = 6; x.drawImage(art.frame, fx, fy, fw, fh); x.restore(); glint(x, fx + fw * .87, fy + fh * .13, 26); glint(x, fx + fw * .12, fy + fh * .8, 18); }
+    }
     // the words
-    var x0 = A.right ? 70 : left + box + 26, x1 = A.right ? left - 26 : W - 66, cx = (x0 + x1) / 2, maxW = x1 - x0, km = d.lang === "km", hf = "400 #px " + fam(km ? d.fonts.heading : d.fonts.latin), bf = "400 #px " + fam(km ? d.fonts.body : d.fonts.latin, "sans-serif"), rows = [];
+    var x0 = bare ? 130 : A.right ? 70 : left + box + 26, x1 = bare ? W - 130 : A.right ? left - 26 : W - 66, cx = (x0 + x1) / 2, maxW = x1 - x0, km = d.lang === "km", hf = "400 #px " + fam(km ? d.fonts.heading : d.fonts.latin), bf = "400 #px " + fam(km ? d.fonts.body : d.fonts.latin, "sans-serif"), rows = [];
     if (!km) { hf = hf.replace("400", "700"); bf = bf.replace("400", "600"); }
     x.textAlign = "center"; x.textBaseline = "middle";
     function shine(y, h) { if (w.light) return P.primary; var q = x.createLinearGradient(0, y - h * .5, 0, y + h * .5); q.addColorStop(0, "#fff3c9"); q.addColorStop(.5, "#ffd978"); q.addColorStop(1, "#e3a83a"); return q; }
     function row(h, f2) { rows.push({ h: h, f: f2 }); }
-    function big(t, size) { var l = twoLines(t, hf, size, maxW); if (l.length > 1) size *= .82; l.forEach(function (one) { row(size * 1.62, function (y) { x.save(); if (!w.light) { x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 8; x.shadowOffsetY = 3; } text(x, one, hf, size, 22, shine(y, size), cx, y, maxW); x.restore(); }); }); }
-    if (d.headline) big(d.headline, 72 * A.head);
+    // the title: Moulpali in thick gold; the names a little thinner
+    function big(t, size, font, depth) { var f3 = font || hf, l = twoLines(t, f3, size, maxW); if (l.length > 1) size *= .82; l.forEach(function (one) { row(size * 1.62, function (y) { text(x, one, f3, size, 22, shine(y, size), cx, y, maxW, 0, gold3d(w.light, depth || .05)); }); }); }
+    if (d.headline) big(d.headline, 88 * A.head, km ? "400 #px " + fam("Moulpali") : hf, .1);
+    if (d.headline && w.sub) row(8, function () {});
     if (w.sub) row(46 * A.head, function (y) { text(x, w.sub, hf, 32 * A.head, 16, gold, cx, y, maxW); });
     if (w.deal) row(56 * A.info, function (y) { text(x, w.deal, hf, 42 * A.info, 18, gold, cx, y, maxW); });
-    row(40, function (y) { x.strokeStyle = x.fillStyle = gold; x.lineWidth = 1.5; x.beginPath(); x.moveTo(cx - 130, y); x.lineTo(cx - 16, y); x.moveTo(cx + 16, y); x.lineTo(cx + 130, y); x.stroke(); x.beginPath(); x.moveTo(cx, y - 8); x.lineTo(cx + 8, y); x.lineTo(cx, y + 8); x.lineTo(cx - 8, y); x.closePath(); x.fill(); });
+    row(46, function (y) { if (art.div) { var dw = 300, dh = dw * art.div.height / art.div.width; x.drawImage(art.div, cx - dw / 2, y - dh / 2, dw, dh); return; } x.strokeStyle = gold; x.lineWidth = 1.5; x.beginPath(); x.moveTo(cx - 130, y); x.lineTo(cx + 130, y); x.stroke(); });
     if (d.name1) big(d.name1, 60 * A.name);
     if (w.pos) row(42 * A.info, function (y) { text(x, w.pos, bf, 31 * A.info, 15, P.ink, cx, y, maxW); });
     if (w.from) { row(18, function () {}); if (w.lead) row(38 * A.info, function (y) { text(x, w.lead, bf, 26 * A.info, 14, P.ink, cx, y, maxW); }); row(56 * A.info, function (y) { text(x, w.from, hf, 40 * A.info, 18, gold, cx, y, maxW); }); }
     var total = rows.reduce(function (a, r) { return a + r.h; }, 0), room = H - 120, k = Math.min(1, room / total), y = (H - 14 - total * k) / 2 + A.y;
     x.save(); x.translate(cx, 0); x.scale(k, 1); x.scale(1, k); x.translate(-cx, 0); y /= k; rows.forEach(function (r) { r.f(y + r.h / 2); y += r.h; }); x.restore();
-    x.font = "400 16px " + fam(d.fonts.body, "sans-serif"); x.fillStyle = P.ink; x.globalAlpha = .75; x.fillText("k-invitation.com", cx, H - 48); x.globalAlpha = 1;
+    if (d.headline) { glint(x, cx + maxW * .4, H * .13, 24); glint(x, cx - maxW * .42, H * .3, 16); }
+    x.font = "500 18px " + fam(d.fonts.body, "sans-serif"); x.fillStyle = P.ink; x.globalAlpha = .9; x.textAlign = "center"; x.fillText("k-invitation.com", cx + (art.logo ? 13 : 0), H - 48); if (art.logo) x.drawImage(art.logo, cx - 89, H - 60, 23, 23); x.globalAlpha = 1;
   }
 
   // ---------------------------------------------------------------- other templates: their card with their own pictures

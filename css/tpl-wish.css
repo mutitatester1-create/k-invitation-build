@@ -150,13 +150,14 @@ p,h1,h2{margin:0;font-weight:400}.en{display:block;font-family:var(--fl);font-si
 .ts-dia{--tx:linear-gradient(100deg,#cfd9e8 0%,#fff 18%,#aebdd2 34%,#fff 46%,#fff 54%,#b9c7da 66%,#fff 84%,#cfd9e8 100%);--e:rgba(180,130,40,.95)}
 .ts-ice{--tx:linear-gradient(100deg,#bfe0ff 0%,#fff 20%,#8fc4ff 42%,#fff 50%,#8fc4ff 58%,#eef7ff 80%,#bfe0ff 100%);--e:rgba(3,20,70,.9)}
 .ts-dark{--tx:linear-gradient(100deg,#7a3f08 0%,#b87414 24%,#7a3f08 42%,#e9b14a 50%,#7a3f08 58%,#a8650e 78%,#7a3f08 100%);--e:rgba(255,250,235,.95)}
-.ts-sun{--tx:linear-gradient(#fffb3c,#ffe900);--e:#160800}/* bright yellow with a dark edge, as on printed wishes (wish-plum) */
-.wl.wl-kny.ts-sun :is(.wl-name,.wl-hl h2,.wl-from b){background-size:100% 100%;text-shadow:none;filter:drop-shadow(0 0 calc(var(--u)*.14) var(--e)) drop-shadow(0 0 calc(var(--u)*.1) var(--e)) drop-shadow(calc(var(--u)*.2) calc(var(--u)*.3) calc(var(--u)*.2) rgba(0,0,0,.75))}
+.ts-sun{--tx:linear-gradient(180deg,#fff4cf 12%,#f8d587 38%,#d9983a 56%,#f6cd78 70%,#fff0c0 92%);--e:#4a1a08}/* polished gold on plum; the words are ivory and rose (owner 2026-12-29: the bright yellow was too yellow) */
+.ts-sun :is(.wl-top,.wl-pos,.wl-from small){color:#ffcfd6}.ts-sun .wl-sub{color:#ffe2b8}
+.wl.wl-kny.ts-sun :is(.wl-name,.wl-hl h2,.wl-from b){background-size:100% 100%;text-shadow:none;filter:drop-shadow(0 calc(var(--u)*.16) 0 #8a4a12) drop-shadow(0 calc(var(--u)*.14) 0 var(--e)) drop-shadow(0 calc(var(--u)*.4) calc(var(--u)*.5) rgba(0,0,0,.75))}
 /* its photo frame is about half the page wide and the words are larger (owner 2026-12-29) */
 .k-m-plum .wl-ph{--pm:36;max-height:calc(var(--u)*42*var(--fg))}.k-m-plum .wl-body{justify-content:center;gap:calc(var(--u)*3)}
 .wl-kny.k-m-plum .wl-name{font-size:calc(var(--u)*7*var(--n,1))}.wl-kny.k-m-plum .wl-hl h2{font-size:calc(var(--u)*7*var(--n,1))}
 @container(max-aspect-ratio:11/20){.k-m-plum .wl-top,.k-m-plum .wl-pos{font-size:calc(var(--u)*4.9)}.wl-kny.k-m-plum .wl-from b{font-size:calc(var(--u)*5.8*var(--n,1))}.k-m-plum .wl-from small{font-size:calc(var(--u)*4.2)}.k-m-plum .wl-ph{max-height:calc(var(--u)*46*var(--fg))}}
-.ts-sun .wl-body{text-shadow:0 0 calc(var(--u)*.3) #160800,calc(var(--u)*.12) calc(var(--u)*.2) calc(var(--u)*.2) #000}.ts-sun .wl-bd{filter:drop-shadow(0 0 calc(var(--u)*.8) rgba(20,0,10,.6))}
+.ts-sun .wl-body{text-shadow:0 calc(var(--u)*.2) calc(var(--u)*.5) rgba(25,0,20,.75)}.ts-sun .wl-bd{filter:drop-shadow(0 0 calc(var(--u)*.8) rgba(20,0,10,.6))}
 .ts-rose{--tx:linear-gradient(100deg,#8a4a34 0%,#c98a63 24%,#8a4a34 42%,#f0c3a2 50%,#8a4a34 58%,#b87550 78%,#8a4a34 100%);--e:rgba(255,255,255,.95)}
 .ts-royal{--tx:linear-gradient(100deg,#053a6b 0%,#0f6fa8 24%,#053a6b 42%,#3fc1e6 50%,#053a6b 58%,#0b5f95 78%,#053a6b 100%);--e:rgba(255,255,255,.95)}
 .wl.wl-kny :is(.wl-name,.wl-hl h2,.wl-from b){background:var(--tx) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 calc(var(--u)*.16) 0 var(--e)) drop-shadow(0 calc(var(--u)*.5) calc(var(--u)*.6) rgba(0,0,0,.35))}
@@ -268,7 +269,8 @@ p,h1,h2{margin:0;font-weight:400}.en{display:block;font-family:var(--fl);font-si
 
 /* ================= short letters with a gold border (src/wish-more.js) ================= */
 /* the border: one picture cut into corners and sides, so it fits a phone, a 2:3 picture and a wide one */
-.wl-bd{inset:0;border:var(--bw) solid transparent;border-image:var(--bi) var(--bs) round}
+/* the border colour is never quite see-through: Safari leaves the whole border picture out then */
+.wl-bd{inset:0;border:var(--bw) solid #00000003;border-image:var(--bi) var(--bs) round}
 /* the carved gold borders (owner 2026-12-28): the moving words and the credit keep clear of the big corners; darker gold for names on a light page */
 .wl.has-gb .wl-num.hny{width:calc(var(--u)*66)!important}.wl.has-gb .tight .wl-num.hny{width:calc(var(--u)*50)!important}.has-gb .wl-bl{display:none}
 .has-gb.ts-dark{--tx:linear-gradient(100deg,#6f3806 0%,#a4650f 24%,#6f3806 42%,#c08a2a 50%,#6f3806 58%,#96590b 78%,#6f3806 100%)}.has-gb.ts-rose{--tx:linear-gradient(100deg,#7d3240 0%,#ad5a5e 24%,#7d3240 42%,#c98580 50%,#7d3240 58%,#a04f55 78%,#7d3240 100%)}
@@ -288,7 +290,7 @@ p,h1,h2{margin:0;font-weight:400}.en{display:block;font-family:var(--fl);font-si
 /* the owner's letter: under the wish on a phone, on its right on a wide screen */
 .wl-doc{position:absolute;left:calc(1cqw*var(--ps));right:calc(1cqw*var(--ps));top:57cqh;bottom:calc(.565cqh*8);display:grid;place-items:center;container-type:size;animation:wlUp 1s 3.2s cubic-bezier(.2,.7,.2,1) both}
 .has-doc .wl-body{bottom:44cqh!important}
-.wl-dc{border:calc(var(--u)*2.6) solid transparent;border-image:var(--bi) 56 round;background:#fffdf7;background-clip:padding-box;box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.45);line-height:0}
+.wl-dc{border:calc(var(--u)*2.6) solid #00000003;border-image:var(--bi) 56 round;background:#fffdf7;background-clip:padding-box;box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.45);line-height:0}
 .wl-dc img{display:block;max-width:calc(100cqw - var(--u)*5.2);max-height:calc(100cqh - var(--u)*5.2)}
 .wl-dc span{display:grid;place-content:center;justify-items:center;gap:8px;width:calc(min(100cqw,70cqh) - var(--u)*5.2);height:calc(100cqh - var(--u)*5.2);color:#0a5238;font:600 16px/1.6 'Kantumruy Pro','Battambang',sans-serif;text-align:center}.wl-dc span svg{width:34px;height:34px}
 .wl-zoom{position:fixed;inset:0;z-index:30;overflow:auto;background:rgba(10,20,16,.92);display:grid;place-items:center}.wl-zoom img{display:block;max-width:100vw;max-height:100vh;cursor:zoom-in}.wl-zoom.big{place-items:start}.wl-zoom.big img{max-width:none;max-height:none;width:max(220vw,1100px);cursor:zoom-out}.wl-zx{position:fixed;right:10px;top:10px;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:#222;font-size:30px;line-height:1;cursor:pointer}
@@ -313,3 +315,20 @@ body:has(.wl-qk) .wl-add-b{left:12px!important;right:auto!important;translate:no
 body:has(.wl-ed) .wl-by{visibility:hidden;min-height:72px}
 /* the holly in the bottom corners leaves room for the site's name only */
 .k-m-xmas-ivory .wl-bt{display:none}
+
+/* the heading written as text (other occasions): thick 3D gold with a rim of light and a glow, the light keeps passing over it */
+.wl:not(.wl-lotus,.light) .wl-hl h2{background-image:linear-gradient(100deg,#c98a24 0%,#ffe9ad 14%,#eab445 28%,#d1932a 38%,#fffbe8 50%,#e2a535 60%,#ffe59b 76%,#c98a24 100%)!important;filter:drop-shadow(0 -.6px 0 #fff3c4) drop-shadow(0 calc(var(--u)*.16) 0 #a86a14) drop-shadow(0 calc(var(--u)*.2) 0 #6d3d08) drop-shadow(0 calc(var(--u)*.5) calc(var(--u)*.5) rgba(0,0,0,.5)) drop-shadow(0 0 calc(var(--u)*2.2) rgba(255,206,100,.45))}
+.wl:is(.wl-lotus,.wl-kny.light) .wl-hl h2{background:linear-gradient(100deg,#7a4708 0%,#d39a35 16%,#9a5f10 30%,#7a4708 40%,#f0c565 50%,#8a540c 60%,#c48a2a 78%,#7a4708 100%) 0 0/250% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 -.6px 0 #ffedb8) drop-shadow(0 calc(var(--u)*.14) 0 #5a3306) drop-shadow(0 calc(var(--u)*.16) 0 #3f2303) drop-shadow(0 calc(var(--u)*.5) calc(var(--u)*.5) rgba(90,50,0,.3))!important}
+.wl-lotus:not(.still) .wl-hl h2{animation:wlUp .9s 2.6s cubic-bezier(.2,.7,.2,1) both,wlShine 6s .8s linear infinite}
+/* the New Year title's looks in the headline's editor */
+.wl-ttl{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:max-content;gap:7px;overflow-x:auto;padding:3px 14px 6px;margin-inline:-14px;scrollbar-width:none}.wl-ttl::-webkit-scrollbar{display:none}.wl-ttl button{flex:none;width:112px;height:58px;padding:5px 8px;border:2px solid transparent;border-radius:10px;background:linear-gradient(135deg,#1f5d57,#0c3431);color:#fff3d6;font:500 13px/1.3 'Kantumruy Pro','Battambang',sans-serif;cursor:pointer}.wl-ttl button[data-t=jade],.wl-ttl button[data-t=sapphire]{background:linear-gradient(135deg,#fbf1dc,#e8cf9c)}.wl-ttl img{display:block;width:100%;height:100%;object-fit:contain}.wl-ttl button.on{border-color:#fff;box-shadow:0 0 0 2px #8a5a14}.wl-ttl[hidden]{display:none}
+.wl-pict :is(.wl-sty,.wl-fts,.wl-fl,.wl-lay>.wl-tg:nth-child(1),.wl-lay>.wl-tg:nth-child(4)){display:none!important}
+.wl .wl-num:not(.hny,[hidden])~.wl-num.hny,.wl.l-e .wl-num.hny{width:calc(var(--u)*58)!important;margin:calc(var(--u)*.5) auto calc(var(--u)*1)!important}.wl .tight .wl-num:not(.hny,[hidden])~.wl-num.hny,.wl.l-e .tight .wl-num.hny{width:calc(var(--u)*46)!important}.wl .wl-num:not(.hny):has(~.wl-num.hny:not([hidden])){width:calc(var(--u)*38)!important}
+/* the two blue leader letters (2026-12-29): the name stands in a carved plaque; stage curtains that follow the height of the page */
+.k-m-royal-plaque .wl-hd{position:relative;isolation:isolate;box-sizing:border-box;width:calc(100% + var(--u)*2);padding:calc(var(--u)*1.6) calc(var(--u)*14.5) calc(var(--u)*2);margin:calc(var(--u)*7) calc(var(--u)*-1) calc(var(--u)*10);border:0 solid transparent}
+.k-m-royal-plaque .wl-hd::before{content:"";position:absolute;inset:calc(var(--u)*-3) 0;z-index:-1;border-style:solid;border-width:calc(var(--u)*8) calc(var(--u)*21);border-image:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-10@ed920f8fd6b5982a1b9ab73313c4c0dd44114534/img/wish/blue/plaque.webp) 85 225 fill/calc(var(--u)*8) calc(var(--u)*21) stretch}
+.k-m-royal-plaque .wl-hd::after{content:"";position:absolute;z-index:-1;inset:calc(var(--u)*-11.65) 0;background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-14@a3d4d8e62e49aa1595ae3f1230ba97ba66932f12/img/wish/blue/plaque-top.webp) top center/calc(var(--u)*45.3) auto no-repeat,url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-8@add55e6e713b5752757b57321970388eb67cf530/img/wish/blue/plaque-end.webp) bottom center/calc(var(--u)*45.3) auto no-repeat;pointer-events:none}
+.d-curtain{inset:0;box-sizing:border-box;border:solid #0b348f;border-width:calc(var(--u)*24) calc(var(--u)*17) calc(var(--u)*30);border-image:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-10@ed920f8fd6b5982a1b9ab73313c4c0dd44114534/img/wish/blue/curtain.webp) 240 200 300 fill/calc(var(--u)*24) calc(var(--u)*17) calc(var(--u)*30) stretch}
+.k-m-royal-plaque .wl-name{font-size:calc(var(--u)*5.7*var(--n,1))}.k-m-royal-plaque .wl-pos{font-size:calc(var(--u)*3.6)}.k-m-royal-plaque .tight .wl-hd{padding-top:calc(var(--u)*2.8);padding-bottom:calc(var(--u)*3.4);margin-top:calc(var(--u)*6);margin-bottom:calc(var(--u)*9)}
+.k-m-royal-plaque .wl-num.hny{width:calc(var(--u)*70)!important}.k-m-royal-plaque .tight .wl-num.hny{width:calc(var(--u)*52)!important}
+.k-m-royal-curtain .wl-num.hny{width:calc(var(--u)*62)!important}.k-m-royal-curtain .tight .wl-num.hny{width:calc(var(--u)*50)!important}.wl-kny.k-m-royal-curtain .tight{--ps:13!important}.k-m-royal-curtain .wl-side{left:calc(var(--u)*1);width:calc(var(--u)*27)}.k-m-royal-curtain .wl-side.r{left:auto;right:calc(var(--u)*1)}
