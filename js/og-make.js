@@ -236,16 +236,15 @@
     for (var i = 1; i < t.length - 1; i++) if (t[i] === " ") sp.push(i); if (!sp.length) return [t];
     var c = sp.sort(function (a, b) { return Math.abs(a - t.length / 2) - Math.abs(b - t.length / 2); })[0]; return [t.slice(0, c), t.slice(c + 1)];
   }
-  // thick gold letters: their depth, a lit rim, a shining face and a glow (owner 2026-12-29: the title was "just simple flat text")
+  // clear gold letters (owner 2026-12-29: the glow, the lit rim and the bands of light were hard to read at the size a chat shows): one smooth
+  // gold from light to deep and a thin dark edge under it; depth: the title only
   function gold3d(light, depth) {
-    return function (x, t, lx, y, size, w) {
-      var n = Math.max(2, Math.round(size * depth)), i, f, L = lx - (x.textAlign === "center" ? w / 2 : 0); x.lineJoin = "round";
-      x.save(); x.shadowColor = light ? "rgba(120,70,0,.4)" : "rgba(255,196,84,.6)"; x.shadowBlur = size * (light ? .16 : .5); x.shadowOffsetY = light ? size * .1 : 0; x.fillStyle = "#6d3d08"; x.fillText(t, lx, y + n); x.restore();
-      for (i = n; i > 0; i--) { x.fillStyle = i > n * .6 ? "#5c3205" : i > n * .25 ? "#8a5410" : "#b9781c"; x.fillText(t, lx, y + i); }
-      x.strokeStyle = light ? "#ffe9ae" : "#fff6d6"; x.lineWidth = Math.max(1.4, size * .035); x.strokeText(t, lx, y - .6);
-      f = x.createLinearGradient(L, y - size * .55, L + w, y + size * .55); var N = Math.max(1, Math.round(w / size / 1.6));
-      (light ? [[0, "#e9b850"], [.3, "#b0741a"], [.5, "#f4d183"], [.62, "#95580e"], [.85, "#7d4a0a"], [1, "#e9b850"]] : [[0, "#fff8dc"], [.28, "#ffd766"], [.46, "#e09a26"], [.56, "#fff0b8"], [.72, "#f0b440"], [.88, "#c98422"], [1, "#fff8dc"]]).forEach(function (c) { for (i = 0; i < N; i++) f.addColorStop((i + c[0] * .999) / N, c[1]); });
-      x.fillStyle = f; x.fillText(t, lx, y);
+    return function (x, t, lx, y, size) {
+      var n = depth ? Math.max(2, Math.round(size * depth)) : 0, i, f = x.createLinearGradient(0, y - size * .5, 0, y + size * .55);
+      if (light) { f.addColorStop(0, "#a5650f"); f.addColorStop(1, "#6b3d06"); x.fillStyle = f; x.fillText(t, lx, y); return; }
+      x.save(); x.shadowColor = "rgba(0,0,0,.6)"; x.shadowBlur = size * .1; x.shadowOffsetY = Math.max(1, size * .03); x.fillStyle = "#7a4a0c"; x.fillText(t, lx, y + n); x.restore();
+      for (i = n; i > 0; i--) { x.fillStyle = "#7a4a0c"; x.fillText(t, lx, y + i); }
+      f.addColorStop(0, "#fff7dc"); f.addColorStop(.5, "#ffe08c"); f.addColorStop(1, "#f6bf4c"); x.fillStyle = f; x.fillText(t, lx, y);
     };
   }
   // a four-pointed star of light
@@ -258,7 +257,7 @@
     // the background: the letter's own picture, or its colours
     if (art.florals) { var s = Math.max(W / art.florals.width, H / art.florals.height), sw = W / s, sh = H / s; x.drawImage(art.florals, (art.florals.width - sw) / 2, (art.florals.height - sh) / 2, sw, sh, 0, 0, W, H); if (!w.light) { x.fillStyle = "rgba(0,0,0,.28)"; x.fillRect(0, 0, W, H); } else { x.fillStyle = "rgba(255,255,255,.45)"; x.fillRect(0, 0, W, H); } }
     else { g = x.createRadialGradient(W * .3, H * .42, 20, W * .3, H * .42, W * .82); g.addColorStop(0, b[0]); g.addColorStop(.5, b[1] || b[0]); g.addColorStop(1, b[2] || b[1] || b[0]); x.fillStyle = g; x.fillRect(0, 0, W, H); }
-    var gold = w.light ? P.primary : "#e9b84e";
+    var gold = w.light ? P.primary : "#ffd978";
     if (art.pat) { x.save(); x.globalAlpha = w.light ? .09 : .07; for (var ty = 0; ty < H; ty += 96) for (var tx = 0; tx < W; tx += 96) x.drawImage(art.pat, tx, ty, 96, 96); x.restore(); }
     // rays of light from behind the title, and gold dust
     var bare = !art.photo && !art.art, rx = bare ? W / 2 : A.right ? W * .29 : W * .71, ry = H * .26; // no photo: no empty frame, the words in the middle (as the letter itself)
@@ -281,15 +280,16 @@
     x.restore();
     if (art.frame) { x.save(); x.shadowColor = "rgba(0,0,0,.4)"; x.shadowBlur = 14; x.shadowOffsetY = 6; x.drawImage(art.frame, fx, fy, fw, fh); x.restore(); glint(x, fx + fw * .87, fy + fh * .13, 26); glint(x, fx + fw * .12, fy + fh * .8, 18); }
     }
-    // the words
+    // the words, on a calm part of the background: the rays and fireworks fade out behind them
+    if (!w.light) { var tx0 = bare ? W / 2 : A.right ? (left) / 2 : (left + box + W) / 2; x.save(); x.translate(tx0, H / 2); x.scale(1, .8); g = x.createRadialGradient(0, 0, 60, 0, 0, 430); g.addColorStop(0, "rgba(0,0,20,.42)"); g.addColorStop(.6, "rgba(0,0,20,.28)"); g.addColorStop(1, "rgba(0,0,20,0)"); x.fillStyle = g; x.fillRect(-500, -500, 1000, 1000); x.restore(); }
     var x0 = bare ? 130 : A.right ? 70 : left + box + 26, x1 = bare ? W - 130 : A.right ? left - 26 : W - 66, cx = (x0 + x1) / 2, maxW = x1 - x0, km = d.lang === "km", hf = "400 #px " + fam(km ? d.fonts.heading : d.fonts.latin), bf = "400 #px " + fam(km ? d.fonts.body : d.fonts.latin, "sans-serif"), rows = [];
     if (!km) { hf = hf.replace("400", "700"); bf = bf.replace("400", "600"); }
     x.textAlign = "center"; x.textBaseline = "middle";
     function shine(y, h) { if (w.light) return P.primary; var q = x.createLinearGradient(0, y - h * .5, 0, y + h * .5); q.addColorStop(0, "#fff3c9"); q.addColorStop(.5, "#ffd978"); q.addColorStop(1, "#e3a83a"); return q; }
     function row(h, f2) { rows.push({ h: h, f: f2 }); }
     // the title: Moulpali in thick gold; the names a little thinner
-    function big(t, size, font, depth) { var f3 = font || hf, l = twoLines(t, f3, size, maxW); if (l.length > 1) size *= .82; l.forEach(function (one) { row(size * 1.62, function (y) { text(x, one, f3, size, 22, shine(y, size), cx, y, maxW, 0, gold3d(w.light, depth || .05)); }); }); }
-    if (d.headline) big(d.headline, 88 * A.head, km ? "400 #px " + fam("Moulpali") : hf, .1);
+    function big(t, size, font, depth) { var f3 = font || hf, l = twoLines(t, f3, size, maxW); if (l.length > 1) size *= .82; l.forEach(function (one) { row(size * 1.62, function (y) { text(x, one, f3, size, 22, shine(y, size), cx, y, maxW, 0, gold3d(w.light, depth)); }); }); }
+    if (d.headline) big(d.headline, 88 * A.head, km ? "400 #px " + fam("Moulpali") : hf, .045);
     if (d.headline && w.sub) row(8, function () {});
     if (w.sub) row(46 * A.head, function (y) { text(x, w.sub, hf, 32 * A.head, 16, gold, cx, y, maxW); });
     if (w.deal) row(56 * A.info, function (y) { text(x, w.deal, hf, 42 * A.info, 18, gold, cx, y, maxW); });
