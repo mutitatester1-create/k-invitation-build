@@ -109,6 +109,7 @@
   function text(x, t, font, size, min, color, cx, y, maxW, spacing, paint) { // paint(x, t, left, y, size): draws the line itself (3D gold)
     t = own(t, font);
     if (!t) return;
+    if (color && color.stops) { var foil = color; color = foil.stops[1][1]; paint = function (x, t, lx, y, size) { shaded(x, t, lx, y, size, foil.stops, foil.y0 - y, foil.y1 - y); }; }
     var m = ink(t, font, spacing);
     x.save(); x.fillStyle = color;
     if (m) {
@@ -236,15 +237,24 @@
     for (var i = 1; i < t.length - 1; i++) if (t[i] === " ") sp.push(i); if (!sp.length) return [t];
     var c = sp.sort(function (a, b) { return Math.abs(a - t.length / 2) - Math.abs(b - t.length / 2); })[0]; return [t.slice(0, c), t.slice(c + 1)];
   }
+  // words in a gradient: some iPhones paint a gradient on the first letter of a Khmer word only and leave the rest out (owner 2026-12-29), so the
+  // words are drawn in one colour on a canvas of their own and the gradient is laid over them; stops: [place, colour]
+  function shaded(x, t, lx, y, size, stops, y0, y1) {
+    var k = 2, w = Math.ceil(x.measureText(t).width + size * 2), h = Math.ceil(size * 3), c = document.createElement("canvas"), g, f; c.width = w * k; c.height = h * k;
+    if (!c.width || c.width > 8000 || !(g = c.getContext("2d"))) { x.fillStyle = stops[1][1]; x.fillText(t, lx, y); return; }
+    var left = x.textAlign === "center" ? w / 2 : size; g.scale(k, k); g.font = x.font; g.textAlign = x.textAlign; g.textBaseline = x.textBaseline; if ("letterSpacing" in g) g.letterSpacing = x.letterSpacing; g.fillStyle = "#000"; g.fillText(t, left, h / 2);
+    f = g.createLinearGradient(0, h / 2 + y0, 0, h / 2 + y1); stops.forEach(function (s) { f.addColorStop(s[0], s[1]); }); g.globalCompositeOperation = "source-in"; g.fillStyle = f; g.fillRect(0, 0, w, h);
+    x.drawImage(c, lx - left, y - h / 2, w, h);
+  }
   // clear gold letters (owner 2026-12-29: the glow, the lit rim and the bands of light were hard to read at the size a chat shows): one smooth
   // gold from light to deep and a thin dark edge under it; depth: the title only
   function gold3d(light, depth) {
     return function (x, t, lx, y, size) {
-      var n = depth ? Math.max(2, Math.round(size * depth)) : 0, i, f = x.createLinearGradient(0, y - size * .5, 0, y + size * .55);
-      if (light) { f.addColorStop(0, "#a5650f"); f.addColorStop(1, "#6b3d06"); x.fillStyle = f; x.fillText(t, lx, y); return; }
+      var n = depth ? Math.max(2, Math.round(size * depth)) : 0, i;
+      if (light) { shaded(x, t, lx, y, size, [[0, "#a5650f"], [1, "#6b3d06"]], -size * .5, size * .55); return; }
       x.save(); x.shadowColor = "rgba(0,0,0,.6)"; x.shadowBlur = size * .1; x.shadowOffsetY = Math.max(1, size * .03); x.fillStyle = "#7a4a0c"; x.fillText(t, lx, y + n); x.restore();
       for (i = n; i > 0; i--) { x.fillStyle = "#7a4a0c"; x.fillText(t, lx, y + i); }
-      f.addColorStop(0, "#fff7dc"); f.addColorStop(.5, "#ffe08c"); f.addColorStop(1, "#f6bf4c"); x.fillStyle = f; x.fillText(t, lx, y);
+      shaded(x, t, lx, y, size, [[0, "#fff7dc"], [.5, "#ffe08c"], [1, "#f6bf4c"]], -size * .5, size * .55);
     };
   }
   // a four-pointed star of light
@@ -296,7 +306,7 @@
     row(46, function (y) { if (art.div) { var dw = 300, dh = dw * art.div.height / art.div.width; x.drawImage(art.div, cx - dw / 2, y - dh / 2, dw, dh); return; } x.strokeStyle = gold; x.lineWidth = 1.5; x.beginPath(); x.moveTo(cx - 130, y); x.lineTo(cx + 130, y); x.stroke(); });
     if (d.name1) big(d.name1, 60 * A.name);
     if (w.pos) row(42 * A.info, function (y) { text(x, w.pos, bf, 31 * A.info, 15, P.ink, cx, y, maxW); });
-    if (w.from) { row(18, function () {}); if (w.lead) row(38 * A.info, function (y) { text(x, w.lead, bf, 26 * A.info, 14, P.ink, cx, y, maxW); }); row(56 * A.info, function (y) { text(x, w.from, hf, 40 * A.info, 18, gold, cx, y, maxW); }); }
+    if (w.from) { row(18, function () {}); if (w.lead) row(38 * A.info, function (y) { text(x, w.lead, bf, 26 * A.info, 14, P.ink, cx, y, maxW); }); row(44 * A.info, function (y) { text(x, w.from, hf, 29 * A.info, 14, gold, cx, y, maxW); }); }
     var total = rows.reduce(function (a, r) { return a + r.h; }, 0), room = H - 120, k = Math.min(1, room / total), y = (H - 14 - total * k) / 2 + A.y;
     x.save(); x.translate(cx, 0); x.scale(k, 1); x.scale(1, k); x.translate(-cx, 0); y /= k; rows.forEach(function (r) { r.f(y + r.h / 2); y += r.h; }); x.restore();
     if (d.headline) { glint(x, cx + maxW * .4, H * .13, 24); glint(x, cx - maxW * .42, H * .3, 16); }
@@ -333,9 +343,7 @@
     var hFont = "400 #px " + fam(d.fonts.heading), bFont = "400 #px " + fam(d.fonts.body, "sans-serif"), nFont = km ? hFont : "400 #px " + fam(d.fonts.latin);
     var nameFill = P.primary;
     if (d.foil) { // gold foil names, as on the printed-card templates
-      var gg = x.createLinearGradient(0, card.y + 120, 0, card.y + 420);
-      gg.addColorStop(0, mixHex(P.accent, "#ffffff", .35)); gg.addColorStop(.5, P.accent); gg.addColorStop(1, mixHex(P.accent, "#000000", .3));
-      nameFill = gg;
+      nameFill = { stops: [[0, mixHex(P.accent, "#ffffff", .35)], [.5, P.accent], [1, mixHex(P.accent, "#000000", .3)]], y0: card.y + 120, y1: card.y + 420 };
     }
     var rows = [], small = !!(art.frame && !photo && d.mono && !A.nomono); // one name has no initials: no empty ring
     rows.push({ h: 58, f: function (y) { text(x, d.headline, hFont, 32 * A.head, 20, nameFill, cx, y, maxW); } });

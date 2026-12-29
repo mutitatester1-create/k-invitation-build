@@ -118,5 +118,6 @@ body.layout-home.nm-silver.tpl-dark :is(.headline,.c-headline,.cover .c-headline
   .hk-night:not(.embed) .hm-bg{animation:hmNear 2.6s cubic-bezier(.2,.7,.2,1) backwards;transition:scale 1.6s ease-in}
   .layout-home .cover.opening :is(.hm-ph img,.hm-bg){scale:1.22}
 }
-/* a computer or a tablet on its side: the card in the middle, the house soft behind it */
-@container (min-aspect-ratio:62/100){.layout-home .cover-home .hm-wide{display:block;position:absolute;inset:-4%;width:108%;height:108%;max-width:none;object-fit:cover;filter:blur(22px) brightness(.92) saturate(.9)}.layout-home .cover .hm-card{width:54cqh;box-shadow:0 0 50px rgba(0,0,0,.35)}}
+/* a phone always gets the full width, also when the browser's bars or the owner's editor make its screen short (owner 2026-12-29);
+   a computer or a tablet: the card in the middle, the house soft behind it */
+@container (min-aspect-ratio:62/100) and (min-width:600px){.layout-home .cover-home .hm-wide{display:block;position:absolute;inset:-4%;width:108%;height:108%;max-width:none;object-fit:cover;filter:blur(22px) brightness(.92) saturate(.9)}.layout-home .cover .hm-card{width:54cqh;box-shadow:0 0 50px rgba(0,0,0,.35)}}
