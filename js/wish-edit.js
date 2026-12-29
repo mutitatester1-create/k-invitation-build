@@ -176,7 +176,10 @@
     document.querySelectorAll(".wl-sv,.wl-ed,.wl-mu").forEach(function (e) { e.style.visibility = "hidden"; }); dc.classList.add("wl-on"); spot();
   }
   if (dc && W.doc) { dp = make("button", "wl-pen", "<i>" + W.pen + "</i>"); dp.type = "button"; dp.setAttribute("aria-label", L("កែរូបលិខិត", "Edit the letter picture")); dp.onclick = docOpen; layer.append(dp); dc.classList.add("wl-can"); dc.addEventListener("click", docOpen); }
-  ph.type = "button"; ph.setAttribute("aria-label", L("កែរូបថត និងស៊ុម", "Edit the photo and frame")); ph.onclick = photo; layer.append(ph); fr.classList.add("wl-can"); fr.addEventListener("click", photo);
+  ph.type = "button"; ph.setAttribute("aria-label", L("កែរូបថត និងស៊ុម", "Edit the photo and frame")); ph.onclick = photo; layer.append(ph);
+  // an empty frame has a button in its middle: it opens the photo sheet and the phone's pictures with one tap
+  var hole = fr.querySelector(".wl-hole"); if (hole) hole.append(window.wishAdd(W.photo.en, W.icons.camera, function () { if (!sheet) photo(); var i = sheet && sheet.querySelector(".wp-up input"); if (i) i.click(); }));
+  fr.classList.add("wl-can"); fr.addEventListener("click", photo);
   // + Text: the owner's own extra line under the wish (up to three)
   var extra = W.parts.filter(function (q) { return /^add[a-c]$/.test(q.id); }), add = extra.length ? make("button", "wl-add-b", "+ " + L("អក្សរ", "Text")) : null;
   if (add) { add.type = "button"; add.setAttribute("aria-label", L("បន្ថែមអក្សរ", "Add text")); add.onclick = function () { var f = extra.filter(function (q) { return !(q.v.km || q.v.en); })[0]; open((f || extra[extra.length - 1]).id); }; document.body.append(add); }

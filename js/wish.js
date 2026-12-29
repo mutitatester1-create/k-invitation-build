@@ -19,8 +19,8 @@
     }); };
     stage.classList.remove("tight"); lines();
     // first a big photo and big words, then both smaller with closer lines, at last less scenery and very small words (a long wish)
-    var k, pm, ok = false;
-    [[1.85, 62, 41, 1.2, .95], [1.68, 48, 28, 1, .82]].forEach(function (st) {
+    var k, pm, ok = false, bare = document.body.matches(".no-photo:not(.wl-own)"); // no photo: its room goes to the words
+    [[1.85, 62, 41, bare ? 1.6 : 1.2, .95], [1.68, 48, 28, 1, .82]].forEach(function (st) {
       if (!ok) set("--lh", st[0]);
       for (pm = st[1]; pm >= st[2] && !ok; pm -= 7) { set("--pm", pm); for (k = st[3]; k >= st[4] - .001; k -= .05) { set("--k", k.toFixed(2)); if ((ok = !over())) break; } }
     });

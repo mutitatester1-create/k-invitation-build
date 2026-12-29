@@ -10,7 +10,7 @@ window.wishPhoto = function (o) {
   var lim = function (n, a, b) { return Math.max(a, Math.min(b, n)); };
 
   // what the page shows already stays as it is (its address may be the CDN's)
-  var own = C.frames.filter(function (x) { return x.id === v.frame; })[0] || C.frames[0]; if (fr.querySelector(".wl-frimg").getAttribute("src")) { fr.querySelector(".wl-frimg").dataset.f = own.src; pic.dataset.s = v.photo || C.art; }
+  var own = C.frames.filter(function (x) { return x.id === v.frame; })[0] || C.frames[0]; if (fr.querySelector(".wl-frimg").getAttribute("src")) { fr.querySelector(".wl-frimg").dataset.f = own.src; pic.dataset.s = v.photo; }
 
   // ---- on the page
   function look() {
@@ -18,7 +18,7 @@ window.wishPhoto = function (o) {
     fr.style.setProperty("--ar", f.ratio); ["left", "top", "width", "height"].forEach(function (k, i) { hole.style[k] = f.hole[i] + "%"; });
     hole.style.clipPath = poly ? f.r : ""; hole.style.borderRadius = poly ? "" : f.r;
     if (im.dataset.f !== f.src) { im.src = f.src; im.dataset.f = f.src; if (sh) sh.style.webkitMaskImage = sh.style.maskImage = "url(" + f.src + ")"; }
-    var src = v.photo || C.art; if (pic.dataset.s !== src) pic.src = src; pic.dataset.s = src; pic.classList.toggle("wl-art", !v.photo);
+    if (pic.dataset.s !== v.photo) { if (v.photo) pic.src = v.photo; else pic.removeAttribute("src"); } pic.dataset.s = v.photo; pic.classList.toggle("wl-art", !v.photo);
     pic.style.objectPosition = pic.style.transformOrigin = v.photo ? v.x + "% " + v.y + "%" : ""; pic.style.transform = v.photo && v.zoom > 1 ? "scale(" + v.zoom + ")" : "";
     document.body.classList.toggle("no-photo", !v.photo);
     if (stage && o.size) { stage.style.setProperty("--fz", v.size / 100); if (window.wlFit) window.wlFit(); }
@@ -45,6 +45,7 @@ window.wishPhoto = function (o) {
   var er = make("p", "wp-er"); er.hidden = true; er.setAttribute("role", "alert"); o.box.append(er);
   var say = function (t) { er.textContent = t || ""; er.hidden = !t; };
 
+  if (!hole.querySelector(".wp-add")) hole.append(window.wishAdd(C.en, ic("camera"), function () { file.click(); }));
   file.onchange = async function () {
     var f = file.files[0]; file.value = ""; if (!f) return; say("");
     var b = await window.wishLight(f), u = URL.createObjectURL(b), t = new Image(); t.src = u;
@@ -85,6 +86,11 @@ window.wishPhoto = function (o) {
   function end(keep) { if (!keep) { v = Object.assign({}, was); look(); } ended = true; clearTimeout(timer); EV.forEach(function (x) { fr.removeEventListener(x[0], x[1]); }); fr.classList.remove("wp-move"); fr.removeAttribute("tabindex"); }
   look(); setTimeout(function () { var b = list.querySelector(".on"); if (b) { list.scrollLeft = b.offsetLeft - list.offsetLeft - 60; list.scrollTop = b.offsetTop - list.offsetTop - 60; } }, 0);
   return { save: save, end: end, v: v, dirty: function () { return dirty || !!busy; } };
+};
+// the button in the middle of an empty frame; tap = choose a photo (also on the letter, before its photo sheet is open: wish-edit.js)
+window.wishAdd = function (en, icon, tap) {
+  var b = document.createElement("button"); b.type = "button"; b.className = "wp-add"; b.innerHTML = "<i>" + icon + "</i><span>" + (en ? "Add a photo" : "បន្ថែមរូប") + "</span>";
+  b.onclick = function (e) { e.stopPropagation(); tap(); }; return b;
 };
 // a phone's photo, made small before it is sent (and turned upright): at most `long` px and about `kb` KB. The portrait sits in a
 // small frame, so 800 px is sharp enough; a scanned letter asks for more. WebP where the browser can write it; Safari can't and

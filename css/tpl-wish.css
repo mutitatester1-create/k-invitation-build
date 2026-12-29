@@ -37,7 +37,13 @@ p,h1,h2{margin:0;font-weight:400}.en{display:block;font-family:var(--fl);font-si
 .wl-ph{flex:1 1 0;min-height:calc(var(--u)*var(--pm,50)*var(--fg));max-height:calc(var(--u)*80*var(--fg));width:100%;display:flex;justify-content:center;align-items:center;container-type:size}
 .wl-fr{position:relative;aspect-ratio:var(--ar);width:calc(min(100cqw,100cqh*var(--ar))*min(1,var(--fz)));flex:none}
 .wl-hole{position:absolute;overflow:hidden;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.55),rgba(255,255,255,.06) 75%)}
-.wl-hole img{width:100%;height:100%;object-fit:cover;display:block}.wl-hole .wl-art{object-fit:contain;padding:9%}
+.wl-hole img{width:100%;height:100%;object-fit:cover;display:block}.wl-hole .wl-art{display:none}
+/* no photo: guests see the letter without an empty frame, its words spread over the page (a discount keeps its badge, alone and large) */
+.no-photo:not(.wl-own) .wl-ph:not(:has(.wl-deal)),.no-photo:not(.wl-own) :is(.wl-hole,.wl-frimg,.wl-fr>.wl-sh,.wl-fr>.wl-gem,.wl-side){display:none}
+.no-photo:not(.wl-own):not(.has-doc):not(:has(.wl-deal)) .wl-from{flex-grow:0}.no-photo:not(.wl-own):not(:has(.wl-deal)) .wl-tx{margin-block:auto}
+.no-photo:not(.wl-own):is(.l-d,.wl-gala):not(:has(.wl-deal)) .wl-hd{grid-column:1/3;text-align:center}
+.no-photo:not(.wl-own):is(.k-m-hny-sky,.k-m-flowers,.k-hny-sky,.k-flowers) .d-fly{display:none} /* they fly beside the photo */
+.no-photo:not(.wl-own) .wl-deal{position:static;width:100%;height:100%;max-width:none;aspect-ratio:auto}.no-photo:not(.wl-own) .wl-fr:has(.wl-deal){aspect-ratio:1;width:min(100cqw,100cqh)}
 .wl-frimg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
 .wl-glow,.wl-rays{position:absolute;inset:-32%;border-radius:50%}
 .wl-glow{background:radial-gradient(circle,rgba(255,236,170,.6),rgba(255,220,130,.18) 45%,transparent 68%);animation:wlPulse 4s ease-in-out infinite alternate}

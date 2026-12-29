@@ -48,12 +48,11 @@
 .nt-hd .btn-open:active{scale:.965}.nt-hd .btn-open:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .nb-svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;overflow:visible;fill:none;stroke-linejoin:round;stroke-linecap:round}
 .nb-f{fill:url(#nbV);filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}.nb-l{stroke:url(#nbG);stroke-width:2.6}.nb-i{stroke:url(#nbG);stroke-width:1}
-.nb-p path{fill:url(#nbG);stroke:var(--b2);stroke-width:.6}.nb-p circle{fill:var(--g1)}.nb-p{transform-box:view-box}.nb-pl{transform-origin:66px 39px}.nb-pt{transform-origin:180px 8px}
 .nb-run{stroke:#fff;stroke-width:2.8;stroke-dasharray:.07 .43;opacity:0;filter:drop-shadow(0 0 3px var(--g1))}.nb-ring{stroke:var(--g2);stroke-width:1.6;opacity:0;transform-box:view-box;transform-origin:180px 39px}
-.nb-t{position:relative;font-family:var(--fk);font-weight:400;font-size:calc(var(--W)*.0375);line-height:2;white-space:nowrap;color:#ffe9ae;background:linear-gradient(180deg,#fffbe6 18%,#ffe39a 52%,#f0bf5a 82%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.nb-t{position:relative;font-family:var(--fk);font-weight:400;font-size:calc(var(--W)*.043);line-height:2;white-space:nowrap;color:#ffe9ae;background:linear-gradient(180deg,#fffbe6 18%,#ffe39a 52%,#f0bf5a 82%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
 .nm-silver .nb-t{color:#fff;background-image:linear-gradient(180deg,#fff 30%,#e4ebf2 60%,#c3ced9 85%)}
-html[lang=en] .nb-t{font-family:var(--fb);font-weight:700;font-size:calc(var(--W)*.042)}
-@keyframes nbDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes nbIn{from{opacity:0}}@keyframes nbBloom{from{opacity:0;transform:scale(0)}60%{opacity:1;transform:scale(1.14)}}
+html[lang=en] .nb-t{font-family:var(--fb);font-weight:700;font-size:calc(var(--W)*.046)}
+@keyframes nbDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes nbIn{from{opacity:0}}
 @keyframes nbRun{0%{opacity:0;stroke-dashoffset:.5}8%,60%{opacity:.95}72%,100%{opacity:0;stroke-dashoffset:-.5}}@keyframes nbRing{0%{opacity:.85;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.13,1.5)}}
 @keyframes nbCall{0%,100%{scale:1}50%{scale:1.03}}
 
@@ -72,7 +71,6 @@ html[lang=en] .nb-t{font-family:var(--fb);font-weight:700;font-size:calc(var(--W
   .nt-hd:not(.embed) .nt-card .btn-open{animation:nbCall 2.8s ease-in-out 3.6s infinite}
   .nt-hd:not(.embed) :is(.nb-l,.nb-i){stroke-dasharray:1;animation:nbDraw 1.2s ease-in-out 1.6s backwards}.nt-hd:not(.embed) .nb-i{animation-delay:1.85s}
   .nt-hd:not(.embed) .nb-f{animation:nbIn .8s ease-out 2.2s backwards}.nt-hd:not(.embed) .nb-t{animation:nbIn .7s ease-out 2.5s backwards}
-  .nt-hd:not(.embed) .nb-p{animation:nbBloom .8s ease-out 2.4s backwards}.nt-hd:not(.embed) .nb-pt{animation-delay:2.7s}
   .nt-hd:not(.embed) .nb-run{animation:nbRun 3.6s linear 3.4s infinite}.nt-hd:not(.embed) .nb-ring{animation:nbRing 2.8s ease-out 3.6s infinite}
   .nt-hd:not(.embed) .nt-card .nt-top::before{animation:ntHalo 4.5s ease-in-out infinite}
 }
