@@ -327,6 +327,7 @@ body:has(.wl-ed) .wl-by{visibility:hidden;min-height:72px}
 .wl.k-m-royal-curtain.art .wl-hl::before,.wl.k-m-royal-curtain.art .wl-hl::after{background-image:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-5@0f114d33111916c6c3a82828e82c91d7b6d01519/img/wish/blue/devata-line.webp);width:calc(var(--u)*17);aspect-ratio:620/662;top:0;left:calc(var(--u)*-1)}.wl.k-m-royal-curtain.art .wl-hl::after{left:auto;right:calc(var(--u)*-1)}
 .wl.k-m-royal-plaque .wl-tx,.wl.k-m-royal-curtain .wl-tx{font-size:calc(var(--u)*3.3*var(--k))}.wl.k-m-royal-plaque.en .wl-tx,.wl.k-m-royal-curtain.en .wl-tx{font-size:calc(var(--u)*4.1*var(--k))}
 .wl:is(.k-m-royal-plaque,.k-m-royal-curtain) .wl-from b{font-size:calc(max(var(--fs,0px)*.76,var(--u)*2.6)*var(--n,1))!important}
+.wl.k-m-royal-plaque .wl-from{box-sizing:border-box;width:100%;padding:0 calc(var(--u)*8.5)}.wl.k-m-royal-curtain .wl-from{box-sizing:border-box;width:100%;padding:0 calc(var(--u)*2.5)}/* the round buttons in the corners stay clear of a long sender */
 /* Royal Sapphire: 2027 and the title higher and a little smaller (owner 2026-12-29) */
 .k-sapphire .wl-stage{--pt:5!important}.wl.k-sapphire .wl-num:not(.hny):has(~.wl-num.hny:not([hidden])){width:calc(var(--u)*32)!important}.wl.k-sapphire .wl-num:not(.hny,[hidden])~.wl-num.hny{width:calc(var(--u)*50)!important}.wl.k-sapphire .tight .wl-num:not(.hny,[hidden])~.wl-num.hny{width:calc(var(--u)*41)!important}
 /*sent end*/
