@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', function () { document.querySelect
 
   window.toast = (m) => toast(m);
   // toast: white card like the bottom toolbar (border, soft shadow, brand check), slides up just above it
-  function toast(msg) {
+  function toast(msg, ms = 2200) {
     let t = $("#appToast");
     if (!t) {
       t = document.createElement("div");
@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', function () { document.querySelect
     t.hidden = false;
     requestAnimationFrame(() => t.classList.add("on"));
     clearTimeout(toast._t);
-    toast._t = setTimeout(() => { t.classList.remove("on"); toast._t = setTimeout(() => (t.hidden = true), 250); }, 2200);
+    toast._t = setTimeout(() => { t.classList.remove("on"); toast._t = setTimeout(() => (t.hidden = true), 250); }, ms);
   }
   window.appToast = toast;
 
@@ -144,7 +144,7 @@ document.addEventListener('DOMContentLoaded', function () { document.querySelect
     d.innerHTML = '<div class="ask-in"><h2 id="sendAskT"></h2><button type="button" class="btn block" data-to="m"></button><p class="small"></p><button type="button" class="btn ghost block" data-to="o"></button></div>';
     d.querySelector("h2").textContent = en ? "Send with" : "ផ្ញើតាម";
     d.querySelector("[data-to=m]").textContent = "Messenger";
-    d.querySelector("p").textContent = en ? "We copy the message. In the chat, press and hold, then Paste. The picture shows." : "យើងចម្លងសារឱ្យ។ ក្នុងប្រអប់សារ ចុចឱ្យជាប់ រួចចុច Paste ទើបរូបភាពបង្ហាញ។";
+    d.querySelector("p").textContent = en ? "We copy the message. In the chat, press and hold, then Paste. Wait for the picture to show, then send." : "យើងចម្លងសារឱ្យ។ ក្នុងប្រអប់សារ ចុចឱ្យជាប់ រួចចុច Paste។ សូមរង់ចាំរូបភាពបង្ហាញសិន រួចចុចផ្ញើ។";
     d.querySelector("[data-to=o]").textContent = en ? "Telegram and other apps" : "Telegram និងកម្មវិធីផ្សេង";
     document.body.append(d);
     return new Promise((done) => {
@@ -213,8 +213,8 @@ document.addEventListener('DOMContentLoaded', function () { document.querySelect
     const msg = en ? "Message and link copied. Paste them in Messenger." : "បានចម្លងសារ និងតំណ។ សូមបិទភ្ជាប់ក្នុង Messenger។";
     const phoneUA = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua));
     if (/Android/i.test(ua) && !document.body.classList.contains("in-app")) { // copied, then Messenger opens (see toMessenger)
-      copy(full).then(() => toast(en ? "Copied. Paste it in the chat." : "បានចម្លង។ សូម Paste ក្នុងប្រអប់សារ។"));
-      setTimeout(() => toMessenger(full), 1100);
+      copy(full).then(() => toast(en ? "Copied. Paste it in the chat, wait for the picture, then send." : "បានចម្លង។ សូម Paste ក្នុងប្រអប់សារ រង់ចាំរូបភាពបង្ហាញសិន រួចចុចផ្ញើ។", 4000));
+      setTimeout(() => toMessenger(full), 2000);
       return;
     }
     // Phones: message + link through the share sheet, no picture file: with a file Messenger sends a photo and drops the
@@ -237,6 +237,10 @@ document.addEventListener('DOMContentLoaded', function () { document.querySelect
     toast(msg);
   });
   const COPIED = document.documentElement.lang === "en" ? "Copied" : "បានចម្លង";
+  // An invitation's link copied on a phone: Messenger loads the picture while the message is being written, and a message sent
+  // before that stays without one (owner's phone, 2026-12-29). Not on a computer: Messenger there often never shows a picture.
+  const WAIT_PIC = document.documentElement.lang === "en" ? "Copied. After you paste it, wait for the picture to show, then send." : "បានចម្លង។ ពេល Paste ហើយ សូមរង់ចាំរូបភាពបង្ហាញសិន រួចចុចផ្ញើ។";
+  const phoneLink = (t) => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) && /https?:\/\/[^\s/]+\/[gi]\/[\w-]+(?:\/\w+)?(?:\?v=\w+)?\s*$/.test(t);
 
   // "Copy picture" buttons (data-copy-image="<jpg url>"): put the picture on the clipboard as PNG (the format every
   // browser accepts), so it can be pasted into a chat. The PNG is passed as a promise so Safari keeps the tap's permission.
@@ -274,7 +278,7 @@ document.addEventListener('DOMContentLoaded', function () { document.querySelect
       try { document.execCommand("copy"); } catch {}
       ta.remove();
     }
-    toast(COPIED);
+    if (phoneLink(text)) toast(WAIT_PIC, 5000); else toast(COPIED);
   }
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-copy],[data-copy-text]");

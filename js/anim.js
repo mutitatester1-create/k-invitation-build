@@ -14,7 +14,7 @@
 
   if (still) return;
   // ---- butterflies ----
-  box.style.setProperty("--fly", `url(${new URL(box.dataset.fly, location.href).href})`);
+  box.style.setProperty("--fly", `url(${box.dataset.fly})`);
   const W = () => innerWidth, H = () => innerHeight, rnd = (a, b) => a + Math.random() * (b - a);
   const N = innerWidth < 500 ? 6 : 9, flies = [];
   for (let i = 0; i < N; i++) {
@@ -33,7 +33,7 @@
   const pts = [];
   const addPts = (src, n, up) => { if (!src) return; for (let i = 0; i < n; i++) {
     const el = document.createElement("i"), s = up ? rnd(10, 18) : rnd(12, 22);
-    el.className = "an-pt"; el.style.setProperty("--img", `url(${new URL(src, location.href).href})`); el.style.setProperty("--s", s.toFixed(0) + "px");
+    el.className = "an-pt"; el.style.setProperty("--img", `url(${src})`); el.style.setProperty("--s", s.toFixed(0) + "px");
     box.appendChild(el);
     pts.push({ el, up, s, x: rnd(0, W()), y: rnd(0, H()), sp: up ? rnd(14, 26) : rnd(22, 40), ph: rnd(0, 6), sw: rnd(10, 26), r: rnd(0, 360), vr: rnd(-40, 40) });
   } };
