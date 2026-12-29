@@ -366,6 +366,6 @@ body:has(.wl-ed) .wl-by{visibility:hidden;min-height:72px}
 .nb .wl-body{justify-content:space-between}.wl.nb:not(.has-doc) .wl-from{flex-grow:0}.nb .wl-by{margin-top:calc(var(--u)*2.6)!important}.nb.tight .wl-by,.nb .tight .wl-by{margin-top:calc(var(--u)*1)!important}
 /* titles that ran into the pictures beside them */
 .wl.wl-fortune .wl-hl{padding-inline:0}.wl.wl-fortune .wl-num.hny{width:calc(var(--u)*46)!important}.wl.k-m-flowers .wl-num.hny{width:calc(var(--u)*56)!important}
-.wl.wl.nb .wl-from b{font-size:calc(var(--u)*2.7*var(--n,1))!important;line-height:1.6}.nb .wl-from small{font-size:calc(var(--u)*2.7)}.nb .wl-fp{font-size:calc(var(--u)*2.6)!important}
+.wl.wl.nb .wl-from b{font-size:calc(min(var(--u)*2.7,var(--fs,99px))*var(--n,1))!important;line-height:1.6}.nb .wl-from small{font-size:calc(var(--u)*2.7)}.nb .wl-fp{font-size:calc(var(--u)*2.6)!important}
 /* a heading in words (congratulations): clear of the corners, its second line balanced */
 .wl.wl.nb .wl-hl h2{font-size:calc(var(--u)*5*var(--n,1))}.wl.nb .wl-hl:has(h2:not([hidden])) .wl-sub{text-wrap:balance;font-size:calc(var(--u)*3.5)!important}
