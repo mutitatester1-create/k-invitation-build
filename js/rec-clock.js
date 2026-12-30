@@ -29,18 +29,41 @@
   // the recorder adds the song itself; the page's own audio and videos stay silent
   try { HTMLMediaElement.prototype.play = function () { return Promise.resolve(); }; } catch (e) {}
 
+  // The first picture of the video is the one Facebook, TikTok and Telegram show, so it is never an empty page (owner 2026-12-30):
+  // - an invitation starts with its cover finished (R.ready): the time its names and ornaments take to come in runs before the first frame;
+  // - a wish letter shows itself finished for HOLD ms, runs back in BACK ms, then plays its entrance as before. What moves all the time
+  //   (falling petals, a shine without a delay) just goes on.
+  var HOLD = 1500, BACK = 600, FULL = 9000, letter = null, from = -1;
+  function isLetter() { return letter || (letter = !!document.querySelector(".wl")); }
+  function ease(x) { return x * x * (3 - 2 * x); }
+  function entrance(v) { return v < HOLD ? FULL + v : v < HOLD + BACK ? (FULL + HOLD) * (1 - ease((v - HOLD) / BACK)) : v - HOLD - BACK; }
+  function ambient(a) { try { var t = a.effect.getTiming(); return t.iterations === Infinity && t.delay <= 0; } catch (e) { return false; } }
+  // the cover is finished when nothing in it that ends by itself is still running; never so long that the cover opens
+  function settled(c) {
+    return !document.getAnimations().some(function (a) {
+      var e = a.effect, t; if (!e || !e.target || !c.contains(e.target)) return false; t = e.getComputedTiming();
+      return t.iterations !== Infinity && isFinite(t.endTime) && (a.currentTime || 0) < t.endTime - 60;
+    });
+  }
+  R.ready = function () {
+    var c = document.querySelector(".cover"); if (!c || isLetter() || c.matches(".intro:not(.hold)")) return; // doors that open by themselves are the start of the film
+    for (var i = 0; i < 150 && c.isConnected && !c.hidden; i++) { if (i >= 30 && settled(c)) break; tick(1000 / 30); }
+  };
+
   // CSS animations and transitions follow the virtual clock: each is paused and set to the time it has been running
   var seen = new WeakMap();
   R.sync = function () {
     if (!document.getAnimations) return;
     document.getAnimations().forEach(function (a) {
       var s = seen.get(a);
-      if (!s) { s = { st: R.vt, ct: a.currentTime || 0 }; seen.set(a, s); }
-      try { if (a.playState !== "paused") a.pause(); a.currentTime = s.ct + (R.vt - s.st); } catch (e) {}
+      if (!s) { s = { st: R.vt, ct: a.currentTime || 0, in: isLetter() && !R.vt && !ambient(a) }; seen.set(a, s); }
+      try { if (a.playState !== "paused") a.pause(); a.currentTime = s.in ? s.ct + (from >= 0 ? entrance(R.vt - from) : FULL) : s.ct + (R.vt - s.st); } catch (e) {}
     });
   };
   // move the clock on by ms: due timers run in order, then one round of animation frames
-  R.step = function (ms) {
+  var warm = false;
+  R.step = function (ms) { if (!warm) { warm = true; R.sync(); R.ready(); } if (R.started && from < 0) from = R.vt; tick(ms); };
+  function tick(ms) {
     var end = R.vt + ms, guard = 0;
     while (guard++ < 5000) {
       var nx = null;
@@ -54,7 +77,7 @@
     var rs = R.rafs; R.rafs = [];
     rs.forEach(function (r) { try { r.fn(p0 + R.vt); } catch (e) { console.error(e); } });
     R.sync();
-  };
+  }
   // until the recording starts, everything stays at time 0 (the cover as it first appears)
   (function hold() { if (R.started) return; R.sync(); rRAF(hold); })();
 

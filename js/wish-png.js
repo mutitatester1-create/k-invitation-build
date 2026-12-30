@@ -15,11 +15,11 @@
   // this page as a fresh page of its own, without its buttons, music and counters; still = the finished letter, rec = on the virtual clock
   function copy(still) {
     var h = document.documentElement.cloneNode(true);
-    h.querySelectorAll("script:not([src*='/wish.js']),noscript,iframe,audio,.wl-mu,.wl-ed,.wl-sv,.wl-sheet,.wl-pens,.wl-edt,.wl-zoom,.wl-add-b,.wp-add,.k-rm,.wpv,.wsh").forEach(function (e) { e.remove(); });
+    h.querySelectorAll("script:not([src*='/wish.js']),noscript,iframe,audio,.wl-mu,.wl-ed,.wl-sv,.wl-sheet,.wl-pens,.wl-edt,.wl-zoom,.wl-add-b,.wp-add,.wl-make,.k-rm,.wpv,.wsh").forEach(function (e) { e.remove(); });
     h.querySelector("#wl").style.removeProperty("transform");
     h.querySelector("body").classList.remove("wl-own"); // as guests see it: without a photo there is no empty frame with a camera
     if (still) h.querySelector("body").classList.add("still");
-    else { var j = document.createElement("script"); j.setAttribute("src", "/js/rec-clock.js?v=3"); h.querySelector("head").prepend(j); }
+    else { var j = document.createElement("script"); j.setAttribute("src", "/js/rec-clock.js?v=4"); h.querySelector("head").prepend(j); }
     return "<!doctype html>" + h.outerHTML;
   }
   // the letter in a hidden frame, ready to be copied. url: null = this page
@@ -192,11 +192,22 @@
     return join([ftyp, moov(ftyp.length + head + 8), box("mdat", join(s.map(function (c) { return c.b; })))]);
   }
 
-  // ---- saving the finished file: the phone's own share sheet (Save to Photos, Telegram ...), a download elsewhere ----
+  // ---- saving the finished file: the share sheet on an iPhone (it has Save Image), a download elsewhere. Android's share sheet has no
+  // "save to the gallery" (owner 2026-12-30): there the file is downloaded, which the Gallery shows too. An app's own small browser
+  // (Facebook, Messenger ...) can't download a file made on the page: it is shared when it can be, else the page is opened in Chrome ----
+  var UA = navigator.userAgent, DROID = /Android/i.test(UA), INAPP = DROID && /; wv\)|FBAN|FBAV|FB_IAB|Instagram|Line\//i.test(UA), KM = document.documentElement.lang !== "en";
+  function sharable(f) { return !!(f && matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({ files: [f] })); }
+  function note(html) {
+    var o = document.getElementById("wpNote"), n = document.createElement("div"); if (o) o.remove(); n.id = "wpNote"; n.setAttribute("role", "status"); n.innerHTML = html;
+    n.style.cssText = "position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));margin:auto;max-width:440px;z-index:2147483000;padding:14px 16px;border-radius:14px;background:#14532d;color:#fff;font:600 16px/1.6 'Kantumruy Pro',Battambang,system-ui,sans-serif;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.4)";
+    (document.querySelector("dialog[open]") || document.body).appendChild(n); setTimeout(function () { n.remove(); }, n.querySelector("a") ? 20000 : 7000);
+  }
   function give(blob, name) {
     var file = null; try { file = new File([blob], name, { type: blob.type }); } catch (e) {}
-    if (file && matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file] }).catch(function (e) { if (e.name !== "AbortError") down(blob, name); });
+    if ((!DROID || INAPP) && sharable(file)) return navigator.share({ files: [file] }).catch(function (e) { if (e.name !== "AbortError") down(blob, name); });
+    if (INAPP) return note((KM ? "កម្មវិធីនេះមិនអាចរក្សាទុករូបបានទេ។ សូមបើកក្នុង Chrome រួចចុចម្តងទៀត។" : "This app can't save files. Please open the page in Chrome and press Save again.") + '<br><a style="display:inline-block;margin-top:8px;padding:9px 20px;border-radius:12px;background:#fff;color:#14532d;text-decoration:none" href="intent://' + location.host + location.pathname + location.search.replace(/"/g, "%22") + '#Intent;scheme=https;package=com.android.chrome;end">' + (KM ? "បើកក្នុង Chrome" : "Open in Chrome") + "</a>");
     down(blob, name);
+    if (DROID) note(KM ? "✓ បានរក្សាទុក។ សូមមើលក្នុង Gallery → Download" : "✓ Saved. Look in Gallery → Download");
   }
   function down(blob, name) { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000); }
 
@@ -207,21 +218,22 @@
   var PCSS = ".wpv{border:0;padding:0;margin:auto auto 0;width:min(460px,100%);max-width:none;max-height:96dvh;overflow:auto;border-radius:20px 20px 0 0;background:#fff;color:#1d1d22;font:400 15px/1.6 'Kantumruy Pro',Battambang,system-ui,sans-serif;text-align:center}@media(min-width:600px){.wpv{margin:auto;border-radius:20px}}.wpv::backdrop{background:rgba(0,0,0,.6)}.wpv *{box-sizing:border-box}.wpv .in{padding:14px 16px calc(16px + env(safe-area-inset-bottom))}.wpv h2{margin:0 44px 12px;font:600 17px/1.6 inherit;font-family:inherit;color:inherit}.wpv .x{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;color:#666;cursor:pointer}"
     + ".wpv .tb{display:flex;gap:6px;margin:0 0 12px}.wpv .tb button{flex:1 1 0;min-width:0;min-height:48px;padding:4px;border:1px solid #dcdce2;border-radius:12px;background:#fff;color:#55555e;font:600 14px/1.35 inherit;font-family:inherit;cursor:pointer}.wpv .tb small{display:block;font-weight:400;font-size:12px}.wpv .tb [aria-pressed=true]{border-color:#1877f2;background:#eaf2fe;color:#0b57c2}"
     + ".wpv .pv{display:grid;place-items:center;height:min(54dvh,540px);border-radius:14px;background:#eeeef2;padding:10px;overflow:hidden}.wpv .pv img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.25);min-height:0}.wpv .pv p{margin:0;color:#55555e}.wpv .pv p.er{color:#b3261e}.wpv .sp{display:block;width:34px;height:34px;margin:0 auto 10px;border-radius:50%;border:3px solid #cfcfd8;border-top-color:#1877f2;animation:wpv .9s linear infinite}@keyframes wpv{to{transform:rotate(360deg)}}"
-    + ".wpv .go,.wpv .sh{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:12px;border:0;border-radius:14px;background:#1877f2;color:#fff;font:600 16px/1.4 inherit;font-family:inherit;text-decoration:none;cursor:pointer}.wpv .go:disabled{opacity:.5}.wpv .sh{margin-top:8px;background:#eeeef2;color:#1d1d22}.wpv :focus-visible{outline:3px solid #1877f2;outline-offset:2px}";
+    + ".wpv .go,.wpv .sh{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:12px;border:0;border-radius:14px;background:#1877f2;color:#fff;font:600 16px/1.4 inherit;font-family:inherit;text-decoration:none;cursor:pointer}.wpv .go:disabled{opacity:.5}.wpv .sh[hidden]{display:none}.wpv .sh{margin-top:8px;background:#eeeef2;color:#1d1d22}.wpv :focus-visible{outline:3px solid #1877f2;outline-offset:2px}";
   window.wishPreview = function (o) {
     var km = document.documentElement.lang !== "en", L = function (k, e) { return km ? k : e; }, d = document.createElement("dialog"), made = {}, urls = [], cur = null, open = true, line = Promise.resolve();
     var NAMES = { wide: [L("ផ្តេក", "Wide"), "16:9"], portrait: [L("ធម្មតា", "Normal"), "2:3"], story: ["Story", "9:16"], post: [L("ផុស", "Post"), "4:5"] };
     if (!document.getElementById("wpvCss")) { var st = document.createElement("style"); st.id = "wpvCss"; st.textContent = PCSS; document.head.append(st); }
     d.className = "wpv"; d.setAttribute("aria-label", L("មើលរូបភាពមុនរក្សាទុក", "See the picture before saving"));
     d.innerHTML = '<div class="in"><h2>' + L("រូបភាពនឹងចេញដូចនេះ", "Your picture will look like this") + '</h2><button type="button" class="x" data-x aria-label="' + L("បិទ", "Close") + '">\u00d7</button><div class="tb">' + o.shapes.map(function (k) { return '<button type="button" data-m="' + k + '" aria-pressed="false">' + NAMES[k][0] + "<small>" + NAMES[k][1] + "</small></button>"; }).join("")
-      + '</div><div class="pv" role="status"></div><button type="button" class="go" data-go disabled>' + L("រក្សាទុករូបភាព", "Save the picture") + "</button>" + (o.share ? '<button type="button" class="sh" data-s>' + L("ចែករំលែកតំណពេញ", "Share the full link") + "</button>" : "") + (o.sound ? '<button type="button" class="sh" data-snd>' + L("ទាញយកវីដេអូ មានសំឡេង", "Download video with sound") + "</button>" : "") + (o.video ? '<a class="sh" target="_top" href="' + o.video + '">' + L("ទាញយកវីដេអូ", "Download a video") + "</a>" : "") + "</div>";
+      + '</div><div class="pv" role="status"></div><button type="button" class="go" data-go disabled>' + L("រក្សាទុករូបភាព", "Save the picture") + "</button>" + (DROID && !INAPP && navigator.canShare ? '<button type="button" class="sh" data-ps hidden>' + L("ចែករំលែករូបភាព", "Share the picture") + "</button>" : "") + (o.share ? '<button type="button" class="sh" data-s>' + L("ចែករំលែកតំណពេញ", "Share the full link") + "</button>" : "") + (o.sound ? '<button type="button" class="sh" data-snd>' + L("ទាញយកវីដេអូ មានសំឡេង", "Download video with sound") + "</button>" : "") + (o.video ? '<a class="sh" target="_top" href="' + o.video + '">' + L("ទាញយកវីដេអូ", "Download a video") + "</a>" : "") + "</div>";
     var pv = d.querySelector(".pv"), go = d.querySelector("[data-go]");
     // one at a time; a picture already made is shown at once
     function pic(k) { if (!made[k]) { made[k] = line.then(function () { if (!open) throw 0; return window.wishPng(o.url, k); }).then(function (b) { if (!b) throw new Error("no picture"); var u = URL.createObjectURL(b); urls.push(u); return { b: b, u: u }; }); line = made[k].catch(function () { delete made[k]; }); } return made[k]; }
     function show(k) {
       cur = k; go.disabled = true; d.querySelectorAll("[data-m]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.m === k ? "true" : "false"); });
       pv.innerHTML = '<p><i class="sp"></i>' + L("កំពុងធ្វើរូបភាព...", "Making the picture...") + "</p>";
-      pic(k).then(function (r) { if (!open || cur !== k) return; var im = new Image(); im.alt = L("រូបភាពដែលនឹងរក្សាទុក", "The picture that will be saved"); im.src = r.u; pv.replaceChildren(im); go.disabled = false; go.onclick = function () { window.wishGive(r.b, o.name + (k === "portrait" ? "" : "-" + k) + ".png"); }; },
+      pic(k).then(function (r) { if (!open || cur !== k) return; var im = new Image(); im.alt = L("រូបភាពដែលនឹងរក្សាទុក", "The picture that will be saved"); im.src = r.u; pv.replaceChildren(im); go.disabled = false; var nm = o.name + (k === "portrait" ? "" : "-" + k) + ".png"; go.onclick = function () { window.wishGive(r.b, nm); };
+        var ps = d.querySelector("[data-ps]"); if (ps) { var f = new File([r.b], nm, { type: "image/png" }); ps.hidden = !sharable(f); ps.onclick = function () { navigator.share({ files: [f] }).catch(function () {}); }; } },
         function (e) { if (!open || cur !== k) return; console.error(e); pv.innerHTML = '<p class="er">' + L("មិនអាចធ្វើរូបភាពបានទេ។ ចុចទំហំខាងលើ ដើម្បីសាកម្តងទៀត។", "Could not make the picture. Press a size above to try again.") + "</p>"; });
     }
     d.addEventListener("click", function (e) {
