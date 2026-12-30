@@ -7,6 +7,7 @@
 /* ================= the closed book ================= */
 /* the page's body has the class cover-popup too: anything that stops scrolling goes on .cover.cover-popup only */
 .cover.cover-popup{overflow:hidden}
+body.cover-popup{perspective:none!important} /* the page has this class too: with perspective its fixed buttons (music, menu, procession) scrolled away */
 .cover-popup{background:#f4e9d6;perspective:1500px;perspective-origin:50% 42%;color:#23403f;display:block;padding:0}
 .cover-popup *{box-sizing:border-box}.cover-popup img{display:block;width:100%;height:auto}
 .pu-desk{position:absolute;inset:0;background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-9@37b4f0c5433cb1f56af6c83a3300987d53b40626/img/popup/page.webp) center/cover no-repeat}

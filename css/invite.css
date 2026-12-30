@@ -1375,30 +1375,33 @@ body.inv :focus:not(:focus-visible){outline:none}
 .sec-nav .sn-pill::after{display:none}
 @media (max-width:360px){.sec-nav a{width:46px;height:38px}}
 
-/* dowry procession: gold-framed card with a ribbon and corner ornaments, and a sticker at the top left of the letter
-   (only for guests invited to it) that jumps to it */
-.procession .pr-card{position:relative;margin:8px 4px;padding:30px 16px 18px;border-radius:6px;border:1.5px solid var(--accent);
-  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 12%,transparent),color-mix(in srgb,var(--accent) 4%,transparent));
-  box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--paper,#fff) 60%,transparent),inset 0 0 0 5px color-mix(in srgb,var(--accent) 45%,transparent),0 8px 22px rgba(0,0,0,.12)}
-.pr-ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 16px;font-size:.78rem;font-weight:700;letter-spacing:.02em;
-  color:#3a2508;background:linear-gradient(180deg,#fff2c0,#e3bd62 45%,#b8862c);border-radius:3px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
-.pr-ribbon::before,.pr-ribbon::after{content:"";position:absolute;top:5px;width:12px;height:16px;background:#b8862c;z-index:-1}
-.pr-ribbon::before{left:-8px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,40% 50%)}
-.pr-ribbon::after{right:-8px;clip-path:polygon(0 0,100% 0,60% 50%,100% 100%,0 100%)}
-.pr-c{position:absolute;width:18px;height:18px;border:2px solid var(--accent);pointer-events:none}
-.pr-c.tl{top:8px;left:8px;border-right:0;border-bottom:0}.pr-c.tr{top:8px;right:8px;border-left:0;border-bottom:0}
-.pr-c.bl{bottom:8px;left:8px;border-right:0;border-top:0}.pr-c.br{bottom:8px;right:8px;border-left:0;border-top:0}
-.pr-sticker{position:fixed;z-index:46;top:calc(12px + env(safe-area-inset-top));left:max(12px,calc(50% - var(--nb-w,100vw) / 2 + 12px));display:flex;flex-direction:column;align-items:center;justify-content:center;
-  width:74px;height:74px;border-radius:50%;text-decoration:none;color:#3a2508;text-align:center;line-height:1.25;transform:rotate(-12deg);
-  background:radial-gradient(circle at 35% 30%,#fff6d0,#e9c46f 45%,#b8862c 100%);box-shadow:0 0 0 3px color-mix(in srgb,#fff2c0 60%,transparent),0 0 0 5px #b8862c,0 8px 16px rgba(0,0,0,.35);
-  opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;-webkit-tap-highlight-color:transparent}
-.pr-sticker b{font-family:var(--fk);font-weight:400;font-size:.9rem}
-.pr-sticker small{font-size:.58rem;font-weight:700;max-width:60px}
+/*proc-new*/ /* dowry procession (owner, 2026-12-30: a better button and title): the title on a real silk ribbon with the gift tray above it, and the
+   button at the lower left of the letter (at the top it covered the title) (only for guests invited to it), the gift tray with a small name ribbon, that jumps to it */
+.procession .pr-card{position:relative;margin:58px 4px 8px;padding:52px 14px 20px;border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 80%,transparent);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--paper,#fff) 70%,transparent),color-mix(in srgb,var(--accent) 8%,transparent));
+  box-shadow:inset 0 0 0 5px color-mix(in srgb,var(--paper,#fff) 55%,transparent),inset 0 0 0 6px color-mix(in srgb,var(--accent) 45%,transparent),0 10px 26px rgba(40,12,8,.14)}
+.procession .pr-tray{position:absolute;left:50%;top:-56px;width:92px;height:auto;margin:0 0 0 -46px;max-width:none;filter:drop-shadow(0 6px 7px rgba(40,10,5,.3))}
+/* 1000 x 280 picture: the folded ends keep their shape, only the silk between them gets longer */
+.procession .pr-ribbon{position:relative;top:auto;left:auto;transform:none;box-sizing:border-box;width:fit-content;min-width:min(17rem,100%);max-width:calc(100% + 24px);margin:0 auto .35rem!important;padding:.62em 2.3em 1.5em!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;text-align:center!important;white-space:nowrap;
+  font-family:var(--fk);font-size:min(1.4rem,5.4vw)!important;font-weight:400;line-height:1.5!important;color:#ffeab8!important;-webkit-text-fill-color:#ffeab8!important;text-shadow:0 1px 2px rgba(50,0,8,.75)!important;filter:none!important;animation:none!important;letter-spacing:0;text-transform:none;z-index:0;opacity:1!important;-webkit-mask:none!important;mask:none!important}
+.procession .pr-ribbon :not(.pr-silk){color:inherit!important;-webkit-text-fill-color:inherit!important;background:none!important;filter:none!important;animation:none!important;text-shadow:inherit!important}
+.procession .pr-ribbon .km~.en{display:none} /* one line on the silk; the English is in the sentence under it */
+.procession .pr-silk{position:absolute;inset:0;z-index:-1;border:solid transparent;border-width:0 2.85em;border-image:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets@6e606841287a63cf125a1f458ab0ab96676aa0c7/img/proc/ribbon.webp?v=1) 0 220 0 220 fill/0 2.85em stretch;filter:drop-shadow(0 5px 6px rgba(40,8,6,.26))}
+.procession .pr-ribbon::before,.procession .pr-ribbon::after{display:none!important}
+.procession .pr-you{margin:0 0 .5rem;font-size:.95rem;font-weight:700;color:var(--accent);filter:brightness(.82)}
+.pr-sticker{position:fixed;z-index:46;top:auto;height:auto;border-radius:0;transform:none;background:none;box-shadow:none;line-height:1.25;bottom:calc(74px + env(safe-area-inset-bottom));left:max(10px,calc(50% - var(--nb-w,100vw) / 2 + 10px));display:flex;flex-direction:column;align-items:center;width:82px;text-decoration:none;text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .4s,scale .2s;-webkit-tap-highlight-color:transparent}
+.pr-sticker img{width:54px;height:auto;display:block;filter:drop-shadow(0 4px 5px rgba(30,8,4,.4));transform-origin:50% 92%}
+.pr-sticker b{position:relative;display:block;box-sizing:border-box;width:96px;height:27px;margin:-11px -7px 0;padding:0 12px;font-family:var(--fk);font-weight:400;font-size:.7rem;line-height:19px;white-space:nowrap;color:#ffeab8;text-shadow:0 1px 1px rgba(50,0,8,.8);background:url(https://cdn.jsdelivr.net/gh/mutitatester1-create/k-invitation-assets-6@d3cfcfa7b139ab97a676defb8b6e957794087b14/img/proc/ribbon-s.webp?v=1) 50% 0/100% 100% no-repeat;filter:drop-shadow(0 3px 4px rgba(30,8,4,.35))}
 .pr-sticker .en{display:none}
-body.opened .pr-sticker{opacity:1;pointer-events:auto;animation:prPop .6s .9s both}
-@keyframes prPop{0%{transform:rotate(-12deg) scale(.4)}70%{transform:rotate(-8deg) scale(1.08)}100%{transform:rotate(-12deg) scale(1)}}
-.pr-sticker:active{transform:rotate(-12deg) scale(.94)}
-@media (prefers-reduced-motion:reduce){body.opened .pr-sticker{animation:none}}
+body.opened .pr-sticker{opacity:1;pointer-events:auto;animation:prPop .7s .9s both}
+body.opened .pr-sticker img{animation:prSway 4.5s 2.2s ease-in-out infinite}
+@keyframes prPop{0%{transform:scale(.4)}70%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes prSway{0%,60%,100%{transform:rotate(0)}68%{transform:rotate(-5deg)}76%{transform:rotate(5deg)}84%{transform:rotate(-3deg)}92%{transform:rotate(2deg)}}
+.pr-sticker:active{scale:.94}
+@media (min-width:768px) and (min-height:700px){.pr-sticker{width:136px}.pr-sticker img{width:96px}.pr-sticker b{width:158px;height:45px;margin:-18px -11px 0;font-size:1.12rem;line-height:32px}.procession .pr-tray{width:128px;margin-left:-64px;top:-78px}.procession .pr-card{margin-top:80px;padding-top:74px}.procession .pr-ribbon{font-size:1.9rem!important}.procession .pr-you{font-size:1.2rem}}
+@media (prefers-reduced-motion:reduce){body.opened .pr-sticker,body.opened .pr-sticker img{animation:none}}
+/*end proc-new*/
 #s-procession{scroll-margin-top:calc(var(--nb-w,100vw) * .28 + 20px)} /* clear of the frame top when the sticker jumps here */
 .dc-day.two{white-space:nowrap;font-size:2.7rem}.dc-day.two i{font-style:normal;margin:0 .06em;opacity:.8} /* two days side by side fit with the weekday and time */
 /* two days ("១៦-១៧") are wide: the big number shrinks to the width the row has left after the weekday and time columns, so
