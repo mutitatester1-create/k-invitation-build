@@ -8,7 +8,7 @@
   // ---- the cover title in gold leaf on a gentle arch (owner 2026-12-21: style 1 "gold foil + light sweep" with the gold
   // leaf picture, public/img/gold/): one box per Khmer letter group, turned and lifted along a circle, as the hall covers
   // already do (garden.js, .gd-arc); the gold itself is drawn in invite.css (.tg-arc). Shrinks to one line on narrow phones ----
-  document.querySelectorAll(".cover .c-headline:not(.gd-arc),.cover .cl-title,.mwh-title").forEach((arc) => {
+  document.querySelectorAll(".cover .c-headline:not(.gd-arc,.st-t),.cover .cl-title,.mwh-title").forEach((arc) => {
     const host = arc.querySelector(".km") || arc, text = host.textContent.trim(), cut = (t) => t.match(/[ក-ឳ](?:្[ក-ឳ]|[឴-៑៝​-‍])*|[\s\S]/gu) || [], parts = cut(text);
     if (parts.length < 4 || parts.length > 48) return;
     let gs; const fill = (list) => { host.textContent = ""; gs = list.map((t, i) => { const s = document.createElement("span"); s.className = "g"; s.style.setProperty("--i", i); s.textContent = t; s.setAttribute("aria-hidden", "true"); host.appendChild(s); return s; }); }; fill(parts);

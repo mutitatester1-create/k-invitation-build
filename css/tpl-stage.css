@@ -1,0 +1,98 @@
+/* STAGE designs (src/stages.js), after tpl-occ.css: the photographed stage of the cover and the calm room behind the letter.
+   --w is the width the stage is shown at; every size on it follows, so words stay on the backdrop on every screen. */
+.st-cover{--w:min(100vw,66svh);--gold:linear-gradient(100deg,#a8741d 0%,#e2b554 18%,#fff0bd 34%,#d9a441 50%,#f6dc92 66%,#b98428 82%,#f0cf83 100%)}
+.layout-occ .st-cover{display:block;background:var(--bg)}
+.st-far{display:none;position:absolute;inset:-6%;background:var(--rm) 50% 50%/cover;filter:blur(14px) brightness(.95)}
+.st-box{position:absolute;left:50%;top:0;width:var(--w);aspect-ratio:9/16;margin-left:calc(var(--w)/-2);transform-origin:var(--ox) var(--oy)}
+.st-pic{position:absolute;inset:0;background:var(--pn) 0 0/100% 100%;overflow:hidden;-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
+.st-stage{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.st-photo{position:absolute;overflow:hidden}.st-photo img{width:100%;height:100%;object-fit:cover;max-width:none}
+/* wide screens: the stage melts into its own soft copy at the sides */
+@media (min-aspect-ratio:67/100) and (max-aspect-ratio:1/1){.st-cover{--w:min(100vw,58svh)}}
+@media (min-aspect-ratio:58/100){.st-far{display:block}.st-pic{-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(#000 84%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(#000 84%,transparent);mask-composite:intersect}}
+
+/* the words on the backdrop */
+.st-say{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;--in:calc(var(--w)*.5)}
+.st-round:not(.st-ph) .st-say{--in:calc(var(--w)*.39)}
+.tpl-dark .st-ph .st-say{left:20%!important;right:20%!important;--in:calc(var(--w)*.56)!important}
+.st-ph .st-say{left:8%;right:8%;top:calc(var(--w)*.13);--in:calc(var(--w)*.8)}
+.layout-occ .st-cover .c-headline{font-size:min(calc(var(--w)*.058),calc(var(--in)/var(--hl)*1.12));line-height:1.75;margin:0;color:var(--primary);text-shadow:none;text-wrap:balance}
+.layout-occ .st-cover .c-names{font-size:min(calc(var(--w)*.085),calc(var(--in)/var(--nl)*1.12));line-height:1.7;margin:0;color:var(--primary);text-shadow:none}
+.layout-occ .st-cover .c-date{font-size:calc(var(--w)*.033);line-height:1.6;margin:calc(var(--w)*.012) 0 0;color:var(--ink);text-shadow:none;font-weight:600}
+.st-cover:not(.st-ph) .st-say .c-names::before{content:"";display:block;width:calc(var(--w)*.26);height:1.5px;margin:calc(var(--w)*.012) auto calc(var(--w)*.01);background:linear-gradient(90deg,transparent,var(--accent) 30%,var(--accent) 70%,transparent)}
+.tpl-dark .st-cover :is(.c-headline,.c-names) :is(span),.tpl-dark .st-cover .c-headline{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
+.tpl-dark .st-cover .c-date{color:#f7ead0;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.layout-occ .st-ph .st-low .c-names{font-size:min(calc(var(--w)*.09),calc(var(--in)/var(--nl)*1.12))}
+.st-ph .st-beam{opacity:.55}
+.st-ph .c-headline{font-size:min(calc(var(--w)*.074),calc(var(--in)/var(--hl)*1.12))!important}
+.tpl-dark .st-ph .c-headline{background:none!important;color:#fff6dc!important;text-shadow:0 1px 3px rgba(20,8,0,.95),0 0 14px rgba(20,8,0,.75)!important}.tpl-dark .st-ph .c-headline span{background:none;color:inherit;filter:none}
+body:not(.tpl-dark) .st-ph .c-headline{color:#fffaf2!important;text-shadow:0 1px 2px color-mix(in srgb,var(--primary) 80%,#000),0 2px 12px color-mix(in srgb,var(--primary) 70%,transparent)!important}
+
+/* a photo in the round backdrop: title and name both stand on the curtain above it, so nothing covers the cake table */
+.st-round.st-ph .st-say{top:calc(var(--w)*.055);height:calc(var(--w)*.29);--in:calc(var(--w)*.66)}
+.st-round.st-ph .c-headline{font-size:min(calc(var(--w)*.06),calc(var(--in)/var(--hl)*1.12))!important;line-height:1.6}
+.layout-occ .st-round.st-ph .c-names{font-size:min(calc(var(--w)*.074),calc(var(--in)/var(--nl)*1.12));line-height:1.45}
+body:not(.tpl-dark) .st-round.st-ph .c-names{color:#fffaf2;text-shadow:0 1px 2px color-mix(in srgb,var(--primary) 80%,#000),0 2px 12px color-mix(in srgb,var(--primary) 70%,transparent)}
+.layout-occ .st-round.st-ph.st-two .st-say :is(.c-headline,.c-names){font-size:calc(var(--w)*.045)!important;line-height:1.35}
+body:not(.tpl-dark) .st-round.st-ph .st-say .en{color:inherit!important;opacity:1}
+
+/* the 38 measured designs: the words are as wide as the free place on the backdrop (--tw), the title of a photo cover fits above it (--sh) */
+.st-m.st-round:not(.st-ph) .st-say{--in:calc(var(--w)*var(--tw))}.st-m.st-round.st-ph .st-say{height:calc(var(--w)*var(--sh))}
+.tpl-dark .st-m.st-ph .st-say{left:12%!important;right:12%!important;--in:calc(var(--w)*.66)!important}
+.tpl-dark .st-m.st-ph .st-say .c-names{color:#fff6dc;text-shadow:0 1px 3px rgba(20,8,0,.95),0 0 14px rgba(20,8,0,.75)}.tpl-dark .st-m.st-ph .st-say .c-names span{background:none;color:inherit;filter:none}
+.layout-occ:has(.st-room) .oc-bits.st-bits b,.layout-occ:has(.st-room) .oc-bits.st-bits.up b{width:calc(var(--s)*var(--k))}
+@media (min-width:768px) and (min-height:900px){.layout-occ:has(.st-room) .oc-bits.st-bits b,.layout-occ:has(.st-room) .oc-bits.st-bits.up b{width:calc(var(--s)*var(--k)*1.7)}}
+
+/* --z: a low backdrop (the cake stands high) gets smaller words, so the date never touches the cake; a shade in the design's colour behind the title over a photo */
+.layout-occ .st-m:not(.st-ph,.st-two) .c-headline{font-size:min(calc(var(--w)*.058*var(--z)),calc(var(--in)/var(--hl)*1.12));line-height:1.5}
+.layout-occ .st-m:not(.st-ph,.st-two) .c-names{font-size:min(calc(var(--w)*.085*var(--z)),calc(var(--in)/var(--nl)*1.12));line-height:1.5}
+.layout-occ .st-m:not(.st-ph) .c-date{font-size:calc(var(--w)*.033*max(var(--z),.88));margin-top:0}
+.st-m.st-ph .st-pic::after{content:"";position:absolute;inset:0 0 auto;height:calc(var(--top) + 5%);background:linear-gradient(color-mix(in srgb,var(--sd) 54%,transparent),color-mix(in srgb,var(--sd) 40%,transparent) 62%,transparent)}
+.st-m{--sd:color-mix(in srgb,var(--primary) 78%,#000)}.tpl-dark .st-m{--sd:var(--bg)}
+
+/* Khmer and English together: smaller, so both fit on the backdrop */
+.layout-occ .st-two:not(.st-ph) .c-headline{font-size:min(calc(var(--w)*.05),calc(var(--in)/var(--hl)*1.12));line-height:1.55}.layout-occ .st-two:not(.st-ph) .c-names{font-size:min(calc(var(--w)*.062),calc(var(--in)/var(--nl)*1.12));line-height:1.5}
+.layout-occ .st-m.st-two:not(.st-ph) .c-headline{font-size:min(calc(var(--w)*.05*var(--z)),calc(var(--in)/var(--hl)*1.12));line-height:1.4}.layout-occ .st-m.st-two:not(.st-ph) .c-names{font-size:min(calc(var(--w)*.062*var(--z)),calc(var(--in)/var(--nl)*1.12));line-height:1.35}
+.layout-occ .st-two .c-date{font-size:calc(var(--w)*.029);line-height:1.45;margin-top:0}.layout-occ .st-two .st-say .en{margin-top:0!important;line-height:1.35}
+
+/* the guest's name and the button, on the floor of the stage */
+.st-low{--in:calc(var(--w)*.86);position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(var(--w)*.2) 6vw calc(var(--w)*.07 + env(safe-area-inset-bottom));background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 78%,transparent) 42%,var(--bg) 88%)}
+.layout-occ .st-cover .c-guest{margin:calc(var(--w)*.02) 0 calc(var(--w)*.032);padding:calc(var(--w)*.016) calc(var(--w)*.05) calc(var(--w)*.02);min-width:calc(var(--w)*.62);max-width:88vw;box-sizing:border-box;border-radius:calc(var(--w)*.04);background:color-mix(in srgb,var(--paper) 93%,transparent);border:1px solid var(--accent);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px color-mix(in srgb,var(--accent) 45%,transparent),0 8px 22px rgba(0,0,0,.16)}
+.layout-occ .st-cover .c-guest small{font-size:calc(var(--w)*.034)}.layout-occ .st-cover .c-guest strong{font-size:calc(var(--w)*.052);line-height:1.6}
+.layout-occ .st-cover .btn-open{font-size:calc(var(--w)*.042)}
+.st-say>*,.st-low>*{animation:ocIn .9s cubic-bezier(.22,1,.36,1) .5s both}.st-low>*{animation-delay:.9s}
+.st-pic{animation:stIn 1.6s cubic-bezier(.2,.8,.3,1) both;transform-origin:var(--ox) var(--oy)}@keyframes stIn{from{transform:scale(1.07)}}
+
+/* light: beams that sweep, small glints on the gold, the candles and the crystal */
+.st-beam{position:absolute;top:-6%;left:50%;width:34%;height:78%;margin-left:-17%;background:linear-gradient(rgba(255,226,160,.42),rgba(255,226,160,.1) 60%,transparent);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);transform-origin:50% 0;mix-blend-mode:screen;animation:stBeam 7s ease-in-out infinite alternate;--a:-26deg;--b:14deg}
+.st-beam.b{left:14%;--a:-34deg;--b:-4deg;animation-duration:9s}.st-beam.c{left:86%;--a:34deg;--b:4deg;animation-duration:8s}
+@keyframes stBeam{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
+.st-tw{position:absolute;width:calc(var(--w)*.05);aspect-ratio:1;margin:calc(var(--w)*-.025);background:radial-gradient(circle,#fff 0 4%,rgba(255,240,196,.9) 9%,transparent 32%),linear-gradient(transparent 48%,rgba(255,244,210,.9) 50%,transparent 52%),linear-gradient(90deg,transparent 48%,rgba(255,244,210,.9) 50%,transparent 52%);-webkit-mask:radial-gradient(circle,#000,transparent 68%);mask:radial-gradient(circle,#000,transparent 68%);animation:stTw 3.4s ease-in-out infinite;opacity:0}
+.t1{left:14%;top:12%}.t2{left:88%;top:15%;animation-delay:.6s}.t3{left:21%;top:33%;animation-delay:1.2s}.t4{left:80%;top:27%;animation-delay:1.7s}.t5{left:36%;top:70%;animation-delay:.9s}
+.t6{left:66%;top:69%;animation-delay:2.2s}.t7{left:9%;top:52%;animation-delay:2.7s}.t8{left:92%;top:44%;animation-delay:.3s}.t9{left:50%;top:78%;animation-delay:1.5s}.t10{left:24%;top:61%;animation-delay:2.5s}
+@keyframes stTw{0%,60%,100%{opacity:0;transform:scale(.3) rotate(0)}30%{opacity:1;transform:scale(1) rotate(45deg)}}
+
+/* opening: the guest walks up to the stage */
+.st-cover.opening .st-box{transform:scale(1.7);transition:transform 1.3s cubic-bezier(.5,0,.4,1)}
+.st-cover.opening .st-low>*{animation:none;opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s}
+/* wide, low screens: the guest's name and the button stand beside the stage */
+@media (min-aspect-ratio:1/1){
+  .st-cover{--w:min(62vw,96svh)}.st-box{left:36%}.st-low{left:auto;right:4vw;top:0;bottom:0;width:30vw;padding:0;justify-content:center;background:none}
+  .layout-occ .st-cover .c-guest{min-width:0;width:100%}.layout-occ .st-cover .btn-open{font-size:clamp(.8rem,calc(var(--w)*.03),1.4rem)}
+  .layout-occ .st-cover .c-guest strong{font-size:clamp(1rem,calc(var(--w)*.04),1.9rem)}.layout-occ .st-cover .c-guest small{font-size:clamp(.75rem,calc(var(--w)*.026),1.2rem)}
+  .st-ph .st-low>:is(.c-names,.c-date){background:color-mix(in srgb,var(--paper) 90%,transparent);padding:0 1em;border-radius:12px}.st-ph .st-low .c-names{font-size:min(calc(var(--w)*.06),calc(30vw/var(--nl)))!important}
+}
+
+/* the letter: the room stays behind it, softened while the cards are read */
+.st-room i{background:radial-gradient(70% 34% at 50% 47%,color-mix(in srgb,var(--bg) 60%,transparent),transparent)}
+.oc-read .st-room i{background:color-mix(in srgb,var(--bg) 62%,transparent)}
+.st-room~.inv-card .deco-topper img,.layout-occ:has(.st-room) .deco-topper img{width:clamp(130px,24svh,300px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid var(--paper);box-shadow:0 0 0 2px var(--accent),0 10px 24px rgba(0,0,0,.2)}
+.layout-occ:has(.st-room) .hero:has(.hero-photo) .deco-topper{display:none}
+.layout-occ:has(.st-room) .hero .photo-wrap:has(.hero-photo){width:min(270px,64%)}
+.tpl-dark.layout-occ:has(.st-room) .hero :is(.headline,.names .n){background:linear-gradient(100deg,#c08a2c,#f3d384 24%,#fff3c8 42%,#e0ad4c 58%,#f6dc92 78%,#c9943a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.layout-occ:has(.st-room) .oc-bits b{opacity:.95}.layout-occ:has(.st-room) .oc-bits.up b{--k:1.9;width:calc(var(--s)*var(--k))}
+.layout-occ:has(.st-room) .oc-bits.up :is(.n3,.n7,.n8){display:none} /* balloons keep to the sides, off the words */
+.layout-occ:has(.st-room) .oc-bits.down b{width:calc(var(--s)*.5)}
+@media (min-width:768px) and (min-height:900px){.layout-occ:has(.st-room) .oc-bits.up b{--k:3}.layout-occ:has(.st-room) .oc-bits.down b{width:var(--s)}}
+@media (prefers-reduced-motion:reduce){.st-pic,.st-say>*,.st-low>*,.st-beam,.st-tw{animation:none}}
+.embed .st-pic,.embed .st-say>*,.embed .st-low>*{animation:none}
