@@ -53,37 +53,40 @@
   // ---------- the ways the front opens. Each piece: [left, top, width, height] in shares of the screen, what it does, wait, time ----------
   var SLOW = "cubic-bezier(.62,.02,.2,1)", FLY = "cubic-bezier(.55,.05,.3,1)";
   function P(l, t, w, h, to, o) { return Object.assign({ l: l, t: t, w: w, h: h, to: to, at: 0, ms: 1700, ease: SLOW, org: "50% 50%" }, o || {}); }
+  // cut: where its gold hem runs, as lines in shares of the screen ("l", "r", "t", "b": that side of the piece)
   var OPEN = {
-    doors: function () { return [P(0, 0, .5, 1, "rotateY(-104deg)", { org: "0 50%", edge: 1 }), P(.5, 0, .5, 1, "rotateY(104deg)", { org: "100% 50%", edge: 1 })]; },
-    slide: function () { return [P(0, 0, .5, 1, "translate3d(-102%,0,0)"), P(.5, 0, .5, 1, "translate3d(102%,0,0)")]; },
-    lift: function () { return [P(0, 0, 1, .5, "translate3d(0,-102%,0)", { ms: 1900 }), P(0, .5, 1, .5, "translate3d(0,102%,0)", { ms: 1900 })]; },
+    // Angkor: the silk parts BEHIND the gold gate, the couple stands in the gateway, then the guest walks through it
+    portal: function () { return [P(0, 0, .5, 1, "translate3d(-102%,0,0)", { only: ".kf-silk", cut: "r", ms: 1900 }), P(.5, 0, .5, 1, "translate3d(102%,0,0)", { only: ".kf-silk", cut: "l", ms: 1900 }), P(0, 0, 1, 1, "scale(2.9)", { only: ".kf-g", at: 1750, ms: 1900, org: "50% 74%", ease: "cubic-bezier(.5,.02,.6,1)", fade: .5 })]; },
+    // the leather case: a gold seal turns like a lock, then two heavy doors swing open
+    vault: function () { return [P(0, 0, .5, 1, "rotateY(-108deg)", { org: "0 50%", edge: 1, cut: "r", at: 500, ms: 2000 }), P(.5, 0, .5, 1, "rotateY(108deg)", { org: "100% 50%", edge: 1, cut: "l", at: 500, ms: 2000 })]; },
+    doors: function () { return [P(0, 0, .5, 1, "rotateY(-104deg)", { org: "0 50%", edge: 1, cut: "r", ms: 1900 }), P(.5, 0, .5, 1, "rotateY(104deg)", { org: "100% 50%", edge: 1, cut: "l", ms: 1900 })]; },
+    slide: function () { return [P(0, 0, .5, 1, "translate3d(-102%,0,0)", { cut: "r" }), P(.5, 0, .5, 1, "translate3d(102%,0,0)", { cut: "l" })]; },
     curtain: function () { // two silk curtains gather to the sides
-      var a = []; for (var i = 0; i < 4; i++) { a.push(P(i / 8, 0, .1255, 1, "translate3d(" + (-104 * (i + 1)) + "%,0,0) scaleX(.55)", { at: (3 - i) * 90, org: "0 50%", ms: 1500 })); a.push(P(.875 - i / 8, 0, .1255, 1, "translate3d(" + 104 * (i + 1) + "%,0,0) scaleX(.55)", { at: (3 - i) * 90, org: "100% 50%", ms: 1500 })); } return a;
+      var a = []; for (var i = 0; i < 4; i++) { a.push(P(i / 8, 0, .1255, 1, "translate3d(" + (-104 * (i + 1)) + "%,0,0) scaleX(.55)", { at: (3 - i) * 90, org: "0 50%", ms: 1500, cut: i === 3 ? "r" : "" })); a.push(P(.875 - i / 8, 0, .1255, 1, "translate3d(" + 104 * (i + 1) + "%,0,0) scaleX(.55)", { at: (3 - i) * 90, org: "100% 50%", ms: 1500, cut: i === 3 ? "l" : "" })); } return a;
     },
     fold: function () { // a folding screen: the two middle leaves fold behind the outer ones, then both turn away
-      return [P(0, 0, .25, 1, "rotateY(-98deg)", { org: "0 50%", ms: 1900 }), P(.25, 0, .25, 1, "translate3d(-200%,0,0) rotateY(98deg)", { org: "100% 50%", ms: 1900 }), P(.5, 0, .25, 1, "translate3d(200%,0,0) rotateY(-98deg)", { org: "0 50%", ms: 1900 }), P(.75, 0, .25, 1, "rotateY(98deg)", { org: "100% 50%", ms: 1900 })];
+      return [P(0, 0, .25, 1, "rotateY(-98deg)", { org: "0 50%", ms: 1900, cut: "r" }), P(.25, 0, .25, 1, "translate3d(-200%,0,0) rotateY(98deg)", { org: "100% 50%", ms: 1900, cut: "lr" }), P(.5, 0, .25, 1, "translate3d(200%,0,0) rotateY(-98deg)", { org: "0 50%", ms: 1900, cut: "lr" }), P(.75, 0, .25, 1, "rotateY(98deg)", { org: "100% 50%", ms: 1900, cut: "l" })];
     },
-    ribbons: function () { var a = []; for (var i = 0; i < 6; i++) a.push(P(i / 6, 0, 1 / 6 + .002, 1, "translate3d(0," + (i % 2 ? 102 : -102) + "%,0)", { at: Math.abs(i - 2.5) * 130, ms: 1450 })); return a; },
-    blinds: function () { var a = []; for (var i = 0; i < 7; i++) a.push(P(0, i / 7, 1, 1 / 7 + .002, "rotateX(-92deg)", { at: i * 95, ms: 1150, org: "50% 0" })); return a; },
+    ribbons: function () { var a = []; for (var i = 0; i < 6; i++) a.push(P(i / 6, 0, 1 / 6 + .002, 1, "translate3d(0," + (i % 2 ? 102 : -102) + "%,0)", { at: Math.abs(i - 2.5) * 130, ms: 1450, cut: (i ? "l" : "") + (i < 5 ? "r" : "") })); return a; },
     walk: function () { return [P(0, 0, 1, 1, "scale(2.6)", { ms: 1900, org: "50% 62%", ease: "cubic-bezier(.45,.05,.55,.95)", fade: .12 })]; },
-    cross: function () { return [P(0, 0, 1, 1, "translate3d(-70%,-105%,0) rotate(-9deg)", { clip: "polygon(0 0,100.4% 0,0 100.4%)", ms: 1900 }), P(0, 0, 1, 1, "translate3d(70%,105%,0) rotate(-9deg)", { clip: "polygon(100% 0,100% 100%,0 100%)", ms: 1900 })]; },
-    book: function () { return [P(0, 0, 1, 1, "rotateY(-118deg)", { org: "0 50%", ms: 2100, edge: 1 })]; },
+    cross: function () { return [P(0, 0, 1, 1, "translate3d(-70%,-105%,0) rotate(-9deg)", { clip: "polygon(0 0,100.4% 0,0 100.4%)", ms: 1900, cut: [[1, 0, 0, 1]] }), P(0, 0, 1, 1, "translate3d(70%,105%,0) rotate(-9deg)", { clip: "polygon(100% 0,100% 100%,0 100%)", ms: 1900, cut: [[1, 0, 0, 1]] })]; },
+    book: function () { return [P(0, 0, 1, 1, "rotateY(-118deg)", { org: "0 50%", ms: 2100, edge: 1, cut: "r" })]; },
     // five of their own
     bloom: function () { // eight silk petals open from the middle like a flower
       var a = [], n = low ? 4 : 8, R = 160; for (var i = 0; i < n; i++) {
         var d = 360 / n, m = i * d + d / 2, A = (i * d - .4) * Math.PI / 180, B = ((i + 1) * d + .4) * Math.PI / 180, M = m * Math.PI / 180, f = function (x) { return (50 + R * Math.cos(x)).toFixed(1) + "% " + (50 + R * Math.sin(x)).toFixed(1) + "%"; };
-        a.push(P(0, 0, 1, 1, "translate3d(" + (Math.cos(M) * 105).toFixed(1) + "%," + (Math.sin(M) * 105).toFixed(1) + "%,0) rotate(38deg)", { clip: "polygon(50% 50%," + f(A) + "," + f(M) + "," + f(B) + ")", at: i * 70, ms: 1800 }));
+        a.push(P(0, 0, 1, 1, "translate3d(" + (Math.cos(M) * 105).toFixed(1) + "%," + (Math.sin(M) * 105).toFixed(1) + "%,0) rotate(38deg)", { clip: "polygon(50% 50%," + f(A) + "," + f(M) + "," + f(B) + ")", at: i * 70, ms: 1800, cut: [A, B].map(function (x) { return [.5, .5, .5 + Math.cos(x) * .8, .5 + Math.sin(x) * .8]; }) }));
       } return a;
     },
     flaps: function () { // the four sides of a folded letter open outwards, the upper one last
-      return [P(0, .5, 1, .5, "rotateX(-112deg)", { clip: "polygon(0 100%,50% 0,100% 100%)", org: "50% 100%", at: 420, ms: 1300 }), P(0, 0, .5, 1, "rotateY(-112deg)", { clip: "polygon(0 0,100.6% 50%,0 100%)", org: "0 50%", at: 200, ms: 1300 }), P(.5, 0, .5, 1, "rotateY(112deg)", { clip: "polygon(100% 0,-.6% 50%,100% 100%)", org: "100% 50%", at: 200, ms: 1300 }), P(0, 0, 1, .5, "rotateX(112deg)", { clip: "polygon(0 0,50% 100.6%,100% 0)", org: "50% 0", ms: 1300 })];
+      return [P(0, .5, 1, .5, "rotateX(-112deg)", { clip: "polygon(0 100%,50% 0,100% 100%)", org: "50% 100%", at: 420, ms: 1300, cut: [[0, 1, .5, .5], [1, 1, .5, .5]] }), P(0, 0, .5, 1, "rotateY(-112deg)", { clip: "polygon(0 0,100.6% 50%,0 100%)", org: "0 50%", at: 200, ms: 1300, cut: [[0, 0, .5, .5], [0, 1, .5, .5]] }), P(.5, 0, .5, 1, "rotateY(112deg)", { clip: "polygon(100% 0,-.6% 50%,100% 100%)", org: "100% 50%", at: 200, ms: 1300, cut: [[1, 0, .5, .5], [1, 1, .5, .5]] }), P(0, 0, 1, .5, "rotateX(112deg)", { clip: "polygon(0 0,50% 100.6%,100% 0)", org: "50% 0", ms: 1300, cut: [[0, 0, .5, .5], [1, 0, .5, .5]] })];
     },
     mandala: function () { // both halves turn like two wheels while they part
       return [P(0, 0, .5, 1, "translate3d(-150%,0,0) rotate(-27deg)", { org: "0 50%", ms: 2000 }), P(.5, 0, .5, 1, "translate3d(150%,0,0) rotate(27deg)", { org: "100% 50%", ms: 2000 })];
     },
     scroll: function () { return [P(0, 0, 1, 1, "scroll", { ms: 2200 })]; },
     tiles: function () { // the woven squares turn over one after the other, from the middle outwards
-      var a = [], C = 4, R = low ? 5 : 7; for (var y = 0; y < R; y++) for (var x = 0; x < C; x++) { var d = Math.hypot((x - 1.5) / 2, (y - (R - 1) / 2) / 3.4); a.push(P(x / C, y / R, 1 / C + .002, 1 / R + .0015, "rotateY(" + (x < 2 ? -1 : 1) * 95 + "deg) scale(.7)", { at: d * 620, ms: 950, fade: .35 })); } return a;
+      var a = [], C = 4, R = low ? 5 : 7; for (var y = 0; y < R; y++) for (var x = 0; x < C; x++) { var d = Math.hypot((x - 1.5) / 2, (y - (R - 1) / 2) / 3.4); a.push(P(x / C, y / R, 1 / C + .002, 1 / R + .0015, "rotateY(" + (x < 2 ? -1 : 1) * 95 + "deg) scale(.7)", { at: d * 620, ms: 950, fade: .35, cut: "box" })); } return a;
     }
   };
 
@@ -92,12 +95,12 @@
   function heroPlay() { if (!vidHero || save) return; vidHero.muted = true; var p = vidHero.play(); if (p && p.catch) p.catch(function () {}); }
   if (cover && cover.classList.contains("cover-kfoil")) (function () {
     var art = $(".kf-front-art", cover), whole = $(".kf-whole", cover), words = $(".kf-words", cover), box = $(".kf-fit", cover), show = $(".kf-show", cover), vid = $(".kf-vid", cover), still = $(".kf-still", cover);
-    var open = false, over = false, timers = [], raf = 0, ready = false;
+    var tall = cover.classList.contains("kf-tall"), open = false, over = false, timers = [], raf = 0, ready = false;
     // long names, two languages, small phones: the words get smaller until they stand between the pillars
     function room() {
       if (open) return; var W = words.clientWidth, H = words.clientHeight, k = 1; if (!H) return;
       for (; k > .42; k -= .035) { // drawn smaller, laid out as much wider, so a line that fits stays one line
-        box.style.width = (100 / k).toFixed(2) + "%"; box.style.transform = k < 1 ? "scale(" + k.toFixed(3) + ")" : "";
+        box.style.width = (100 / k).toFixed(2) + "%"; box.style.transform = k < 1 ? "scale(" + k.toFixed(3) + ")" : ""; if (tall) { box.style.minHeight = (100 / k).toFixed(2) + "%"; box.style.setProperty("--k", k.toFixed(3)); }
         if (box.offsetHeight * k <= H && wide() <= W + 2) break;
       }
     }
@@ -116,16 +119,28 @@
     }
     function piece(o) { // a window on the front: the same silk and gate, moved so that its part shows
       var e = document.createElement("div"), n = document.createElement("div"); e.className = "kf-pn" + (o.edge ? " edge" : ""); n.className = "kf-in"; n.innerHTML = whole.innerHTML;
+      if (o.only) [].slice.call(n.children).forEach(function (c) { if (!c.matches(o.only)) c.remove(); });
       var W = art.clientWidth, H = art.clientHeight, l = Math.round(o.l * W), t = Math.round(o.t * H), r = Math.min(W, Math.ceil((o.l + o.w) * W)), b = Math.min(H, Math.ceil((o.t + o.h) * H));
       Object.assign(e.style, { left: l + "px", top: t + "px", right: "auto", bottom: "auto", width: r - l + "px", height: b - t + "px", transformOrigin: o.org }); if (o.clip) { e.style.clipPath = o.clip; e.style.webkitClipPath = o.clip; }
-      Object.assign(n.style, { left: -l + "px", top: -t + "px", width: W + "px", height: H + "px" }); e.appendChild(n); e._in = n; return e;
+      Object.assign(n.style, { left: -l + "px", top: -t + "px", width: W + "px", height: H + "px" }); e.appendChild(n); e._in = n; hem(o, e, n, W, H); return e;
     }
+    function hem(o, e, n, W, H) { // a gold line is drawn along the cut before the piece moves; it stays as the piece's gold edge
+      if (!o.cut) return; o.hems = [];
+      if (o.cut === "box") { var x = el("kf-box", e); o.hems.push([x, "opacity"]); return; }
+      var L = o.cut.map ? o.cut : o.cut.split("").map(function (s) { var r = o.l + o.w, b = o.t + o.h; return s === "l" ? [o.l, o.t, o.l, b] : s === "r" ? [r, o.t, r, b] : s === "t" ? [o.l, o.t, r, o.t] : [o.l, b, r, b]; });
+      L.forEach(function (c) { var h = el("kf-hem", n), dx = (c[2] - c[0]) * W, dy = (c[3] - c[1]) * H, len = Math.hypot(dx, dy), t = "translate(" + c[0] * W + "px," + c[1] * H + "px) rotate(" + Math.atan2(dy, dx) + "rad)"; h.style.width = len + "px"; h.style.transform = t; o.hems.push([h, t]); });
+    }
+    var PRE = 620; // the gold lines come first
     function part() {
-      var kind = art && OPEN[cover.getAttribute("data-open")] ? cover.getAttribute("data-open") : "doors", list = OPEN[kind](), H = art.clientHeight, last = 0, f = document.createDocumentFragment();
-      list.forEach(function (o) { o.e = piece(o); f.appendChild(o.e); }); art.appendChild(f);
+      var kind = art && OPEN[cover.getAttribute("data-open")] ? cover.getAttribute("data-open") : "doors", list = OPEN[kind](), H = art.clientHeight, pre = kind === "walk" || kind === "scroll" ? 0 : PRE, last = 0, f = document.createDocumentFragment();
+      list.forEach(function (o) { o.at += pre; o.e = piece(o); f.appendChild(o.e); }); art.appendChild(f);
+      var glow = el("kf-dawn", show), seal = kind === "vault" && $(".kf-mono img", cover), lock; if (seal) { lock = seal.cloneNode(); lock.className = "kf-lock"; art.appendChild(lock); }
       requestAnimationFrame(function () { requestAnimationFrame(function () { // the pieces are drawn: the still front goes, they move
         whole.style.display = "none";
+        glow.animate([{ opacity: 1 }, { opacity: 1, offset: lock ? .5 : .35 }, { opacity: 0 }], { duration: pre + (lock ? 2800 : 2300), easing: "ease-in-out", fill: "both" });
+        if (lock) lock.animate([{ transform: "translate(-50%,-50%) scale(.72) rotate(0)", opacity: 0 }, { opacity: 1, offset: .2 }, { transform: "translate(-50%,-50%) scale(1) rotate(180deg)", opacity: 1, offset: .74, easing: "ease-in" }, { transform: "translate(-50%,-50%) scale(1.9) rotate(200deg)", opacity: 0 }], { duration: pre + 700, easing: "cubic-bezier(.6,0,.3,1)", fill: "both" });
         list.forEach(function (o) {
+          (o.hems || []).forEach(function (h) { h[0].animate(h[1] === "opacity" ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: h[1] + " scaleX(0)" }, { transform: h[1] + " scaleX(1)" }], { duration: pre, easing: "cubic-bezier(.5,0,.2,1)", fill: "both" }); });
           var opt = { duration: o.ms, delay: o.at, easing: o.ease, fill: "both" }; last = Math.max(last, o.ms + o.at);
           if (o.to === "scroll") { // the silk rolls up: its window goes up, the silk in it stays where it is, the roll turns at its lower edge
             var rod = el("kf-rod", art); rod.style.top = H + "px";
@@ -154,13 +169,14 @@
       }
       $(".kf-skip", cover).addEventListener("click", function (ev) { ev.stopPropagation(); leave(true); });
       show.style.opacity = 1; var hasPic = !!(still || vid); C.add("opening");
+      if (low) { var fr = $(".kf-frame"); if (fr) fr.classList.remove("kf-shine"); }
       if (reduce || rec) { art.style.transition = "opacity .5s"; art.style.opacity = 0; body.classList.add("kf-live"); C.add("kf-named"); at(function () { leave(); }, rec ? 2600 : 1200); return; }
       if (vid) { vid.muted = true; var pr = vid.play(); if (pr && pr.then) pr.then(function () { if (!C.contains("kf-play")) { vid.pause(); try { vid.currentTime = 0; } catch (x) {} } ready = true; }).catch(function () {}); } // the tap allows it to play later (iPhone Low Power Mode)
-      var long = 0; at(function () { long = part(); at(function () { body.classList.add("kf-live"); C.add("kf-shown"); }, long * .45); at(function () { C.add("kf-named"); }, long * .6); if (!low) burst(cover.getAttribute("data-fall")); if (!hasPic) at(function () { leave(); }, long + 500); }, 260);
+      var long = 0; at(function () { long = part(); var late = cover.getAttribute("data-open") === "portal" ? .82 : .55; at(function () { body.classList.add("kf-live"); C.add("kf-shown"); }, long * late); at(function () { C.add("kf-named"); }, long * (late + .12)); if (!low) at(function () { burst(cover.getAttribute("data-fall")); }, PRE * .8); if (!hasPic) at(function () { leave(); }, long + 500); }, 260);
       if (!hasPic) return;
       if (still && still.animate) still.animate([{ transform: "scale(1.02)" }, { transform: "scale(1.13)" }], { duration: 12000, easing: "linear", fill: "both" });
       // the video over the photo: only when it has enough to play, never before PHOTO ms after the front is open
-      var due = 260 + 1300 + PHOTO;
+      var due = 260 + PRE + 1300 + PHOTO + (cover.getAttribute("data-open") === "portal" ? 1500 : 0);
       if (!vid) { at(function () { leave(); }, due + 1200); return; }
       at(function look() {
         if (leaving) return; if (!vid) return leave();

@@ -11,7 +11,7 @@
 .kf-live .kf-frame{z-index:82}.kf-land .kf-frame{z-index:82}
 .kf-frame i{position:absolute;display:block;background:0 0/100% 100% no-repeat}
 /* the letter fades into the silk under the frame's upper and lower edge (the same picture, at the same place) */
-.kf-frame .kf-e{left:0;right:0;height:calc(var(--ct) * var(--U) * .62);overflow:hidden;background:none;opacity:0;transition:opacity .6s}
+.kf-frame .kf-e{left:0;right:0;height:calc(min(var(--ct),.4) * var(--U) * .62);overflow:hidden;background:none;opacity:0;transition:opacity .6s}
 .opened:not(.kf-live) .kf-e{opacity:1}
 .kf-e::before{content:"";position:absolute;left:0;right:0;height:100lvh;background:var(--bg) var(--kf-let) 50% 50%/cover no-repeat}
 .kf-e.t{top:0;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}.kf-e.t::before{top:0}
@@ -54,7 +54,7 @@
 .kf-vid{opacity:0;transition:opacity 1.4s ease}
 .kf-play .kf-vid{opacity:1}
 .kf-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,8,4,.34),transparent 20%,transparent 58%,rgba(20,8,4,.68))}
-.kf-cap{position:absolute;left:12%;right:12%;bottom:calc(var(--cb) * var(--U) * .62 + env(safe-area-inset-bottom));margin:0;text-align:center;font-family:var(--fk);font-size:min(2rem,7.4vw);line-height:1.55;color:#fff1cd;opacity:0;transform:translateY(1.2rem);transition:opacity 1.1s ease .7s,transform 1.3s var(--e) .7s;text-shadow:0 .1rem .6rem rgba(20,6,2,.8)}
+.kf-cap{position:absolute;left:12%;right:12%;bottom:calc(var(--cb) * var(--U) + 3.6rem + env(safe-area-inset-bottom));margin:0;text-align:center;font-family:var(--fk);font-size:min(2rem,7.4vw);line-height:1.55;color:#fff1cd;opacity:0;transform:translateY(1.2rem);transition:opacity 1.1s ease .7s,transform 1.3s var(--e) .7s;text-shadow:0 .1rem .6rem rgba(20,6,2,.8)}
 .kf-cap span{display:inline-block}.kf-cap i{display:block;font:700 .95rem/1.4 var(--fb);opacity:.9}
 .kf-cap .en{font-family:var(--fl)}
 .kf-named .kf-cap{opacity:1;transform:none}
@@ -70,11 +70,16 @@
 .kf-g .a{top:var(--off);height:var(--ha);background-size:100% var(--N);background-position:0 0}
 .kf-g .c{bottom:0;height:var(--hc);background-size:100% var(--N);background-position:0 100%}
 .kf-g .b{top:calc(var(--off) + var(--ha) - .3px);height:calc(var(--hb) + .6px);background-size:100% calc(var(--hb) / (var(--y2) - var(--y1)));background-position:0 calc(var(--y1) / (1 - var(--y2) + var(--y1)) * 100%)}
-/* the fold in the middle of the card, where it opens */
-.kf-crease{position:absolute;display:none;pointer-events:none}
-:is(.kf-o-doors,.kf-o-slide,.kf-o-fold,.kf-o-curtain) .kf-crease{display:block;top:0;bottom:0;left:50%;width:2.4rem;margin-left:-1.2rem;background:linear-gradient(90deg,transparent,rgba(0,0,0,.16) 38%,rgba(0,0,0,.42) 49%,rgba(255,255,255,.2) 51.5%,rgba(255,255,255,.05) 60%,transparent)}
-.kf-pale .kf-crease{opacity:.45}
-.kf-o-lift .kf-crease{display:none}
+/* the mandala: a wheel at each edge of the screen, in the middle of its height, and a band along the top and the bottom */
+.kf-mid{position:absolute;inset:0}
+.kf-mid::before,.kf-mid::after{content:"";position:absolute;left:0;top:50%;width:calc(var(--W) / 2);height:calc(var(--W) * .8);margin-top:calc(var(--W) * -.4);background:var(--w) 0 50%/100% auto no-repeat}
+.kf-mid::after{left:auto;right:0;transform:scaleX(-1)}
+.kf-mid b{position:absolute;left:0;right:0;top:0;height:calc(var(--W) * .1);background:var(--b) 0 0/var(--W) auto round no-repeat}
+.kf-mid b+b{top:auto;bottom:0;transform:scaleY(-1)}
+/* the silk scroll: its bands run from edge to edge (repeated on a wide screen), the gold line is the edge of the screen itself */
+.kf-gt-scroll .kf-g{left:0;width:100%;margin:0}
+.kf-gt-scroll .kf-g :is(.a,.c){background-repeat:round no-repeat;background-size:var(--W) var(--N)}.kf-gt-scroll .kf-g .b{display:none}.kf-gt-scroll .kf-glow :is(.a,.c){-webkit-mask-repeat:round no-repeat;mask-repeat:round no-repeat;-webkit-mask-size:var(--W) var(--N);mask-size:var(--W) var(--N)}.kf-gt-scroll .kf-glow::after{display:none}
+.kf-gt-scroll .kf-g::after{content:"";position:absolute;inset:0;border:clamp(3px,.8vmin,7px) solid #e2b765;border-image:linear-gradient(160deg,#c08d35,#f6dfa0 22%,#d9ab52 45%,#fbeab6 62%,#b98630 82%,#e8c677) 1;box-shadow:inset 0 0 0 1px rgba(40,8,4,.5)}
 .kf-sheen{position:absolute;top:-10%;bottom:-10%;left:-60%;width:45%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,244,214,.13),transparent);transform:skewX(-14deg);animation:kfSheen 7s ease-in-out 1.2s infinite}
 @keyframes kfSheen{0%{transform:translateX(0) skewX(-14deg)}45%,100%{transform:translateX(480%) skewX(-14deg)}}
 .kf-star{position:absolute;left:calc(50% + (var(--x) - .5) * var(--W));top:calc(var(--off) + var(--y) * var(--N));width:1.5rem;height:1.5rem;margin:-.75rem;pointer-events:none;opacity:0;background:radial-gradient(closest-side,rgba(255,250,226,.95),rgba(255,232,168,.4) 22%,transparent 60%),linear-gradient(transparent 47%,rgba(255,250,226,.9) 50%,transparent 53%),linear-gradient(90deg,transparent 47%,rgba(255,250,226,.9) 50%,transparent 53%);border-radius:50%;-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent);animation:kfStar 5s ease-in-out var(--d) infinite}
@@ -106,6 +111,14 @@
 /* the English lines on the cover: the cover's own colour */
 .layout-kfoil .cover-kfoil :is(.c-date,.cp-dear,.c-headline) .en{color:inherit;opacity:.95}
 @keyframes kfGilt{to{background-position:100% 0}}
+/* Hol Tiles: the words use the whole height, a bigger title, and Open stands on the bottom kbach (owner 2026-12-31). --k: how small kfoil.js draws the words */
+.cover-kfoil.kf-tall .kf-fit{justify-content:space-between;min-height:100%}
+.cover-kfoil.kf-tall .c-headline{font-size:clamp(1.25rem,3.5vh,2.3rem)}
+.cover-kfoil.kf-tall .c-names{font-size:clamp(1.7rem,5vh,3.1rem)}
+.cover-kfoil.kf-tall .kf-mono{width:clamp(5rem,14vh,9rem)}
+.layout-kfoil .kf-tall .kf-open{position:absolute;bottom:calc(var(--N) * -.13 / var(--k,1));scale:calc(1 / var(--k,1))}
+/* the title stands between the curves of the hong and the naga */
+.cover-kfoil.kf-gt-duo .c-headline{font-size:clamp(.92rem,2.2vh,2rem)}
 /* the guest: a thin double foil line with a small diamond at each side */
 .kf-guest{position:relative;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.4rem .5rem .5rem;width:min(100%,21rem);box-sizing:border-box;background:linear-gradient(90deg,transparent,#d9b160 18%,#f8e6ae 50%,#d9b160 82%,transparent) 0 0/100% 1px no-repeat,linear-gradient(90deg,transparent,#d9b160 18%,#f8e6ae 50%,#d9b160 82%,transparent) 0 100%/100% 1px no-repeat}
 .kf-guest::before,.kf-guest::after{content:"";position:absolute;left:50%;width:.5rem;height:.5rem;margin-left:-.25rem;background:linear-gradient(135deg,#fff0bd,#c8953a);transform:rotate(45deg)}
@@ -117,20 +130,53 @@
 .kf-open::after{display:none}
 .kf-open .en{display:none}
 @keyframes kfBeat{50%{transform:scale(1.045)}}
-.kf-skip{position:absolute;left:calc(var(--lt) * var(--U) + .6rem);top:calc(var(--lt) * var(--U) + .6rem + env(safe-area-inset-top));z-index:9;display:none;align-items:center;gap:.25rem;border:0;border-radius:99rem;padding:.42rem .95rem;font:700 .92rem/1.5 var(--fb);color:#fff3d3;background:rgba(40,16,8,.5)}
+/* bottom right, inside the gold frame: above its corner, clear of the line at its side */
+.kf-skip{position:absolute;right:calc(max(var(--sw),var(--lt)) * var(--U) + .4rem);bottom:calc(var(--cb) * var(--U) + .3rem + env(safe-area-inset-bottom));z-index:9;display:none;align-items:center;gap:.25rem;border:0;border-radius:99rem;padding:.42rem .95rem;font:700 .92rem/1.5 var(--fb);color:#fff3d3;background:rgba(40,16,8,.5)}
 .kf-skip .en{display:none}
 .kf-shown .kf-skip{display:inline-flex}
 .kf-fx{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
 .opening .kf-words{opacity:0;transform:translateY(-.8rem) scale(.97);pointer-events:none}
-.opening :is(.kf-star,.kf-sheen,.kf-crease){display:none!important}
+.opening :is(.kf-star,.kf-sheen){display:none!important}
 
 /* the pieces the front opens in (kfoil.js): each one is a window on the same front */
 .kf-pn{overflow:hidden;will-change:transform;backface-visibility:hidden}
 .kf-pn>.kf-in{position:absolute;width:100vw;height:var(--H)}
 .kf-pn.edge::after{content:"";position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.05));transition:opacity 1s}
+/* the gold hem along a cut (half of it on each piece), light behind the front, the seal of the leather case */
+.kf-hem{position:absolute;left:0;top:0;height:clamp(7px,1.5vmin,14px);margin-top:calc(clamp(7px,1.5vmin,14px) / -2);background:linear-gradient(180deg,#8f5f1c,#f3d68c 26%,#fffbe2 50%,#f3d68c 74%,#8f5f1c);box-shadow:0 0 .7rem rgba(255,214,120,.65)}
+.kf-hem{transform-origin:0 50%}
+.kf-box{position:absolute;inset:0;border:1px solid #eccb80;box-shadow:inset 0 0 .5rem rgba(255,220,140,.45)}
+.kf-dawn{position:absolute;inset:0;opacity:0;background:radial-gradient(75% 60% at 50% 48%,rgba(255,250,226,.98),rgba(255,222,146,.82) 42%,rgba(214,150,52,.5) 75%,rgba(120,60,10,.4))}
+.kf-lock{position:absolute;left:50%;top:50%;width:calc(var(--W) * .52);height:auto;z-index:4;filter:drop-shadow(0 .4rem .7rem rgba(0,0,0,.55))}
 .kf-rod{position:absolute;left:-2%;right:-2%;height:2.6rem;margin-top:-1.3rem;top:100%;z-index:3;will-change:transform;border-radius:.4rem;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,rgba(255,240,200,.28) 45%,transparent 62%,rgba(0,0,0,.5)),var(--kf-pat) 50% 0/cover;box-shadow:0 .5rem 1rem rgba(0,0,0,.45)}
 .kf-rod::before,.kf-rod::after{content:"";position:absolute;left:0;right:0;height:.2rem;background:var(--foil)}
 .kf-rod::before{top:.25rem}.kf-rod::after{bottom:.25rem}
+
+/* ===== the gold effect (a design with shine: 1 in src/kfoil.js): a light runs over the gold of the cover's gate, and round the letter's frame.
+   The gold's own shape is the mask; only transform and opacity move ===== */
+.kf-glow{pointer-events:none}
+.kf-glow i{background:none!important;overflow:hidden;-webkit-mask-image:var(--kf-gate);mask-image:var(--kf-gate);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.kf-glow .a{-webkit-mask-size:100% var(--N);mask-size:100% var(--N);-webkit-mask-position:0 0;mask-position:0 0}
+.kf-glow .c{-webkit-mask-size:100% var(--N);mask-size:100% var(--N);-webkit-mask-position:0 100%;mask-position:0 100%}
+.kf-glow .b{--ms:100% calc(var(--hb) / (var(--y2) - var(--y1)));--mp:0 calc(var(--y1) / (1 - var(--y2) + var(--y1)) * 100%);-webkit-mask-size:var(--ms);mask-size:var(--ms);-webkit-mask-position:var(--mp);mask-position:var(--mp)}
+.kf-glow b{position:absolute;left:0;right:0;height:var(--H);top:calc(-1 * var(--off))}.kf-glow .b b{top:calc(-1 * (var(--off) + var(--ha)))}.kf-glow .c b{top:auto;bottom:0}
+.kf-glow b::before{content:"";position:absolute;top:-10%;bottom:-10%;left:-75%;width:62%;background:linear-gradient(90deg,transparent,rgba(255,226,140,.55) 28%,#fffbe8 50%,rgba(255,226,140,.55) 72%,transparent);transform:skewX(-16deg);animation:kfGlow 4.6s cubic-bezier(.45,.05,.55,.95) .8s infinite}
+@keyframes kfGlow{0%{transform:translateX(0) skewX(-16deg)}72%,100%{transform:translateX(330%) skewX(-16deg)}}
+.kf-shine :is(.kf-c,.kf-h,.kf-v,.kf-m,.kf-s)::after{content:"";position:absolute;inset:0;opacity:0;background:linear-gradient(135deg,#f2bf45,#ffe694 50%,#f0b93c);-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat}
+.opened .kf-shine i::after,.kf-live .kf-shine i::after{animation:kfRound 6.4s ease-in-out infinite}
+@keyframes kfRound{0%,34%,100%{opacity:0}14%{opacity:.95}}
+.kf-shine :is(.kf-c.tl,.kf-c.tr)::after{--m:var(--f-tl)}
+.kf-shine :is(.kf-h.tl,.kf-h.tr)::after{--m:var(--f-lt)}
+.kf-shine :is(.kf-m.t)::after{--m:var(--f-mt)}
+.kf-shine :is(.kf-v.tr,.kf-v.tl)::after{--m:var(--f-vt)}
+.kf-shine :is(.kf-s.r,.kf-s.l)::after{--m:var(--f-ml)}
+.kf-shine :is(.kf-v.br,.kf-v.bl)::after{--m:var(--f-vb)}
+.kf-shine :is(.kf-c.br,.kf-c.bl)::after{--m:var(--f-bl)}
+.kf-shine :is(.kf-h.br,.kf-h.bl)::after{--m:var(--f-lb)}
+.kf-shine :is(.kf-m.b)::after{--m:var(--f-mb)}
+.kf-shine .kf-c.tl::after{animation-delay:0.00s}.kf-shine .kf-h.tl::after{animation-delay:0.32s}.kf-shine .kf-m.t::after{animation-delay:0.64s}.kf-shine .kf-h.tr::after{animation-delay:0.96s}.kf-shine .kf-c.tr::after{animation-delay:1.28s}.kf-shine .kf-v.tr::after{animation-delay:1.60s}.kf-shine .kf-s.r::after{animation-delay:1.92s}.kf-shine .kf-v.br::after{animation-delay:2.24s}.kf-shine .kf-c.br::after{animation-delay:2.56s}.kf-shine .kf-h.br::after{animation-delay:2.88s}.kf-shine .kf-m.b::after{animation-delay:3.20s}.kf-shine .kf-h.bl::after{animation-delay:3.52s}.kf-shine .kf-c.bl::after{animation-delay:3.84s}.kf-shine .kf-v.bl::after{animation-delay:4.16s}.kf-shine .kf-s.l::after{animation-delay:4.48s}.kf-shine .kf-v.tl::after{animation-delay:4.80s}
+.opening .kf-glow,.embed .kf-glow{display:none}.embed .kf-shine i::after{animation:none!important}
+@media (prefers-reduced-motion:reduce){.kf-glow{display:none}.kf-shine i::after{animation:none!important}}
 
 /* ===== the letter ===== */
 .layout-kfoil .inv-card{background:none;box-shadow:none;border-radius:0;padding:0 0 calc(var(--cb) * var(--U) * .7 + 5rem + env(safe-area-inset-bottom));overflow:visible;overflow-x:clip}
@@ -139,7 +185,7 @@
 .layout-kfoil .deco-div{width:min(15rem,76%);height:auto;margin:.1rem auto 1.1rem;filter:none}
 .layout-kfoil .deco-div.div-pick{max-height:4rem;object-fit:contain}
 .layout-kfoil .inv-card>section.hero{padding:0;margin:0}
-.kf-first{position:relative;box-sizing:border-box;min-height:100vh;min-height:100svh;padding:calc(var(--ct) * var(--U) * .4 + 2rem) calc(var(--pad) + 1rem) calc(var(--cb) * var(--U) * .3 + 4.6rem);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;text-align:center}
+.kf-first{position:relative;box-sizing:border-box;min-height:100vh;min-height:100svh;padding:calc(min(var(--ct),.4) * var(--U) * .4 + 1.6rem) calc(var(--pad) + 1rem) calc(var(--cb) * var(--U) * .3 + 4.6rem);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;text-align:center}
 .layout-kfoil .kf-first>*{margin:0}
 .layout-kfoil .kf-first .headline{margin:0 -1.2rem;max-width:none;font-size:min(1.45rem,5.2vw);line-height:1.6;color:var(--primary)}
 .kf-pic{position:relative;height:min(35svh,21rem);aspect-ratio:var(--pa,.8);flex:none}
@@ -201,6 +247,7 @@
 }
 
 @media (min-width:768px) and (min-height:700px){
+  .kf-skip{font-size:1.25rem;padding:.55rem 1.25rem}.kf-first{padding-bottom:calc(var(--cb) * var(--U) * .16 + 6.2rem)}
   .layout-kfoil{--U:calc(clamp(34rem,62vmin,50rem) * var(--us))}
   .layout-kfoil .inv-card{max-width:900px;margin:0 auto}
   .layout-kfoil .inv-card>section:not(.hero){padding:3.4rem 5rem 3.2rem}
