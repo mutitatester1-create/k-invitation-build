@@ -7,7 +7,7 @@
 // wishPng(page, "portrait" 2:3 | "story" 9:16 | "post" 4:5) and wishLoop(page), used by wish-save.js.
 (function () {
   "use strict";
-  var SH = { portrait: [432, 648, 1080 / 432, 1620], post: [432, 540, 1080 / 432, 1350], story: [414, 736, 1080 / 414, 1920], wide: [960, 540, 2, 1080, 1920] }, SNAP = "/js/vendor/snapdom-3.10.0.js";
+  var SH = { portrait: [432, 648, 1080, 1620], post: [432, 540, 1080, 1350], story: [414, 736, 1080, 1920], wide: [960, 540, 1920, 1080] }, SIZES = [2, 1.8, 1], SNAP = "/js/vendor/snapdom-3.10.0.js";
   var LOOP = 5000, FPS = 24, VW = 720, VH = 1280;
   var wait = function (ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); };
   var script = function (d, src) { return new Promise(function (ok, no) { var j = d.createElement("script"); j.src = src; j.onload = ok; j.onerror = no; d.head.appendChild(j); }); };
@@ -22,6 +22,16 @@
     else { var j = document.createElement("script"); j.setAttribute("src", "/js/rec-clock.js?v=4"); h.querySelector("head").prepend(j); }
     return "<!doctype html>" + h.outerHTML;
   }
+  // the page shows a small copy of the photo (src/small.js); a saved picture gets the photo as it was uploaded
+  function full(d) {
+    return Promise.all([].map.call(d.images, async function (i) {
+      var m = /^(.*\/uploads\/\d+\/[\w-]+)--(jpg|png|webp)-[sl]\d+q\d+\.webp/.exec(i.getAttribute("src") || ""), old = i.src; if (!m) return;
+      try {
+        var stop = window.AbortController ? new AbortController() : null, t = stop && setTimeout(function () { stop.abort(); }, 15000), r = await fetch(m[1] + "." + m[2], stop ? { signal: stop.signal } : {}), b = r.ok && await r.blob(); clearTimeout(t); if (!b || !/^image\//.test(b.type)) return;
+        i.src = await new Promise(function (ok, no) { var f = new FileReader(); f.onload = function () { ok(f.result); }; f.onerror = no; f.readAsDataURL(b); }); await i.decode();
+      } catch (e) { if (i.src !== old) i.src = old; } // weak internet: the page's copy will do
+    }));
+  }
   // the letter in a hidden frame, ready to be copied. url: null = this page
   async function open(url, w, h, still) {
     var f = document.createElement("iframe");
@@ -30,7 +40,7 @@
     if (url) f.src = url + (url.indexOf("?") < 0 ? "?" : "&") + (still ? "still=1" : "rec=1"); else f.srcdoc = copy(still);
     document.body.appendChild(f);
     try {
-      await on; var d = f.contentDocument; await script(d, SNAP);
+      await on; var d = f.contentDocument; await Promise.all([script(d, SNAP), still && full(d)]);
       await d.fonts.ready; await Promise.all([].map.call(d.images, function (i) { return i.decode ? i.decode().catch(function () {}) : 0; })); await wait(500);
     } catch (e) { f.remove(); throw e; }
     return f;
@@ -39,9 +49,20 @@
   window.wishPng = async function (url, shape) {
     var s = SH[shape] || SH.portrait, f = await open(url, s[0], s[1], true);
     try {
-      var c = await f.contentWindow.snapdom.toCanvas(f.contentDocument.body, { clip: "viewport", scale: s[2], embedFonts: true });
-      var o = document.createElement("canvas"); o.width = s[4] || 1080; o.height = s[3]; o.getContext("2d").drawImage(c, 0, 0, o.width, o.height);
-      return await new Promise(function (ok) { o.toBlob(ok, "image/png"); });
+      // twice the usual size, 2160 px wide, for posting (owner 2026-12-31); an iPhone draws a story that large as an empty picture:
+      // 1.8 times (1944 px); a phone without the memory for that either makes the usual size
+      for (var z of SIZES) {
+        try {
+          var c = await f.contentWindow.snapdom.toCanvas(f.contentDocument.body, { clip: "viewport", scale: s[2] * z / s[0], embedFonts: true });
+          var o = document.createElement("canvas"), x = o.getContext("2d"); o.width = Math.round(s[2] * z); o.height = Math.round(s[3] * z); x.imageSmoothingQuality = "high"; x.drawImage(c, 0, 0, o.width, o.height);
+          if (z > 1 && [.03, .5, .97].some(function (k) { return !x.getImageData(Math.floor(o.width * k), Math.floor(o.height * k), 1, 1).data[3]; })) throw new Error("empty picture");
+          var b = await new Promise(function (ok) { o.toBlob(ok, "image/png"); });
+          if (b && b.size > 95e5) b = await new Promise(function (ok) { o.toBlob(ok, "image/jpeg", .95); }) || b; // Telegram takes photos up to 10 MB
+          if (b) return b;
+        } catch (e) { if (z === 1) throw e; }
+        finally { if (c) c.width = c.height = 0; if (o) o.width = o.height = 0; c = o = null; } // an iPhone keeps a canvas's memory otherwise
+      }
+      return null;
     } finally { f.remove(); }
   };
 
@@ -232,8 +253,8 @@
     function show(k) {
       cur = k; go.disabled = true; d.querySelectorAll("[data-m]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.m === k ? "true" : "false"); });
       pv.innerHTML = '<p><i class="sp"></i>' + L("កំពុងធ្វើរូបភាព...", "Making the picture...") + "</p>";
-      pic(k).then(function (r) { if (!open || cur !== k) return; var im = new Image(); im.alt = L("រូបភាពដែលនឹងរក្សាទុក", "The picture that will be saved"); im.src = r.u; pv.replaceChildren(im); go.disabled = false; var nm = o.name + (k === "portrait" ? "" : "-" + k) + ".png"; go.onclick = function () { window.wishGive(r.b, nm); };
-        var ps = d.querySelector("[data-ps]"); if (ps) { var f = new File([r.b], nm, { type: "image/png" }); ps.hidden = !sharable(f); ps.onclick = function () { navigator.share({ files: [f] }).catch(function () {}); }; } },
+      pic(k).then(function (r) { if (!open || cur !== k) return; var im = new Image(); im.alt = L("រូបភាពដែលនឹងរក្សាទុក", "The picture that will be saved"); im.src = r.u; pv.replaceChildren(im); go.disabled = false; var nm = o.name + (k === "portrait" ? "" : "-" + k) + (r.b.type === "image/jpeg" ? ".jpg" : ".png"); go.onclick = function () { window.wishGive(r.b, nm); };
+        var ps = d.querySelector("[data-ps]"); if (ps) { var f = new File([r.b], nm, { type: r.b.type }); ps.hidden = !sharable(f); ps.onclick = function () { navigator.share({ files: [f] }).catch(function () {}); }; } },
         function (e) { if (!open || cur !== k) return; console.error(e); pv.innerHTML = '<p class="er">' + L("មិនអាចធ្វើរូបភាពបានទេ។ ចុចទំហំខាងលើ ដើម្បីសាកម្តងទៀត។", "Could not make the picture. Press a size above to try again.") + "</p>"; });
     }
     d.addEventListener("click", function (e) {
