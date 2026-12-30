@@ -297,7 +297,9 @@ p,h1,h2{margin:0;font-weight:400}.en{display:block;font-family:var(--fl);font-si
 .wl-qk button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border:1px solid rgba(255,255,255,.5);border-radius:25px;background:#1f7a3d;color:#fff;font:600 17px/1.4 'Kantumruy Pro','Battambang',sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer}.wl-qk button:disabled{opacity:.6}.wl-qk svg{width:19px;height:19px}
 .wl-qk p{margin:0;padding:8px 14px;border-radius:12px;background:#8a1c33;color:#fff;font:600 15px/1.5 'Kantumruy Pro','Battambang',sans-serif;text-align:center}.wl-qk p[hidden]{display:none}
 /* there "Add text" stands at the left, clear of Share */
-body:has(.wl-qk) .wl-add-b{left:12px!important;right:auto!important;translate:none!important;bottom:calc(15px + env(safe-area-inset-bottom))!important}.wl-qk{left:92px}.wl-qk button{padding:0 16px;font-size:16px}
+/* Share and Download side by side */
+.wl-qk{flex-flow:row wrap;justify-content:center;gap:8px}.wl-qk p{flex:0 0 100%}
+body:has(.wl-qk) .wl-add-b{left:12px!important;right:auto!important;translate:none!important;bottom:calc(15px + env(safe-area-inset-bottom))!important}.wl-qk{left:88px;right:64px}.wl-qk button{padding:0 12px;font-size:15px;min-height:46px;gap:6px}.wl-qk .dl{background:#1f5fa8}.wl-qk svg{width:17px;height:17px}@media(max-width:374px){.wl-qk{left:80px;right:60px;gap:5px}.wl-qk button{padding:0 8px;font-size:14px;gap:4px}}@media(max-width:350px){.wl-qk{left:74px;right:56px;gap:4px}.wl-qk button{padding:0 6px;font-size:13px;gap:3px;min-height:42px}.wl-qk svg{width:15px;height:15px}}
 /* while the maker still sees a button at the bottom (Done, Open letter), the letter ends above it; guests get the credit there */
 body:has(.wl-ed) .wl-by{visibility:hidden;min-height:72px}
 /* the holly in the bottom corners leaves room for the site's name only */

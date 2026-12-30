@@ -17,7 +17,7 @@
     short: { fps: 60, intro: 7000, cover: 1, skipAt: 3000, doorsSkip: 4600, openMax: 6000, open: 4.5, settle: .4, hold: .6, scroll: function (px) { return Math.max(6, Math.min(14, px / 380)); } },
     full: { fps: 30, intro: 16000, cover: 1.5, skipAt: 7000, doorsSkip: 30000, openMax: 30000, open: 8, settle: .6, hold: .8, scroll: function (px) { return Math.max(8, Math.min(30, px / 230)); } }
   };
-  var M = MODES.short, END = 2.8;
+  var M = MODES.short, END = root.dataset.bare ? 0 : 2.8; // a paid invitation: no K-Invitation screen at the end
   var $ = function (s) { return document.querySelector(s); };
   var phone = $(".rc-phone"), view = $(".rc-screen"), load = $(".rc-load"), title = $(".rc-title"), msg = $(".rc-msg"), row = $(".rc-row");
   var prog = $(".rc-prog"), fill = $(".rc-bar i"), phase = $(".rc-phase"), pct = $(".rc-pct"), tip = $(".rc-tip");

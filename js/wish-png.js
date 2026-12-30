@@ -15,8 +15,9 @@
   // this page as a fresh page of its own, without its buttons, music and counters; still = the finished letter, rec = on the virtual clock
   function copy(still) {
     var h = document.documentElement.cloneNode(true);
-    h.querySelectorAll("script:not([src*='/wish.js']),noscript,iframe,audio,.wl-mu,.wl-ed,.wl-sv,.wl-sheet,.wl-pens,.wl-edt,.wl-zoom,.wl-add-b,.k-rm,.wpv,.wsh").forEach(function (e) { e.remove(); });
+    h.querySelectorAll("script:not([src*='/wish.js']),noscript,iframe,audio,.wl-mu,.wl-ed,.wl-sv,.wl-sheet,.wl-pens,.wl-edt,.wl-zoom,.wl-add-b,.wp-add,.k-rm,.wpv,.wsh").forEach(function (e) { e.remove(); });
     h.querySelector("#wl").style.removeProperty("transform");
+    h.querySelector("body").classList.remove("wl-own"); // as guests see it: without a photo there is no empty frame with a camera
     if (still) h.querySelector("body").classList.add("still");
     else { var j = document.createElement("script"); j.setAttribute("src", "/js/rec-clock.js?v=3"); h.querySelector("head").prepend(j); }
     return "<!doctype html>" + h.outerHTML;
@@ -213,7 +214,7 @@
     if (!document.getElementById("wpvCss")) { var st = document.createElement("style"); st.id = "wpvCss"; st.textContent = PCSS; document.head.append(st); }
     d.className = "wpv"; d.setAttribute("aria-label", L("មើលរូបភាពមុនរក្សាទុក", "See the picture before saving"));
     d.innerHTML = '<div class="in"><h2>' + L("រូបភាពនឹងចេញដូចនេះ", "Your picture will look like this") + '</h2><button type="button" class="x" data-x aria-label="' + L("បិទ", "Close") + '">\u00d7</button><div class="tb">' + o.shapes.map(function (k) { return '<button type="button" data-m="' + k + '" aria-pressed="false">' + NAMES[k][0] + "<small>" + NAMES[k][1] + "</small></button>"; }).join("")
-      + '</div><div class="pv" role="status"></div><button type="button" class="go" data-go disabled>' + L("រក្សាទុករូបភាព", "Save the picture") + "</button>" + (o.share ? '<button type="button" class="sh" data-s>' + L("ចែករំលែកតំណពេញ", "Share the full link") + "</button>" : "") + (o.video ? '<a class="sh" target="_top" href="' + o.video + '">' + L("ទាញយកវីដេអូ", "Download a video") + "</a>" : "") + "</div>";
+      + '</div><div class="pv" role="status"></div><button type="button" class="go" data-go disabled>' + L("រក្សាទុករូបភាព", "Save the picture") + "</button>" + (o.share ? '<button type="button" class="sh" data-s>' + L("ចែករំលែកតំណពេញ", "Share the full link") + "</button>" : "") + (o.sound ? '<button type="button" class="sh" data-snd>' + L("ទាញយកវីដេអូ មានសំឡេង", "Download video with sound") + "</button>" : "") + (o.video ? '<a class="sh" target="_top" href="' + o.video + '">' + L("ទាញយកវីដេអូ", "Download a video") + "</a>" : "") + "</div>";
     var pv = d.querySelector(".pv"), go = d.querySelector("[data-go]");
     // one at a time; a picture already made is shown at once
     function pic(k) { if (!made[k]) { made[k] = line.then(function () { if (!open) throw 0; return window.wishPng(o.url, k); }).then(function (b) { if (!b) throw new Error("no picture"); var u = URL.createObjectURL(b); urls.push(u); return { b: b, u: u }; }); line = made[k].catch(function () { delete made[k]; }); } return made[k]; }
@@ -226,6 +227,7 @@
     d.addEventListener("click", function (e) {
       e.stopPropagation(); if (e.target === d || e.target.closest("[data-x]")) return d.close(); var b = e.target.closest("[data-m]"); if (b) return show(b.dataset.m);
       if (e.target.closest("[data-s]")) { d.close(); o.share.click(); }
+      if (e.target.closest("[data-snd]")) { d.close(); o.sound(); }
     });
     d.addEventListener("close", function () { open = false; d.remove(); setTimeout(function () { urls.forEach(function (u) { URL.revokeObjectURL(u); }); }, 60000); if (o.back) o.back.focus(); });
     document.body.append(d); if (d.showModal) d.showModal(); else d.setAttribute("open", ""); show(o.start || o.shapes[0]);
