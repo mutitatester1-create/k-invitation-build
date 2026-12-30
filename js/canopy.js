@@ -65,7 +65,7 @@
 
   // ---- the letter: ruffles, rings and drapes are put into the page's own sections ----
   function el(tag, c) { var d = document.createElement(tag); d.className = c; d.setAttribute("aria-hidden", "true"); return d; }
-  function img(name, c) { var i = el("img", c), m = getComputedStyle(B).getPropertyValue("--k-" + name).match(/url\(["']?(.*?)["']?\)/); i.alt = ""; i.loading = "lazy"; if (m) i.src = m[1]; return i; }
+  function img(name, c) { var i = el("img", c), m = getComputedStyle(B).getPropertyValue("--k-" + name).replace(/\\/g, "").match(/url\(["']?(.*?)["']?\)/); i.alt = ""; i.loading = "lazy"; if (m) i.src = m[1]; return i; }
   var sec = function (c) { return main.querySelector("section." + c); }, turning = [];
   ["message", "procession", "countdown", "gallery", "rsvp", "wishes"].forEach(function (c) { var s = sec(c); if (s) { s.classList.add("cn-hung"); s.prepend(el("i", "cn-fr")); } });
   var pr = main.querySelector(".cn-pr"); if (pr) turning.push([pr, 26]);

@@ -14,7 +14,7 @@
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, rec = Q.has("rec"), embed = body.classList.contains("embed");
   var low = !!(nav.connection && nav.connection.saveData) || (android && ((nav.deviceMemory && nav.deviceMemory <= 3) || nav.hardwareConcurrency <= 4));
   var $ = function (s, r) { return (r || document).querySelector(s); };
-  var petalUrl = (getComputedStyle(body).getPropertyValue("--wv-petals").match(/url\(["']?([^"')]+)/) || [])[1];
+  var petalUrl = (getComputedStyle(body).getPropertyValue("--wv-petals").replace(/\\/g, "").match(/url\(["']?([^"')]+)/) || [])[1];
 
   // the guest's name on a plaque: smaller (down to 0.8rem) until it takes at most two lines
   function fitGuest(el) {

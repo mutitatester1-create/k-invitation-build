@@ -51,7 +51,7 @@ void main(){
   float r=band(.507,.567,.006,u.y)*(1.-texture2D(m,u).r)*(1.-.8*c)*A*B;o.x+=r*.0022*sin(u.y*560.+T*2.4);
   l=r*.16*pow(max(0.,sin(u.y*900.+T*1.7)*sin(u.x*70.-T*.9+u.y*300.)),3.);
  gl_FragColor=vec4(texture2D(t,u+o).rgb*(1.+l),1.);}`;
-  const url = (name) => (getComputedStyle(document.body).getPropertyValue(name).match(/url\(["']?([^"')]+)/) || [])[1];
+  const url = (name) => (getComputedStyle(document.body).getPropertyValue(name).replace(/\\/g, "").match(/url\(["']?([^"')]+)/) || [])[1];
   // what moves: the greener a spot, the more (a small blurred map made from the picture itself)
   const mask = (pic) => {
     const w = 72, h = 128, c = document.createElement("canvas"), x = c.getContext("2d", { willReadFrequently: true });

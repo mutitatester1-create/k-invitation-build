@@ -99,7 +99,7 @@
     if (reduce || rec || lite || embed) { s.remove("cf-dark"); s.add("cf-lit"); ready(); B.classList.add("cf-live"); if (lite) shows(true); }
     else {
       C.add("cv-wait"); cn.forEach(function (x) { x.style.setProperty("--p", 0); }); if (cn[0]) cn[0].parentNode.classList.add("cf-writing");
-      var started = false, url = (getComputedStyle(B).getPropertyValue("--cf-dark").match(/url\(["']?(.*?)["']?\)/) || [])[1];
+      var started = false, url = (getComputedStyle(B).getPropertyValue("--cf-dark").replace(/\\/g, "").match(/url\(["']?(.*?)["']?\)/) || [])[1];
       function start() { if (started || over) return; started = true; size();
         at(350, lights);
         at(1300, function () { var x = cw * .24, y = sky.offsetHeight * .3; rocket(x, y, function () { firework(24, 30, Math.min(innerWidth, 640) * .55, 0); pop(x, y, 40, 170, 1.2); }); });

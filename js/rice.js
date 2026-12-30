@@ -77,7 +77,7 @@
   // ---- the letter: rice at both edges, grains and dust on the wind ----
   function el(tag, c, st) { var d = document.createElement(tag); d.className = c; d.setAttribute("aria-hidden", "true"); if (st) d.style.cssText = st; return d; }
   // each grain by its own address: on the CDN they lie in different places (one wrong address made the page drop the CDN)
-  var gcs = getComputedStyle(B), grain = function (n) { return (gcs.getPropertyValue("--k-grain-" + n).match(/url\(["']?(.*?)["']?\)/) || [])[1]; };
+  var gcs = getComputedStyle(B), grain = function (n) { return (gcs.getPropertyValue("--k-grain-" + n).replace(/\\/g, "").match(/url\(["']?(.*?)["']?\)/) || [])[1]; };
   if (!embed) {
     ["l", "r"].forEach(function (c) { var e = el("div", "rf-edge " + c); e.append(el("i", ""), el("i", "")); B.append(e); });
     var D = el("div", "rf-drift");

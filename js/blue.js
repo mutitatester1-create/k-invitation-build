@@ -112,11 +112,11 @@ float w=(1400.-z)/1400.;vec2 o=vec2(.5,.52)*S;q=o+(q-o)/w;vec2 c=vec2(.5,.56)*S;
     };
     // every picture of the opening is there before anything moves (or after 5 seconds), so the doors never jump or flash
     const css = getComputedStyle(document.body), load = (src) => new Promise((ok) => { const im = new Image(); im.onload = () => (im.decode ? im.decode().then(ok, ok) : ok()); im.onerror = ok; im.src = src; });
-    const pics = ["--gd-doors", "--gd-aisle", "--bp-wall"].map((v) => (css.getPropertyValue(v).match(/url\(["']?(.*?)["']?\)/) || [])[1]).filter(Boolean).concat([...cover.querySelectorAll(".cs-photo img")].map((i) => i.src));
+    const pics = ["--gd-doors", "--gd-aisle", "--bp-wall"].map((v) => (css.getPropertyValue(v).replace(/\\/g, "").match(/url\(["']?(.*?)["']?\)/) || [])[1]).filter(Boolean).concat([...cover.querySelectorAll(".cs-photo img")].map((i) => i.src));
     // Android: the film is loaded before it starts, so it does not stop half-way (an iPhone only loads it when it plays)
     const film = () => new Promise((ok) => { if (!vid || save || !/Android/i.test(navigator.userAgent)) return ok(); vid.addEventListener("canplaythrough", ok, { once: true }); vid.addEventListener("error", ok, { once: true }); vid.src = vid.dataset.src; vid.load(); });
     // the pieces of the one surface (--bp-wall and the rest may come from the CDN: readable there, as the petals' picture is)
-    const pieces = () => { if (!lite) return; const u = ["--gd-doors", "--gd-aisle", "--bp-wall"].map((v) => (css.getPropertyValue(v).match(/url\(["']?(.*?)["']?\)/) || [])[1]); if (!u.every(Boolean)) return;
+    const pieces = () => { if (!lite) return; const u = ["--gd-doors", "--gd-aisle", "--bp-wall"].map((v) => (css.getPropertyValue(v).replace(/\\/g, "").match(/url\(["']?(.*?)["']?\)/) || [])[1]); if (!u.every(Boolean)) return;
       return Promise.all(u.map((src) => new Promise((ok, no) => { const im = new Image(); im.crossOrigin = "anonymous"; im.onload = () => ok(im); im.onerror = no; im.src = src; }))).then((im) => { if (!over && !intro.classList.contains("novid")) hall = surface(im); }).catch(() => {}); };
     Promise.race([Promise.all((lite ? [pieces()] : pics.map(load)).concat(film(), lite ? [...cover.querySelectorAll(".bp-ov img")].map((i) => load(i.src)) : [])), new Promise((ok) => setTimeout(ok, 5000))]).then(() => setTimeout(start, 700));
   }

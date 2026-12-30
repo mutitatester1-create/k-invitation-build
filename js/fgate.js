@@ -17,7 +17,7 @@
   var low = !!(nav.connection && nav.connection.saveData) || (android && ((nav.deviceMemory && nav.deviceMemory <= 3) || nav.hardwareConcurrency <= 4));
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var css = function (n) { return getComputedStyle(body).getPropertyValue(n).trim(); };
-  var petalUrl = (css("--fg-petals").match(/url\(["']?([^"')]+)/) || [])[1];
+  var petalUrl = (css("--fg-petals").replace(/\\/g, "").match(/url\(["']?([^"')]+)/) || [])[1];
   function el(cls, into, tag) { var e = document.createElement(tag || "div"); e.className = cls; into.appendChild(e); return e; }
   var clamp = function (v) { return Math.max(0, Math.min(1, v)); }, ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
 
