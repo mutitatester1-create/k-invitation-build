@@ -8,7 +8,10 @@
   const frame = new Image();
   let photo = null, zoom = 1, ang = 0, ox = 0, oy = 0, counted = false;
 
-  frame.onload = draw; frame.src = F.img;
+  // the frame comes from the CDN or the Space: asked for with CORS, else the finished picture could not be saved; if that fails, this site's address
+  frame.crossOrigin = "anonymous"; frame.onload = draw;
+  frame.onerror = () => { const own = "/uploads/frames/" + F.img.split("?")[0].split("/").pop(); if (!frame.dataset.own) { frame.dataset.own = 1; frame.src = own; } };
+  frame.src = F.img;
   // the scale that makes the turned photo cover the whole square at zoom 1
   function base() {
     if (!photo) return 1;
