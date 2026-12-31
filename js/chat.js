@@ -269,6 +269,8 @@
   let making = null;
   const remake = async () => { btn.disabled = true; try { for (let p; (p = pics.find((o) => o.hd !== hdTick.checked));) { const hd = hdTick.checked, b = await shrink(p.f, hd); p.hd = hd; if (b) { URL.revokeObjectURL(p.url); p.blob = b; p.url = URL.createObjectURL(b); } } } finally { btn.disabled = false; making = null; draw(); } };
   if (hdTick) hdTick.addEventListener("change", () => { if (making || btn.disabled) return; making = remake(); });
+  // a picture made on this page (Admin > Chat > Send > Letter picture): in HD, waiting above the box like a chosen one
+  log.chat.put = async (f) => { if (hdTick && !pics.length) hdTick.checked = true; await pick([f]); ta.focus(); };
   if (file) {
     file.addEventListener("change", async () => { const l = [...file.files]; file.value = ""; await pick(l); });
     ta.addEventListener("paste", (e) => { const l = [...((e.clipboardData && e.clipboardData.files) || [])].filter((f) => f.type.startsWith("image/")); if (l.length) { e.preventDefault(); pick(l); } });

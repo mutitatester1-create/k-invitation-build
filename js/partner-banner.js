@@ -2,7 +2,9 @@
 (function () {
   var D = JSON.parse(document.getElementById("pbData").textContent), img = document.getElementById("pbImg");
   var W = 1654, H = 2339, RED = "#8f1d33", INK = "#2b2222", MUTED = "#7b6c68", KH = "'Kantumruy Pro', 'Noto Sans Khmer', sans-serif", HEAD = "Moul, 'Kantumruy Pro', serif";
-  function load(src) { return new Promise(function (ok) { if (!src) return ok(null); var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; }); }
+  // the logo comes from the CDN or the Space: asked for with CORS, else the finished picture could not be saved. If that fails: this site's address
+  function logoOf() { var own = function (s) { return s && "/uploads/partners/" + s.split("?")[0].split("/").pop(); }; return load(D.logo, 1).then(function (i) { return i || load(own(D.logo)); }).then(function (i) { return i || load(own(D.logo96)); }); }
+  function load(src, far) { return new Promise(function (ok) { if (!src) return ok(null); var i = new Image(); if (far) i.crossOrigin = "anonymous"; i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; }); }
   function fit(x, t, weight, px, font, max) { var s = px; do { x.font = weight + " " + s + "px " + font; s -= 2; } while (x.measureText(t).width > max && s > 18); }
   function center(x, t, y, weight, px, font, color, max) { fit(x, t, weight, px, font, max || W - 200); x.fillStyle = color; x.textAlign = "center"; x.fillText(t, W / 2, y); }
   function round(x, l, t, w, h, r) { x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r); x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); }
@@ -87,7 +89,7 @@
   }
 
   var fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load("400 60px Moul", "ស្កេន"), document.fonts.load("700 60px 'Kantumruy Pro'", "ខ្មែរAa"), document.fonts.load("500 60px 'Kantumruy Pro'", "ខ្មែរAa")]).catch(function () {}) : Promise.resolve();
-  Promise.all([fonts, load(D.logo), load("/img/icon.svg")]).then(function (a) {
+  Promise.all([fonts, logoOf(), load("/img/icon.svg")]).then(function (a) {
     var card = D.kind === "card" ? drawCard(a[1], a[2]) : null, sheet = card ? drawSheet(card) : draw(a[1], a[2]), url, own, small = document.getElementById("pbCard");
     try { url = sheet.toDataURL("image/png"); own = card ? card.toDataURL("image/png") : url; } catch (e) { return; }
     img.src = url; img.hidden = false; document.getElementById("pbWait").hidden = true; if (small) { small.src = own; small.hidden = false; }
