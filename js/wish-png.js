@@ -253,7 +253,7 @@
     function show(k) {
       cur = k; go.disabled = true; d.querySelectorAll("[data-m]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.m === k ? "true" : "false"); });
       pv.innerHTML = '<p><i class="sp"></i>' + L("កំពុងធ្វើរូបភាព...", "Making the picture...") + "</p>";
-      pic(k).then(function (r) { if (!open || cur !== k) return; var im = new Image(); im.alt = L("រូបភាពដែលនឹងរក្សាទុក", "The picture that will be saved"); im.src = r.u; pv.replaceChildren(im); go.disabled = false; var nm = o.name + (k === "portrait" ? "" : "-" + k) + (r.b.type === "image/jpeg" ? ".jpg" : ".png"); go.onclick = function () { window.wishGive(r.b, nm); };
+      pic(k).then(function (r) { if (!open || cur !== k) return; var im = new Image(); im.alt = L("រូបភាពដែលនឹងរក្សាទុក", "The picture that will be saved"); im.src = r.u; pv.replaceChildren(im); go.disabled = false; var nm = o.name + (k === "story" ? "" : "-" + k) + (r.b.type === "image/jpeg" ? ".jpg" : ".png"); go.onclick = function () { window.wishGive(r.b, nm); };
         var ps = d.querySelector("[data-ps]"); if (ps) { var f = new File([r.b], nm, { type: r.b.type }); ps.hidden = !sharable(f); ps.onclick = function () { navigator.share({ files: [f] }).catch(function () {}); }; } },
         function (e) { if (!open || cur !== k) return; console.error(e); pv.innerHTML = '<p class="er">' + L("មិនអាចធ្វើរូបភាពបានទេ។ ចុចទំហំខាងលើ ដើម្បីសាកម្តងទៀត។", "Could not make the picture. Press a size above to try again.") + "</p>"; });
     }
@@ -276,7 +276,7 @@
     sheet.innerHTML = '<div class="wl-box"><button type="button" class="wl-x" data-x aria-label="' + L("បិទ", "Close") + '">×</button>' + html + "</div>"; var f = sheet.querySelector("[data-m],[data-go],[data-x]"); if (f) f.focus();
   }
   var ic = function (k) { var t = document.getElementById("wlIc"); return t ? (t.content.querySelector('[data-k="' + k + '"]') || {}).innerHTML || "" : ""; };
-  var PIC = ["portrait", "story", "post"]; if (document.body.classList.contains("has-doc")) PIC.unshift("wide"); // a letter beside the wish
+  var PIC = ["story", "portrait", "post"]; /* 9:16 first (owner 2026-12-31) */ if (document.body.classList.contains("has-doc")) PIC.unshift("wide"); // a letter beside the wish
   // the owner connects Telegram once before downloading; then the choices open by themselves
   var poll = 0;
   function tg() {
