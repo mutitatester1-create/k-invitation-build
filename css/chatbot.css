@@ -68,3 +68,7 @@
 @media (min-width:768px){.bot-card.k-pkg{width:min(100%,330px)}}
 /* a message to all customers (src/promo.js) with its picture */
 .pk-pic{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:10px}
+
+/* Admin > Chat: send the chosen pictures in HD or compressed (public/js/chat.js) */
+.chat-hd{display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 12px 2px;background:#fff;font-size:14px;cursor:pointer}.chat-hd[hidden]{display:none}
+.chat-hd input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--brand)}.chat-hd small{margin-left:auto;color:var(--muted,#776a6e);white-space:nowrap}

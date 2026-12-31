@@ -232,20 +232,24 @@
   const en = lang === "en-GB", file = document.getElementById("chatFile"), strip = document.getElementById("chatPics"), note = document.getElementById("chatNote"), MAX = 5;
   let pics = [];
   const say = (t) => { note.textContent = t || ""; note.hidden = !t; };
-  // at most 1600 px and about 150-400 KB; text in a screenshot stays readable
-  async function shrink(f) {
+  // at most 1600 px and about 150-400 KB; text in a screenshot stays readable. HD (the admin's tick, #chatHd): up to 3840 px, at most
+  // about 3 MB, for finished pictures sent to a customer. Always drawn again, so a photo's place and phone details never go along
+  const hdBox = document.getElementById("chatHd"), hdTick = hdBox && hdBox.querySelector("input"), hdSize = hdBox && hdBox.querySelector("small");
+  async function shrink(f, hd) {
     const url = URL.createObjectURL(f), img = new Image();
     try {
       await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = url; });
-      const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+      const k = Math.min(1, (hd ? 3840 : 1600) / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
       c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
-      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
-      for (const ql of [0.8, 0.65, 0.5]) { const b = await new Promise((r) => c.toBlob(r, "image/jpeg", ql)); if (b && (b.size < 500000 || ql === 0.5)) return b; }
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = "high"; x.drawImage(img, 0, 0, c.width, c.height);
+      const most = hd ? 3e6 : 500000, steps = hd ? [0.92, 0.85, 0.75] : [0.8, 0.65, 0.5];
+      for (const ql of steps) { const b = await new Promise((r) => c.toBlob(r, "image/jpeg", ql)); if (b && (b.size < most || ql === steps[2])) return b; }
     } catch {} finally { URL.revokeObjectURL(url); }
     return null;
   }
   function draw() {
     ta.required = !pics.length; strip.hidden = !pics.length; strip.textContent = "";
+    if (hdBox) { hdBox.hidden = !pics.length; if (!pics.length) hdTick.checked = false; const n = pics.reduce((s, p) => s + p.blob.size, 0); hdSize.textContent = n < 1e6 ? Math.max(1, Math.round(n / 1000)) + " KB" : (n / 1e6).toFixed(1) + " MB"; }
     pics.forEach((p) => {
       const d = document.createElement("span"), i = new Image(), x = document.createElement("button"); i.src = p.url; i.alt = "";
       x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", en ? "Remove" : "ដកចេញ"); x.onclick = () => { if (btn.disabled) return; URL.revokeObjectURL(p.url); pics = pics.filter((o) => o !== p); draw(); };
@@ -256,16 +260,22 @@
     say(""); let bad = 0, over = 0;
     for (const f of list) {
       if (pics.length >= MAX) { over++; continue; }
-      const b = await shrink(f); if (b) { pics.push({ blob: b, url: URL.createObjectURL(b) }); draw(); } else bad++;
+      const hd = !!hdTick && hdTick.checked, b = await shrink(f, hd); if (b) { pics.push({ f, hd, blob: b, url: URL.createObjectURL(b) }); draw(); } else bad++;
     }
+    if (hdTick && !making && !btn.disabled && pics.some((p) => p.hd !== hdTick.checked)) making = remake(); // ticked while a picture was being made
     if (bad) say(en ? "This file is not a picture we can open." : "ឯកសារនេះមិនមែនជារូបភាពដែលអាចបើកបានទេ។"); else if (over) say(en ? `Up to ${MAX} pictures at a time.` : `ម្តងបានច្រើនបំផុត ${MAX} រូប។`);
   }
+  // ticked or unticked: the pictures already chosen are made again from the originals
+  let making = null;
+  const remake = async () => { btn.disabled = true; try { for (let p; (p = pics.find((o) => o.hd !== hdTick.checked));) { const hd = hdTick.checked, b = await shrink(p.f, hd); p.hd = hd; if (b) { URL.revokeObjectURL(p.url); p.blob = b; p.url = URL.createObjectURL(b); } } } finally { btn.disabled = false; making = null; draw(); } };
+  if (hdTick) hdTick.addEventListener("change", () => { if (making || btn.disabled) return; making = remake(); });
   if (file) {
     file.addEventListener("change", async () => { const l = [...file.files]; file.value = ""; await pick(l); });
     ta.addEventListener("paste", (e) => { const l = [...((e.clipboardData && e.clipboardData.files) || [])].filter((f) => f.type.startsWith("image/")); if (l.length) { e.preventDefault(); pick(l); } });
   }
   // one message for each picture; the text goes with the first
   async function sendPics() {
+    if (hdTick) hdTick.disabled = true;
     btn.disabled = true; say(en ? "Sending…" : "កំពុងផ្ញើ…");
     let err = "";
     while (pics.length) {
@@ -274,7 +284,7 @@
       if (!j || !j.ok || !j.msg) { err = (j && j.error && j.error !== "blocked" && j.error) || (en ? "Not sent. Please check the connection and tap Send again." : "មិនទាន់បានផ្ញើទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយចុចផ្ញើម្តងទៀត។"); break; }
       add(j.msg); (j.more || []).forEach(add); ta.value = ""; ta.style.height = ""; URL.revokeObjectURL(pics[0].url); pics.shift(); draw(); down();
     }
-    btn.disabled = false; say(err);
+    btn.disabled = false; if (hdTick) hdTick.disabled = false; say(err);
   }
   // ---- recording: the microphone takes the place of the box until it is sent or thrown away ----
   const mic = document.getElementById("chatMic"), recBox = document.getElementById("chatRec"), REC_MAX = 120;
