@@ -30,7 +30,7 @@
     window.wlFit();
   }
   // the owner's looks (public/js/wish-look.js): written into the page by views/invite/wish.ejs, redrawn here while editing
-  var WL = window.WishLook, looks = { photo: W.photoLook || {} }, ord = W.order || null, lookEl = document.getElementById("wlLook");
+  var WL = window.WishLook, looks = { photo: W.photoLook || {}, div: (W.div && W.div.look) || {} }, ord = W.order || null, lookEl = document.getElementById("wlLook");
   W.parts.forEach(function (q) { q.v.look = q.v.look || {}; looks[q.id] = q.v.look; });
   if (!lookEl) { lookEl = document.createElement("style"); lookEl.id = "wlLook"; document.head.append(lookEl); }
   function paint() { lookEl.textContent = WL.css(looks, ord); }
@@ -73,6 +73,26 @@
   var L_ = function (a, b) { return en ? b : a; };
   // the pencils live in a layer as big as the screen: one near the edge must not make the page wider on a small phone
   var layer = make("div", "wl-pens"); document.body.append(layer);
+  // one block of the letter a place earlier or later among the others
+  function steps(id, O) {
+    var vis = function (b) { var e = document.querySelector(".wl-body>.wl-" + b); return e && e.offsetHeight > 0; };
+    var step = function (d) { var i = O.indexOf(id), j = i + d; while (j >= 0 && j < O.length && !vis(O[j])) j += d; if (j < 0 || j >= O.length) return; O.splice(i, 1); O.splice(j, 0, id); ord = O.slice(); paint(); window.wlFit(); spot(); };
+    return grp(L_("លំដាប់", "Order"), btn("⇡ " + L_("ឡើង", "Earlier"), L_("ដាក់មុនអត្ថបទខាងលើ", "Before the block above"), function () { step(-1); }), btn("⇣ " + L_("ចុះ", "Later"), L_("ដាក់ក្រោយអត្ថបទខាងក្រោម", "After the block below"), function () { step(1); }));
+  }
+  // the separator under the wish (owner 2026-12-31): change its picture, size and place, or take it off; put back from the Add row of any text
+  var sep = W.div ? document.querySelector(".wl-body>.wl-div") : null;
+  function sepDraw(v) { sep.hidden = v === "none"; sep.classList.toggle("own", !!v && v !== "none"); sep.style.backgroundImage = v && v !== "none" ? "url(/img/deco/dividers/" + v + ")" : ""; }
+  function sepOpen() {
+    if (sheet) return; var n = L("បន្ទាត់លម្អ", "Separator"), was = W.div.cur, now = was === "none" ? "" : was, wasL = looks.div, wasO = ord, O = (ord || WL.BLOCKS).slice(), D = JSON.parse(JSON.stringify(looks.div || {}));
+    var hd = make("div", "wl-ehead"), c = make("button", "wl-x", "×"), er = make("p", "wl-er"), ft = make("div", "wl-ft"), s = make("button", "wl-go", L("រក្សាទុក", "Save")), g = make("div", "wl-dvs"), redraw = function () { looks.div = D; paint(); window.wlFit(); spot(); };
+    sheet = make("div", "wl-edt wl-elist"); sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-label", n); er.hidden = true; s.type = c.type = "button"; c.setAttribute("aria-label", L("បិទ", "Close")); c.onclick = function () { close(); };
+    hd.append(make("h3", "", n)); var lay = layout(sep, D, redraw, false, hd); hd.append(c); lay.querySelectorAll(".ic").forEach(function (b) { b.parentNode.hidden = true; }); lay.prepend(steps("div", O));
+    [""].concat(W.div.list).forEach(function (f, i) { var b = btn(f ? '<img src="/img/deco/dividers/' + f + '" alt="" loading="lazy">' : L("តាមគំរូ", "Default"), f ? n + " " + i : L("តាមគំរូ", "Default"), function () { now = f; g.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b)); }); sepDraw(now); redraw(); }, f === now ? "on" : ""); b.setAttribute("aria-pressed", String(f === now)); g.append(b); });
+    var save = function (v) { s.disabled = true; er.hidden = true; fetch(W.url, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ part: "div", pic: v, look: D, order: ord }) }).then(function (r) { if (!r.ok) throw 0; W.div.cur = v; looks.div = D; sepDraw(v); paint(); window.wlFit(); close(true); if (window.__ogCheck) window.__ogCheck(); }).catch(function () { er.textContent = L("រក្សាទុកមិនបាន។ សូមព្យាយាមម្តងទៀត។", "Could not save. Please try again."); er.hidden = false; s.disabled = false; }); };
+    s.onclick = function () { save(now); }; if (was !== "none") ft.append(btn(W.icons.trash + "<span>" + L("លុប", "Delete") + "</span>", L("លុបបន្ទាត់លម្អ", "Delete the separator"), function () { sure(L("លុបបន្ទាត់លម្អ?", "Delete the separator?"), "", function () { save("none"); }); }, "wl-del"));
+    ft.append(s); sheet.append(hd, make("label", "", L("ជ្រើសរើសរូប", "Choose a picture")), g, lay, er, ft); document.body.append(sheet); document.querySelectorAll(".wl-sv,.wl-ed,.wl-mu,.wl-add-b").forEach(function (e) { e.style.visibility = "hidden"; });
+    done = function () { looks.div = wasL; ord = wasO; sepDraw(was); paint(); window.wlFit(); }; sepDraw(now); sep.classList.add("wl-on"); redraw();
+  }
   // the photo: its pencil stands on the frame's lower right; picture, place, zoom, frame and frame size (wish-photo.js)
   var fr = document.querySelector(".wl-fr"), ph = make("button", "wl-pen wl-pph", "<i>" + W.pen + "</i>");
   function photo() {
@@ -84,10 +104,8 @@
     w = window.wishPhoto({ fr: fr, box: box, cfg: W.photo, icons: W.icons, size: true, onLook: function () { if (w) spot(); } });
     // where the photo stands among the letter's blocks (above or below the texts, like a Flutter Column) and its spacing
     var PL = JSON.parse(JSON.stringify(looks.photo || {})), wasL = looks.photo, wasO = ord, O = (ord || WL.BLOCKS).slice(), ph0 = document.querySelector(".wl-ph");
-    var vis = function (b) { var e = document.querySelector(".wl-body>.wl-" + b); return e && e.offsetHeight > 0; };
-    var step = function (d) { var i = O.indexOf("ph"), j = i + d; while (j >= 0 && j < O.length && !vis(O[j])) j += d; if (j < 0 || j >= O.length) return; O.splice(i, 1); O.splice(j, 0, "ph"); ord = O.slice(); paint(); window.wlFit(); spot(); };
     var lay = layout(ph0, PL, function () { looks.photo = PL; paint(); window.wlFit(); spot(); }, true);
-    lay.prepend(grp(L_("លំដាប់", "Order"), btn("⇡ " + L_("ឡើង", "Earlier"), L_("ដាក់មុនអត្ថបទខាងលើ", "Before the block above"), function () { step(-1); }), btn("⇣ " + L_("ចុះ", "Later"), L_("ដាក់ក្រោយអត្ថបទខាងក្រោម", "After the block below"), function () { step(1); })));
+    lay.prepend(steps("ph", O));
     var lh = make("label", "", L_("ទីតាំងរូប", "Photo place")); box.after(lh, lay);
     done = function () { w.end(false); looks.photo = wasL; ord = wasO; paint(); window.wlFit(); }; spot();
     s.onclick = function () { s.disabled = true; w.save().then(function (ok) {
@@ -100,7 +118,7 @@
     var last = [], h = document.querySelector(".wl-hole").getBoundingClientRect(), hx = h.left + h.width * .98, hy = h.top + h.height * .94;
     if (dp) { var q = dc.firstElementChild.getBoundingClientRect(); dp.style.left = q.right - 6 + "px"; dp.style.top = q.bottom - 6 + "px"; last.push([q.right - 6, q.bottom - 6]); }
     ph.style.left = hx + "px"; ph.style.top = hy + "px"; ph.hidden = !h.width; last.push([hx, hy]);
-    W.parts.map(function (x) { var e = el(x.id), tn = x.id === "headline" && document.body.classList.contains("art") ? document.querySelector(".wl-num.hny") : null; if (tn) return { id: x.id, b: tn.getBoundingClientRect(), pic: 1 }; var r = document.createRange(), b = null; if (e && !e.hidden && +getComputedStyle(e).opacity > .9) { r.selectNodeContents(e); b = r.getBoundingClientRect(); } return { id: x.id, b: b }; })
+    W.parts.map(function (x) { var e = el(x.id), tn = x.id === "headline" && document.body.classList.contains("art") ? document.querySelector(".wl-num.hny") : null; if (tn) return { id: x.id, b: tn.getBoundingClientRect(), pic: 1 }; var r = document.createRange(), b = null; if (e && !e.hidden && +getComputedStyle(e).opacity > .9) { r.selectNodeContents(e); b = r.getBoundingClientRect(); } return { id: x.id, b: b }; }).concat(big ? [{ id: "num", b: big.hidden ? null : big.getBoundingClientRect(), pic: 1 }] : []).concat(sep ? [{ id: "div", b: sep.hidden ? null : sep.getBoundingClientRect(), pic: 1 }] : [])
       .sort(function (a, b) { return (a.b ? a.b.top : 0) - (b.b ? b.b.top : 0); }).forEach(function (o) {
         var n = pens[o.id]; n.hidden = !o.b || !o.b.width; if (n.hidden) return; n.style.display = "";
         var y = o.b.top + (o.id === "text" || o.id === "thank" ? 12 : o.b.height / 2), R = Math.min(innerWidth - 16, o.b.right + (o.pic ? 6 : 15)), l = Math.max(16, o.b.left - 15);
@@ -123,10 +141,33 @@
     setTimeout(function () { var o = box.querySelector(".on"); if (o) box.scrollLeft = o.offsetLeft - 60; }, 0);
     return box;
   }
+  // "are you sure", in the letter's own style; Cancel is the one ready to press
+  var ask = null;
+  function sure(title, text, yes) {
+    var was = document.activeElement, b = make("div", "wl-sure"), box = make("div", "wl-sbx"), row = make("div", "wl-ft"), end = function () { b.remove(); ask = null; if (was && was.isConnected) was.focus({ preventScroll: true }); };
+    var no = btn(L("បោះបង់", "Cancel"), L("បោះបង់", "Cancel"), end, "wl-no"), go = btn(W.icons.trash + "<span>" + L("លុប", "Delete") + "</span>", L("លុប", "Delete"), function () { end(); yes(); }, "wl-del on");
+    box.setAttribute("role", "alertdialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", title); box.append(make("h3", "", title)); if (text) box.append(make("p", "", esc(text)));
+    row.append(no, go); box.append(row); b.append(box); b.onclick = function (e) { if (e.target === b) end(); }; document.body.append(b); ask = end; no.focus();
+    b.addEventListener("keydown", function (e) { if (e.key === "Tab") { e.preventDefault(); (document.activeElement === no ? go : no).focus(); } });
+  }
+  // the big year of the New Year designs: it can only be taken off, or put back from the Add row of any text
+  var big = W.num ? document.querySelector(".wl-num:not(.hny)") : null;
+  function year(on) {
+    return fetch(W.url, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ part: "num", on: on ? 1 : 0 }) }).then(function (r) { if (!r.ok) throw 0; W.num.on = on; big.hidden = !on; window.wlFit(); if (sheet) close(); else place(); })
+      .catch(function () { var e = sheet && sheet.querySelector(".wl-er"); if (e) { e.textContent = L("រក្សាទុកមិនបាន។ សូមព្យាយាមម្តងទៀត។", "Could not save. Please try again."); e.hidden = false; } });
+  }
+  function yearOpen() {
+    if (sheet) return; var n = L("លេខឆ្នាំ", "Year number"), c = make("button", "wl-x", "×"), er = make("p", "wl-er"), ft = make("div", "wl-ft"); er.hidden = true;
+    sheet = make("div", "wl-edt"); sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-label", n); c.type = "button"; c.setAttribute("aria-label", L("បិទ", "Close")); c.onclick = function () { close(); };
+    ft.append(btn(W.icons.trash + "<span>" + L("លុប", "Delete") + "</span>", L("លុបលេខឆ្នាំ", "Delete the year number"), function () { sure(L("លុបលេខឆ្នាំ?", "Delete the year number?"), W.num.year, function () { year(false); }); }, "wl-del"));
+    sheet.append(make("h3", "", n), c, er, ft); document.body.append(sheet); document.querySelectorAll(".wl-sv,.wl-ed,.wl-mu,.wl-add-b").forEach(function (e) { e.style.visibility = "hidden"; }); big.classList.add("wl-on"); spot();
+  }
   function open(p) {
     close();
     var x = W.parts.filter(function (q) { return q.id === p; })[0], v = Object.assign({ def: "" }, x.v, p === "headline" && W.title ? { title: ttl } : {}), was = Object.assign({}, v), changed = function () { show(p, v); if (tp) tp(); spot(); }, tp = null;
     v.look = JSON.parse(JSON.stringify(x.v.look || {})); was.look = JSON.parse(JSON.stringify(x.v.look || {}));
+    // a letter in one language shows the other one where its own is missing: that is the text to change here, and an emptied text is empty in both
+    var one = W.mode === "both" ? "" : W.mode === "en" ? "en" : "km", two = one === "en" ? "km" : "en"; if (one && !v[one]) v[one] = v[two] || "";
     done = function () { show(p, was); };
     sheet = make("div", "wl-edt"); sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-label", x.name);
     // size and up / down stand beside Close and stay there; everything else is one list to scroll, no tabs (owner 2026-12-28)
@@ -135,7 +176,7 @@
     var lay = layout(el(p), v.look, changed, false, hd); hd.append(c); sheet.append(hd, pT, style(v.look, changed, W.mode === "en" ? "Aa" : "អក្សរ"), lay);
     // the texts that are empty now have no pencil on the letter: they are added from here
     var none = W.parts.filter(function (q) { return q.id !== p && !(q.v.km || q.v.en) && !/^add[a-c]$/.test(q.id); }), row = make("div", "wl-prt");
-    if (none.length) { none.forEach(function (q) { row.append(btn("+ " + esc(q.name), q.name, function () { open(q.id); })); }); sheet.append(make("label", "", L("បន្ថែម", "Add")), row); }
+    if (none.length || (big && !W.num.on) || (sep && W.div.cur === "none")) { if (sep && W.div.cur === "none") row.append(btn("+ " + L("បន្ទាត់លម្អ", "Separator"), L("បន្ទាត់លម្អ", "Separator"), function () { close(); sepOpen(); })); if (big && !W.num.on) row.append(btn("+ " + L("លេខឆ្នាំ", "Year number"), L("លេខឆ្នាំ", "Year number"), function () { year(true); })); none.forEach(function (q) { row.append(btn("+ " + esc(q.name), q.name, function () { open(q.id); })); }); sheet.append(make("label", "", L("បន្ថែម", "Add")), row); }
     // the New Year title: written, or one of the pictures (owner 2026-12-29: a pencil to change its style)
     if (p === "headline" && W.title) {
       var tl = make("label", "", L("រចនាបថចំណងជើង", "Title style")), tb = make("div", "wl-ttl");
@@ -151,10 +192,12 @@
       if (W.mode !== "both" && W.mode !== l[0]) return;
       var a = make("label", "", W.mode === "both" ? l[1] : L("អត្ថបទ", "Text")), t = make("textarea"); t.value = v[l[0]] || ""; t.maxLength = x.max; t.lang = l[0];
       var rows = function () { t.rows = Math.max(x.max > 400 ? 3 : 1, Math.min(6, t.value.split("\n").length)); }; rows(); // Enter starts a new line on the letter too
-      t.oninput = function () { v[l[0]] = t.value; rows(); changed(); }; a.append(t); pT.append(a);
+      t.oninput = function () { v[l[0]] = t.value; if (one) v[two] = t.value.trim() ? was[two] : ""; rows(); changed(); }; a.append(t); pT.append(a);
       var h = make("label", "wl-fl", L("ពុម្ពអក្សរ", "Font") + (W.mode === "both" ? " · " + l[1] : "")); pT.append(h, fonts(l[2], v["f" + l[0]] || "", l[3], function (f) { v["f" + l[0]] = f; changed(); if (document.fonts) document.fonts.load("20px '" + f + "'", l[3]).then(window.wlFit, function () {}); }));
     });
-    var er = make("p", "wl-er"); er.hidden = true; var s = make("button", "wl-go", L("រក្សាទុក", "Save")); s.type = "button"; sheet.append(er, s);
+    var er = make("p", "wl-er"); er.hidden = true; var s = make("button", "wl-go", L("រក្សាទុក", "Save")); s.type = "button"; var ft = make("div", "wl-ft"); ft.append(s); sheet.append(er, ft);
+    // take the text off the letter (asked first); the recipient and the sender have to stay
+    if (!/^(name|from)$/.test(p) && (x.v.km || x.v.en)) ft.prepend(btn(W.icons.trash + "<span>" + L("លុប", "Delete") + "</span>", L("លុបអត្ថបទនេះ", "Delete this text"), function () { sure(L("លុបអត្ថបទនេះ?", "Delete this text?"), W.mode === "en" ? x.v.en || x.v.km : x.v.km || x.v.en, function () { v.km = v.en = ""; changed(); s.onclick(); }); }, "wl-del"));
     s.onclick = function () {
       s.disabled = true; er.hidden = true;
       fetch(W.url, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ part: p, km: v.km, en: v.en, fkm: v.fkm, fen: v.fen, look: v.look, title: v.title }) })
@@ -180,6 +223,8 @@
     var b = pens[x.id] = make("button", "wl-pen", "<i>" + W.pen + "</i>"), e = el(x.id); b.type = "button"; b.setAttribute("aria-label", L("កែ ", "Edit ") + x.name); b.onclick = function () { open(x.id); }; layer.append(b);
     if (e) { e.classList.add("wl-can"); e.addEventListener("click", function () { if (!sheet) open(x.id); }); }
   });
+  if (big) { var yb = pens.num = make("button", "wl-pen", "<i>" + W.pen + "</i>"); yb.type = "button"; yb.setAttribute("aria-label", L("កែ លេខឆ្នាំ", "Edit the year number")); yb.onclick = yearOpen; layer.append(yb); big.classList.add("wl-can"); big.addEventListener("click", function (e) { e.stopPropagation(); yearOpen(); }); }
+  if (sep) { var sb = pens.div = make("button", "wl-pen", "<i>" + W.pen + "</i>"); sb.type = "button"; sb.setAttribute("aria-label", L("កែបន្ទាត់លម្អ", "Edit the separator")); sb.onclick = sepOpen; layer.append(sb); sep.classList.add("wl-can"); sep.addEventListener("click", sepOpen); }
   var num = document.querySelector(".wl-num.hny"); if (num) { num.classList.add("wl-can"); num.addEventListener("click", function () { if (!sheet) open("headline"); }); }
   // the owner's own letter beside the wish: choose, change or remove its picture
   var dc = document.getElementById("wlDoc"), dp = null;
@@ -202,5 +247,5 @@
   // + Text: the owner's own extra line under the wish (up to three)
   var extra = W.parts.filter(function (q) { return /^add[a-c]$/.test(q.id); }), add = extra.length ? make("button", "wl-add-b", "+ " + L("អក្សរ", "Text")) : null;
   if (add) { add.type = "button"; add.setAttribute("aria-label", L("បន្ថែមអក្សរ", "Add text")); add.onclick = function () { var f = extra.filter(function (q) { return !(q.v.km || q.v.en); })[0]; open((f || extra[extra.length - 1]).id); }; document.body.append(add); }
-  var n = 0; (function tick() { if (!sheet) place(); if (n++ < 30) setTimeout(tick, 400); })(); addEventListener("resize", function () { if (sheet) spot(); else place(); }); addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  var n = 0; (function tick() { if (!sheet) place(); if (n++ < 30) setTimeout(tick, 400); })(); addEventListener("resize", function () { if (sheet) spot(); else place(); }); addEventListener("keydown", function (e) { if (e.key === "Escape") { if (ask) ask(); else close(); } });
 })();

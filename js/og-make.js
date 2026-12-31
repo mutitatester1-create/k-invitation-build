@@ -72,7 +72,7 @@
     if (A.nophoto) d.photo = "";
     d.A = { head: pc(A.head), name: pc(A.name), info: pc(A.info), y: A.y || 0, corner: pc(A.corner), florals: pc(A.florals), pw: pc(A.pw, 42), zoom: pc(A.zoom), right: A.side === "right", nomono: !!A.nomono };
     var pos = d.photoPos || [50, 22]; d.pos = [A.px === undefined ? pos[0] : A.px, A.py === undefined ? pos[1] : A.py];
-    return Promise.all([loadFonts(d), loadImg(d.layout === "letter" ? "" : d.photo), loadImg(d.grain), loadImg(d.wish ? "/img/wish/wc/corner_017.webp" : deco.corner), loadImg(d.wish ? d.wish.bg : deco.florals), loadImg(d.wish ? d.wish.frame.src : deco.frame), loadImg(d.wish && !d.photo ? d.wish.art : "")].concat(d.wish ? [d.wish.light ? "/img/wish/kny/pat-brown.svg" : "/img/wish/kny/pat-gold.svg", "/img/wish/wc/decor_308.webp", d.wish.ny ? "/img/wish/kny/fw-gold.webp" : "", "/img/icon.svg"].map(loadImg) : [])).then(function (r) {
+    return Promise.all([loadFonts(d), loadImg(d.layout === "letter" ? "" : d.photo), loadImg(d.grain), loadImg(d.wish ? "/img/wish/wc/corner_017.webp" : deco.corner), loadImg(d.wish ? d.wish.bg : deco.florals), loadImg(d.wish ? d.wish.frame.src : deco.frame), loadImg(d.wish && !d.photo ? d.wish.art : "")].concat(d.wish ? [d.wish.light ? "/img/wish/kny/pat-brown.svg" : "/img/wish/kny/pat-gold.svg", d.wish.div == null ? "/img/wish/wc/decor_308.webp" : d.wish.div, d.wish.ny ? "/img/wish/kny/fw-gold.webp" : "", "/img/icon.svg"].map(loadImg) : [])).then(function (r) {
       d0.missing = [r[0] ? "" : "font", d.photo && d.layout !== "letter" && !r[1] ? "photo" : ""].filter(Boolean);
       var c = document.createElement("canvas"); c.width = d.w; c.height = d.h;
       var x = c.getContext("2d");
@@ -303,7 +303,7 @@
     if (d.headline && w.sub) row(8, function () {});
     if (w.sub) row(46 * A.head, function (y) { text(x, w.sub, hf, 32 * A.head, 16, gold, cx, y, maxW); });
     if (w.deal) row(56 * A.info, function (y) { text(x, w.deal, hf, 42 * A.info, 18, gold, cx, y, maxW); });
-    row(46, function (y) { if (art.div) { var dw = 300, dh = dw * art.div.height / art.div.width; x.drawImage(art.div, cx - dw / 2, y - dh / 2, dw, dh); return; } x.strokeStyle = gold; x.lineWidth = 1.5; x.beginPath(); x.moveTo(cx - 130, y); x.lineTo(cx + 130, y); x.stroke(); });
+    row(46, function (y) { if (d.wish.div === "") return; if (art.div) { var dw = 300, dh = dw * art.div.height / art.div.width; if (dh > 46) { dw *= 46 / dh; dh = 46; } x.drawImage(art.div, cx - dw / 2, y - dh / 2, dw, dh); return; } x.strokeStyle = gold; x.lineWidth = 1.5; x.beginPath(); x.moveTo(cx - 130, y); x.lineTo(cx + 130, y); x.stroke(); });
     if (d.name1) big(d.name1, 60 * A.name);
     if (w.pos) row(42 * A.info, function (y) { text(x, w.pos, bf, 31 * A.info, 15, P.ink, cx, y, maxW); });
     if (w.from) { row(18, function () {}); if (w.lead) row(38 * A.info, function (y) { text(x, w.lead, bf, 26 * A.info, 14, P.ink, cx, y, maxW); }); row(44 * A.info, function (y) { text(x, w.from, hf, 29 * A.info, 14, gold, cx, y, maxW); }); }

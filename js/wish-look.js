@@ -59,7 +59,7 @@
     Object.keys(looks || {}).forEach(function (p) {
       if (!/^[a-z]+$/.test(p)) return; var v = clean(looks[p]); if (!Object.keys(v).length) return;
       if (p === "headline") out.push(rule(".wl .wl-hl .wl-num.hny", { s: v.s, y: v.y, mt: v.mt, mb: v.mb })); // the New Year title as a picture
-      out.push(rule(p === "photo" ? ".wl .wl-body>.wl-ph" : '.wl [data-p="' + p + '"]', v));
+      out.push(rule(p === "photo" ? ".wl .wl-body>.wl-ph" : p === "div" ? ".wl .wl-body>.wl-div" : '.wl [data-p="' + p + '"]', v));
     });
     if (out.join("").indexOf("wlSheen") >= 0) out.push("@keyframes wlSheen{to{background-position:100% 0}}@media(prefers-reduced-motion:reduce){.wl [data-p]{animation:none!important}}");
     var o = order(ord); if (o) out.push(o.map(function (b, i) { return ".wl .wl-body>.wl-" + b + "{order:" + i + "}"; }).join(""));
