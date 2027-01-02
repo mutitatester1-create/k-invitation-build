@@ -1,4 +1,4 @@
-// Admin > Price sheets: draws the prices as pictures (2160 px wide, sharp on any phone) and saves, shares or copies them.
+// Admin > Price sheets and Partner > Prices: draws the prices as pictures (2160 px wide, sharp on any phone) and saves, shares or copies them.
 (function () {
   "use strict";
   var D = JSON.parse(document.getElementById("psData").textContent), W = 1080, K = 2, RED = "#8f1d33", INK = "#2b2222", MUTED = "#7b6c68", GOLD = "#c79a45", BG = "#fbf7f4", LINE = "#eadfd9", GREEN = "#23804d";
@@ -73,7 +73,7 @@
   var canShare = function (f) { try { return !!(navigator.canShare && navigator.canShare({ files: [f] })); } catch (e) { return false; } };
   function mark(root, key, v) { all("[data-" + key + "]", root).forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset[key] === v)); }); }
   function show() {
-    var my = ++turn; mark($("#psWho"), "who", who); mark($("#psLang"), "lang", lang); $("#psPartner").hidden = who !== "partner"; document.body.removeAttribute("data-ready");
+    var my = ++turn; mark($("#psWho"), "who", who); mark($("#psLang"), "lang", lang); $("#psPartner").hidden = who !== "partner" || sel.options.length < 2; document.body.removeAttribute("data-ready");
     return Promise.all(all(".ps-card").map(function (card) { var kind = card.dataset.kind, save = $("[data-do=save]", card); save.disabled = true;
       return new Promise(function (ok) { draw(kind, who, lang, Number(sel.value), icon).toBlob(ok, "image/png"); }).then(function (b) { if (my !== turn || !b) return;
         var f = files[kind] = new File([b], ["k-invitation-price", who, kind, lang].join("-") + ".png", { type: "image/png" }), im = $("img", card); if (im.src) URL.revokeObjectURL(im.src); im.src = URL.createObjectURL(b); im.hidden = false; save.disabled = false;
