@@ -181,6 +181,7 @@
 .rl-envelope .rl-win{top:calc(var(--et) + var(--H) * .07);bottom:calc(100% - var(--et) - var(--H) * .07 - var(--W) * 1.02);left:calc(50% - var(--W) * .41);right:calc(50% - var(--W) * .41);
   border-radius:3px;box-shadow:0 0 0 calc(var(--W) * .025) #fbf6e8,0 10px 30px rgba(0,0,0,.35);
   transition:top 1.4s cubic-bezier(.65,0,.25,1),right 1.4s cubic-bezier(.65,0,.25,1),bottom 1.4s cubic-bezier(.65,0,.25,1),left 1.4s cubic-bezier(.65,0,.25,1),border-radius 1.4s ease,box-shadow 1.2s ease,transform .95s cubic-bezier(.3,0,.2,1)}
+.rl-envelope:not(.rl-open) .rl-win{transition:none} /* fitted to the screen at once, never seen moving behind the envelope */
 .rl-envelope.rl-rise .rl-win{transform:translateY(calc(var(--H) * -.62))}
 .rl-envelope.rl-full .rl-win{top:0;right:0;bottom:0;left:0;border-radius:0;box-shadow:none;transform:none}
 /* growing: the lift is undone on the same curve and time as the grow, so the photo goes straight up (it dipped down first) */
@@ -217,7 +218,11 @@
 /* the words: names above the envelope, guest, date and Open below; taps go through to the envelope */
 .rl-envelope .rl-front{z-index:5;pointer-events:none}
 .rl-envelope .rl-front button,.rl-envelope .rl-front a{pointer-events:auto}
-.rl-envelope .rl-top{top:calc(max(18px,var(--et) - 132px * var(--k)) + env(safe-area-inset-top))}
+/* the title and names end just above the envelope and grow upwards, so they never run onto it (owner 2027-01-02); on a screen too
+   short for them reel.js (fitEnv) makes the envelope smaller. The front's padding only tells that script the phone's safe area */
+.rl-envelope .rl-front{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.rl-envelope .rl-top{top:auto;bottom:calc(100% - var(--et) + 18px)}
+.rl-envelope:not(.rl-n3):not(:has(.c-names .en)) .rl-top{bottom:calc(100% - var(--et) + 46px * var(--k))}
 .rl-envelope .rl-bottom{bottom:auto;top:calc(var(--et) + var(--H) + 14px)}
 @media (max-height:700px){.rl-envelope .rl-bottom .cp-dear{display:none}.rl-envelope .c-date{margin-bottom:8px}}
 .rl-envelope .btn-open{background:linear-gradient(180deg,#f8e6ae,#d9b05a 55%,#b98a32)}
@@ -653,7 +658,6 @@ body.rl-l-angkor h1.names.n-side .n::after{display:none}
 .cover-reel.rl-n3 .rl-cap>span{white-space:nowrap;max-width:none}
 .cover-reel.rl-n3 .rl-cap>i{line-height:1.2;margin:0}
 /* room for the extra lines: the envelope's words start higher and a little smaller, Silk Arch's picture ends higher (its script reads this height) */
-.rl-envelope.rl-n3 .rl-top{top:calc(max(14px,var(--et) - 176px * var(--k)) + env(safe-area-inset-top))}
 .rl-envelope.rl-n3 .c-names{font-size:calc(1.4rem * var(--k))}
 .rl-arch:has(.rl-art) .c-names{padding-bottom:10px}.rl-arch.rl-n3:has(.rl-art) .c-names{font-size:calc(1.35rem * var(--k));padding-bottom:14px}
 

@@ -135,6 +135,10 @@ body.layout-artkit:not(.tpl-dark){background:color-mix(in srgb,var(--k-bg) 90%,#
 .layout-artkit .plaque2.p9{border-width:var(--nf-bwc);border-image:var(--nf) var(--nf-slice) fill / var(--nf-bwc) stretch;min-height:80px;min-width:min(var(--nf-minwc),100%);filter:none}
 .layout-artkit .gbs-img .gb-img.gb9 strong,.layout-artkit .plaque2.p9 .pq-mid strong{font-family:var(--fk);font-weight:400;font-size:1.15em;color:var(--k-name-ink)!important;background:none;-webkit-text-fill-color:currentColor;text-shadow:0 2px 3px rgba(0,0,0,.5)}
 .layout-artkit .plaque2.p9 .pq-mid{background:none}
+/* thin name boxes whose two gold lines sat right against the letters: more room above and below the name (owner 2027-01-02) */
+.layout-artkit :is(.plaque2.p9,.gb-img.gb9):has(.nfs i[style*="kit-navy-lily"],.nfs i[style*="kit-kbach-maroon"]){min-height:calc(var(--nh) * 1.45)}
+/* light designs: a soft patch of paper behind the name, so the corner flowers never run through the letters */
+.layout-artkit:not(.tpl-dark) .cover .plaque2.p9::before{content:"";position:absolute;inset:12% 5%;background:var(--k-bg);opacity:.85;filter:blur(5px);border-radius:12px}
 
 /* ---------- middle decoration frame (the couple's initials on the cover) ---------- */
 .layout-artkit .c-mono{width:min(170px,46%);margin:6px auto 4px;--mono-fit:.5}
@@ -304,6 +308,7 @@ body.layout-artkit:not(.tpl-dark){background:color-mix(in srgb,var(--k-bg) 90%,#
 .cover-card .nb-bg{position:absolute;left:0;width:100%;transform:none;border-radius:inherit}
 .layout-artkit .cover-card .nb-art.sl{z-index:30}
 .layout-artkit .cover-inner{position:relative;z-index:2}
+.layout-artkit .cover .cover-inner{z-index:31} /* the guest's name box stands in front of the corner flowers, which covered it (owner 2027-01-02) */
 /* the seal and its "open" label are hidden on art-kit covers: guests swipe up or tap anywhere (artkit.ejs "doors");
    the button stays in the page for keyboards and screen readers */
 .layout-artkit .cover .btn-open{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0}
@@ -346,7 +351,7 @@ body.layout-artkit:not(.tpl-dark){background:color-mix(in srgb,var(--k-bg) 90%,#
 .nk-script-in{width:calc(var(--mo-w) - 14%)}
 .nk-script,.layout-artkit .nk-script{width:min(600px,100%);margin-left:auto;margin-right:auto} /* stays inside the page column, clear of the side frame */
 /* guest name in the name box: gold, sized from the box height (not the page text, which grows on tablets) */
-.layout-artkit .gbs-img .gb-img.gb9 strong,.layout-artkit .plaque2.p9 .pq-mid strong{font-size:calc(var(--nh,80px) * .3);
+.layout-artkit .gbs-img .gb-img.gb9 strong,.layout-artkit .plaque2.p9 .pq-mid strong{font-size:calc(var(--nh,80px) * .235);
   /* + the streak of light that gNameShine (invite.css) moves over the gold; the position is not !important so it can move */
   background-image:linear-gradient(105deg,rgba(255,253,240,0) 40%,rgba(255,253,240,.95) 50%,rgba(255,253,240,0) 60%),var(--nb-gold)!important;background-size:250% 100%,100% 100%!important;background-position:130% 50%,0 50%;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;
   filter:drop-shadow(0 .6px 0 #6b4a14) drop-shadow(0 2px 3px rgba(0,0,0,.45));text-shadow:none!important}

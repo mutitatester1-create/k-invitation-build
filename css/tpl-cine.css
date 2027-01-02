@@ -270,6 +270,9 @@ body.cine-card .cover.opening .cover-card{animation:ccAway .9s cubic-bezier(.6,0
 .layout-cine .c-div{width:min(300px,82%);margin:0 auto 12px}
 .layout-cine .deco-div{width:min(320px,80%)}
 .layout-cine.cine-card .cover-card .c-gplaque{margin-left:-46px;margin-right:-46px}
+/* the guest's name box on the cover: smaller, all of it in scale, and never wider than the room between the corners (owner 2027-01-02) */
+.layout-cine .cover .gb-img.gb9.p2pl{zoom:.82;min-width:min(360px,100%)!important}
+.layout-cine.cine-card .cover-card .c-gplaque{margin-left:-20px;margin-right:-20px}
 
 /* ---------- the letter comes alive: each card's parts rise in one after another, then keep gently moving ----------
    starts only when the card is in view (.reveal.in) and the film has ended (body.cine-letter); fill "backwards" so a

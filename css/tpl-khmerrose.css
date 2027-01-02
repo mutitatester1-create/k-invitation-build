@@ -12,6 +12,6 @@ body.gd-khmerrose .gd-pic .gd-fl{display:none}
 /* the title: above the gold arch on the blush silk, ivory gold on a soft wine shade (gold on the gold arch could not be read) */
 .gd-khmerrose .gd-lotus{display:none}
 .gd-khmerrose .gd-top{position:relative;padding-bottom:calc(var(--u)*9);top:max(calc(12px + env(safe-area-inset-top) - 50svh + var(--pw)*.522),calc(var(--pw)*-.2))}
-.gd-khmerrose .gd-top::before{content:"";position:absolute;left:4%;right:4%;top:calc(var(--u)*-6);bottom:0;background:radial-gradient(closest-side,rgba(92,12,28,.62),rgba(92,12,28,.34) 55%,transparent)}
+.gd-khmerrose .gd-top::before{content:"";position:absolute;left:4%;right:4%;top:calc(var(--u)*-6);bottom:0;background:radial-gradient(closest-side,rgba(30,30,34,.66),rgba(92,92,98,.36) 58%,transparent)}
 .gd-khmerrose.layout-doors .cover .gd-top .gd-arc.gd-arc{color:#ffeec2;filter:drop-shadow(0 1px 0 #5a0a18) drop-shadow(0 0 3px rgba(74,6,20,.9))!important}
 .gd-khmerrose.layout-doors .cover .gd-top .gd-arc.on .g{background-image:linear-gradient(105deg,transparent 42%,#fff 50%,transparent 58%),linear-gradient(180deg,#fffdf0 30%,#ffdf96 72%)!important}

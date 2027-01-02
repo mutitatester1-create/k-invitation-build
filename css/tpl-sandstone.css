@@ -93,3 +93,6 @@ html[lang=km] .gd-sandstone .gd-ring .gd-st{background-image:linear-gradient(135
 .gd-sandstone .gd-sl-names{gap:0}
 .gd-sandstone .gd-sl-names span{flex:0 1 auto}
 .gd-sandstone .gd-sl-names i{margin:0 .7em;position:relative;top:.05em}
+
+/* the first card starts near the top of the letter: the page's own space and the card's margin stood on top of each other (owner 2027-01-02) */
+.gd-sandstone.layout-doors main>section.hero{margin-top:0}

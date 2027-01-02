@@ -17,9 +17,12 @@
     const bend = () => {
       host.style.whiteSpace = "nowrap"; host.style.fontSize = ""; arc.style.paddingBottom = "";
       gs.forEach((s) => { s.style.setProperty("--y", "0px"); s.style.setProperty("--a", "0deg"); });
-      const room = arc.clientWidth * .94, span = () => gs[gs.length - 1].getBoundingClientRect().right - gs[0].getBoundingClientRect().left;
+      const hug = arc.closest(".rl-top,.rl-bottom,.rl-foot,.cover-reel"), room = Math.max(arc.clientWidth, hug && arc.clientWidth < hug.clientWidth * .8 ? hug.clientWidth * .78 : 0) * .94, span = () => gs[gs.length - 1].getBoundingClientRect().right - gs[0].getBoundingClientRect().left;
       let w = span(); if (!w || !room) return;
-      if (w > room) { host.style.fontSize = parseFloat(getComputedStyle(host).fontSize) * room / w + "px"; w = span(); }
+      const mb = document.querySelector(".music-btn"), mr = mb && mb.getBoundingClientRect(), ar = arc.getBoundingClientRect(), x0 = gs[0].getBoundingClientRect().left + w / 2; // clear of the round music button
+      const side = mr && mr.width && mr.left > x0 && ar.top < mr.bottom + 4 && ar.bottom > mr.top - 4 ? 2 * (mr.left - 18 - x0) / w : 9;
+      const grow = Math.min(1.45, room / w, side, Math.max(1, (arc.closest(".cover") || document.body).clientWidth * .76 / w)); // a larger title wherever there is room (owner 2027-01-02)
+      if (w > room || (grow > 1.02 && !arc.closest(".cv-own"))) { host.style.fontSize = parseFloat(getComputedStyle(host).fontSize) * (w > room ? room / w : grow) + "px"; w = span(); }
       const mid = gs[0].getBoundingClientRect().left + w / 2, R = w * 1.7;
       const at = gs.map((s) => { const r = s.getBoundingClientRect(); return (r.left + r.width / 2 - mid) / R; });
       gs.forEach((s, i) => { s.style.setProperty("--a", (at[i] * 57.3).toFixed(2) + "deg"); s.style.setProperty("--y", (R * (1 - Math.cos(at[i]))).toFixed(1) + "px"); });

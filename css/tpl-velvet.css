@@ -5,8 +5,8 @@
 
 /* ================= cover ================= */
 .cover.cover-velvet{position:fixed;inset:0;z-index:50;overflow:hidden;background:var(--bg);color:#fff;text-align:center;
-  --fh:min(calc(var(--u)*424),calc(100svh - var(--u)*322));--fw:calc(var(--fh)*var(--or));
-  --ftop:calc(var(--u)*88 + env(safe-area-inset-top) + max(0px,(100svh - var(--u)*322 - var(--fh))*.4))}
+  --fh:min(calc(var(--u)*424),calc(100svh - var(--u)*276));--fw:calc(var(--fh)*var(--or));
+  --ftop:calc(var(--u)*42 + env(safe-area-inset-top) + max(0px,(100svh - var(--u)*276 - var(--fh))*.4))}
 .cover.cover-velvet img{max-width:none;-webkit-user-select:none;user-select:none;pointer-events:none}
 .vo-cam{position:absolute;inset:0;transform-origin:50% calc(var(--ftop) + var(--fh)*(var(--ot) + var(--oh)/2)/100)}
 .vo-wall{position:absolute;inset:0;background:var(--v-wall) 50% 0/calc(var(--u)*196) auto}
@@ -28,10 +28,10 @@
 .vo-veil{position:absolute;left:50%;top:calc(var(--ftop) - var(--fh)*.035);width:calc(var(--fw)*1.16);height:calc(var(--fh)*1.09);margin-left:calc(var(--fw)*-.58);filter:drop-shadow(0 calc(var(--u)*7) calc(var(--u)*9) rgba(40,4,12,.42))}
 .vo-veil img{position:absolute;top:0;width:50.2%;height:100%}
 .vo-veil .l{left:0;transform-origin:0 0}.vo-veil .r{right:0;transform:scaleX(-1);transform-origin:50% 0}
-.vo-drape{position:absolute;top:calc(var(--u)*48 + env(safe-area-inset-top));width:calc(var(--u)*195);height:calc(var(--u)*560);opacity:0}
+.vo-drape{position:absolute;top:calc(var(--u)*2 + env(safe-area-inset-top));width:calc(var(--u)*195);height:calc(var(--u)*560);opacity:0}
 .vo-drape.l{left:0}.vo-drape.r{right:0;transform:scaleX(-1)}
 .vo-cloth{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;pointer-events:none}
-.vo-tie{position:absolute;width:calc(var(--u)*30);top:calc(var(--u)*367 + env(safe-area-inset-top));opacity:0;transform:scale(.2);filter:drop-shadow(0 2px 3px rgba(30,4,8,.5))}
+.vo-tie{position:absolute;width:calc(var(--u)*30);top:calc(var(--u)*321 + env(safe-area-inset-top));opacity:0;transform:scale(.2);filter:drop-shadow(0 2px 3px rgba(30,4,8,.5))}
 .vo-tie.l{left:calc(var(--u)*12)}.vo-tie.r{right:calc(var(--u)*12)}
 
 /* the bow: one picture in five pieces (two tails, two loops, the knot) that fold out from the knot */
@@ -41,7 +41,9 @@
 .vo-bow .tl{clip-path:polygon(0 100%,0 36%,30% 40%,43% 33%,50% 33%,50% 100%)}.vo-bow .tr{clip-path:polygon(100% 100%,100% 36%,70% 40%,57% 33%,50% 33%,50% 100%)}
 .vo-bow .kn{clip-path:polygon(41% 18%,59% 18%,59% 39%,41% 39%)}
 
-.vo-lantern{position:absolute;top:calc(var(--u)*54 + env(safe-area-inset-top));width:calc(var(--u)*38);transform-origin:50% 0}
+.vo-lantern{position:absolute;top:calc(var(--u)*54 + env(safe-area-inset-top));width:calc(var(--u)*38);transform-origin:50% calc(var(--u)*-43)}
+/* the gold rail runs along the very top of the screen, no strip of curtain above it (owner 2027-01-02); the lanterns hang from it on a chain */
+.vo-lantern::before{content:"";position:absolute;left:calc(50% - var(--u)*.8);bottom:99%;width:calc(var(--u)*1.6);height:calc(var(--u)*43);background:repeating-linear-gradient(180deg,#f2d488 0 calc(var(--u)*3),#9a6a22 calc(var(--u)*3) calc(var(--u)*4.5));border-radius:2px}
 .vo-lantern.l{left:calc(var(--u)*22)}.vo-lantern.r{right:calc(var(--u)*22)}
 .vo-lamp{position:absolute;width:calc(var(--u)*92);bottom:calc(var(--u)*78 + env(safe-area-inset-bottom))}
 .vo-lamp.l{left:calc(var(--u)*4)}.vo-lamp.r{right:calc(var(--u)*4)}
@@ -53,12 +55,12 @@
 .lit .on,.lit>i{opacity:1!important}
 .lit .on{transition:opacity .22s ease}.lit>i{transition:opacity .5s ease;animation:voGlow 3.4s ease-in-out .6s infinite}
 
-.vo-board{position:absolute;left:0;right:0;top:0;height:calc(var(--u)*62 + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);display:grid;place-items:center;
+.vo-board{position:absolute;left:0;right:0;top:0;height:calc(var(--u)*11 + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);display:grid;place-items:center;
   background:linear-gradient(180deg,rgba(30,2,8,.12),rgba(30,2,8,0) 40%,rgba(30,2,8,.35)),var(--v-velvet) 50% 0/auto 340%;box-shadow:0 calc(var(--u)*5) calc(var(--u)*14) rgba(40,4,10,.5)}
 .vo-board::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*11);background:var(--v-bandh) 50% 0/auto 100%}
 .vo-names .c-headline{flex:none;width:calc(var(--fw)*.95);margin:0;font-size:calc(var(--u)*23);line-height:1.45}
 .vo-names .c-headline .en{font-size:.62em;margin-top:0;color:#ffe9b4}
-.vo-swags{position:absolute;left:50%;top:calc(var(--u)*54 + env(safe-area-inset-top));width:calc(var(--u)*1170);margin-left:calc(var(--u)*-585);display:flex}
+.vo-swags{position:absolute;left:50%;top:calc(var(--u)*5 + env(safe-area-inset-top));width:calc(var(--u)*1170);margin-left:calc(var(--u)*-585);display:flex}
 .vo-swags span{position:relative;flex:none;width:calc(var(--u)*130);transform-origin:50% 0}
 .vo-swags .sw{width:100%;display:block;transform-origin:50% 0;filter:drop-shadow(0 calc(var(--u)*3) calc(var(--u)*3) rgba(40,4,10,.45))}
 .vo-swags .dr{position:absolute;right:calc(var(--u)*-8);top:calc(var(--u)*-3);width:calc(var(--u)*16);transform-origin:50% 4%;filter:drop-shadow(0 calc(var(--u)*3) calc(var(--u)*3) rgba(40,4,10,.45))}

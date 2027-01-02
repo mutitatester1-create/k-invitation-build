@@ -18,6 +18,10 @@
   var save = navigator.connection && navigator.connection.saveData;
   var cards = [].slice.call(cover.querySelectorAll(".rl-card"));
 
+  // two languages: date and time together on one line for each language, not five short lines (same as cover-fit.js)
+  var dt = cover.querySelector(".c-date"), kms = dt ? dt.querySelectorAll(":scope>.km") : [], ens = dt ? dt.querySelectorAll(":scope>.en") : [];
+  if (kms.length === 2 && ens.length === 2) { kms[0].textContent += " · " + kms[1].textContent; ens[0].textContent += " · " + ens[1].textContent; dt.textContent = ""; dt.appendChild(kms[0]); dt.appendChild(ens[0]); }
+
   // ---- long names: each name whole on its own line, "and" between them; a very long one gets smaller (down to 42%) ----
   function fitNames() {
     [cover.querySelector(".c-names"), cover.querySelector(".rl-cap")].forEach(function (h, k) {
@@ -37,7 +41,21 @@
   }
   function lines(e) { var c = getComputedStyle(e); return e.querySelector(".en") ? 1 : Math.round((e.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom)) / parseFloat(c.lineHeight)); }
   var fw = 0;
-  function namesNow() { fw = innerWidth; fitNames(); dispatchEvent(new Event("resize")); } // (Silk Arch places its picture by the names' height)
+  // Emerald Envelope: title + names, envelope, guest and Open all fit the screen: when they need more room the envelope gets smaller
+  // and moves, the words stay off it (owner 2027-01-02)
+  function fitEnv() {
+    if (look !== "envelope" || cover.classList.contains("rl-go")) return;
+    var st = cover.style, t = cover.querySelector(".rl-top"), b = cover.querySelector(".rl-bottom"), e = cover.querySelector(".rl-envback"), f = cover.querySelector(".rl-front");
+    st.removeProperty("--W"); st.removeProperty("--et");
+    if (!t || !b || !e || !f) return;
+    var c = getComputedStyle(f), H = cover.clientHeight, gap = e.offsetTop - t.offsetTop - t.offsetHeight;
+    var lo = (parseFloat(c.paddingTop) || 0) + 10 + t.offsetHeight + gap, hi = H - (parseFloat(c.paddingBottom) || 0) - 10 - b.offsetHeight - 14;
+    var et = e.offsetTop, eh = e.offsetHeight;
+    if (et >= lo && et + eh <= hi) return;
+    eh = Math.max(120, Math.min(eh, hi - lo)); et = Math.max(lo, Math.min(et, hi - eh));
+    st.setProperty("--W", eh / 1.15 + "px"); st.setProperty("--et", et + "px");
+  }
+  function namesNow() { fw = innerWidth; fitNames(); fitEnv(); dispatchEvent(new Event("resize")); } // (Silk Arch places its picture by the names' height)
   namesNow();
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(namesNow); if (document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", namesNow); }
   addEventListener("resize", function () { if (innerWidth !== fw) namesNow(); });
