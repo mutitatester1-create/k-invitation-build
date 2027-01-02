@@ -732,3 +732,5 @@ body.rl-wait > :is(.lv-air,.sec-nav),body.rl-wait > :is(.lv-air,.sec-nav) *{visi
 .rl-scene{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .cover-reel:where(.cover).rl-cvon :is(.rl-media,.rl-petals){display:none}
 .medals .pe-names-pen,.pe-names.medals>.pe-names-pen{top:-14px!important;right:50%!important;left:auto!important;bottom:auto!important;transform:translateX(50%)}
+/* phones: the curved title keeps clear of the music button (Android check 2027-01-02) */
+@media (max-width:399px){.cover .rl-arch:has(.rl-art) .c-headline,.rl-arch:has(.rl-art) .c-headline{font-size:min(calc(1.2rem * var(--k)),4.7vw)}}

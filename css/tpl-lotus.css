@@ -230,3 +230,5 @@
 :is(.embed,.lf-still).layout-lotus .lf-loose img{transform:rotate(var(--r))}
 /* the title keeps the house arch (invite.js .tg-arc) in plain ink: no gold leaf and no sweep of light on this quiet cover */
 body.inv.layout-lotus .cover .c-headline.tg-arc .g{color:var(--ink);-webkit-text-fill-color:var(--ink);background:none;filter:none;animation:none}
+/* phones: the curved title keeps clear of the music button (Android check 2027-01-02) */
+@media (max-width:359px){.cover.cover-lotus .c-headline{font-size:4.5vw}}

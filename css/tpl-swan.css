@@ -188,12 +188,13 @@
 .sw-drift img{display:block;width:100%;height:auto;animation:swSwing 3.6s ease-in-out infinite alternate;transform-origin:50% 0}
 
 /* first page */
-.layout-swan .hero{position:relative;padding-top:18px}
+.layout-swan .hero{position:relative;padding-top:34px}
 .layout-swan .hero .headline{margin:0 0 4px;font-size:1.3rem;line-height:1.75;color:var(--primary);text-wrap:balance}
 .layout-swan .hero .headline .en{font-family:var(--fl);font-style:italic;color:var(--muted)}
 .sw-wrap{position:relative;width:min(80%,320px);margin:6px auto 0;padding-bottom:72px}
 .sw-fr{position:relative;width:100%;aspect-ratio:1/var(--swa)}
-.sw-op{position:absolute;left:calc(var(--swl) + 1%);top:calc(var(--swt) + 1%);width:calc(var(--sww) - 2%);height:calc(var(--swh) - 2%);border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff,color-mix(in srgb,var(--primary) 18%,#fff));display:grid;place-items:center}
+/* the photo reaches under the feathers, so no ring of paper shows inside the wreath (owner 2027-01-02) */
+.sw-op{position:absolute;left:calc(var(--swl) - 4%);top:calc(var(--swt) - 4%);width:calc(var(--sww) + 8%);height:calc(var(--swh) + 8%);border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff,color-mix(in srgb,var(--primary) 18%,#fff));display:grid;place-items:center}
 .sw-op img,.sw-op video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;border:0;border-radius:0;box-shadow:none;aspect-ratio:auto;margin:0}
 .sw-op .monogram{position:relative;background:none;border:0;box-shadow:none}
 .sw-fimg{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none}

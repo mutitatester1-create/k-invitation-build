@@ -43,7 +43,7 @@ html[lang=en] .cover-aqua .c-names .amp{font:400 .8em/1 var(--fl)}
 .wa-go .wa-front>*{animation:waRun .95s cubic-bezier(.5,0,.8,.6) calc(var(--i,0)*.07s) both}
 .wa-go .wa-front>:nth-child(2){--i:1}.wa-go .wa-front>:nth-child(3){--i:2}.wa-go .wa-front>:nth-child(4){--i:3}.wa-go .wa-front>:nth-child(5){--i:4}
 .wa-go .wa-drops i{animation:waSpread 1.3s ease-in both}
-.cover-aqua.wa-clear{background:transparent}.cover-aqua.wa-clear::after{opacity:0;transition:opacity .5s}
+.cover-aqua.wa-clear{background:transparent}.cover-aqua.wa-clear::after{display:none} /* at once: fading over nothing it showed its own grey for half a second */
 .cover-aqua.wa-gone{opacity:0!important;pointer-events:none;transition:opacity .4s}
 @keyframes waRun{0%{opacity:1;filter:blur(0);transform:none}40%{opacity:.75;filter:blur(1.5px)}100%{opacity:0;filter:blur(7px);transform:translateY(16px) scaleY(1.12)}}
 @keyframes waSpread{to{transform:scale(1.7);opacity:0}}

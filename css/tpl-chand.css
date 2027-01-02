@@ -99,7 +99,7 @@
 .ch-lampl{filter:contrast(1.15) drop-shadow(0 0 .3rem rgba(70,30,8,.55))}
 .ch-top{position:relative;height:min(15rem,58vw,22svh);overflow:visible}
 .ch-lampl,.ch-top .ch-glow,.ch-top .ch-tw{position:absolute;left:50%;top:-2.6rem;width:min(19rem,74vw);height:auto;aspect-ratio:1;max-width:none;margin-left:calc(min(19rem,74vw)/-2);inset-inline-end:auto;bottom:auto}
-.layout-chand .headline{font-size:min(2rem,6.8vw);line-height:1.6;margin:.5rem 1rem 0;color:var(--primary);filter:drop-shadow(0 0 .5rem rgba(255,248,232,.9)) drop-shadow(0 1px 0 rgba(255,250,235,.8))}
+.layout-chand .headline{font-size:min(2rem,5.3vw);line-height:1.6;margin:.5rem 1rem 0;color:var(--primary);filter:drop-shadow(0 0 .5rem rgba(255,248,232,.9)) drop-shadow(0 1px 0 rgba(255,250,235,.8))}
 .ch-photo{width:min(60%,27svh,18.5rem)!important;aspect-ratio:3/4;margin:.5rem auto .5rem!important} /* small enough that both names show on the first screen (owner, 2026-12-26) */
 .layout-chand .ch-photo .hero-photo{border:0;border-radius:0;box-shadow:none;aspect-ratio:auto;outline:0}
 .ch-photo .ch-door span{font-size:3.4rem}

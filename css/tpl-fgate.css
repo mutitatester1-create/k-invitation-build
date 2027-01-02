@@ -263,3 +263,5 @@
 .layout-fgate .inv-card>section.reveal:not(.hero){opacity:1!important;transform:none!important;translate:none!important;scale:none!important;filter:none!important}
 .layout-fgate .inv-card>section.reveal:not(.hero)>*{transition:opacity .7s ease}
 .layout-fgate .inv-card>section.reveal:not(.hero):not(.in)>*{opacity:0}
+/* phones: the title starts under the music button, not beside it (Android check 2027-01-02) */
+@media (max-width:559px){.fg-full{padding-top:calc(4.1rem + env(safe-area-inset-top))}}

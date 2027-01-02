@@ -85,4 +85,4 @@
 .gd-blush.novid .gd-wall,.novid .gd-blush .gd-wall,.gd-blush .novid .gd-wall{animation:satinWall 1.2s ease 3s both}
 .gd-blush.novid .gd-aisle,.novid .gd-blush .gd-aisle,.gd-blush .novid .gd-aisle{animation:blushNear 5s cubic-bezier(.3,.1,.3,1) both;transform-origin:50% 60%}
 @keyframes satinWall{to{opacity:0}}
-@keyframes blushNear{from{transform:scale(.68)}to{transform:scale(.62)}}
+@keyframes blushNear{0%,60%{transform:scale(.7);animation-timing-function:ease-in-out}to{transform:scale(.65)}} /* large enough to cover the screen before the entrance fades: a pale bar showed along the top on phones (2027-01-02) */

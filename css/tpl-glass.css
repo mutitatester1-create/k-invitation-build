@@ -145,3 +145,5 @@ html[lang=en] .cover.cover-glass .c-names .amp{font-family:var(--fl);font-size:m
 /* tablets: the window and the words grow with the screen's height; the letter's column is wider */
 @media (min-width:700px){.layout-glass main>section.gl-sec{padding:44px 40px 40px}.gl-of{width:min(100%,300px)}.layout-glass .gl-p b{font-size:28px}}
 @media (prefers-reduced-motion:reduce){.gl-glint,.layout-glass .cd-grid>div::after,.cover.cover-glass .btn-open{animation:none!important}}
+/* phones: the curved title keeps clear of the music button (Android check 2027-01-02) */
+@media (max-width:559px){.cover.cover-glass .c-headline{width:66vw;font-size:min(4.5vw,calc(var(--H)*.03))}}

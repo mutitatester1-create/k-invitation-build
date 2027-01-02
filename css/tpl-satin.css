@@ -34,7 +34,7 @@
 .gd-satin.novid .gd-wall,.novid .gd-satin .gd-wall,.gd-satin .novid .gd-wall{animation:satinWall 1.2s ease 3s both}
 @keyframes satinWall{to{opacity:0}}
 .gd-satin.novid .gd-aisle,.novid .gd-satin .gd-aisle,.gd-satin .novid .gd-aisle{animation:satinNear 5s cubic-bezier(.3,.1,.3,1) both;transform-origin:50% 64%}
-@keyframes satinNear{from{transform:scale(.68)}to{transform:scale(.62)}}
+@keyframes satinNear{0%,60%{transform:scale(.725);animation-timing-function:ease-in-out}to{transform:scale(.67)}} /* large enough to cover the screen before the entrance fades: a pale bar showed along the top on phones (2027-01-02) */
 
 /* card corners (owner 2026-12-18): this look's flowers are drawn as a top-left corner, so they sit right on the card's corners -
    the top one as drawn at the top-left, the bottom one turned round at the bottom-right - and grow out from there */

@@ -122,7 +122,7 @@ main.md-rise .hero>:nth-child(n+3){animation-delay:.45s}
 .mh-sky{container-type:inline-size}
 .mh-mill{--mh:min(88px,17vw);position:absolute;right:5%;bottom:20%;height:var(--mh);aspect-ratio:var(--mill-ar,.72);opacity:.85}
 .mh-mill .md-sails{width:118%}
-.layout-meadow main .hero .headline{margin:18px 0 6px;font-family:"Moulpali",var(--fb);font-weight:400;font-size:1.3rem;line-height:1.8;color:var(--ink);background:none;-webkit-text-fill-color:currentColor;text-shadow:0 0 10px var(--md-sky2)}
+.layout-meadow main .hero .headline{margin:26px 0 6px;font-family:"Moulpali",var(--fb);font-weight:400;font-size:1.3rem;line-height:1.8;color:var(--ink);background:none;-webkit-text-fill-color:currentColor;text-shadow:0 0 10px var(--md-sky2)}
 .layout-meadow main .hero .headline .en{font-family:var(--fl)!important;font-weight:600;font-style:italic;font-size:1.05em}
 /* the couple in the flower arch, standing in grass */
 .mh-stage{position:relative;width:min(100%,430px);margin:6px auto 8px;aspect-ratio:var(--far,.75)}
