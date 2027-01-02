@@ -26,11 +26,11 @@
         const span = () => gs[gs.length - 1].getBoundingClientRect().right - gs[0].getBoundingClientRect().left;
         let w = span();
         if (!w) return;
-        const mb = document.querySelector(".music-btn"), mr = mb && mb.getBoundingClientRect(), ar = arc.getBoundingClientRect(), x0 = gs[0].getBoundingClientRect().left + w / 2; // clear of the round music button
+        const mb = document.querySelector(".music-btn"), mr = mb && mb.getBoundingClientRect(), ar = arc.getBoundingClientRect(), x0 = ar.left + ar.width / 2; // clear of the round music button
         const side = mr && mr.width && mr.left > x0 && ar.top < mr.bottom + 4 && ar.bottom > mr.top - 4 ? 2 * (mr.left - 18 - x0) / w : 9;
         const grow = Math.min(1.45, room / w, side, Math.max(1, (arc.closest(".cover") || document.body).clientWidth * .76 / w)); // a larger title wherever there is room (owner 2027-01-02)
-        if (w <= room && grow > 1.02) { host.style.fontSize = parseFloat(getComputedStyle(host).fontSize) * grow + "px"; w = span(); }
-        if (w > room && w) { host.style.fontSize = parseFloat(getComputedStyle(host).fontSize) * room / w + "px"; w = span(); }
+        if (w <= room && (grow > 1.02 || side < .97)) { host.style.fontSize = parseFloat(getComputedStyle(host).fontSize) * Math.max(.82, grow) + "px"; w = span(); } // a little smaller when it would touch the button
+        if (w > room && w) { host.style.fontSize = parseFloat(getComputedStyle(host).fontSize) * Math.min(room / w, Math.max(.82 * room / w, side)) + "px"; w = span(); }
         if (!w) return;
         const mid = gs[0].getBoundingClientRect().left + w / 2, R = w * 1.55;
         const at = gs.map((s) => { const r = s.getBoundingClientRect(); return (r.left + r.width / 2 - mid) / R; });

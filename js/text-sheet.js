@@ -1,7 +1,7 @@
 // Owner preview: one small sheet at the bottom for any text (the names, the title): the words, ready-made effects and colours, size and
 // font. Everything shows on the invitation itself at once, above the sheet; × or Cancel puts it back (owner 2026-12-29).
 //   TextSheet({ title, t, rows: [{ lang, big, fields: [{ k, label, max }] }], v: { field: text }, st: { fkm, fen, size, c, sh }, kmFonts, enFonts, newFonts,
-//     words: true (only the words: no effects, size or font), picks: [{ show, v }] (ready words to tap), note, go: { label, icon, url } (a button to another page; changed words are saved first), el, live(values, st), undo(), save(values, st) -> Promise })
+//     words: true (only the words: no effects, size or font; sizes: [min, max] shows the size), picks: [{ show, v }] (ready words to tap), note, go: { label, icon, url } (a button to another page; changed words are saved first), el, live(values, st), undo(), save(values, st) -> Promise })
 (function () {
   "use strict";
   var KH = /[\u1780-\u17FF]/, LAT = /[A-Za-z]/;
@@ -27,7 +27,8 @@
     var $ = function (s) { return dlg.querySelector(s); }, zr = $(".nm2-size input"), filled = {};
     $("h3").textContent = o.title; $(".nm2-size span").textContent = o.t.size; $(".nm2-c").textContent = o.t.cancel; $(".nm2-s").textContent = o.t.save; zr.value = st.size;
     dlg.querySelectorAll(".nm2-f input").forEach(function (i) { i.value = o.v[i.name] || ""; });
-    if (o.words) dlg.querySelectorAll(".nm2-looks,.nm2-cols,.nm2-size,.nm2-sec").forEach(function (x) { x.hidden = true; });
+    if (o.sizes) { zr.min = o.sizes[0]; zr.max = o.sizes[1]; zr.value = st.size; var gp = $(".nm2-picks") || $(".nm2-row"); gp.parentNode.insertBefore($(".nm2-size"), gp.nextSibling); }
+    if (o.words) dlg.querySelectorAll(".nm2-looks,.nm2-cols,.nm2-sec" + (o.sizes ? "" : ",.nm2-size")).forEach(function (x) { x.hidden = true; });
     // effects, then plain colours; the first of each row is the design's own
     var word = function (v) { return KH.test(v) ? "អក្ស" : "Aa"; }, all0 = Object.keys(o.v).map(function (k) { return o.v[k]; }).join(" ");
     $(".nm2-looks").innerHTML = '<button type="button" data-c="" title="' + h(o.t.dflt) + '" aria-label="' + h(o.t.dflt) + '"><i class="own">⊘</i></button>' + TL.EFFECTS.map(function (e) { var m = TL.METAL[e[0]];
@@ -41,7 +42,7 @@
         if (!f) t.innerHTML = "<span>" + h(o.t.dflt) + "</span>"; else if (!window.FontPick || !FontPick.paint(t, f)) { t.innerHTML = "<span>" + fall + "</span>"; t.style.fontFamily = "'" + f + "'"; } b.appendChild(t); });
     };
     function show() {
-      if (o.words) { var w = vals(); dlg.querySelectorAll(".nm2-picks button").forEach(function (b) { var p = o.picks[b.dataset.i].v; b.classList.toggle("on", Object.keys(w).every(function (k) { return w[k] === p[k]; })); }); return o.live(w, st); }
+      if (o.words) { var w = vals(); if (o.sizes) { st.size = Number(zr.value); $(".nm2-size b").textContent = zr.value + "%"; } dlg.querySelectorAll(".nm2-picks button").forEach(function (b) { var p = o.picks[b.dataset.i].v; b.classList.toggle("on", Object.keys(w).every(function (k) { return w[k] === p[k]; })); }); return o.live(w, st); }
       var v = vals(), all = Object.keys(v).map(function (k) { return v[k]; }).join(" "), kh = KH.test(all) || !LAT.test(all), en = LAT.test(all); st.size = Number(zr.value);
       $(".nm2-size b").textContent = zr.value + "%"; $(".nm2-sk").hidden = !kh; $(".nm2-se").hidden = !en; if (kh) tiles(".nm2-fk", o.kmFonts, "សុខា"); if (en) tiles(".nm2-fe", o.enFonts, "Sokha");
       dlg.querySelectorAll(".nm2-looks button,.nm2-cols button").forEach(function (b) { b.classList.toggle("on", (b.dataset.c || "") === (st.c || "") && (!st.c || (b.dataset.sh || "none") === (st.sh || "none"))); });
@@ -58,7 +59,7 @@
     dlg.addEventListener("cancel", function (e) { e.preventDefault(); cancel(); }); $(".nm2-c").onclick = cancel;
     $(".nm2-s").onclick = function () { var b = this; b.disabled = true; o.save(vals(), st).then(function (r) { return r.json(); }).then(function (j) { if (j.ok) location.reload(); else { appAlert(j.error || "Error"); b.disabled = false; } }).catch(function () { appAlert(o.t.err); b.disabled = false; }); };
     if (o.go) $(".nm2-go").onclick = function () {
-      var b = this, w = vals(), same = Object.keys(w).every(function (k) { return w[k] === String(o.v[k] || "").trim(); }), off = function (t) { appAlert(t); b.disabled = false; }, top = window; b.disabled = true;
+      var b = this, w = vals(), same = Object.keys(w).every(function (k) { return w[k] === String(o.v[k] || "").trim(); }) && (!o.sizes || Number(zr.value) === o.st.size), off = function (t) { appAlert(t); b.disabled = false; }, top = window; b.disabled = true;
       try { if (window.top.location.origin === location.origin) top = window.top; } catch (e) {} // the page may stand in the preview's frame
       if (same) { b.disabled = false; top.location.href = o.go.url; return; }
       o.save(w, st).then(function (r) { return r.json(); }).then(function (j) { if (j.ok) top.location.href = o.go.url; else off(j.error || "Error"); }).catch(function () { off(o.t.err); });

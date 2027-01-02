@@ -9,9 +9,9 @@ body.gd-khmerrose .gd-pic .gd-door.r{clip-path:inset(0 0 0 50.1%);transform-orig
 @keyframes krGone{to{opacity:0}}
 @keyframes krDraw{to{transform:scaleX(.17)}}
 body.gd-khmerrose .gd-pic .gd-fl{display:none}
-/* the title: above the gold arch on the blush silk, ivory gold on a soft wine shade (gold on the gold arch could not be read) */
+/* the title: above the gold arch on the blush silk, ivory gold on one large black gradient from the top edge, no patch around the words (owner 2027-01-02) (gold on the gold arch could not be read) */
 .gd-khmerrose .gd-lotus{display:none}
 .gd-khmerrose .gd-top{position:relative;padding-bottom:calc(var(--u)*9);top:max(calc(12px + env(safe-area-inset-top) - 50svh + var(--pw)*.522),calc(var(--pw)*-.2))}
-.gd-khmerrose .gd-top::before{content:"";position:absolute;left:4%;right:4%;top:calc(var(--u)*-6);bottom:0;background:radial-gradient(closest-side,rgba(30,30,34,.66),rgba(92,92,98,.36) 58%,transparent)}
-.gd-khmerrose.layout-doors .cover .gd-top .gd-arc.gd-arc{color:#ffeec2;filter:drop-shadow(0 1px 0 #5a0a18) drop-shadow(0 0 3px rgba(74,6,20,.9))!important}
+.gd-khmerrose .gd-top::before{content:"";position:absolute;left:-100vw;right:-100vw;top:-20vh;bottom:-22vh;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.58),rgba(0,0,0,.5) 30%,rgba(0,0,0,.29) 62%,rgba(0,0,0,.09) 85%,transparent)}
+.gd-khmerrose.layout-doors .cover .gd-top .gd-arc.gd-arc{color:#ffeec2;filter:drop-shadow(0 1px 1px rgba(20,12,8,.75))!important}
 .gd-khmerrose.layout-doors .cover .gd-top .gd-arc.on .g{background-image:linear-gradient(105deg,transparent 42%,#fff 50%,transparent 58%),linear-gradient(180deg,#fffdf0 30%,#ffdf96 72%)!important}

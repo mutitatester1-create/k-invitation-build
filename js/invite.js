@@ -37,7 +37,7 @@
   // Guest names that are kept on one line shrink to fit their name box (cover plaque and letter name box), down to 55%.
   function fitNames() {
     $$(".plaque2.p9 strong, .gb-img.gb9 strong, .c-guest strong, .gb-frame strong, .gb-band strong").forEach((t) => {
-      t.style.fontSize = "";
+      t.style.fontSize = ""; t.style.zoom = ""; // (guest-fit.js sets it again after this)
       const box = t.parentElement, cs = getComputedStyle(box), base = parseFloat(getComputedStyle(t).fontSize);
       for (let k = 0; k < 6; k++) { // the box can narrow with the text, so measure again until it fits
         const avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);

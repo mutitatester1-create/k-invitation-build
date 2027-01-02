@@ -168,11 +168,11 @@ html.v-back,body.v-back{overflow:hidden;height:100%}body.v-back .inv-card{max-he
 .layout-velvet .inv-card section{position:relative}
 .layout-velvet .sec-title{color:var(--primary)}
 
-/* the top: a velvet valance with gold garlands hanging from it */
-.layout-velvet .hero{padding-top:106px}
-.layout-velvet .hero::before{content:"";display:block;position:absolute;z-index:1;left:-24px;right:-24px;top:0;height:46px;opacity:1;animation:none;
-  background:var(--v-bandh) 50% 100%/auto 11px repeat-x,linear-gradient(rgba(30,2,8,0) 55%,rgba(30,2,8,.4)),var(--v-velvet) 50% 0/auto 300%;box-shadow:0 4px 12px rgba(60,8,20,.3)}
-.layout-velvet .hero::after{content:"";display:block;position:absolute;left:-24px;right:-24px;top:41px;height:calc(var(--gw)*.43);--gw:138px;background:var(--v-swag) 50% 0/var(--gw) auto repeat-x;filter:drop-shadow(0 3px 3px rgba(60,20,10,.28));transform-origin:50% 0;animation:none;opacity:1;pointer-events:none}
+/* the top: the gold rail on the very edge, no strip of curtain above it (owner 2027-01-02), with gold garlands hanging from it */
+.layout-velvet .hero{padding-top:74px}
+.layout-velvet .hero::before{content:"";display:block;position:absolute;z-index:1;left:-24px;right:-24px;top:0;height:11px;opacity:1;animation:none;
+  background:var(--v-bandh) 50% 100%/auto 11px repeat-x;box-shadow:0 4px 12px rgba(60,8,20,.3)}
+.layout-velvet .hero::after{content:"";display:block;position:absolute;left:-24px;right:-24px;top:6px;height:calc(var(--gw)*.43);--gw:138px;background:var(--v-swag) 50% 0/var(--gw) auto repeat-x;filter:drop-shadow(0 3px 3px rgba(60,20,10,.28));transform-origin:50% 0;animation:none;opacity:1;pointer-events:none}
 body.v-in .hero.in::after{animation:voSag 2.4s ease-out .1s both}
 .layout-velvet .hero .headline{margin:0 0 6px;padding:0;font-size:1.32rem;line-height:1.7;color:var(--primary);text-wrap:balance}
 
