@@ -116,7 +116,8 @@ void main(){
   const bg = document.querySelector(".inv-bg");
   // not in Royal Gold Palace: a rippling throne hall looks wrong, and starting it as the letter opens made the page jump
   // nor in Blue Palace: the whole screen redrawn behind the letter made Android phones stutter
-  if (bg && !gold && !blue) living(url("--gd-aisle"), bg, opened);
+  // nor on any Android phone: it starts just as the letter appears, and the whole screen then flickers (Ivory Veil, 2027-01-02)
+  if (bg && !gold && !blue && !lite) living(url("--gd-aisle"), bg, opened);
 
   // ---- opening ---- ("Blue Palace" has its own: blue.js)
   document.addEventListener("gd-burst", () => burst());

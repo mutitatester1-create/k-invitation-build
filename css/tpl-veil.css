@@ -101,3 +101,12 @@
 /* long names in both languages: the names take the place of the initials */
 .gd-veil .gd-front:has(.vl-names.stack .en) .gd-crest{display:none}
 .gd-veil.layout-doors .cover .gd-front:has(.vl-names.stack .en) .c-guest strong{font-size:calc(var(--u)*6.4);line-height:1.4}
+/* phones (owner 2027-01-02, "still glitch"): the guest walks through the flower arch - it grows past the screen's edges - instead of the arch
+   fading over the garden, which showed two carpets at once. The garden grows with it and ends just as it stands behind the letter */
+@media (max-aspect-ratio:3/5){
+  .gd-veil .novid .gd-pic,.gd-veil.novid .gd-pic{animation:veilWalk 4.4s cubic-bezier(.6,.02,.25,1) .7s both;transform-origin:50.75% 49%}
+  .gd-veil .novid .gd-aisle,.gd-veil.novid .gd-aisle{animation:veilIn 5.1s cubic-bezier(.45,.05,.4,1) both;transform-origin:50.75% 49%}
+  .gd-veil .novid .gd-wall,.gd-veil.novid .gd-wall{animation:veilWall .9s ease 2.9s both} /* only the curtains' ends are left on the screen by then */
+}
+@keyframes veilWalk{from{transform:translate(-50%,-50%)}to{transform:translate(-50%,-50%) scale(3.05)}}
+@keyframes veilIn{0%,62%{transform:scale(.46);animation-timing-function:ease-in-out}to{transform:scale(.365)}}

@@ -505,3 +505,6 @@ html:not([lang=km]) .layout-doors:is(.gd-matcha,.gd-sandstone) .gd-ring.rd .mono
 html:not([lang=km]) .layout-doors.gd-applered .gd-ring.rd .monogram span.gd-st{font-size:35cqw!important}
 .layout-doors .hero section.parents>.pe-btn{top:-17px;right:2px} /* owner preview: beside the card, not over the parents' label */
 .gd-applered .gd-ring>.monogram.pe-mono{z-index:3!important} /* owner preview: the word was behind the red disc */
+/* Android: the opening's pictures keep the size they are drawn at while they grow (each was drawn anew at up to three times the screen, more
+   than a phone's drawing memory holds: pieces went missing and it flickered) */
+.gd-lite .novid .gd-pic,.gd-lite .novid .gd-pic>:is(.gd-aisle,.gd-in,.gd-door,.gd-wall){will-change:transform}
